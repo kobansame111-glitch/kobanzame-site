@@ -333,55 +333,49 @@ _c = pv.ai_wear_caption(_I.new('RGB', (928, 1152), 'white')) if os.path.exists(p
 check('載せる：帯を足しても画像は切らない', (_c.size[0], _c.size[1] > 1152) if _c else (928, True), (928, True))
 check('検品：選んだモデル8人', sorted(pv.MODEL_PICK), ['F01', 'F02', 'F03', 'F04', 'M01', 'M02', 'M03', 'M04'])
 
-# ---- 写真の向きを直す（2026-11-29） ----
-check('向き：上が右なら左へ90度・下なら180度・左なら270度', pv.ROTATE_FOR, {'right': 90, 'bottom': 180, 'left': 270})
-_up = _I.new('RGB', (40, 60), 'white')
-for _x in range(40):
-    for _y in range(6):
-        _up.putpixel((_x, _y), (255, 0, 0))   # 上の端だけ赤
-def _top_side(im):   # 赤い帯がどの辺にあるか
-    w, h = im.size
-    pts = {'top': (w // 2, 1), 'bottom': (w // 2, h - 2), 'left': (1, h // 2), 'right': (w - 2, h // 2)}
-    return [k for k, xy in pts.items() if im.getpixel(xy)[1] < 50][0]
-check('向き：試験の表（正しい写真を回すと上はこの辺へ）', [_top_side(_up.rotate(d, expand=True)) for d in (0, 90, 180, 270)],
-      [pv.SIDE_AFTER[d] for d in (0, 90, 180, 270)])
-check('向き：表どおりに回すと、どの向きからも上に戻る', [_top_side(_up.rotate(d, expand=True).rotate(pv.ROTATE_FOR[pv.SIDE_AFTER[d]], expand=True)) for d in (90, 180, 270)],
-      ['top', 'top', 'top'])
-
+# ---- 写真の向きを直す（2026-11-29・v2：4つ並べて選ぶ） ----
+check('向き：最初は止めてある（試験で確かめてから入れる）', pv.ORIENT_ON, False)
+check('向き：並べ順は写真ごとにずれる', [pv.orient_order(n) for n in range(5)],
+      [(0, 90, 180, 270), (90, 180, 270, 0), (180, 270, 0, 90), (270, 0, 90, 180), (0, 90, 180, 270)])
+check('向き：並べた絵は2×2', pv.orient_panel(_I.new('RGB', (60, 40)), (0, 90, 180, 270)).size, (640, 680))
 _answers = []
 def _orient_http(path, body=None, timeout=180):
-    sides = _answers.pop(0)
-    return {'candidates': [{'content': {'parts': [{'text': json.dumps({'photos': [{'n': i, 'top_side': s} for i, s in enumerate(sides)]})}]}}],
-            'usageMetadata': {'promptTokenCount': 1000, 'candidatesTokenCount': 50}}
+    return {'candidates': [{'content': {'parts': [{'text': json.dumps({'upright': _answers.pop(0)})}]}}],
+            'usageMetadata': {'promptTokenCount': 300, 'candidatesTokenCount': 5}}
 _save_http = pv.gemini_http
 pv.gemini_http = _orient_http
+_b = pv.Budget([])
+check('向き：選んだ文字を度数に直す（並べ順どおり）', (_answers.extend(['C']), pv.pick_upright(_I.new('RGB', (6, 4)), (90, 180, 270, 0), 'K1', _b, 'x'))[1], 270)
+check('向き：分からないなら None', (_answers.extend(['unclear']), pv.pick_upright(_I.new('RGB', (6, 4)), (0, 90, 180, 270), 'K1', _b, 'x'))[1], None)
 _d = os.path.join(pv.ROOT, 'assets', 'products', 'k20001'); os.makedirs(os.path.join(_d, 'thumb'), exist_ok=True)
-for _n in ('01', '02', '03', '04'):
+for _n in ('01', '02', '03'):
     _I.new('RGB', (60, 40), 'white').save(os.path.join(_d, _n + '.jpg'))   # 横長＝横向き
 _I.new('RGB', (30, 20), 'white').save(os.path.join(_d, 'thumb.jpg'))
 for _n in ('01', '02', 'thumb'):
     open(os.path.join(_d, 'thumb', _n + '.webp'), 'w').close()
-_p = {'sku': 'K20001', 'genre': 'tops', 'images': [f'/assets/products/k20001/{n}.jpg' for n in ('01', '02', '03', '04')] + ['https://x/y.jpg']}
-_ims = [_I.open(os.path.join(_d, n + '.jpg')).convert('RGB') for n in ('01', '02', '03', '04')] + [_I.new('RGB', (60, 40))]
-_answers[:] = [['right', 'top', 'unclear', 'left'], ['top', 'right']]   # 1回目：1枚目は右・4枚目は左／2回目：1枚目は上になった・4枚目はならなかった
-_b = pv.Budget([])
+_p = {'sku': 'K20001', 'genre': 'tops', 'images': [f'/assets/products/k20001/{n}.jpg' for n in ('01', '02', '03')] + ['https://x/y.jpg']}
+_ims = [_I.open(os.path.join(_d, n + '.jpg')).convert('RGB') for n in ('01', '02', '03')] + [_I.new('RGB', (60, 40))]
+check('向き：止めてある間は何もしない（AIも呼ばない）', pv.fix_orientation(_p, _ims, _b), {})
+pv.ORIENT_ON = True
+# 1枚目：並べ順(0,90,180,270)でB=90度 → 2回目の並べ順(180,270,0,90)でC=0度 → 保存
+# 2枚目：並べ順(90,180,270,0)でD=0度 → 回さない（1回だけ）
+# 3枚目：並べ順(180,270,0,90)でA=180度 → 2回目の並べ順(0,90,180,270)でB=90度（0でない）→ 回さない
+_answers[:] = ['B', 'C', 'D', 'A', 'B']
 _done = pv.fix_orientation(_p, _ims, _b)
-check('向き：2回目で上になった写真だけ回す', _done, {0: 90})
+check('向き：2回目で「回さない物」が選ばれた写真だけ保存', _done, {0: 90})
+check('向き：答えを全部使い、ネットの写真は聞かない', _answers, [])
 check('向き：回した写真は縦になって保存される', _I.open(os.path.join(_d, '01.jpg')).size, (40, 60))
-check('向き：上だった・分からない・確認で外れた写真はそのまま', [_I.open(os.path.join(_d, n + '.jpg')).size for n in ('02', '03', '04')], [(60, 40)] * 3)
+check('向き：そのまま・確認で外れた写真は変えない', [_I.open(os.path.join(_d, n + '.jpg')).size for n in ('02', '03')], [(60, 40)] * 2)
 check('向き：1枚目を回したら thumb.jpg も回す', _I.open(os.path.join(_d, 'thumb.jpg')).size, (20, 30))
 check('向き：回した写真の小さい版（webp）は消す・ほかは残す', sorted(os.listdir(os.path.join(_d, 'thumb'))), ['02.webp'])
 check('向き：渡された写真も入れ替わる', _ims[0].size, (40, 60))
-check('向き：ネットの写真（メルカリ等）は聞かない', len(_answers), 0)
-_answers[:] = [['top', 'top']]
-check('向き：全部上なら1回だけ聞いて何もしない', (pv.fix_orientation({'sku': 'K20001', 'genre': 'tops', 'images': _p['images'][1:3]}, _ims[1:3], _b), len(_answers)), ({}, 0))
 check('向き：服以外（アクセ）は聞かない', pv.fix_orientation({'sku': 'K20001', 'genre': 'accessory', 'images': _p['images']}, _ims, _b), {})
-_answers[:] = [['sideways?', 'right']]
 def _bad_http(path, body=None, timeout=180):
     return {'candidates': [{'content': {'parts': [{'text': 'これはJSONではない'}]}}], 'usageMetadata': {}}
 pv.gemini_http = _bad_http
 check('向き：答えが読めなければ回さない', pv.fix_orientation({'sku': 'K20001', 'genre': 'tops', 'images': _p['images'][1:2]}, _ims[1:2], _b), {})
 pv.gemini_http = _save_http
+pv.ORIENT_ON = False
 check('向き：台帳に「写真の向き」が残る', any('写真の向き' in l for l in open(pv.COST_CSV, encoding='utf-8')), True)
 
 print(f'NG {ng}件／{ok + ng}' if ng else f'photo_v2：全部 OK（{ok}件）')
