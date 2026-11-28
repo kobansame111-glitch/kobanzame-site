@@ -1518,11 +1518,124 @@ def load_image(u):
         return Image.open(io.BytesIO(r.read())).convert('RGB')
 
 
+# ===== 写真の向きを直す（2026-11-29） ===================================================
+# 床に置いて真上から撮ると、スマホが縦横を取り違えて「首が右（左）」の横向き写真になることがある
+# （2026-11-28 龍さん「この商品たくさんの写真が横向きです」・5商品31枚を手で直した）。
+# 新しい商品は、背景をそろえる前に AI に「服の上（首・ウエスト）が写真のどの辺にあるか」を聞き、
+# 横・逆さの写真だけを回す。回したあと、もう一度聞いて「上」になった時だけ保存する（2回聞く＝取り違え防止）。
+# 寄りの写真（タグ・生地のアップ）は「分からない」になるので回さない。服のジャンルだけ。1商品 約0.3円。
+ORIENT_SIDES = ('top', 'right', 'bottom', 'left', 'unclear')
+ORIENT_SCHEMA = {'type': 'OBJECT', 'properties': {'photos': {'type': 'ARRAY', 'items': {
+    'type': 'OBJECT', 'properties': {'n': {'type': 'INTEGER'}, 'top_side': {'type': 'STRING', 'enum': list(ORIENT_SIDES)}},
+    'required': ['n', 'top_side']}}}, 'required': ['photos']}
+ROTATE_FOR = {'right': 90, 'bottom': 180, 'left': 270}   # PIL の rotate は左回り。上が右にある写真は左へ90度回すと上に来る
+SIDE_AFTER = {0: 'top', 90: 'left', 180: 'bottom', 270: 'right'}   # 正しい向きの写真を rotate(d) すると、上はこの辺へ行く（試験用）
+ORIENT_TEST_FILE = os.path.join(COST_DIR, 'ORIENT_TEST_REQUEST')   # 品番を書くと、向きの見分けを試すだけ（サイトは変えない）
+ORIENT_TEST_DIR = os.path.join(COST_DIR, 'orient_test')
+
+
+def orient_prompt(n):
+    return (f'Photos 0 to {n - 1} show ONE used garment, mostly laid flat and shot from above. '
+            'For EACH photo, say which edge of the image the TOP of the garment points to. '
+            'TOP = the neck/collar of tops, jackets and dresses; the waistband of pants and skirts. '
+            'Answer "top" if the garment is upright. If the photo is a close-up where you cannot see the neck or waistband '
+            '(tag, label, fabric texture, button, zipper, damage), answer "unclear". Do not guess.')
+
+
+def detect_tops(ims, sku, budget, label):
+    """写真ごとに「服の上が写真のどの辺にあるか」を返す（top/right/bottom/left/unclear）。読めなければ全部 unclear"""
+    parts = []
+    for i, im in enumerate(ims):
+        small = im.copy(); small.thumbnail((448, 448))
+        parts += [{'text': f'Photo {i}'}, img_part(small, 80)]
+    parts.append({'text': orient_prompt(len(ims))})
+    res, _ = gemini_logged(budget, sku, f'写真の向き{label}', TEXT_MODEL, parts,
+                           {'temperature': 0, 'responseMimeType': 'application/json', 'responseSchema': ORIENT_SCHEMA,
+                            'maxOutputTokens': 800, 'thinkingConfig': {'thinkingBudget': 0}})
+    out = ['unclear'] * len(ims)
+    try:
+        j = json_of(res)
+        for r in (j.get('photos') or []) if isinstance(j, dict) else []:
+            n, s = r.get('n'), r.get('top_side')
+            if isinstance(n, int) and 0 <= n < len(ims) and s in ORIENT_SIDES:
+                out[n] = s
+    except Exception as e:
+        log(f'{sku}: 写真の向きの答えが読めない（回さない）：{e!r}')
+    return out
+
+
+def fix_orientation(p, images, budget):
+    """横・逆さの写真をその場で回して保存する → {写真の番号: 回した度数}。images も回した写真に入れ替える"""
+    if p.get('genre') not in CLOTHES:
+        return {}
+    sku = p['sku']
+    local = [i for i, u in enumerate(p['images'][:len(images)])
+             if u.startswith('/assets/products/') and os.path.exists(os.path.join(ROOT, u.lstrip('/')))]
+    if not local:
+        return {}
+    sides = detect_tops([images[i] for i in local], sku, budget, '1回目')
+    cand = {i: ROTATE_FOR[s] for i, s in zip(local, sides) if s in ROTATE_FOR}
+    if not cand:
+        return {}
+    turned = {i: images[i].rotate(d, expand=True) for i, d in cand.items()}
+    again = detect_tops(list(turned.values()), sku, budget, '2回目（回したあと）')
+    done = {}
+    for (i, im), s in zip(turned.items(), again):
+        if s != 'top':
+            log(f'{sku}: 写真{i + 1}は回しても上にならなかったので、元のまま（1回目={sides[local.index(i)]}・2回目={s}）')
+            continue
+        path = os.path.join(ROOT, p['images'][i].lstrip('/'))
+        im.save(path, 'JPEG', quality=90, optimize=True)
+        images[i] = im
+        done[i] = cand[i]
+        stem = os.path.splitext(os.path.basename(path))[0]
+        webp = os.path.join(os.path.dirname(path), 'thumb', stem + '.webp')
+        if os.path.exists(webp):
+            os.remove(webp)   # 一覧の小さい版はサイトの作り直しで正しい向きで作り直される
+        thumb = os.path.join(os.path.dirname(path), 'thumb.jpg')
+        if i == 0 and os.path.exists(thumb):   # thumb.jpg は1枚目から作られているので同じだけ回す
+            from PIL import Image
+            Image.open(thumb).convert('RGB').rotate(cand[i], expand=True).save(thumb, 'JPEG', quality=90, optimize=True)
+            tw = os.path.join(os.path.dirname(path), 'thumb', 'thumb.webp')
+            if os.path.exists(tw):
+                os.remove(tw)
+    if done:
+        log(f'{sku}: 横・逆さの写真 {len(done)}枚の向きを直しました：' + '・'.join(f'{i + 1}枚目を左に{d}度' for i, d in done.items()))
+    return done
+
+
+def orient_test(products, budget):
+    """ORIENT_TEST_REQUEST の品番の写真を、わざと決まった向きに回して AI に聞き、当たるかを数える（サイトは変えない）"""
+    want = re.findall(r'\bK\d{5}\b', open(ORIENT_TEST_FILE, encoding='utf-8').read().upper())
+    by = {p['sku']: p for p in products}
+    rows, count = [], {'当たり': 0, '分からない': 0, '外れ': 0}
+    for k, sku in enumerate(want):
+        p = by.get(sku)
+        if not p or not budget.can_spend(1.0):
+            rows.append(f'{sku}：無い・お金の上限'); continue
+        urls = [u for u in (p.get('images_orig') or p['images'])[:12] if u.startswith('/assets/products/') and '/v2_' not in u]
+        ims = [load_image(u) for u in urls]
+        degs = [(0, 90, 180, 270)[(k + i) % 4] for i in range(len(ims))]
+        got = detect_tops([im.rotate(d, expand=True) for im, d in zip(ims, degs)], sku, budget, '（試験）')
+        for u, d, g in zip(urls, degs, got):
+            exp = SIDE_AFTER[d]
+            r = '当たり' if g == exp else ('分からない' if g == 'unclear' else '外れ')
+            count[r] += 1
+            rows.append(f'{sku} {os.path.basename(u)} 左に{d}度回した → 正解 {exp}・AI {g}：{r}')
+    os.makedirs(ORIENT_TEST_DIR, exist_ok=True)
+    with open(os.path.join(ORIENT_TEST_DIR, now_jst().strftime('%Y%m%d_%H%M') + '.txt'), 'w', encoding='utf-8') as fh:
+        fh.write(f'写真の向きの試験（{now_jst():%Y-%m-%d %H:%M}・型 {TEXT_MODEL}）　' + '・'.join(f'{a}{b}' for a, b in count.items())
+                 + '\n※「外れ」は、実際の処理では2回目の確認で止まる（回さない）\n' + '\n'.join(rows) + '\n')
+    log('写真の向きの試験：' + '・'.join(f'{a}{b}' for a, b in count.items()))
+    os.remove(ORIENT_TEST_FILE)
+
+
 def process(p, budget):
     sku = p['sku']
     rel = f'/assets/products/{sku.lower()}'
     od = os.path.join(ROOT, rel.lstrip('/')); os.makedirs(od, exist_ok=True)
     images = [load_image(u) for u in p['images'][:16]]
+    orient = fix_orientation(p, images, budget)   # 2026-11-29 横向きの写真を先に直す（背景をそろえた写真も正しい向きになる）
     front_i, back_i = pick_full_shots(images, sku, budget)
     log(f'{sku}: 全体の写真 正面={front_i} 背面={back_i}（0から数える）')
     urls = {}
@@ -1541,7 +1654,8 @@ def process(p, budget):
             urls[key + '_error'] = repr(e)[:300]
             log(f'{sku} {key}: 失敗 → 元の写真のまま：{e!r}')
     v = {'date': now_jst().strftime('%Y-%m-%d'), 'front_i': front_i, 'back_i': back_i,
-         **{(k if k.endswith(('_error', '_check')) else k + '_url'): u for k, u in urls.items()}}
+         **{(k if k.endswith(('_error', '_check')) else k + '_url'): u for k, u in urls.items()},
+         **({'orient': {str(i + 1): d for i, d in orient.items()}} if orient else {})}
     # マネキン（服のジャンルだけ）。2026-11-09：この回は「頼む予定」にするだけ。回の最後に Batch でまとめて頼み、次の回で受け取る
     if p.get('genre') in CLOTHES and front_i >= 0 and not os.path.exists(STOP_FILE) and not mannequin_off():
         if not budget.can_spend(image_yen_estimate(IMAGE_MODEL, batch=True)):
@@ -1657,6 +1771,7 @@ def _main():
              + (1 if os.path.exists(TRYON_FILE) else 0)
              + (1 if os.path.exists(TRYCHECK_FILE) else 0)
              + (1 if os.path.exists(TRYPUB_FILE) else 0)
+             + (1 if os.path.exists(ORIENT_TEST_FILE) else 0)
              if os.environ.get('GEMINI_API_KEY') and not os.path.exists(STOP_FILE) else 0)
         print(n)
         out = os.environ.get('GITHUB_OUTPUT')
@@ -1675,6 +1790,17 @@ def _main():
         log('⛔ data/ai_cost/STOP があるので、AIは呼びません：' + open(STOP_FILE, encoding='utf-8').read().strip())
     elif not os.environ.get('GEMINI_API_KEY'):
         log('GEMINI_API_KEY が無いので何もしません')
+    elif os.path.exists(ORIENT_TEST_FILE):
+        # 写真の向きの試験だけをする（商品データ・サイトの写真は変えない）。失敗しても頼みは消す（ふだんの処理を止めない）
+        budget = Budget(products)
+        try:
+            orient_test(products, budget)
+        except Exception as e:
+            log(f'写真の向きの試験が失敗：{e!r}')
+            if os.path.exists(ORIENT_TEST_FILE):
+                os.remove(ORIENT_TEST_FILE)
+        log(f'今月のこの処理のAI代（概算）：{budget.spent:.1f}円／上限 {MONTH_CAP_YEN:.0f}円')
+        changed = changed or 1
     elif os.path.exists(TRYCHECK_FILE):
         budget = Budget(products)
         check_tryon_folder(budget)
