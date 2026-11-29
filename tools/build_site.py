@@ -588,16 +588,16 @@ CART_T = {
   'ja': {'add': 'カートに入れる', 'in': 'カートに入っています（カートを見る）', 'added': 'カートに入れました', 'max': 'カートには10点まで入れられます',
          'empty': 'カートは空です。', 'remove': '外す', 'total': '合計（送料込み）', 'gone': '次の商品は、先に売れたためカートから外しました：',
          # S-1129-02：失敗の案内はメール（1点ずつ買い直しても同じ受付を通るので、「1点ずつ」の案内はやめた）。アドレスは SHOP から読む
-         'fail': 'うまくいきませんでした。お手数ですが ' + SHOP['email'] + ' までメールでご連絡ください。',
+         'fail': 'うまくいきませんでした。もう一度お試しいただくか、お手数ですが ' + SHOP['email'] + ' までご連絡ください。',   # S-1129-03 P3：通信の一時的な失敗のこともあるので、メールだけを案内せず、まず「もう一度」
          'busy': '少し時間をおいて、もう一度お試しください。', 'wait': 'お支払い画面を準備しています（数秒かかります）', 'waitmsg': 'お支払い画面を準備しています（数秒かかります）。まだお支払いは完了していません。',
          'preview': '（確認用のページです）本番では、ここで Square の決済画面に移ります。',
-         'sold1': 'この商品は先に売れてしまいました。申し訳ありません。', 'fail1': 'うまくいきませんでした。お手数ですが ' + SHOP['email'] + ' までメールでご連絡ください。'},
+         'sold1': 'この商品は先に売れてしまいました。申し訳ありません。', 'fail1': 'うまくいきませんでした。もう一度お試しいただくか、お手数ですが ' + SHOP['email'] + ' までご連絡ください。'},
   'en': {'add': 'Add to cart', 'in': 'In your cart (view cart)', 'added': 'Added to your cart', 'max': 'You can put up to 10 items in the cart',
          'empty': 'Your cart is empty.', 'remove': 'Remove', 'total': 'Total (shipping within Japan included)', 'gone': 'These items sold before checkout and were removed:',
-         'fail': 'Something went wrong. Please email us at ' + SHOP['email'] + '.',
+         'fail': 'Something went wrong. Please try again, or email us at ' + SHOP['email'] + '.',
          'busy': 'Please wait a moment and try again.', 'wait': 'Preparing the payment screen (this takes a few seconds)…', 'waitmsg': 'Preparing the payment screen (this takes a few seconds). You have not been charged yet.',
          'preview': '(Preview page) On the live site this button opens the Square checkout.',
-         'sold1': 'Sorry, this piece has just sold.', 'fail1': 'Something went wrong. Please email us at ' + SHOP['email'] + '.'},
+         'sold1': 'Sorry, this piece has just sold.', 'fail1': 'Something went wrong. Please try again, or email us at ' + SHOP['email'] + '.'},
 }
 
 CART_JS_BODY = r'''var pv=/^[a-z0-9-]+\.kobanzame-site\.pages\.dev$/.test(location.hostname);if(!EP&&!pv)return;
