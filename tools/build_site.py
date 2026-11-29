@@ -300,6 +300,8 @@ _SHIP_PHRASES = [
   '決済の確認後3日以内に、川越の店から発送します（月曜定休を除く）', 'We dispatch within 3 days of payment (excluding our closed days)',
   # 2026-11-23 外のレビュー②：英語の商品ページの「Delivery」の文が囲まれず、11/24〜12/3 も「3日以内」のままだったので足した
   'Dispatched from our Kawagoe shop within 3 days of payment (closed Mondays)',
+  # S-1129-02：ガイドページの「遠くて行けないとき」の文が囲まれず、休業中も「3日以内」のままだったので足した
+  '決済確認後3日以内（定休日を除く）に川越の店舗から発送します',
 ]
 def wrap_ship(html):
     """発送の時期の文言を .shipwhen で包む（発送期間中だけJSが差し替える）。長い語句から先に処理。"""
@@ -587,13 +589,13 @@ CART_T = {
          'empty': 'カートは空です。', 'remove': '外す', 'total': '合計（送料込み）', 'gone': '次の商品は、先に売れたためカートから外しました：',
          # S-1129-02：失敗の案内はメール（1点ずつ買い直しても同じ受付を通るので、「1点ずつ」の案内はやめた）。アドレスは SHOP から読む
          'fail': 'うまくいきませんでした。お手数ですが ' + SHOP['email'] + ' までメールでご連絡ください。',
-         'busy': '少し時間をおいて、もう一度お試しください。', 'wait': 'お支払い画面を準備しています（数秒かかります）',
+         'busy': '少し時間をおいて、もう一度お試しください。', 'wait': 'お支払い画面を準備しています（数秒かかります）', 'waitmsg': 'お支払い画面を準備しています（数秒かかります）。まだお支払いは完了していません。',
          'preview': '（確認用のページです）本番では、ここで Square の決済画面に移ります。',
          'sold1': 'この商品は先に売れてしまいました。申し訳ありません。', 'fail1': 'うまくいきませんでした。お手数ですが ' + SHOP['email'] + ' までメールでご連絡ください。'},
   'en': {'add': 'Add to cart', 'in': 'In your cart (view cart)', 'added': 'Added to your cart', 'max': 'You can put up to 10 items in the cart',
          'empty': 'Your cart is empty.', 'remove': 'Remove', 'total': 'Total (shipping within Japan included)', 'gone': 'These items sold before checkout and were removed:',
          'fail': 'Something went wrong. Please email us at ' + SHOP['email'] + '.',
-         'busy': 'Please wait a moment and try again.', 'wait': 'Preparing the payment screen (this takes a few seconds)…',
+         'busy': 'Please wait a moment and try again.', 'wait': 'Preparing the payment screen (this takes a few seconds)…', 'waitmsg': 'Preparing the payment screen (this takes a few seconds). You have not been charged yet.',
          'preview': '(Preview page) On the live site this button opens the Square checkout.',
          'sold1': 'Sorry, this piece has just sold.', 'fail1': 'Something went wrong. Please email us at ' + SHOP['email'] + '.'},
 }
@@ -620,8 +622,8 @@ function lock(on){BUSY=on;document.querySelectorAll("a.buyc[data-sku]").forEach(
 /* 決済画面から「戻る」で帰ってきたとき（ブラウザが前の状態を覚えていて、ボタンが「準備中」のまま固まる）は、読み込み直して元に戻す */
 window.addEventListener("pageshow",function(ev){if(ev.persisted&&(BUSY||(typeof go!=="undefined"&&go&&go.disabled)))location.reload()});
 document.querySelectorAll("a.buyc[data-sku]").forEach(function(b){b.addEventListener("mousedown",warm);b.addEventListener("touchstart",warm,{passive:true});b.addEventListener("click",function(e){if(!EP||!V)return;e.preventDefault();if(BUSY)return;
-var s=b.getAttribute("data-sku"),m=document.querySelector(".buymsg");function say1(x){if(m){m.textContent=x;m.hidden=!x;if(x&&x!==T.wait&&m.scrollIntoView)m.scrollIntoView({block:"center",behavior:"smooth"})}else if(x)toast(x)}   /* 固定バーから押しても、失敗の文が画面の外に隠れないよう、文の所へ動かす */
-lock(true);say1(T.wait);
+var s=b.getAttribute("data-sku"),m=document.querySelector(".buymsg");function say1(x){if(m){m.textContent=x;m.hidden=!x;if(x&&x!==T.waitmsg&&m.scrollIntoView)m.scrollIntoView({block:"center",behavior:"smooth"})}else if(x)toast(x)}   /* 固定バーから押しても、失敗の文が画面の外に隠れないよう、文の所へ動かす */
+lock(true);say1(T.waitmsg);
 fetch(EP,{method:"POST",body:JSON.stringify({skus:[s],lang:L})}).then(function(r){return r.json()}).then(function(j){
 if(j&&j.ok&&j.url){location.href=j.url;return}lock(false);
 if(j&&j.code==="unavailable"){say1(T.sold1)}else if(j&&j.code==="busy"){say1(T.busy)}else{say1(T.fail1)}}).catch(function(){lock(false);say1(T.fail1)})})});
@@ -638,7 +640,7 @@ draw();
 fetch("/data/products.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(ps){var ok={};ps.forEach(function(p){if(p&&p.sku&&p.status!=="sold"&&(V?(p.prices&&Number(p.prices.site)>0):(p.links&&p.links.square)))ok[p.sku]=1});
 drop(get().map(function(x){return x.sku}).filter(function(s){return !ok[s]}))}).catch(function(){});
 go.addEventListener("click",function(){var a=get();if(!a.length)return;if(!EP){say(T.preview);return}
-go.disabled=true;var g0=go.textContent;go.textContent=T.wait;say(T.wait);
+go.disabled=true;var g0=go.textContent;go.textContent=T.wait;say(T.waitmsg);
 fetch(EP,{method:"POST",body:JSON.stringify({skus:a.map(function(x){return x.sku}),lang:L})}).then(function(r){return r.json()}).then(function(j){
 if(j&&j.ok&&j.url){location.href=j.url;return}go.disabled=false;go.textContent=g0;
 if(j&&j.code==="unavailable"){drop(j.skus)}else if(j&&j.code==="busy"){say(T.busy)}else{say(T.fail)}}).catch(function(){go.disabled=false;go.textContent=g0;say(T.fail)})})
@@ -2332,7 +2334,7 @@ write('/en/legal/index.html', head('en', 'Legal notice & privacy | Kobanzame', '
   <p>This is an English summary. The official notices are the Japanese pages: <a href="/tokushoho/">特定商取引法に基づく表記</a> and <a href="/privacy/">プライバシーポリシー</a>.</p>
   <h2>Seller</h2><p>Plug Inc. (Kobanzame). Responsible: Ryu Shimazaki. {ADDR['en']}. Email: {SHOP['email']}. Phone number disclosed on request.</p>
   <h2>Prices and payment</h2><p>Prices are shown including tax and domestic shipping. {PRICE_NOTE['en']} {PRICE_AT_ORDER['en']} Payment by credit card through Square's checkout; the order is confirmed at payment.</p>
-  <h2>Delivery</h2><p>Dispatched within 3 days of payment (excluding closed days). Online checkout ships within Japan; contact us before buying for overseas shipping.</p>
+  <h2>Delivery</h2><p><span class="shipwhen">Dispatched within 3 days of payment (excluding closed days)</span>. Online checkout ships within Japan; contact us before buying for overseas shipping.</p>
   <h2>Returns</h2><p>No returns for change of mind on one-of-a-kind vintage items. If the item differs significantly from the description or we sent the wrong item, email us within 4 days of arrival; we cover return shipping and refund or exchange.</p>
   <h2>Licence</h2><p>Licensed secondhand dealer: Saitama Prefectural Public Safety Commission No. 431080060786.</p>
   <h2>Privacy</h2><p>We collect only what an order or inquiry needs (name, contact, delivery address) and use it only for that purpose. Card details are processed by Square; we never receive or store card numbers. We do not share personal data without consent except as required by law or for delivery.{_PRIV_BOT_EN}</p>
