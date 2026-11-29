@@ -618,15 +618,19 @@ function warm(){if(!(EP&&V))return;try{var wk="kzwarm",wt=Number(sessionStorage.
 if(pg||document.querySelector("a.buyc[data-sku]"))warm();
 /* S-1129-02：購入ボタンは1ページに3か所（上・固定バー・下）ある。どれか1つを押したら、全部を「準備中」にして2回目を受け付けない（別のボタンで2回押されて受付が2回走るのを防ぐ） */
 var BUSY=false;
+/* S-1129-03 P1：計測の印（計測が無い・止めている端末では何もしない）。コードは英小文字だけ・16字まで（受け口の形に合わせる） */
+function mark(b){try{if(window.kzMark)kzMark(b)}catch(e){}}
+function ecode(j){var c=j&&j.code?String(j.code).toLowerCase().replace(/[^a-z]/g,"").slice(0,16):"";return c||"error"}
+function ms(t0){return Math.min(999999,Math.max(0,Date.now()-t0))}
 function lock(on){BUSY=on;document.querySelectorAll("a.buyc[data-sku]").forEach(function(x){if(on){x.setAttribute("aria-busy","true");if(x.getAttribute("data-t0")===null)x.setAttribute("data-t0",x.textContent);x.textContent=T.wait}else{x.removeAttribute("aria-busy");if(x.getAttribute("data-t0")!==null){x.textContent=x.getAttribute("data-t0");x.removeAttribute("data-t0")}}})}
 /* 決済画面から「戻る」で帰ってきたとき（ブラウザが前の状態を覚えていて、ボタンが「準備中」のまま固まる）は、読み込み直して元に戻す */
 window.addEventListener("pageshow",function(ev){if(ev.persisted&&(BUSY||(typeof go!=="undefined"&&go&&go.disabled)))location.reload()});
 document.querySelectorAll("a.buyc[data-sku]").forEach(function(b){b.addEventListener("mousedown",warm);b.addEventListener("touchstart",warm,{passive:true});b.addEventListener("click",function(e){if(!EP||!V)return;e.preventDefault();if(BUSY)return;
 var s=b.getAttribute("data-sku"),m=document.querySelector(".buymsg");function say1(x){if(m){m.textContent=x;m.hidden=!x;if(x&&x!==T.waitmsg&&m.scrollIntoView)m.scrollIntoView({block:"center",behavior:"smooth"})}else if(x)toast(x)}   /* 固定バーから押しても、失敗の文が画面の外に隠れないよう、文の所へ動かす */
-lock(true);say1(T.waitmsg);
+lock(true);say1(T.waitmsg);var t0=Date.now();
 fetch(EP,{method:"POST",body:JSON.stringify({skus:[s],lang:L})}).then(function(r){return r.json()}).then(function(j){
-if(j&&j.ok&&j.url){location.href=j.url;return}lock(false);
-if(j&&j.code==="unavailable"){say1(T.sold1)}else if(j&&j.code==="busy"){say1(T.busy)}else{say1(T.fail1)}}).catch(function(){lock(false);say1(T.fail1)})})});
+if(j&&j.ok&&j.url){mark("go:"+ms(t0));location.href=j.url;return}lock(false);mark("err:"+ecode(j));
+if(j&&j.code==="unavailable"){say1(T.sold1)}else if(j&&j.code==="busy"){say1(T.busy)}else{say1(T.fail1)}}).catch(function(){lock(false);mark("err:net");say1(T.fail1)})})});
 if(!pg)return;
 var ul=document.getElementById("cartlist"),tot=document.getElementById("carttotal"),go=document.getElementById("cartgo"),box=document.getElementById("cartbox"),em=document.getElementById("cartempty"),msg=document.getElementById("cartmsg");
 function say(m){msg.textContent=m;msg.hidden=!m}
@@ -640,10 +644,10 @@ draw();
 fetch("/data/products.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(ps){var ok={};ps.forEach(function(p){if(p&&p.sku&&p.status!=="sold"&&(V?(p.prices&&Number(p.prices.site)>0):(p.links&&p.links.square)))ok[p.sku]=1});
 drop(get().map(function(x){return x.sku}).filter(function(s){return !ok[s]}))}).catch(function(){});
 go.addEventListener("click",function(){var a=get();if(!a.length)return;if(!EP){say(T.preview);return}
-go.disabled=true;var g0=go.textContent;go.textContent=T.wait;say(T.waitmsg);
+go.disabled=true;var g0=go.textContent;go.textContent=T.wait;say(T.waitmsg);var t0=Date.now();
 fetch(EP,{method:"POST",body:JSON.stringify({skus:a.map(function(x){return x.sku}),lang:L})}).then(function(r){return r.json()}).then(function(j){
-if(j&&j.ok&&j.url){location.href=j.url;return}go.disabled=false;go.textContent=g0;
-if(j&&j.code==="unavailable"){drop(j.skus)}else if(j&&j.code==="busy"){say(T.busy)}else{say(T.fail)}}).catch(function(){go.disabled=false;go.textContent=g0;say(T.fail)})})
+if(j&&j.ok&&j.url){mark("go:"+ms(t0));location.href=j.url;return}go.disabled=false;go.textContent=g0;mark("err:"+ecode(j));
+if(j&&j.code==="unavailable"){drop(j.skus)}else if(j&&j.code==="busy"){say(T.busy)}else{say(T.fail)}}).catch(function(){go.disabled=false;go.textContent=g0;mark("err:net");say(T.fail)})})
 })();</script>'''
 
 def cart_js(lang):
@@ -1341,6 +1345,8 @@ try{var h=document.referrer?new URL(document.referrer).hostname:'';o.ref=(h===lo
 try{var us=(location.search.match(/[?&]utm_source=([A-Za-z0-9-]{1,30})/)||[])[1];if(us){var uc=(location.search.match(/[?&]utm_campaign=([A-Za-z0-9-]{1,40})/)||[])[1];o.ref=(us+(uc?'-'+uc:'')).toLowerCase();}}catch(e){}
 var b=JSON.stringify(o);try{if(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([b],{type:'text/plain'})))return;}catch(e){}
 try{fetch(U,{method:'POST',body:b,mode:'no-cors',keepalive:true});}catch(e){}}
+/* S-1129-03 P1：買う流れの印。受付（カート JS）から呼ぶ。go:<ms>＝返事が来て決済画面へ移り始めた（押してからのミリ秒）／err:<code>＝失敗などの文を出した。?nolog=1 の端末・ボットでは、この上で止まるので送られない */
+window.kzMark=function(b){send({t:'click',btn:b});};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){send({t:'pv'});});else send({t:'pv'});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',k='';if(h&&typeof flush==='function')flush();
 if(a.id==='favbtn'){if(a.getAttribute('aria-pressed')!=='true')k='fav';}else if(a.id==='holdbtn')k='hold';else if(/square\\.link/.test(h)||(a.classList&&a.classList.contains('buyc')))k='buy';else if(/mercari/.test(h))k='mercari';else if(/instagram\\.com/.test(h))k='instagram';else if(/google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl|goo\\.gl\\/maps/.test(h))k='map';
