@@ -2470,8 +2470,9 @@ for lang, g in GUIDE.items():
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'HOME', 'item': BASE + P + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': g['crumb'], 'item': BASE + g['path']}]}]}
-    secs = ''.join(f'  <h2>{esc(h)}</h2><p>{esc(b)}</p>\n' for h, b in g['secs'])
-    gfaq = ''.join(f'  <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>\n' for q, a in g['faq'])
+    # S-1129-04（Codex の指摘）：ガイドの本文・Q&A も wrap_ship を通す（通さないと、11/24〜12/3 も「3日以内」のままで、発送日の案内が他のページとずれる）
+    secs = ''.join(f'  <h2>{esc(h)}</h2><p>{wrap_ship(esc(b))}</p>\n' for h, b in g['secs'])
+    gfaq = ''.join(f'  <details><summary>{esc(q)}</summary><p>{wrap_ship(esc(a))}</p></details>\n' for q, a in g['faq'])
     write(g['path'] + 'index.html', head(lang, g['title'], g['desc'], g['path'], extra_ld=g_ld) + f'''
 <main class="wrap page">
   <h1>{esc(g['h1'])}</h1>
