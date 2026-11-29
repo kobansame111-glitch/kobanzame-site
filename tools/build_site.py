@@ -613,8 +613,8 @@ function st(){var on=has(s);b.classList.toggle("in",on);b.textContent=on?T["in"]
 b.addEventListener("click",function(){if(has(s)){location.href=CU;return}var a=get();if(a.length>=MAX){toast(T.max);return}
 a.push({sku:s,name:b.getAttribute("data-name"),price:Number(b.getAttribute("data-price"))||0,url:b.getAttribute("data-url"),img:b.getAttribute("data-img")});put(a);st();toast(T.added)})});
 cnt();
-/* 2026-11-13 購入ボタンが重い：購入ボタンのあるページ・カートを開いたら、先にGASを起こして商品の一覧を読ませておく（何も売らない・1回のセッションで5分に1回まで） */
-function warm(){if(!(EP&&V))return;try{var wk="kzwarm",wt=Number(sessionStorage.getItem(wk)||0);if(Date.now()-wt>300000){sessionStorage.setItem(wk,String(Date.now()));fetch(EP+"?r=warm").catch(function(){})}}catch(e){}}
+/* 2026-11-13 購入ボタンが重い：購入ボタンのあるページ・カートを開いたら、先にGASを起こして商品の一覧を読ませておく（何も売らない・1回のセッションで90秒に1回まで）。S-1129-05：5分→90秒。受付の商品一覧の覚えは120秒（63c の QC.PRODUCTS_CACHE_SEC）なので、それより短い間隔で温めて、覚えが切れたまま押される時間をなくす */
+function warm(){if(!(EP&&V))return;try{var wk="kzwarm",wt=Number(sessionStorage.getItem(wk)||0);if(Date.now()-wt>90000){sessionStorage.setItem(wk,String(Date.now()));fetch(EP+"?r=warm").catch(function(){})}}catch(e){}}
 if(pg||document.querySelector("a.buyc[data-sku]"))warm();
 /* S-1129-02：購入ボタンは1ページに3か所（上・固定バー・下）ある。どれか1つを押したら、全部を「準備中」にして2回目を受け付けない（別のボタンで2回押されて受付が2回走るのを防ぐ） */
 var BUSY=false;
