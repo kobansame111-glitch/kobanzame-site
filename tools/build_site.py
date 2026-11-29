@@ -397,7 +397,7 @@ T = {
   'hold_p': 'We will hold it at the shop in Kawagoe for {n} days. Send the message below by Instagram DM or email.',
   'hold_code': 'Hold request / {sku} / visit date: / name:',
   'hold_to': 'Send to', 'hold_mail': 'Email', 'hold_note': 'If it sells first in the shop or online, we will let you know.',
-  'ship': '<b>One of a kind, 1 in stock.</b> You will go to Square\'s secure checkout. If it sells first elsewhere we may not be able to accept your order, and you will get a full refund.<br>Online checkout ships within Japan. For overseas shipping, please contact us before buying.',
+  'ship': '<b>One of a kind, 1 in stock.</b> You will go to Square\'s secure checkout. If it sells first elsewhere we may not be able to accept your order, and you will get a full refund.<br>Online checkout ships within Japan. For overseas shipping, please contact us before buying.<br>If the payment screen does not open from an overseas connection, please email us at ' + SHOP['email'] + '.',   # S-1129-02
   'stock1': '1 in stock', 'width': 'Chest {w} cm',
   'assure': ['Shipping within Japan included', 'No account needed', 'Secure checkout by Square', 'Ships within 3 days · full refund if sold'],
   'mercari_buy': '', 'ask_ig': 'Ask about size or condition (Instagram)',
@@ -585,16 +585,17 @@ def cart_add_html(p, lang, name, price, path, img):
 CART_T = {
   'ja': {'add': 'カートに入れる', 'in': 'カートに入っています（カートを見る）', 'added': 'カートに入れました', 'max': 'カートには10点まで入れられます',
          'empty': 'カートは空です。', 'remove': '外す', 'total': '合計（送料込み）', 'gone': '次の商品は、先に売れたためカートから外しました：',
-         'fail': 'いまカートでのお支払いを受け付けられませんでした。お手数ですが、商品ページの「購入する」から1点ずつお買い求めください。',
-         'busy': '少し時間をおいて、もう一度お試しください。', 'wait': '決済画面へ移動中…',
+         # S-1129-02：失敗の案内はメール（1点ずつ買い直しても同じ受付を通るので、「1点ずつ」の案内はやめた）。アドレスは SHOP から読む
+         'fail': 'うまくいきませんでした。お手数ですが ' + SHOP['email'] + ' までメールでご連絡ください。',
+         'busy': '少し時間をおいて、もう一度お試しください。', 'wait': 'お支払い画面を準備しています（数秒かかります）',
          'preview': '（確認用のページです）本番では、ここで Square の決済画面に移ります。',
-         'sold1': 'この商品は先に売れてしまいました。申し訳ありません。', 'fail1': 'いまお支払いの画面を開けませんでした。少し時間をおいて、もう一度お試しください。'},
+         'sold1': 'この商品は先に売れてしまいました。申し訳ありません。', 'fail1': 'うまくいきませんでした。お手数ですが ' + SHOP['email'] + ' までメールでご連絡ください。'},
   'en': {'add': 'Add to cart', 'in': 'In your cart (view cart)', 'added': 'Added to your cart', 'max': 'You can put up to 10 items in the cart',
          'empty': 'Your cart is empty.', 'remove': 'Remove', 'total': 'Total (shipping within Japan included)', 'gone': 'These items sold before checkout and were removed:',
-         'fail': 'We could not start the cart checkout right now. Please buy each item from its own page with "Buy now".',
-         'busy': 'Please wait a moment and try again.', 'wait': 'Going to checkout…',
+         'fail': 'Something went wrong. Please email us at ' + SHOP['email'] + '.',
+         'busy': 'Please wait a moment and try again.', 'wait': 'Preparing the payment screen (this takes a few seconds)…',
          'preview': '(Preview page) On the live site this button opens the Square checkout.',
-         'sold1': 'Sorry, this piece has just sold.', 'fail1': 'We could not open the checkout right now. Please wait a moment and try again.'},
+         'sold1': 'Sorry, this piece has just sold.', 'fail1': 'Something went wrong. Please email us at ' + SHOP['email'] + '.'},
 }
 
 CART_JS_BODY = r'''var pv=/^[a-z0-9-]+\.kobanzame-site\.pages\.dev$/.test(location.hostname);if(!EP&&!pv)return;
@@ -613,12 +614,17 @@ cnt();
 /* 2026-11-13 購入ボタンが重い：購入ボタンのあるページ・カートを開いたら、先にGASを起こして商品の一覧を読ませておく（何も売らない・1回のセッションで5分に1回まで） */
 function warm(){if(!(EP&&V))return;try{var wk="kzwarm",wt=Number(sessionStorage.getItem(wk)||0);if(Date.now()-wt>300000){sessionStorage.setItem(wk,String(Date.now()));fetch(EP+"?r=warm").catch(function(){})}}catch(e){}}
 if(pg||document.querySelector("a.buyc[data-sku]"))warm();
-document.querySelectorAll("a.buyc[data-sku]").forEach(function(b){b.addEventListener("mousedown",warm);b.addEventListener("touchstart",warm,{passive:true});b.addEventListener("click",function(e){if(!EP||!V)return;e.preventDefault();if(b.getAttribute("aria-busy")==="true")return;
-var s=b.getAttribute("data-sku"),m=document.querySelector(".buymsg");function say1(x){if(m){m.textContent=x;m.hidden=!x}else if(x)toast(x)}
-b.setAttribute("aria-busy","true");var b0=b.textContent;b.textContent=T.wait;say1(T.wait);
+/* S-1129-02：購入ボタンは1ページに3か所（上・固定バー・下）ある。どれか1つを押したら、全部を「準備中」にして2回目を受け付けない（別のボタンで2回押されて受付が2回走るのを防ぐ） */
+var BUSY=false;
+function lock(on){BUSY=on;document.querySelectorAll("a.buyc[data-sku]").forEach(function(x){if(on){x.setAttribute("aria-busy","true");if(x.getAttribute("data-t0")===null)x.setAttribute("data-t0",x.textContent);x.textContent=T.wait}else{x.removeAttribute("aria-busy");if(x.getAttribute("data-t0")!==null){x.textContent=x.getAttribute("data-t0");x.removeAttribute("data-t0")}}})}
+/* 決済画面から「戻る」で帰ってきたとき（ブラウザが前の状態を覚えていて、ボタンが「準備中」のまま固まる）は、読み込み直して元に戻す */
+window.addEventListener("pageshow",function(ev){if(ev.persisted&&(BUSY||(typeof go!=="undefined"&&go&&go.disabled)))location.reload()});
+document.querySelectorAll("a.buyc[data-sku]").forEach(function(b){b.addEventListener("mousedown",warm);b.addEventListener("touchstart",warm,{passive:true});b.addEventListener("click",function(e){if(!EP||!V)return;e.preventDefault();if(BUSY)return;
+var s=b.getAttribute("data-sku"),m=document.querySelector(".buymsg");function say1(x){if(m){m.textContent=x;m.hidden=!x;if(x&&x!==T.wait&&m.scrollIntoView)m.scrollIntoView({block:"center",behavior:"smooth"})}else if(x)toast(x)}   /* 固定バーから押しても、失敗の文が画面の外に隠れないよう、文の所へ動かす */
+lock(true);say1(T.wait);
 fetch(EP,{method:"POST",body:JSON.stringify({skus:[s],lang:L})}).then(function(r){return r.json()}).then(function(j){
-if(j&&j.ok&&j.url){location.href=j.url;return}b.removeAttribute("aria-busy");b.textContent=b0;
-if(j&&j.code==="unavailable"){say1(T.sold1)}else if(j&&j.code==="busy"){say1(T.busy)}else{say1(T.fail1)}}).catch(function(){b.removeAttribute("aria-busy");b.textContent=b0;say1(T.fail1)})})});
+if(j&&j.ok&&j.url){location.href=j.url;return}lock(false);
+if(j&&j.code==="unavailable"){say1(T.sold1)}else if(j&&j.code==="busy"){say1(T.busy)}else{say1(T.fail1)}}).catch(function(){lock(false);say1(T.fail1)})})});
 if(!pg)return;
 var ul=document.getElementById("cartlist"),tot=document.getElementById("carttotal"),go=document.getElementById("cartgo"),box=document.getElementById("cartbox"),em=document.getElementById("cartempty"),msg=document.getElementById("cartmsg");
 function say(m){msg.textContent=m;msg.hidden=!m}
@@ -650,7 +656,8 @@ CART_PAGE = {
          'go': 'まとめて購入する（クレジットカード）'},
   'en': {'title': 'Cart | Kobanzame Vintage, Kawagoe', 'h1': 'Cart', 'back': 'See the pieces',
          'notes': ['One payment, one parcel', 'Shipping within Japan included, however many items', 'No account needed · secure checkout by Square',
-                   'Every piece is one of a kind. The cart does not hold items; if one sells first, we tell you before you pay'],
+                   'Every piece is one of a kind. The cart does not hold items; if one sells first, we tell you before you pay',
+                   'If the payment screen does not open from an overseas connection, please email us at ' + SHOP['email']],   # S-1129-02：Square 側が海外の回線を止めることがある
          'ship': 'Dispatched within 3 days of payment (closed Mondays)',
          'go': 'Check out (credit card)'},
 }
