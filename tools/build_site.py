@@ -1258,6 +1258,8 @@ header.site{background:rgba(244,240,232,.94);border-bottom:1px solid var(--line)
 .logo img{width:44px;height:44px;flex:none}
 .logo .wm{display:flex;flex-direction:column;gap:3px;line-height:1}
 @media(max-width:760px){.logo img{width:36px;height:36px}.logo{gap:8px}}
+/* S-1129-01a：スマホ幅(375px)でロゴが「KOBANZAM／E」と途中で折れていた。1行に収める */
+@media(max-width:760px){.logo .wm{min-width:0}.logo b{white-space:nowrap;font-size:16px;letter-spacing:.1em}}
 .btn.kin:hover{background:var(--kinari)}
 /* 2026-11-13 購入ボタン：押したらすぐ「準備中」と分かるように（二度押しも防ぐ） */
 .buyc[aria-busy=true],#cartgo:disabled{opacity:.65;cursor:wait;pointer-events:none}
@@ -1585,6 +1587,8 @@ header.site .tabs{display:none}
 /* トースト（画面の下に少しだけ出る短いお知らせ） */
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--kinari);color:var(--sumi);font-size:13px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* S-1129-01a：スマホの商品ページは下に固定の購入バーがあり、「カートに入れました」がバーの「購入する」に重なっていた。バーの上に出す */
+@media(max-width:760px){.toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
 /* スケルトン（写真が読み込まれるまで、灰色の枠を光らせる） */
 @keyframes kzsk{0%{background-position:100% 0}100%{background-position:-100% 0}}
 .ph:not(.ld),.tile:not(.ld),.blog-card-img:not(.ld){background:linear-gradient(90deg,#e7e0d4 25%,#f2ede4 50%,#e7e0d4 75%);background-size:200% 100%;animation:kzsk 1.3s linear infinite}
