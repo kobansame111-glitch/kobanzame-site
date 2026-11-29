@@ -589,13 +589,13 @@ CART_T = {
          'empty': 'カートは空です。', 'remove': '外す', 'total': '合計（送料込み）', 'gone': '次の商品は、先に売れたためカートから外しました：',
          # S-1129-02：失敗の案内はメール（1点ずつ買い直しても同じ受付を通るので、「1点ずつ」の案内はやめた）。アドレスは SHOP から読む
          'fail': 'うまくいきませんでした。もう一度お試しいただくか、お手数ですが ' + SHOP['email'] + ' までご連絡ください。',   # S-1129-03 P3：通信の一時的な失敗のこともあるので、メールだけを案内せず、まず「もう一度」
-         'busy': '少し時間をおいて、もう一度お試しください。', 'wait': 'お支払い画面を準備しています（数秒かかります）', 'waitmsg': 'お支払い画面を準備しています（数秒かかります）。まだお支払いは完了していません。',
+         'busy': '少し時間をおいて、もう一度お試しください。', 'wait': 'お支払い画面を準備しています。少し時間がかかります（10〜20秒ほど）', 'waitmsg': 'お支払い画面を準備しています。少し時間がかかります（10〜20秒ほど）。まだお支払いは完了していません。',   # S-1129-05：実測（約15秒）に合わせた
          'preview': '（確認用のページです）本番では、ここで Square の決済画面に移ります。',
          'sold1': 'この商品は先に売れてしまいました。申し訳ありません。', 'fail1': 'うまくいきませんでした。もう一度お試しいただくか、お手数ですが ' + SHOP['email'] + ' までご連絡ください。'},
   'en': {'add': 'Add to cart', 'in': 'In your cart (view cart)', 'added': 'Added to your cart', 'max': 'You can put up to 10 items in the cart',
          'empty': 'Your cart is empty.', 'remove': 'Remove', 'total': 'Total (shipping within Japan included)', 'gone': 'These items sold before checkout and were removed:',
          'fail': 'Something went wrong. Please try again, or email us at ' + SHOP['email'] + '.',
-         'busy': 'Please wait a moment and try again.', 'wait': 'Preparing the payment screen (this takes a few seconds)…', 'waitmsg': 'Preparing the payment screen (this takes a few seconds). You have not been charged yet.',
+         'busy': 'Please wait a moment and try again.', 'wait': 'Preparing the payment screen. This may take a little while (about 10–20 seconds)…', 'waitmsg': 'Preparing the payment screen. This may take a little while (about 10–20 seconds). You have not been charged yet.',
          'preview': '(Preview page) On the live site this button opens the Square checkout.',
          'sold1': 'Sorry, this piece has just sold.', 'fail1': 'Something went wrong. Please try again, or email us at ' + SHOP['email'] + '.'},
 }
@@ -663,12 +663,12 @@ def cart_js(lang):
 CART_PAGE = {
   'ja': {'title': 'カート｜古着屋 小判鮫', 'h1': 'カート', 'back': '商品を見る',
          'notes': ['まとめて1回のお支払いで、1つの荷物でお送りします', '送料込み・追加料金なし（何点でも）', '会員登録不要・決済はSquare（カード情報は当店に残りません）',
-                   '一点ものなので、カートに入れても取り置きにはなりません。お支払いの前に、先に売れた商品はお知らせします'],
+                   '一点ものなので、カートに入れても取り置きにはなりません。売り切れが分かった時はお知らせします'],   # S-1129-05：在庫を読めない時も受付を続ける今の作りでは「お支払いの前に必ず」とは約束できないので、弱めた（二重販売の穴をふさぐ P0 が入るまで）
          'ship': '決済確認後3日以内に発送（月曜定休を除く）',   # 2026-11-23 外のレビュー②：「まとめて購入する」の直前にも発送の時期（11/24〜12/3 は .shipwhen が「12/3から順に発送」に差し替わる）
          'go': 'まとめて購入する（クレジットカード）'},
   'en': {'title': 'Cart | Kobanzame Vintage, Kawagoe', 'h1': 'Cart', 'back': 'See the pieces',
          'notes': ['One payment, one parcel', 'Shipping within Japan included, however many items', 'No account needed · secure checkout by Square',
-                   'Every piece is one of a kind. The cart does not hold items; if one sells first, we tell you before you pay',
+                   'Every piece is one of a kind. The cart does not hold items; if a piece turns out to be sold, we will let you know',
                    'If the payment screen does not open from an overseas connection, please email us at ' + SHOP['email']],   # S-1129-02：Square 側が海外の回線を止めることがある
          'ship': 'Dispatched within 3 days of payment (closed Mondays)',
          'go': 'Check out (credit card)'},
