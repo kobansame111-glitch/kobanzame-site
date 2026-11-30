@@ -34,9 +34,11 @@ try{var h=document.referrer?new URL(document.referrer).hostname:'';o.ref=(h===lo
 try{var us=(location.search.match(/[?&]utm_source=([A-Za-z0-9-]{1,30})/)||[])[1];if(us){var uc=(location.search.match(/[?&]utm_campaign=([A-Za-z0-9-]{1,40})/)||[])[1];o.ref=(us+(uc?'-'+uc:'')).toLowerCase();}}catch(e){}
 var b=JSON.stringify(o);try{if(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([b],{type:'text/plain'})))return;}catch(e){}
 try{fetch(U,{method:'POST',body:b,mode:'no-cors',keepalive:true});}catch(e){}}
+/* S-1129-03 P1：買う流れの印。受付（カート JS）から呼ぶ。go:<ms>＝返事が来て決済画面へ移り始めた（押してからのミリ秒）／err:<code>＝失敗などの文を出した。?nolog=1 の端末・ボットでは、この上で止まるので送られない */
+window.kzMark=function(b){send({t:'click',btn:b});};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){send({t:'pv'});});else send({t:'pv'});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',k='';if(h&&typeof flush==='function')flush();
-if(a.id==='favbtn'){if(a.getAttribute('aria-pressed')!=='true')k='fav';}else if(a.id==='holdbtn')k='hold';else if(/square\.link/.test(h)||(a.classList&&a.classList.contains('buyc')))k='buy';else if(/mercari/.test(h))k='mercari';else if(/instagram\.com/.test(h))k='instagram';else if(/google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/.test(h))k='map';
+if(a.id==='favbtn'){if(a.getAttribute('aria-pressed')!=='true')k='fav';}else if(a.id==='holdbtn')k='hold';else if(/square\.link/.test(h)||(a.classList&&a.classList.contains('buyc')))k='buy';else if(a.id==='cartgo')k='cartgo';/* S-1129-06：カートの「まとめて購入する」（#cartgo）は、既存の buy には足さず別の印 cartgo で数える（週報の「購入ボタン」の数字の意味を変えないため） */else if(/mercari/.test(h))k='mercari';else if(/instagram\.com/.test(h))k='instagram';else if(/google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/.test(h))k='map';
 if(k)send({t:'click',btn:k});},true);
 var seen={},q=[];function flush(){while(q.length)send({t:'imp',skus:q.splice(0,40)});}
 function watch(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var s=en.target.getAttribute('data-sku');io.unobserve(en.target);if(s&&!seen[s]){seen[s]=1;q.push(s);}});if(q.length>=20)flush();},{threshold:0.5});
@@ -348,11 +350,18 @@ function st(){var on=has(s);b.classList.toggle("in",on);b.textContent=on?T["in"]
 b.addEventListener("click",function(){if(has(s)){location.href=CU;return}var a=get();if(a.length>=MAX){toast(T.max);return}
 a.push({sku:s,name:b.getAttribute("data-name"),price:Number(b.getAttribute("data-price"))||0,url:b.getAttribute("data-url"),img:b.getAttribute("data-img")});put(a);st();toast(T.added)})});
 cnt();
-/* 2026-11-13 購入ボタンが重い：購入ボタンのあるページ・カートを開いたら、先にGASを起こして商品の一覧を読ませておく（何も売らない・1回のセッションで5分に1回まで） */
-function warm(){if(!(EP&&V))return;try{var wk="kzwarm",wt=Number(sessionStorage.getItem(wk)||0);if(Date.now()-wt>300000){sessionStorage.setItem(wk,String(Date.now()));fetch(EP+"?r=warm").catch(function(){})}}catch(e){}}
+/* 2026-11-13 購入ボタンが重い：購入ボタンのあるページ・カートを開いたら、先にGASを起こして商品の一覧を読ませておく（何も売らない・1回のセッションで90秒に1回まで）。S-1129-05：5分→90秒。受付の商品一覧の覚えは120秒（63c の QC.PRODUCTS_CACHE_SEC）なので、それより短い間隔で温めて、覚えが切れたまま押される時間をなくす */
+function warm(){if(!(EP&&V))return;try{var wk="kzwarm",wt=Number(sessionStorage.getItem(wk)||0);if(Date.now()-wt>90000){sessionStorage.setItem(wk,String(Date.now()));fetch(EP+"?r=warm").catch(function(){})}}catch(e){}}
 if(pg||document.querySelector("a.buyc[data-sku]"))warm();
 /* S-1129-02：購入ボタンは1ページに3か所（上・固定バー・下）ある。どれか1つを押したら、全部を「準備中」にして2回目を受け付けない（別のボタンで2回押されて受付が2回走るのを防ぐ） */
 var BUSY=false;
+/* S-1129-03 P1：計測の印（計測が無い・止めている端末では何もしない）。コードは英小文字だけ・16字まで（受け口の形に合わせる） */
+function mark(b){try{if(window.kzMark)kzMark(b)}catch(e){}}
+function ecode(j){var c=j&&j.code?String(j.code).toLowerCase().replace(/[^a-z]/g,"").slice(0,16):"";return c||"error"}
+function fcode(e){return e&&e.name==="AbortError"?"timeout":"net"}
+function ms(t0){return Math.min(999999,Math.max(0,Date.now()-t0))}
+/* S-1129-04 P（Codex の案）：1回の「押した」ごとに、でたらめな短い番号（英小文字・数字の8字。お客様とは結びつかない・保存しない）を作り、計測の印（push／go／err）と受付への依頼（n）の両方に入れる＝「押した → 返事が来た → 移動を始めた → 払った」を1本の線でつなぐ */
+function rid(){var a="abcdefghijklmnopqrstuvwxyz0123456789",o="",i,v;try{v=new Uint8Array(8);crypto.getRandomValues(v);for(i=0;i<8;i++)o+=a.charAt(v[i]%36)}catch(e){o="";for(i=0;i<8;i++)o+=a.charAt(Math.floor(Math.random()*36))}return o}
 /* S-1129-04 J：受付の返事を待つのは20秒まで。過ぎたら中断して、失敗の文を出し、ボタンを戻す（「数秒かかります」のまま待ち続けない）。AbortController が無い古いブラウザでは、今までどおり待つ */
 var TMO=20000;
 function post(body){var c=typeof AbortController!=="undefined"?new AbortController():null,t=c?setTimeout(function(){c.abort()},TMO):0;
@@ -367,11 +376,11 @@ function lock(on){BUSY=on;document.querySelectorAll("a.buyc[data-sku]").forEach(
 window.addEventListener("pageshow",function(ev){if(ev.persisted&&(BUSY||(typeof go!=="undefined"&&go&&go.disabled)))location.reload()});
 document.querySelectorAll("a.buyc[data-sku]").forEach(function(b){b.addEventListener("mousedown",warm);b.addEventListener("touchstart",warm,{passive:true});b.addEventListener("click",function(e){if(!EP||!V)return;e.preventDefault();if(BUSY)return;
 var s=b.getAttribute("data-sku"),m=document.querySelector(".buymsg");function say1(x){near(b,x);if(m){m.textContent=x;m.hidden=!x;if(x&&x!==T.waitmsg&&m.scrollIntoView&&!b.closest(".bar"))m.scrollIntoView({block:"center",behavior:"smooth"})}else if(x)toast(x)}   /* 上のボタンから押した時は、失敗の文が画面の外に隠れないよう、文の所へ動かす（固定バーから押した時は、バーの上の文が見える） */
-lock(true);say1(T.waitmsg);
-post({skus:[s],lang:L}).then(function(j){
-if(j&&j.ok&&j.url){location.href=j.url;return}lock(false);
+lock(true);say1(T.waitmsg);var t0=Date.now(),id=rid();mark("push:"+id);
+post({skus:[s],lang:L,n:id}).then(function(j){
+if(j&&j.ok&&j.url){mark("go:"+ms(t0)+":"+id);location.href=j.url;return}lock(false);mark("err:"+ecode(j)+":"+id);
 /* S-1129-04 K：売れた時（reason が sold・または reason が無い古い受付）だけ「売れました」。商品が無い・非公開・値段が無効など（reason=other）は失敗の文 */
-if(j&&j.code==="unavailable"&&j.reason!=="other"){say1(T.sold1)}else if(j&&j.code==="busy"){say1(T.busy)}else{say1(T.fail1)}}).catch(function(){lock(false);say1(T.fail1)})})});
+if(j&&j.code==="unavailable"&&j.reason!=="other"){say1(T.sold1)}else if(j&&j.code==="busy"){say1(T.busy)}else{say1(T.fail1)}}).catch(function(e){lock(false);mark("err:"+fcode(e)+":"+id);say1(T.fail1)})})});
 if(!pg)return;
 var ul=document.getElementById("cartlist"),tot=document.getElementById("carttotal"),go=document.getElementById("cartgo"),box=document.getElementById("cartbox"),em=document.getElementById("cartempty"),msg=document.getElementById("cartmsg");
 function say(m){msg.textContent=m;msg.hidden=!m}
@@ -387,10 +396,10 @@ draw();
 fetch("/data/products.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(ps){var ok={},sold={};ps.forEach(function(p){if(p&&p.sku&&p.status==="sold")sold[p.sku]=1;if(p&&p.sku&&p.status!=="sold"&&(V?(p.prices&&Number(p.prices.site)>0):(p.links&&p.links.square)))ok[p.sku]=1});
 drop(get().map(function(x){return x.sku}).filter(function(s){return !ok[s]}),sold)}).catch(function(){});
 go.addEventListener("click",function(){var a=get();if(!a.length)return;if(!EP){say(T.preview);return}
-go.disabled=true;var g0=go.textContent;go.textContent=T.wait;say(T.waitmsg);
-post({skus:a.map(function(x){return x.sku}),lang:L}).then(function(j){
-if(j&&j.ok&&j.url){location.href=j.url;return}go.disabled=false;go.textContent=g0;
-if(j&&j.code==="unavailable"&&j.reason!=="other"){drop(j.skus)}else if(j&&j.code==="busy"){say(T.busy)}else{say(T.fail)}}).catch(function(){go.disabled=false;go.textContent=g0;say(T.fail)})})
+go.disabled=true;var g0=go.textContent;go.textContent=T.wait;say(T.waitmsg);var t0=Date.now(),id=rid();mark("push:"+id);
+post({skus:a.map(function(x){return x.sku}),lang:L,n:id}).then(function(j){
+if(j&&j.ok&&j.url){mark("go:"+ms(t0)+":"+id);location.href=j.url;return}go.disabled=false;go.textContent=g0;mark("err:"+ecode(j)+":"+id);
+if(j&&j.code==="unavailable"&&j.reason!=="other"){drop(j.skus)}else if(j&&j.code==="busy"){say(T.busy)}else{say(T.fail)}}).catch(function(e){go.disabled=false;go.textContent=g0;mark("err:"+fcode(e)+":"+id);say(T.fail)})})
 })();</script>
 </body>
 </html>
