@@ -217,7 +217,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 })();
 </script>
 
-<script>(function(){var EP="https://script.google.com/macros/s/AKfycbwqMemm4-Eq5dUa4v7sHWsgQAHxd5sLTJf_Pn50UGC5HK68hN3QoaUo5F7sd1EctPRC9w/exec",V=true,L="ja",T={"add": "カートに入れる", "in": "カートに入っています（カートを見る）", "added": "カートに入れました", "max": "カートには10点まで入れられます", "empty": "カートは空です。", "remove": "外す", "total": "合計（送料込み）", "gone": "次の商品は、先に売れたためカートから外しました：", "fail": "いまカートでのお支払いを受け付けられませんでした。お手数ですが、商品ページの「購入する」から1点ずつお買い求めください。", "busy": "少し時間をおいて、もう一度お試しください。", "wait": "決済画面へ移動中…", "preview": "（確認用のページです）本番では、ここで Square の決済画面に移ります。", "sold1": "この商品は先に売れてしまいました。申し訳ありません。", "fail1": "いまお支払いの画面を開けませんでした。少し時間をおいて、もう一度お試しください。"},K="kzcart1",MAX=10,CU="/cart/";var pv=/^[a-z0-9-]+\.kobanzame-site\.pages\.dev$/.test(location.hostname);if(!EP&&!pv)return;
+<script>(function(){var EP="https://script.google.com/macros/s/AKfycbwqMemm4-Eq5dUa4v7sHWsgQAHxd5sLTJf_Pn50UGC5HK68hN3QoaUo5F7sd1EctPRC9w/exec",V=true,L="ja",T={"add": "カートに入れる", "in": "カートに入っています（カートを見る）", "added": "カートに入れました", "max": "カートには10点まで入れられます", "empty": "カートは空です。", "remove": "外す", "total": "合計（送料込み）", "gone": "次の商品は、先に売れたためカートから外しました：", "gone2": "この商品は今お求めいただけません（カートから外しました）：", "fail": "うまくいきませんでした。もう一度お試しいただくか、お手数ですが kobansame111@gmail.com までご連絡ください。", "busy": "少し時間をおいて、もう一度お試しください。", "wait": "お支払い画面を準備しています。少し時間がかかります（10〜20秒ほど）", "waitmsg": "お支払い画面を準備しています。少し時間がかかります（10〜20秒ほど）。まだお支払いは完了していません。", "preview": "（確認用のページです）本番では、ここで Square の決済画面に移ります。", "sold1": "この商品は先に売れてしまいました。申し訳ありません。", "fail1": "うまくいきませんでした。もう一度お試しいただくか、お手数ですが kobansame111@gmail.com までご連絡ください。"},K="kzcart1",MAX=10,CU="/cart/";var pv=/^[a-z0-9-]+\.kobanzame-site\.pages\.dev$/.test(location.hostname);if(!EP&&!pv)return;
 function get(){try{var a=JSON.parse(localStorage.getItem(K)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function put(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}cnt()}
 function has(s){return get().some(function(x){return x.sku===s})}
@@ -233,12 +233,27 @@ cnt();
 /* 2026-11-13 購入ボタンが重い：購入ボタンのあるページ・カートを開いたら、先にGASを起こして商品の一覧を読ませておく（何も売らない・1回のセッションで5分に1回まで） */
 function warm(){if(!(EP&&V))return;try{var wk="kzwarm",wt=Number(sessionStorage.getItem(wk)||0);if(Date.now()-wt>300000){sessionStorage.setItem(wk,String(Date.now()));fetch(EP+"?r=warm").catch(function(){})}}catch(e){}}
 if(pg||document.querySelector("a.buyc[data-sku]"))warm();
-document.querySelectorAll("a.buyc[data-sku]").forEach(function(b){b.addEventListener("mousedown",warm);b.addEventListener("touchstart",warm,{passive:true});b.addEventListener("click",function(e){if(!EP||!V)return;e.preventDefault();if(b.getAttribute("aria-busy")==="true")return;
-var s=b.getAttribute("data-sku"),m=document.querySelector(".buymsg");function say1(x){if(m){m.textContent=x;m.hidden=!x}else if(x)toast(x)}
-b.setAttribute("aria-busy","true");var b0=b.textContent;b.textContent=T.wait;say1(T.wait);
-fetch(EP,{method:"POST",body:JSON.stringify({skus:[s],lang:L})}).then(function(r){return r.json()}).then(function(j){
-if(j&&j.ok&&j.url){location.href=j.url;return}b.removeAttribute("aria-busy");b.textContent=b0;
-if(j&&j.code==="unavailable"){say1(T.sold1)}else if(j&&j.code==="busy"){say1(T.busy)}else{say1(T.fail1)}}).catch(function(){b.removeAttribute("aria-busy");b.textContent=b0;say1(T.fail1)})})});
+/* S-1129-02：購入ボタンは1ページに3か所（上・固定バー・下）ある。どれか1つを押したら、全部を「準備中」にして2回目を受け付けない（別のボタンで2回押されて受付が2回走るのを防ぐ） */
+var BUSY=false;
+/* S-1129-04 J：受付の返事を待つのは20秒まで。過ぎたら中断して、失敗の文を出し、ボタンを戻す（「数秒かかります」のまま待ち続けない）。AbortController が無い古いブラウザでは、今までどおり待つ */
+var TMO=20000;
+function post(body){var c=typeof AbortController!=="undefined"?new AbortController():null,t=c?setTimeout(function(){c.abort()},TMO):0;
+return fetch(EP,{method:"POST",body:JSON.stringify(body),signal:c?c.signal:undefined}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);return j},function(e){clearTimeout(t);throw e})}
+/* S-1129-04 L：下の固定バーから押した時は、待ちの文・失敗の文を、バーのすぐ上にも出す（バーの外の文まで画面が動かなくても、「まだお支払いは完了していません」が見える） */
+var WN=null;
+function near(b,x){var bar=b&&b.closest?b.closest(".bar"):null;if(!bar){if(WN)WN.hidden=true;return}
+if(!WN){WN=document.createElement("div");WN.setAttribute("role","status");WN.style.cssText="position:fixed;left:16px;right:16px;z-index:60;background:#120A07;color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.3)";document.body.appendChild(WN)}
+WN.style.bottom=(bar.offsetHeight+8)+"px";WN.textContent=x||"";WN.hidden=!x}
+function lock(on){BUSY=on;document.querySelectorAll("a.buyc[data-sku]").forEach(function(x){if(on){x.setAttribute("aria-busy","true");if(x.getAttribute("data-t0")===null)x.setAttribute("data-t0",x.textContent);x.textContent=T.wait}else{x.removeAttribute("aria-busy");if(x.getAttribute("data-t0")!==null){x.textContent=x.getAttribute("data-t0");x.removeAttribute("data-t0")}}})}
+/* 決済画面から「戻る」で帰ってきたとき（ブラウザが前の状態を覚えていて、ボタンが「準備中」のまま固まる）は、読み込み直して元に戻す */
+window.addEventListener("pageshow",function(ev){if(ev.persisted&&(BUSY||(typeof go!=="undefined"&&go&&go.disabled)))location.reload()});
+document.querySelectorAll("a.buyc[data-sku]").forEach(function(b){b.addEventListener("mousedown",warm);b.addEventListener("touchstart",warm,{passive:true});b.addEventListener("click",function(e){if(!EP||!V)return;e.preventDefault();if(BUSY)return;
+var s=b.getAttribute("data-sku"),m=document.querySelector(".buymsg");function say1(x){near(b,x);if(m){m.textContent=x;m.hidden=!x;if(x&&x!==T.waitmsg&&m.scrollIntoView&&!b.closest(".bar"))m.scrollIntoView({block:"center",behavior:"smooth"})}else if(x)toast(x)}   /* 上のボタンから押した時は、失敗の文が画面の外に隠れないよう、文の所へ動かす（固定バーから押した時は、バーの上の文が見える） */
+lock(true);say1(T.waitmsg);
+post({skus:[s],lang:L}).then(function(j){
+if(j&&j.ok&&j.url){location.href=j.url;return}lock(false);
+/* S-1129-04 K：売れた時（reason が sold・または reason が無い古い受付）だけ「売れました」。商品が無い・非公開・値段が無効など（reason=other）は失敗の文 */
+if(j&&j.code==="unavailable"&&j.reason!=="other"){say1(T.sold1)}else if(j&&j.code==="busy"){say1(T.busy)}else{say1(T.fail1)}}).catch(function(){lock(false);say1(T.fail1)})})});
 if(!pg)return;
 var ul=document.getElementById("cartlist"),tot=document.getElementById("carttotal"),go=document.getElementById("cartgo"),box=document.getElementById("cartbox"),em=document.getElementById("cartempty"),msg=document.getElementById("cartmsg");
 function say(m){msg.textContent=m;msg.hidden=!m}
@@ -246,16 +261,18 @@ function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return
 function draw(){var a=get();em.hidden=!!a.length;box.hidden=!a.length;var sum=0;
 ul.innerHTML=a.map(function(x,i){sum+=x.price;return '<li><a href="'+esc(x.url)+'"><img src="'+esc(x.img)+'" alt=""></a><div class="nm"><a href="'+esc(x.url)+'">'+esc(x.name)+'</a><small>ITEM NO. '+esc(x.sku)+'</small><b>'+yen(x.price)+'</b></div><button type="button" data-i="'+i+'">'+T.remove+'</button></li>'}).join("");
 tot.textContent=yen(sum);ul.querySelectorAll("button[data-i]").forEach(function(b){b.addEventListener("click",function(){var a=get();a.splice(Number(b.getAttribute("data-i")),1);put(a);draw()})})}
-function drop(skus){if(!skus||!skus.length)return;var gone=get().filter(function(x){return skus.indexOf(x.sku)>=0});put(get().filter(function(x){return skus.indexOf(x.sku)<0}));draw();
-if(gone.length)say(T.gone+" "+gone.map(function(x){return x.name+"（"+x.sku+"）"}).join("、"))}
+/* S-1129-06：取り除いた理由で文を分ける。soldMap（品番→売れた）があれば、売れた品だけ「売れたため」、それ以外（商品データに無い・非公開・値段が無効など）は「今お求めいただけません」。soldMap が無い時（受付が売り切れと返した時）は、全部「売れたため」 */
+function drop(skus,soldMap){if(!skus||!skus.length)return;var gone=get().filter(function(x){return skus.indexOf(x.sku)>=0});put(get().filter(function(x){return skus.indexOf(x.sku)<0}));draw();
+var nm=function(x){return x.name+"（"+x.sku+"）"},so=gone.filter(function(x){return !soldMap||soldMap[x.sku]}),ot=gone.filter(function(x){return soldMap&&!soldMap[x.sku]}),t=[];
+if(so.length)t.push(T.gone+" "+so.map(nm).join("、"));if(ot.length)t.push(T.gone2+" "+ot.map(nm).join("、"));if(t.length)say(t.join(" "))}
 draw();
-fetch("/data/products.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(ps){var ok={};ps.forEach(function(p){if(p&&p.sku&&p.status!=="sold"&&(V?(p.prices&&Number(p.prices.site)>0):(p.links&&p.links.square)))ok[p.sku]=1});
-drop(get().map(function(x){return x.sku}).filter(function(s){return !ok[s]}))}).catch(function(){});
+fetch("/data/products.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(ps){var ok={},sold={};ps.forEach(function(p){if(p&&p.sku&&p.status==="sold")sold[p.sku]=1;if(p&&p.sku&&p.status!=="sold"&&(V?(p.prices&&Number(p.prices.site)>0):(p.links&&p.links.square)))ok[p.sku]=1});
+drop(get().map(function(x){return x.sku}).filter(function(s){return !ok[s]}),sold)}).catch(function(){});
 go.addEventListener("click",function(){var a=get();if(!a.length)return;if(!EP){say(T.preview);return}
-go.disabled=true;var g0=go.textContent;go.textContent=T.wait;say(T.wait);
-fetch(EP,{method:"POST",body:JSON.stringify({skus:a.map(function(x){return x.sku}),lang:L})}).then(function(r){return r.json()}).then(function(j){
+go.disabled=true;var g0=go.textContent;go.textContent=T.wait;say(T.waitmsg);
+post({skus:a.map(function(x){return x.sku}),lang:L}).then(function(j){
 if(j&&j.ok&&j.url){location.href=j.url;return}go.disabled=false;go.textContent=g0;
-if(j&&j.code==="unavailable"){drop(j.skus)}else if(j&&j.code==="busy"){say(T.busy)}else{say(T.fail)}}).catch(function(){go.disabled=false;go.textContent=g0;say(T.fail)})})
+if(j&&j.code==="unavailable"&&j.reason!=="other"){drop(j.skus)}else if(j&&j.code==="busy"){say(T.busy)}else{say(T.fail)}}).catch(function(){go.disabled=false;go.textContent=g0;say(T.fail)})})
 })();</script>
 </body>
 </html>
