@@ -300,6 +300,8 @@ _SHIP_PHRASES = [
   '決済の確認後3日以内に、川越の店から発送します（月曜定休を除く）', 'We dispatch within 3 days of payment (excluding our closed days)',
   # 2026-11-23 外のレビュー②：英語の商品ページの「Delivery」の文が囲まれず、11/24〜12/3 も「3日以内」のままだったので足した
   'Dispatched from our Kawagoe shop within 3 days of payment (closed Mondays)',
+  # S-1129-02：ガイドページの「遠くて行けないとき」の文が囲まれず、休業中も「3日以内」のままだったので足した
+  '決済確認後3日以内（定休日を除く）に川越の店舗から発送します',
 ]
 def wrap_ship(html):
     """発送の時期の文言を .shipwhen で包む（発送期間中だけJSが差し替える）。長い語句から先に処理。"""
@@ -397,7 +399,7 @@ T = {
   'hold_p': 'We will hold it at the shop in Kawagoe for {n} days. Send the message below by Instagram DM or email.',
   'hold_code': 'Hold request / {sku} / visit date: / name:',
   'hold_to': 'Send to', 'hold_mail': 'Email', 'hold_note': 'If it sells first in the shop or online, we will let you know.',
-  'ship': '<b>One of a kind, 1 in stock.</b> You will go to Square\'s secure checkout. If it sells first elsewhere we may not be able to accept your order, and you will get a full refund.<br>Online checkout ships within Japan. For overseas shipping, please contact us before buying.',
+  'ship': '<b>One of a kind, 1 in stock.</b> You will go to Square\'s secure checkout. If it sells first elsewhere we may not be able to accept your order, and you will get a full refund.<br>Online checkout ships within Japan. For overseas shipping, please contact us before buying.<br>If the payment screen does not open from an overseas connection, please email us at ' + SHOP['email'] + '.',   # S-1129-02
   'stock1': '1 in stock', 'width': 'Chest {w} cm',
   'assure': ['Shipping within Japan included', 'No account needed', 'Secure checkout by Square', 'Ships within 3 days · full refund if sold'],
   'mercari_buy': '', 'ask_ig': 'Ask about size or condition (Instagram)',
@@ -584,17 +586,18 @@ def cart_add_html(p, lang, name, price, path, img):
 
 CART_T = {
   'ja': {'add': 'カートに入れる', 'in': 'カートに入っています（カートを見る）', 'added': 'カートに入れました', 'max': 'カートには10点まで入れられます',
-         'empty': 'カートは空です。', 'remove': '外す', 'total': '合計（送料込み）', 'gone': '次の商品は、先に売れたためカートから外しました：',
-         'fail': 'いまカートでのお支払いを受け付けられませんでした。お手数ですが、商品ページの「購入する」から1点ずつお買い求めください。',
-         'busy': '少し時間をおいて、もう一度お試しください。', 'wait': '決済画面へ移動中…',
+         'empty': 'カートは空です。', 'remove': '外す', 'total': '合計（送料込み）', 'gone': '次の商品は、先に売れたためカートから外しました：', 'gone2': 'この商品は今お求めいただけません（カートから外しました）：',
+         # S-1129-02：失敗の案内はメール（1点ずつ買い直しても同じ受付を通るので、「1点ずつ」の案内はやめた）。アドレスは SHOP から読む
+         'fail': 'うまくいきませんでした。もう一度お試しいただくか、お手数ですが ' + SHOP['email'] + ' までご連絡ください。',   # S-1129-03 P3：通信の一時的な失敗のこともあるので、メールだけを案内せず、まず「もう一度」
+         'busy': '少し時間をおいて、もう一度お試しください。', 'wait': 'お支払い画面を準備しています。少し時間がかかります（10〜20秒ほど）', 'waitmsg': 'お支払い画面を準備しています。少し時間がかかります（10〜20秒ほど）。まだお支払いは完了していません。',   # S-1129-05：実測（約15秒）に合わせた
          'preview': '（確認用のページです）本番では、ここで Square の決済画面に移ります。',
-         'sold1': 'この商品は先に売れてしまいました。申し訳ありません。', 'fail1': 'いまお支払いの画面を開けませんでした。少し時間をおいて、もう一度お試しください。'},
+         'sold1': 'この商品は先に売れてしまいました。申し訳ありません。', 'fail1': 'うまくいきませんでした。もう一度お試しいただくか、お手数ですが ' + SHOP['email'] + ' までご連絡ください。'},
   'en': {'add': 'Add to cart', 'in': 'In your cart (view cart)', 'added': 'Added to your cart', 'max': 'You can put up to 10 items in the cart',
-         'empty': 'Your cart is empty.', 'remove': 'Remove', 'total': 'Total (shipping within Japan included)', 'gone': 'These items sold before checkout and were removed:',
-         'fail': 'We could not start the cart checkout right now. Please buy each item from its own page with "Buy now".',
-         'busy': 'Please wait a moment and try again.', 'wait': 'Going to checkout…',
+         'empty': 'Your cart is empty.', 'remove': 'Remove', 'total': 'Total (shipping within Japan included)', 'gone': 'These items sold before checkout and were removed:', 'gone2': 'These items are not available right now and were removed from your cart:',
+         'fail': 'Something went wrong. Please try again, or email us at ' + SHOP['email'] + '.',
+         'busy': 'Please wait a moment and try again.', 'wait': 'Preparing the payment screen. This may take a little while (about 10–20 seconds)…', 'waitmsg': 'Preparing the payment screen. This may take a little while (about 10–20 seconds). You have not been charged yet.',
          'preview': '(Preview page) On the live site this button opens the Square checkout.',
-         'sold1': 'Sorry, this piece has just sold.', 'fail1': 'We could not open the checkout right now. Please wait a moment and try again.'},
+         'sold1': 'Sorry, this piece has just sold.', 'fail1': 'Something went wrong. Please try again, or email us at ' + SHOP['email'] + '.'},
 }
 
 CART_JS_BODY = r'''var pv=/^[a-z0-9-]+\.kobanzame-site\.pages\.dev$/.test(location.hostname);if(!EP&&!pv)return;
@@ -613,12 +616,27 @@ cnt();
 /* 2026-11-13 購入ボタンが重い：購入ボタンのあるページ・カートを開いたら、先にGASを起こして商品の一覧を読ませておく（何も売らない・1回のセッションで5分に1回まで） */
 function warm(){if(!(EP&&V))return;try{var wk="kzwarm",wt=Number(sessionStorage.getItem(wk)||0);if(Date.now()-wt>300000){sessionStorage.setItem(wk,String(Date.now()));fetch(EP+"?r=warm").catch(function(){})}}catch(e){}}
 if(pg||document.querySelector("a.buyc[data-sku]"))warm();
-document.querySelectorAll("a.buyc[data-sku]").forEach(function(b){b.addEventListener("mousedown",warm);b.addEventListener("touchstart",warm,{passive:true});b.addEventListener("click",function(e){if(!EP||!V)return;e.preventDefault();if(b.getAttribute("aria-busy")==="true")return;
-var s=b.getAttribute("data-sku"),m=document.querySelector(".buymsg");function say1(x){if(m){m.textContent=x;m.hidden=!x}else if(x)toast(x)}
-b.setAttribute("aria-busy","true");var b0=b.textContent;b.textContent=T.wait;say1(T.wait);
-fetch(EP,{method:"POST",body:JSON.stringify({skus:[s],lang:L})}).then(function(r){return r.json()}).then(function(j){
-if(j&&j.ok&&j.url){location.href=j.url;return}b.removeAttribute("aria-busy");b.textContent=b0;
-if(j&&j.code==="unavailable"){say1(T.sold1)}else if(j&&j.code==="busy"){say1(T.busy)}else{say1(T.fail1)}}).catch(function(){b.removeAttribute("aria-busy");b.textContent=b0;say1(T.fail1)})})});
+/* S-1129-02：購入ボタンは1ページに3か所（上・固定バー・下）ある。どれか1つを押したら、全部を「準備中」にして2回目を受け付けない（別のボタンで2回押されて受付が2回走るのを防ぐ） */
+var BUSY=false;
+/* S-1129-04 J：受付の返事を待つのは20秒まで。過ぎたら中断して、失敗の文を出し、ボタンを戻す（「数秒かかります」のまま待ち続けない）。AbortController が無い古いブラウザでは、今までどおり待つ */
+var TMO=20000;
+function post(body){var c=typeof AbortController!=="undefined"?new AbortController():null,t=c?setTimeout(function(){c.abort()},TMO):0;
+return fetch(EP,{method:"POST",body:JSON.stringify(body),signal:c?c.signal:undefined}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);return j},function(e){clearTimeout(t);throw e})}
+/* S-1129-04 L：下の固定バーから押した時は、待ちの文・失敗の文を、バーのすぐ上にも出す（バーの外の文まで画面が動かなくても、「まだお支払いは完了していません」が見える） */
+var WN=null;
+function near(b,x){var bar=b&&b.closest?b.closest(".bar"):null;if(!bar){if(WN)WN.hidden=true;return}
+if(!WN){WN=document.createElement("div");WN.setAttribute("role","status");WN.style.cssText="position:fixed;left:16px;right:16px;z-index:60;background:#120A07;color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.3)";document.body.appendChild(WN)}
+WN.style.bottom=(bar.offsetHeight+8)+"px";WN.textContent=x||"";WN.hidden=!x}
+function lock(on){BUSY=on;document.querySelectorAll("a.buyc[data-sku]").forEach(function(x){if(on){x.setAttribute("aria-busy","true");if(x.getAttribute("data-t0")===null)x.setAttribute("data-t0",x.textContent);x.textContent=T.wait}else{x.removeAttribute("aria-busy");if(x.getAttribute("data-t0")!==null){x.textContent=x.getAttribute("data-t0");x.removeAttribute("data-t0")}}})}
+/* 決済画面から「戻る」で帰ってきたとき（ブラウザが前の状態を覚えていて、ボタンが「準備中」のまま固まる）は、読み込み直して元に戻す */
+window.addEventListener("pageshow",function(ev){if(ev.persisted&&(BUSY||(typeof go!=="undefined"&&go&&go.disabled)))location.reload()});
+document.querySelectorAll("a.buyc[data-sku]").forEach(function(b){b.addEventListener("mousedown",warm);b.addEventListener("touchstart",warm,{passive:true});b.addEventListener("click",function(e){if(!EP||!V)return;e.preventDefault();if(BUSY)return;
+var s=b.getAttribute("data-sku"),m=document.querySelector(".buymsg");function say1(x){near(b,x);if(m){m.textContent=x;m.hidden=!x;if(x&&x!==T.waitmsg&&m.scrollIntoView&&!b.closest(".bar"))m.scrollIntoView({block:"center",behavior:"smooth"})}else if(x)toast(x)}   /* 上のボタンから押した時は、失敗の文が画面の外に隠れないよう、文の所へ動かす（固定バーから押した時は、バーの上の文が見える） */
+lock(true);say1(T.waitmsg);
+post({skus:[s],lang:L}).then(function(j){
+if(j&&j.ok&&j.url){location.href=j.url;return}lock(false);
+/* S-1129-04 K：売れた時（reason が sold・または reason が無い古い受付）だけ「売れました」。商品が無い・非公開・値段が無効など（reason=other）は失敗の文 */
+if(j&&j.code==="unavailable"&&j.reason!=="other"){say1(T.sold1)}else if(j&&j.code==="busy"){say1(T.busy)}else{say1(T.fail1)}}).catch(function(){lock(false);say1(T.fail1)})})});
 if(!pg)return;
 var ul=document.getElementById("cartlist"),tot=document.getElementById("carttotal"),go=document.getElementById("cartgo"),box=document.getElementById("cartbox"),em=document.getElementById("cartempty"),msg=document.getElementById("cartmsg");
 function say(m){msg.textContent=m;msg.hidden=!m}
@@ -626,16 +644,18 @@ function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return
 function draw(){var a=get();em.hidden=!!a.length;box.hidden=!a.length;var sum=0;
 ul.innerHTML=a.map(function(x,i){sum+=x.price;return '<li><a href="'+esc(x.url)+'"><img src="'+esc(x.img)+'" alt=""></a><div class="nm"><a href="'+esc(x.url)+'">'+esc(x.name)+'</a><small>ITEM NO. '+esc(x.sku)+'</small><b>'+yen(x.price)+'</b></div><button type="button" data-i="'+i+'">'+T.remove+'</button></li>'}).join("");
 tot.textContent=yen(sum);ul.querySelectorAll("button[data-i]").forEach(function(b){b.addEventListener("click",function(){var a=get();a.splice(Number(b.getAttribute("data-i")),1);put(a);draw()})})}
-function drop(skus){if(!skus||!skus.length)return;var gone=get().filter(function(x){return skus.indexOf(x.sku)>=0});put(get().filter(function(x){return skus.indexOf(x.sku)<0}));draw();
-if(gone.length)say(T.gone+" "+gone.map(function(x){return x.name+"（"+x.sku+"）"}).join("、"))}
+/* S-1129-06：取り除いた理由で文を分ける。soldMap（品番→売れた）があれば、売れた品だけ「売れたため」、それ以外（商品データに無い・非公開・値段が無効など）は「今お求めいただけません」。soldMap が無い時（受付が売り切れと返した時）は、全部「売れたため」 */
+function drop(skus,soldMap){if(!skus||!skus.length)return;var gone=get().filter(function(x){return skus.indexOf(x.sku)>=0});put(get().filter(function(x){return skus.indexOf(x.sku)<0}));draw();
+var nm=function(x){return x.name+"（"+x.sku+"）"},so=gone.filter(function(x){return !soldMap||soldMap[x.sku]}),ot=gone.filter(function(x){return soldMap&&!soldMap[x.sku]}),t=[];
+if(so.length)t.push(T.gone+" "+so.map(nm).join("、"));if(ot.length)t.push(T.gone2+" "+ot.map(nm).join("、"));if(t.length)say(t.join(" "))}
 draw();
-fetch("/data/products.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(ps){var ok={};ps.forEach(function(p){if(p&&p.sku&&p.status!=="sold"&&(V?(p.prices&&Number(p.prices.site)>0):(p.links&&p.links.square)))ok[p.sku]=1});
-drop(get().map(function(x){return x.sku}).filter(function(s){return !ok[s]}))}).catch(function(){});
+fetch("/data/products.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(ps){var ok={},sold={};ps.forEach(function(p){if(p&&p.sku&&p.status==="sold")sold[p.sku]=1;if(p&&p.sku&&p.status!=="sold"&&(V?(p.prices&&Number(p.prices.site)>0):(p.links&&p.links.square)))ok[p.sku]=1});
+drop(get().map(function(x){return x.sku}).filter(function(s){return !ok[s]}),sold)}).catch(function(){});
 go.addEventListener("click",function(){var a=get();if(!a.length)return;if(!EP){say(T.preview);return}
-go.disabled=true;var g0=go.textContent;go.textContent=T.wait;say(T.wait);
-fetch(EP,{method:"POST",body:JSON.stringify({skus:a.map(function(x){return x.sku}),lang:L})}).then(function(r){return r.json()}).then(function(j){
+go.disabled=true;var g0=go.textContent;go.textContent=T.wait;say(T.waitmsg);
+post({skus:a.map(function(x){return x.sku}),lang:L}).then(function(j){
 if(j&&j.ok&&j.url){location.href=j.url;return}go.disabled=false;go.textContent=g0;
-if(j&&j.code==="unavailable"){drop(j.skus)}else if(j&&j.code==="busy"){say(T.busy)}else{say(T.fail)}}).catch(function(){go.disabled=false;go.textContent=g0;say(T.fail)})})
+if(j&&j.code==="unavailable"&&j.reason!=="other"){drop(j.skus)}else if(j&&j.code==="busy"){say(T.busy)}else{say(T.fail)}}).catch(function(){go.disabled=false;go.textContent=g0;say(T.fail)})})
 })();</script>'''
 
 def cart_js(lang):
@@ -645,12 +665,13 @@ def cart_js(lang):
 CART_PAGE = {
   'ja': {'title': 'カート｜古着屋 小判鮫', 'h1': 'カート', 'back': '商品を見る',
          'notes': ['まとめて1回のお支払いで、1つの荷物でお送りします', '送料込み・追加料金なし（何点でも）', '会員登録不要・決済はSquare（カード情報は当店に残りません）',
-                   '一点ものなので、カートに入れても取り置きにはなりません。お支払いの前に、先に売れた商品はお知らせします'],
+                   '一点ものなので、カートに入れても取り置きにはなりません。売り切れが分かった時はお知らせします'],   # S-1129-05：在庫を読めない時も受付を続ける今の作りでは「お支払いの前に必ず」とは約束できないので、弱めた（二重販売の穴をふさぐ P0 が入るまで）
          'ship': '決済確認後3日以内に発送（月曜定休を除く）',   # 2026-11-23 外のレビュー②：「まとめて購入する」の直前にも発送の時期（11/24〜12/3 は .shipwhen が「12/3から順に発送」に差し替わる）
          'go': 'まとめて購入する（クレジットカード）'},
   'en': {'title': 'Cart | Kobanzame Vintage, Kawagoe', 'h1': 'Cart', 'back': 'See the pieces',
          'notes': ['One payment, one parcel', 'Shipping within Japan included, however many items', 'No account needed · secure checkout by Square',
-                   'Every piece is one of a kind. The cart does not hold items; if one sells first, we tell you before you pay'],
+                   'Every piece is one of a kind. The cart does not hold items; if a piece turns out to be sold, we will let you know',
+                   'If the payment screen does not open from an overseas connection, please email us at ' + SHOP['email']],   # S-1129-02：Square 側が海外の回線を止めることがある
          'ship': 'Dispatched within 3 days of payment (closed Mondays)',
          'go': 'Check out (credit card)'},
 }
@@ -2325,7 +2346,7 @@ write('/en/legal/index.html', head('en', 'Legal notice & privacy | Kobanzame', '
   <p>This is an English summary. The official notices are the Japanese pages: <a href="/tokushoho/">特定商取引法に基づく表記</a> and <a href="/privacy/">プライバシーポリシー</a>.</p>
   <h2>Seller</h2><p>Plug Inc. (Kobanzame). Responsible: Ryu Shimazaki. {ADDR['en']}. Email: {SHOP['email']}. Phone number disclosed on request.</p>
   <h2>Prices and payment</h2><p>Prices are shown including tax and domestic shipping. {PRICE_NOTE['en']} {PRICE_AT_ORDER['en']} Payment by credit card through Square's checkout; the order is confirmed at payment.</p>
-  <h2>Delivery</h2><p>Dispatched within 3 days of payment (excluding closed days). Online checkout ships within Japan; contact us before buying for overseas shipping.</p>
+  <h2>Delivery</h2><p><span class="shipwhen">Dispatched within 3 days of payment (excluding closed days)</span>. Online checkout ships within Japan; contact us before buying for overseas shipping.</p>
   <h2>Returns</h2><p>No returns for change of mind on one-of-a-kind vintage items. If the item differs significantly from the description or we sent the wrong item, email us within 4 days of arrival; we cover return shipping and refund or exchange.</p>
   <h2>Licence</h2><p>Licensed secondhand dealer: Saitama Prefectural Public Safety Commission No. 431080060786.</p>
   <h2>Privacy</h2><p>We collect only what an order or inquiry needs (name, contact, delivery address) and use it only for that purpose. Card details are processed by Square; we never receive or store card numbers. We do not share personal data without consent except as required by law or for delivery.{_PRIV_BOT_EN}</p>
@@ -2451,8 +2472,9 @@ for lang, g in GUIDE.items():
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'HOME', 'item': BASE + P + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': g['crumb'], 'item': BASE + g['path']}]}]}
-    secs = ''.join(f'  <h2>{esc(h)}</h2><p>{esc(b)}</p>\n' for h, b in g['secs'])
-    gfaq = ''.join(f'  <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>\n' for q, a in g['faq'])
+    # S-1129-04（Codex の指摘）：ガイドの本文・Q&A も wrap_ship を通す（通さないと、11/24〜12/3 も「3日以内」のままで、発送日の案内が他のページとずれる）
+    secs = ''.join(f'  <h2>{esc(h)}</h2><p>{wrap_ship(esc(b))}</p>\n' for h, b in g['secs'])
+    gfaq = ''.join(f'  <details><summary>{esc(q)}</summary><p>{wrap_ship(esc(a))}</p></details>\n' for q, a in g['faq'])
     write(g['path'] + 'index.html', head(lang, g['title'], g['desc'], g['path'], extra_ld=g_ld) + f'''
 <main class="wrap page">
   <h1>{esc(g['h1'])}</h1>
