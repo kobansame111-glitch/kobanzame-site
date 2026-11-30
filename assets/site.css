@@ -325,7 +325,7 @@ header.site{background:rgba(244,240,232,.94);border-bottom:1px solid var(--line)
 @media(max-width:760px){.logo .wm{min-width:0}.logo b{white-space:nowrap;font-size:16px;letter-spacing:.1em}}
 .btn.kin:hover{background:var(--kinari)}
 /* 2026-11-13 購入ボタン：押したらすぐ「準備中」と分かるように（二度押しも防ぐ） */
-.buyc[aria-busy=true],#cartgo:disabled{opacity:.65;cursor:wait;pointer-events:none}
+.buyc[aria-busy=true],#cartgo:disabled{opacity:.65;cursor:wait;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .buyc[aria-busy=true]::before,#cartgo:disabled::before{content:'';display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:kzspin .8s linear infinite}
 @keyframes kzspin{to{transform:rotate(360deg)}}
 .block .bhead{border-bottom-color:var(--kin2)}
