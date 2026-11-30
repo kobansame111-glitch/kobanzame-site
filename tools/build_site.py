@@ -589,13 +589,13 @@ CART_T = {
          'empty': 'カートは空です。', 'remove': '外す', 'total': '合計（送料込み）', 'gone': '次の商品は、先に売れたためカートから外しました：', 'gone2': 'この商品は今お求めいただけません（カートから外しました）：',
          # S-1129-02：失敗の案内はメール（1点ずつ買い直しても同じ受付を通るので、「1点ずつ」の案内はやめた）。アドレスは SHOP から読む
          'fail': 'うまくいきませんでした。もう一度お試しいただくか、お手数ですが ' + SHOP['email'] + ' までご連絡ください。',   # S-1129-03 P3：通信の一時的な失敗のこともあるので、メールだけを案内せず、まず「もう一度」
-         'busy': '少し時間をおいて、もう一度お試しください。', 'wait': 'お支払い画面を準備しています。少し時間がかかります（10〜20秒ほど）', 'waitmsg': 'お支払い画面を準備しています。少し時間がかかります（10〜20秒ほど）。まだお支払いは完了していません。',   # S-1129-05：実測（約15秒）に合わせた
+         'busy': '少し時間をおいて、もう一度お試しください。', 'prep': '準備中…', 'waitmsg': 'お支払い画面を準備しています。少し時間がかかります（10〜20秒ほど）。まだお支払いは完了していません。',   # S-1129-05：実測（約15秒）に合わせた
          'preview': '（確認用のページです）本番では、ここで Square の決済画面に移ります。',
          'sold1': 'この商品は先に売れてしまいました。申し訳ありません。', 'fail1': 'うまくいきませんでした。もう一度お試しいただくか、お手数ですが ' + SHOP['email'] + ' までご連絡ください。'},
   'en': {'add': 'Add to cart', 'in': 'In your cart (view cart)', 'added': 'Added to your cart', 'max': 'You can put up to 10 items in the cart',
          'empty': 'Your cart is empty.', 'remove': 'Remove', 'total': 'Total (shipping within Japan included)', 'gone': 'These items sold before checkout and were removed:', 'gone2': 'These items are not available right now and were removed from your cart:',
          'fail': 'Something went wrong. Please try again, or email us at ' + SHOP['email'] + '.',
-         'busy': 'Please wait a moment and try again.', 'wait': 'Preparing the payment screen. This may take a little while (about 10–20 seconds)…', 'waitmsg': 'Preparing the payment screen. This may take a little while (about 10–20 seconds). You have not been charged yet.',
+         'busy': 'Please wait a moment and try again.', 'prep': 'Preparing…', 'waitmsg': 'Preparing the payment screen. This may take a little while (about 10–20 seconds). You have not been charged yet.',
          'preview': '(Preview page) On the live site this button opens the Square checkout.',
          'sold1': 'Sorry, this piece has just sold.', 'fail1': 'Something went wrong. Please try again, or email us at ' + SHOP['email'] + '.'},
 }
@@ -614,8 +614,15 @@ b.addEventListener("click",function(){if(has(s)){location.href=CU;return}var a=g
 a.push({sku:s,name:b.getAttribute("data-name"),price:Number(b.getAttribute("data-price"))||0,url:b.getAttribute("data-url"),img:b.getAttribute("data-img")});put(a);st();toast(T.added)})});
 cnt();
 /* 2026-11-13 購入ボタンが重い：購入ボタンのあるページ・カートを開いたら、先にGASを起こして商品の一覧を読ませておく（何も売らない・1回のセッションで90秒に1回まで）。S-1129-05：5分→90秒。受付の商品一覧の覚えは120秒（63c の QC.PRODUCTS_CACHE_SEC）なので、それより短い間隔で温めて、覚えが切れたまま押される時間をなくす */
-function warm(){if(!(EP&&V))return;try{var wk="kzwarm",wt=Number(sessionStorage.getItem(wk)||0);if(Date.now()-wt>90000){sessionStorage.setItem(wk,String(Date.now()));fetch(EP+"?r=warm").catch(function(){})}}catch(e){}}
-if(pg||document.querySelector("a.buyc[data-sku]"))warm();
+/* S-1130-05・S-1130-06：ページを開いている間（見えている間）は90秒ごとにくり返す。見えなくなったら止め、戻ったらすぐ1回。同じタブで重ねないため、sessionStorage の90秒の間隔はそのまま使う。
+   warm は必ず引数なしで呼ぶ（mousedown・touchstart にそのまま渡すとイベントが入って比べが NaN になり、押す直前の温めが動かなかった）。
+   次の予約は固定の90秒の時計ではなく「前回の温めの時刻＋90秒」に合わせる（直前に温めたタブで、時計とのずれから約180秒空くのを防ぐ）。前の GET の返事を待っている間は重ねて送らない（30秒で打ち切る） */
+var WK="kzwarm",WI=90000,WT=0,WL=0,WF=false;
+function wlast(){var s=0;try{s=Number(sessionStorage.getItem(WK)||0)}catch(e){}return Math.max(s||0,WL)}
+function wsched(){if(WT){clearTimeout(WT);WT=0}if(document.visibilityState!=="visible")return;WT=setTimeout(function(){WT=0;warm()},Math.max(1000,wlast()+WI-Date.now()))}
+function warm(){if(!(EP&&V))return;try{if(!WF&&Date.now()-wlast()>=WI){WL=Date.now();try{sessionStorage.setItem(WK,String(WL))}catch(e){}WF=true;var c=typeof AbortController!=="undefined"?new AbortController():null,t=c?setTimeout(function(){c.abort()},30000):0,d=function(){clearTimeout(t);WF=false};fetch(EP+"?r=warm",c?{signal:c.signal}:undefined).then(d,d)}}catch(e){WF=false}wsched()}
+function wvis(){if(document.visibilityState==="visible")warm();else wsched()}
+if(pg||document.querySelector("a.buyc[data-sku]")){wvis();document.addEventListener("visibilitychange",wvis)}
 /* S-1129-02：購入ボタンは1ページに3か所（上・固定バー・下）ある。どれか1つを押したら、全部を「準備中」にして2回目を受け付けない（別のボタンで2回押されて受付が2回走るのを防ぐ） */
 var BUSY=false;
 /* S-1129-03 P1：計測の印（計測が無い・止めている端末では何もしない）。コードは英小文字だけ・16字まで（受け口の形に合わせる） */
@@ -629,16 +636,15 @@ function rid(){var a="abcdefghijklmnopqrstuvwxyz0123456789",o="",i,v;try{v=new U
 var TMO=20000;
 function post(body){var c=typeof AbortController!=="undefined"?new AbortController():null,t=c?setTimeout(function(){c.abort()},TMO):0;
 return fetch(EP,{method:"POST",body:JSON.stringify(body),signal:c?c.signal:undefined}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);return j},function(e){clearTimeout(t);throw e})}
-/* S-1129-04 L：下の固定バーから押した時は、待ちの文・失敗の文を、バーのすぐ上にも出す（バーの外の文まで画面が動かなくても、「まだお支払いは完了していません」が見える） */
+/* S-1130-05：長い案内（お支払い画面を準備しています／少し時間がかかります／まだお支払いは完了していません）は、この黒い案内の1か所だけに出す。画面に固定して、固定バーがあればそのすぐ上に出す（どのボタンから押しても、画面の中に見える）。ボタンの中は「準備中…」と回る印だけ */
 var WN=null;
-function near(b,x){var bar=b&&b.closest?b.closest(".bar"):null;if(!bar){if(WN)WN.hidden=true;return}
-if(!WN){WN=document.createElement("div");WN.setAttribute("role","status");WN.style.cssText="position:fixed;left:16px;right:16px;z-index:60;background:#120A07;color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.3)";document.body.appendChild(WN)}
-WN.style.bottom=(bar.offsetHeight+8)+"px";WN.textContent=x||"";WN.hidden=!x}
-function lock(on){BUSY=on;document.querySelectorAll("a.buyc[data-sku]").forEach(function(x){if(on){x.setAttribute("aria-busy","true");if(x.getAttribute("data-t0")===null)x.setAttribute("data-t0",x.textContent);x.textContent=T.wait}else{x.removeAttribute("aria-busy");if(x.getAttribute("data-t0")!==null){x.textContent=x.getAttribute("data-t0");x.removeAttribute("data-t0")}}})}
+function near(x){if(!WN){WN=document.createElement("div");WN.setAttribute("role","status");WN.style.cssText="position:fixed;left:16px;right:16px;z-index:60;background:#120A07;color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.3)";WN.addEventListener("click",function(){WN.hidden=true});document.body.appendChild(WN)}
+var bar=document.querySelector(".bar"),h=bar&&bar.offsetHeight?bar.offsetHeight:0;WN.style.bottom=(h+8)+"px";WN.textContent=x||"";WN.hidden=!x}
+function lock(on){BUSY=on;document.querySelectorAll("a.buyc[data-sku]").forEach(function(x){if(on){x.setAttribute("aria-busy","true");if(x.getAttribute("data-t0")===null)x.setAttribute("data-t0",x.textContent);x.textContent=T.prep}else{x.removeAttribute("aria-busy");if(x.getAttribute("data-t0")!==null){x.textContent=x.getAttribute("data-t0");x.removeAttribute("data-t0")}}})}
 /* 決済画面から「戻る」で帰ってきたとき（ブラウザが前の状態を覚えていて、ボタンが「準備中」のまま固まる）は、読み込み直して元に戻す */
 window.addEventListener("pageshow",function(ev){if(ev.persisted&&(BUSY||(typeof go!=="undefined"&&go&&go.disabled)))location.reload()});
-document.querySelectorAll("a.buyc[data-sku]").forEach(function(b){b.addEventListener("mousedown",warm);b.addEventListener("touchstart",warm,{passive:true});b.addEventListener("click",function(e){if(!EP||!V)return;e.preventDefault();if(BUSY)return;
-var s=b.getAttribute("data-sku"),m=document.querySelector(".buymsg");function say1(x){near(b,x);if(m){m.textContent=x;m.hidden=!x;if(x&&x!==T.waitmsg&&m.scrollIntoView&&!b.closest(".bar"))m.scrollIntoView({block:"center",behavior:"smooth"})}else if(x)toast(x)}   /* 上のボタンから押した時は、失敗の文が画面の外に隠れないよう、文の所へ動かす（固定バーから押した時は、バーの上の文が見える） */
+document.querySelectorAll("a.buyc[data-sku]").forEach(function(b){b.addEventListener("mousedown",function(){warm()});b.addEventListener("touchstart",function(){warm()},{passive:true});b.addEventListener("click",function(e){if(!EP||!V)return;e.preventDefault();if(BUSY)return;
+var s=b.getAttribute("data-sku"),m=document.querySelector(".buymsg");function say1(x){near(x);if(x===T.waitmsg){if(m)m.hidden=true;return}if(m){m.textContent=x;m.hidden=!x;if(x&&m.scrollIntoView&&!b.closest(".bar"))m.scrollIntoView({block:"center",behavior:"smooth"})}else if(x)toast(x)}   /* 待ちの長い文は黒い案内の1か所だけ（ボタンの近くの文には出さない）。失敗の文は黒い案内にも、上のボタンの近くの文にも出す（上のボタンから押した時は文の所へ動かす） */
 lock(true);say1(T.waitmsg);var t0=Date.now(),id=rid();mark("push:"+id);
 post({skus:[s],lang:L,n:id}).then(function(j){
 if(j&&j.ok&&j.url){mark("go:"+ms(t0)+":"+id);location.href=j.url;return}lock(false);mark("err:"+ecode(j)+":"+id);
@@ -659,7 +665,7 @@ draw();
 fetch("/data/products.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(ps){var ok={},sold={};ps.forEach(function(p){if(p&&p.sku&&p.status==="sold")sold[p.sku]=1;if(p&&p.sku&&p.status!=="sold"&&(V?(p.prices&&Number(p.prices.site)>0):(p.links&&p.links.square)))ok[p.sku]=1});
 drop(get().map(function(x){return x.sku}).filter(function(s){return !ok[s]}),sold)}).catch(function(){});
 go.addEventListener("click",function(){var a=get();if(!a.length)return;if(!EP){say(T.preview);return}
-go.disabled=true;var g0=go.textContent;go.textContent=T.wait;say(T.waitmsg);var t0=Date.now(),id=rid();mark("push:"+id);
+go.disabled=true;var g0=go.textContent;go.textContent=T.prep;say(T.waitmsg);var t0=Date.now(),id=rid();mark("push:"+id);
 post({skus:a.map(function(x){return x.sku}),lang:L,n:id}).then(function(j){
 if(j&&j.ok&&j.url){mark("go:"+ms(t0)+":"+id);location.href=j.url;return}go.disabled=false;go.textContent=g0;mark("err:"+ecode(j)+":"+id);
 if(j&&j.code==="unavailable"&&j.reason!=="other"){drop(j.skus)}else if(j&&j.code==="busy"){say(T.busy)}else{say(T.fail)}}).catch(function(e){go.disabled=false;go.textContent=g0;mark("err:"+fcode(e)+":"+id);say(T.fail)})})
@@ -1290,7 +1296,7 @@ header.site{background:rgba(244,240,232,.94);border-bottom:1px solid var(--line)
 @media(max-width:760px){.logo .wm{min-width:0}.logo b{white-space:nowrap;font-size:16px;letter-spacing:.1em}}
 .btn.kin:hover{background:var(--kinari)}
 /* 2026-11-13 購入ボタン：押したらすぐ「準備中」と分かるように（二度押しも防ぐ） */
-.buyc[aria-busy=true],#cartgo:disabled{opacity:.65;cursor:wait;pointer-events:none}
+.buyc[aria-busy=true],#cartgo:disabled{opacity:.65;cursor:wait;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .buyc[aria-busy=true]::before,#cartgo:disabled::before{content:'';display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:kzspin .8s linear infinite}
 @keyframes kzspin{to{transform:rotate(360deg)}}
 .block .bhead{border-bottom-color:var(--kin2)}
