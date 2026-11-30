@@ -188,6 +188,92 @@ def sync_price(p):
         print(f'  [blog] {p.get("slug")}: 価格の行を商品ページの今の値段に合わせた（¥{exp:,}）')
 
 
+def card_desc(desc):
+    """一覧カードの紹介文。120字で文の途中で切らない（§4-2）。
+    紹介文は120字以内で「。」で終わる1文にするのが決まり。超える記事は lint が警告する。
+    ここでは表示のために、120字を超えるときだけ最後の句点までで切る（句点が無ければ…を付ける）。"""
+    desc = desc or ''
+    if len(desc) <= 120:
+        return desc
+    cut = desc[:120]
+    best = max(cut.rfind('。'), cut.rfind('！'), cut.rfind('？'))
+    if best >= 0:
+        return cut[:best + 1]
+    return cut.rstrip() + '…'
+
+
+# ---------- 文章の決まりの点検（仕様書「ブログの文章の決まり」§7-3・docs/ブログの書き方.md） ----------
+# 2026-11-30（S-1130-03）：AI を呼ばずに数えて、決まりに外れた記事を知らせる。
+# 初めの2週間（〜2026-12-17 ごろ）は警告だけ（止めない）。数を見て 12/17 ごろに「止める」へ。
+_RULE_FIXED_OPEN = 'こんにちは。埼玉・川越の古着屋'
+_RULE_FIXED_CLOSE = 'お店で見てみてください。では、また。'
+_RULE_TONE_WORDS = ['と言われ', 'と見ています', 'ですね']  # 1本に各2回以上で警告（§4-5）
+_PARA_LIMIT = 200   # 1段落の字数の上限（§4-3）
+_DESC_LIMIT = 120   # 紹介文の字数の上限（§4-2）
+
+
+def _strip(h):
+    return re.sub(r'<[^>]+>', '', h or '')
+
+
+def lint_writing_rules(p):
+    """docs/ブログの書き方.md の点検（警告のみ）。見つけたことを [blog] の行でログに出す。"""
+    slug = p.get('slug', '')
+    teaser = p.get('teaser', '') or ''
+    body = p.get('body', '') or ''
+    raw = teaser + body
+    text = _strip(raw)
+    desc = p.get('description', '') or ''
+    warns = []
+
+    # §4-5 口調づくりの語尾（1本に各2回以上）
+    for w in _RULE_TONE_WORDS:
+        n = text.count(w)
+        if n >= 2:
+            warns.append(f'「{w}」×{n}（§4-5：各1回まで）')
+
+    # §4-1・10 固定の書き出し・締め
+    if _RULE_FIXED_OPEN in text:
+        warns.append('固定の書き出し「こんにちは。埼玉・川越の古着屋…」（§4-1）')
+    if _RULE_FIXED_CLOSE in text:
+        warns.append('固定の締め「お店で見てみてください。では、また。」（§4-10）')
+
+    # §4-2 紹介文（description）は120字以内で「。」で終わる1文
+    if len(desc) > _DESC_LIMIT:
+        warns.append(f'紹介文が{len(desc)}字（120字以内で終わる1文に・§4-2）')
+    if desc and not desc.rstrip().endswith(('。', '！', '？')):
+        warns.append('紹介文が「。」で終わっていない（途中で切らない・§4-2）')
+
+    # §4-3 1段落200字まで（<p>…</p> で見る）
+    for m in re.findall(r'<p[^>]*>(.*?)</p>', raw, re.S):
+        plen = len(_strip(m))
+        if plen > _PARA_LIMIT:
+            warns.append(f'長い段落 {plen}字（200字まで・§4-3）')
+
+    # §4-9・11 売れた品を「いま店にある」/「在庫」と書いていないか・品番にリンクがあるか
+    prods = _products()
+    by_sku = {(x.get('sku') or '').upper(): x for x in prods.values()}
+    sold = []
+    # 本文に出てくる /journal/<slug>/ のリンク先が SOLD か
+    for s in set(re.findall(r'/journal/([a-z0-9-]+)/', raw)):
+        pr = prods.get(s)
+        if pr and pr.get('status') != 'available':
+            sold.append((pr.get('sku') or s).upper())
+    # 本文に素で書かれた品番（K#####）が SOLD か・リンクがあるか
+    for code in set(re.findall(r'K\d{5}', text)):
+        pr = by_sku.get(code)
+        if pr and pr.get('status') != 'available':
+            sold.append(code)
+        if pr and f'/journal/{pr.get("slug")}/' not in raw:
+            warns.append(f'品番 {code} にリンクが無い（§4-11）')
+    sold = sorted(set(sold))
+    if sold and ('いま店にある' in text or '在庫' in text):
+        warns.append('売れた品(' + '・'.join(sold) + ')があるのに「いま店にある」「在庫」と書いている（§4-9。◯月◯日時点＋一覧リンクに）')
+
+    if warns:
+        print(f'  [blog] {slug}: ⚠（文章の決まり）' + ' / '.join(warns))
+
+
 def lint_post(p):
     text = re.sub(r'<[^>]+>', '', (p.get('teaser', '') or '') + (p.get('body', '') or ''))
     # 2026-10-22：商品の記事は、記事の slug＝商品の slug（違うと週1の自動作成が「記事が無い」と思い二重に書く・URL も変わる）
@@ -208,6 +294,8 @@ def lint_post(p):
     hits = [(w, text.count(w)) for w in _NG_WORDS if w in text]
     if hits:
         print(f'  [blog] {p["slug"]}: 点検で見つかった言葉 ' + '・'.join(f'{w}×{n}' for w, n in hits))
+    # 2026-11-30（S-1130-03）文章の決まりの点検（警告のみ）
+    lint_writing_rules(p)
 
 
 def gallery_html(photos, slug):
@@ -362,7 +450,7 @@ def build_index(posts, cat=None):
     <span class="blog-card-cat">{_esc(CATEGORY_NAMES[post_category(p)])}</span>
     <time datetime="{date}">{date_display}</time>
     <h2>{_esc(title)}</h2>
-    <p>{_esc(desc[:120])}</p>
+    <p>{_esc(card_desc(desc))}</p>
     {tags_html}
   </div>
 </a>''')
