@@ -188,6 +188,161 @@ def sync_price(p):
         print(f'  [blog] {p.get("slug")}: 価格の行を商品ページの今の値段に合わせた（¥{exp:,}）')
 
 
+def card_desc(desc):
+    """一覧カードの紹介文。120字で文の途中で切らない（§4-2）。
+    紹介文は120字以内で「。」で終わる1文にするのが決まり。超える記事は lint が警告する。
+    ここでは表示のために、120字を超えるときだけ最後の句点までで切る（句点が無ければ…を付ける）。"""
+    desc = desc or ''
+    if len(desc) <= 120:
+        return desc
+    cut = desc[:120]
+    best = max(cut.rfind('。'), cut.rfind('！'), cut.rfind('？'))
+    if best >= 0:
+        return cut[:best + 1]
+    return cut.rstrip() + '…'
+
+
+# ---------- 文章の決まりの点検（仕様書「ブログの文章の決まり」§7-3・§8・docs/ブログの書き方.md） ----------
+# 2026-11-30（S-1130-03）：AI を呼ばずに数えて、決まりに外れた記事を知らせる。
+# 初めの2週間（〜2026-12-17 ごろ）は警告だけ（止めない）。数を見て 12/17 ごろに「止める」へ。
+# S-1130-04：警告は「[blog-style] 注意：…」の形（今の「[blog] と ⚠」＝公開を止める合図とぶつからない）。
+# 言葉としきい値は data/blog/style_rules.json に置く（このファイルには書かない）。
+_STYLE_RULES = None
+
+
+def _style_rules():
+    global _STYLE_RULES
+    if _STYLE_RULES is None:
+        try:
+            _STYLE_RULES = json.load(open(os.path.join(ROOT, 'data/blog/style_rules.json'), encoding='utf-8'))
+        except Exception as e:
+            print(f'  [blog-style] 注意：data/blog/style_rules.json を読めませんでした（点検をしません）: {e}')
+            _STYLE_RULES = {}
+    return _STYLE_RULES
+
+
+# ビルド1回ぶんの集計：種類 → 本数 ／ 注意が出た記事の数（build_blog() が最後に1行で出す）
+_STYLE_KINDS = {}
+_STYLE_POSTS = set()
+
+
+def _strip(h):
+    return re.sub(r'<[^>]+>', '', h or '')
+
+
+def _sentences(raw):
+    """本文の HTML を「1つの文」ごとの HTML に分ける（段落・見出し・箇条書き・表の区切りと、。！？で切る）"""
+    parts = re.split(r'</p>|</li>|</h[1-6]>|</td>|</th>|</tr>|<br\s*/?>', raw or '')
+    out = []
+    for part in parts:
+        for m in re.finditer(r'[^。！？]*[。！？]?', part):
+            seg = m.group(0)
+            if _strip(seg).strip():
+                out.append(seg)
+    return out
+
+
+def lint_writing_rules(p):
+    """docs/ブログの書き方.md の点検（警告のみ）。「[blog-style] 注意：…」の行でログに出し、種類の一覧を返す。"""
+    R = _style_rules()
+    if not R:
+        return []
+    slug = p.get('slug', '')
+    teaser = p.get('teaser', '') or ''
+    body = p.get('body', '') or ''
+    raw = teaser + body
+    text = _strip(raw)
+    desc = p.get('description', '') or ''
+    warns = []   # (種類, 文)
+
+    # §4-5 口調づくりの語尾（1本に tone_max_per_post 回を超えたら）
+    for w in R.get('tone_words', []):
+        n = text.count(w)
+        if n > R.get('tone_max_per_post', 1):
+            warns.append(('tone', f'「{w}」×{n}（§4-5：各{R.get("tone_max_per_post", 1)}回まで）'))
+
+    # §4-1・10 固定の書き出し・締め
+    if R.get('fixed_open') and R['fixed_open'] in text:
+        warns.append(('fixed_open', '固定の書き出し「こんにちは。埼玉・川越の古着屋…」（§4-1）'))
+    if R.get('fixed_close') and R['fixed_close'] in text:
+        warns.append(('fixed_close', '固定の締め「お店で見てみてください。では、また。」（§4-10）'))
+
+    # §4-2 紹介文（description）は120字以内で「。」で終わる1文
+    dmax = R.get('description_max_chars', 120)
+    if len(desc) > dmax:
+        warns.append(('desc_long', f'紹介文が{len(desc)}字（{dmax}字以内で終わる1文に・§4-2）'))
+    if desc and not desc.rstrip().endswith(('。', '！', '？')):
+        warns.append(('desc_noperiod', '紹介文が「。」で終わっていない（途中で切らない・§4-2）'))
+    nsent = len(re.findall(r'[。！？]', desc))
+    if nsent > R.get('description_max_sentences', 1):
+        warns.append(('desc_multi', f'紹介文が{nsent}文ある（1文に・§4-2）'))
+
+    # §4-3 1段落 paragraph_max_chars 字まで（<p>…</p> で見る）
+    pmax = R.get('paragraph_max_chars', 200)
+    for m in re.findall(r'<p[^>]*>(.*?)</p>', raw, re.S):
+        plen = len(_strip(m))
+        if plen > pmax:
+            warns.append(('para_long', f'長い段落 {plen}字（{pmax}字まで・§4-3）'))
+
+    # §4-9・11 売れた品を「いま店にある」/「在庫」と書いていないか・品番にリンクがあるか。
+    # 判定は記事全体ではなく「1つの文」ごと（S-1130-04）。
+    prods = _products()
+    by_sku = {(x.get('sku') or '').upper(): x for x in prods.values()}
+    sold_marks = R.get('sold_marks', [])
+    stock_words = R.get('stock_words', [])
+    min_name = R.get('product_name_min_chars', 5)
+    linked_slugs = set(re.findall(r'/journal/([a-z0-9-]+)/', raw))
+    for sent in _sentences(raw):
+        stext = _strip(sent)
+        has_sold_mark = any(w in stext for w in sold_marks)
+        sold_refs = []
+        for s in set(re.findall(r'/journal/([a-z0-9-]+)/', sent)):
+            pr = prods.get(s)
+            if pr and pr.get('status') != 'available':
+                sold_refs.append((pr.get('sku') or s).upper())
+        for code in set(re.findall(r'K\d{5}', stext)):
+            pr = by_sku.get(code)
+            if not pr:
+                continue
+            if pr.get('status') != 'available':
+                sold_refs.append(code)
+            if pr.get('slug') not in linked_slugs and not has_sold_mark:
+                warns.append(('nolink', f'品番 {code} にリンクが無い（§4-11）'))
+        for pr in prods.values():
+            nm = (pr.get('product_name') or '').strip()
+            if pr.get('status') != 'available' and len(nm) >= min_name and nm in stext:
+                sold_refs.append((pr.get('sku') or nm).upper())
+        sold_refs = sorted(set(sold_refs))
+        if sold_refs and not has_sold_mark and any(w in stext for w in stock_words):
+            warns.append(('sold_stock', '売れた品(' + '・'.join(sold_refs) + ')と「いま店にある」「在庫」が同じ文にある（§4-9。◯月◯日時点＋一覧リンクに）'))
+
+    # 同じ種類は1行にまとめる（本数は集計に数える）
+    seen = {}
+    for kind, msg in warns:
+        seen.setdefault(kind, []).append(msg)
+    kinds = list(seen)
+    if kinds:
+        for k in kinds:
+            _STYLE_KINDS[k] = _STYLE_KINDS.get(k, 0) + 1
+        _STYLE_POSTS.add(slug)
+        line = ' / '.join(m for k in kinds for m in sorted(set(seen[k]), key=seen[k].index))
+        print(f'  [blog-style] 注意：{slug}: ' + line)
+    return kinds
+
+
+_STYLE_LABELS = {'tone': '語尾', 'fixed_open': '固定の書き出し', 'fixed_close': '固定の締め', 'desc_long': '紹介文が長い',
+                 'desc_noperiod': '紹介文が句点で終わらない', 'desc_multi': '紹介文が2文以上', 'para_long': '長い段落',
+                 'sold_stock': '売れた品と在庫', 'nolink': '品番にリンクなし'}
+
+
+def style_summary():
+    """ビルドの最後に出す1行（[blog-style] 注意 ◯本（種類ごとの数））。注意が無ければ何も出さない"""
+    if not _STYLE_POSTS:
+        return ''
+    parts = '・'.join(f'{_STYLE_LABELS.get(k, k)}{n}' for k, n in sorted(_STYLE_KINDS.items(), key=lambda kv: -kv[1]))
+    return f'[blog-style] 注意 {len(_STYLE_POSTS)}本（{parts}）'
+
+
 def lint_post(p):
     text = re.sub(r'<[^>]+>', '', (p.get('teaser', '') or '') + (p.get('body', '') or ''))
     # 2026-10-22：商品の記事は、記事の slug＝商品の slug（違うと週1の自動作成が「記事が無い」と思い二重に書く・URL も変わる）
@@ -208,6 +363,8 @@ def lint_post(p):
     hits = [(w, text.count(w)) for w in _NG_WORDS if w in text]
     if hits:
         print(f'  [blog] {p["slug"]}: 点検で見つかった言葉 ' + '・'.join(f'{w}×{n}' for w, n in hits))
+    # 2026-11-30（S-1130-03）文章の決まりの点検（警告のみ）
+    lint_writing_rules(p)
 
 
 def gallery_html(photos, slug):
@@ -362,7 +519,7 @@ def build_index(posts, cat=None):
     <span class="blog-card-cat">{_esc(CATEGORY_NAMES[post_category(p)])}</span>
     <time datetime="{date}">{date_display}</time>
     <h2>{_esc(title)}</h2>
-    <p>{_esc(desc[:120])}</p>
+    <p>{_esc(card_desc(desc))}</p>
     {tags_html}
   </div>
 </a>''')
@@ -483,6 +640,7 @@ def build_blog():
     if not posts:
         print('ブログ記事なし（スキップ）')
         return []
+    _STYLE_KINDS.clear(); _STYLE_POSTS.clear()
     urls = []
     for p in posts:
         url = build_post(p)
@@ -495,6 +653,9 @@ def build_blog():
     # 一覧ページ自体も返す
     urls = ['/blog/'] + cat_urls + urls
     print(f'ブログ: {len(posts)} 記事を生成')
+    _sum = style_summary()
+    if _sum:
+        print(_sum)
     return urls
 
 
