@@ -47,15 +47,17 @@ const buildPage = () => {
 
 (async () => {
   const b = await chromium.launch();
-  const open = async () => {
+  const open = async (opt = {}) => {
     const p = await b.newPage({ viewport: { width: 375, height: 700 } });
     const n = { warm: 0, post: 0 };
     await p.route('https://example.invalid/**', (r) => {
       if (r.request().method() === 'POST') { n.post++; /* 返事を返さない＝待ちの途中のまま */ return; }
-      n.warm++; r.fulfill({ status: 200, body: '{}' });
+      n.warm++; if (opt.hold) return;   /* 返事を返さない＝前の GET の返事を待っている最中 */
+      r.fulfill({ status: 200, body: '{}' });
     });
     await p.route('http://t.test/', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: buildPage() }));
     await p.clock.install();
+    if (opt.prevAgoMs !== undefined) await p.addInitScript((ago) => { try { sessionStorage.setItem('kzwarm', String(Date.now() - ago)); } catch (e) {} }, opt.prevAgoMs);   // 直前に温めた記録があるタブ
     await p.goto('http://t.test/');
     await p.waitForTimeout(150);
     return { p, n };
@@ -111,6 +113,50 @@ const buildPage = () => {
     for (let k = 0; k < 5; k++) { await vis('hidden'); await vis('visible'); }
     await tick(90000);
     check('見え隠れを5回くり返しても、90秒に1回だけ（時計は1本）', n.warm, 6);
+    await p.close();
+  }
+
+  console.log('[S-1130-06 温めの直し]');
+  {
+    // ① 押す直前（mousedown・touchstart）の温め：イベントが引数に入って NaN にならない。前回の温めから91秒たった状態で touchstart → GET が1回
+    const { p, n } = await open();
+    await p.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); });   // 定期の時計を止めて、押す直前の温めだけを見る
+    await p.clock.runFor(91000); await p.waitForTimeout(80);
+    check('（前提）見えない間は定期の温めが動かない・開いた時の1回のまま', n.warm, 1);
+    await p.dispatchEvent('.bar .buyc', 'touchstart');
+    await p.waitForTimeout(100);
+    check('前回の温めから91秒たった状態で touchstart → GET が1回', n.warm, 2);
+    await p.dispatchEvent('.bar .buyc', 'touchstart'); await p.dispatchEvent('.bar .buyc', 'mousedown');
+    await p.waitForTimeout(100);
+    check('すぐ続けて touchstart・mousedown しても重ならない（90秒の間隔・返事待ちの間は送らない）', n.warm, 2);
+    await p.clock.runFor(91000); await p.waitForTimeout(80);
+    await p.dispatchEvent('.bar .buyc', 'mousedown');
+    await p.waitForTimeout(100);
+    check('さらに91秒たって mousedown → GET が1回（mousedown も同じ）', n.warm, 3);
+    await p.close();
+  }
+  for (const ago of [0, 1000, 30000, 80000]) {
+    // ② 直前に温めた記録があるタブでも、定期の温めの間が100秒を超えない（固定の90秒の時計の起点とずれて約180秒空かない）
+    const { p, n } = await open({ prevAgoMs: ago });
+    const times = [0]; let last = n.warm, t = 0;   // 前回の温め（記録）の時刻を 0 として、GET が出た時刻を集める
+    t = ago;   // ページを開いた時刻は、前回の温めから ago ミリ秒後
+    for (let k = 0; k < 60; k++) { await p.clock.runFor(5000); t += 5000; await p.waitForTimeout(20); if (n.warm > last) { times.push(t); last = n.warm; } }
+    const gaps = times.slice(1).map((x, i) => x - times[i]);
+    check('前回の温めの記録が ' + ago / 1000 + ' 秒前のタブ：300秒の間、温めの間が100秒を超えない（GET ' + (times.length - 1) + '回）', [times.length - 1 >= 3, Math.max(...gaps) <= 100000], [true, true]);
+    await p.close();
+  }
+  {
+    // ③ 前の GET の返事を待っている間は、重ねて送らない（30秒で打ち切って、次の時刻に出す）
+    const { p, n } = await open({ hold: true });
+    check('（前提）開いた時の GET は返事が来ない', n.warm, 1);
+    await p.clock.runFor(10000); await p.waitForTimeout(50);
+    await p.dispatchEvent('.bar .buyc', 'touchstart'); await p.dispatchEvent('.bar .buyc', 'mousedown');
+    await p.waitForTimeout(80);
+    check('返事を待っている最中（10秒後）に touchstart・mousedown しても重ねて送らない', n.warm, 1);
+    await p.clock.runFor(75000); await p.waitForTimeout(80);   // 85秒まで進める（返事待ちは30秒で打ち切り済み・まだ90秒たっていない）
+    check('打ち切り後も、前回の温めから90秒たつまでは送らない', n.warm, 1);
+    await p.clock.runFor(10000); await p.waitForTimeout(80);
+    check('打ち切り後、前回の温めから90秒たったら次の1回', n.warm, 2);
     await p.close();
   }
   await b.close();
