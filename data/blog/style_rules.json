@@ -1,0 +1,14 @@
+{
+  "_説明": "ブログの文章の点検（tools/build_blog.py の lint_writing_rules）が読む言葉としきい値。人が読む決まりは docs/ブログの書き方.md。数や言葉を変える時はこのファイルだけを直す（build_blog.py には書かない）。",
+  "mode": "warn",
+  "tone_words": ["と言われ", "と見ています", "ですね"],
+  "tone_max_per_post": 1,
+  "fixed_open": "こんにちは。埼玉・川越の古着屋",
+  "fixed_close": "お店で見てみてください。では、また。",
+  "description_max_chars": 120,
+  "description_max_sentences": 1,
+  "paragraph_max_chars": 200,
+  "stock_words": ["いま店にある", "在庫", "店にあります"],
+  "sold_marks": ["SOLD", "売り切れ", "売れました", "完売"],
+  "product_name_min_chars": 5
+}

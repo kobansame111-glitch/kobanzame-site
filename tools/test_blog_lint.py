@@ -60,7 +60,7 @@ print('[lint_writing_rules]')
 p = {'slug': 't1', 'description': 'テストの紹介文です。', 'teaser': '', 'body': '<p>いい色ですね。重いですね。</p>'}
 check('「ですね」2回で警告', 'ですね' in warns_for(p), True)
 p2 = {'slug': 't2', 'description': 'テストの紹介文です。', 'teaser': '', 'body': '<p>いい色ですね。</p>'}
-check('「ですね」1回は警告しない', '（文章の決まり）' in warns_for(p2), False)
+check('「ですね」1回は警告しない', 'ですね' in warns_for(p2), False)
 
 # 固定の書き出し・締め（§4-1・10）
 p = {'slug': 't3', 'description': 'テストの紹介文です。', 'teaser': '<p>こんにちは。埼玉・川越の古着屋「小判鮫」です。</p>', 'body': '<p>本文。</p>'}
@@ -99,6 +99,69 @@ check('本文の素の品番にリンクが無いと警告', 'リンクが無い
 p = {'slug': 't14', 'description': '紹介文です。', 'teaser': '',
      'body': '<p><a href="/journal/k11552-wpl-11935/">K11552</a> を紹介します。</p>'}
 check('品番にリンクがあれば警告しない', 'リンクが無い' in warns_for(p), False)
+
+# ---------- S-1130-04（Codex X-1130-04） ----------
+print('[S-1130-04]')
+# ① 警告の形：「[blog-style] 注意：」。⚠ と [blog] の組（公開を止める合図）は使わない
+p = {'slug': 'f1', 'description': 'あ' * 121 + '。', 'teaser': '', 'body': '<p>いい色ですね。重いですね。</p>'}
+w = warns_for(p)
+check('警告は「[blog-style] 注意：」で始まる', '[blog-style] 注意：f1' in w, True)
+check('⚠ も「[blog]」も使わない（新商品ブログの係の「[blog] と ⚠」の止める合図とぶつからない）', ('⚠' in w) or ('[blog]' in w), False)
+# 最後の1行のまとめ
+bb._STYLE_KINDS.clear(); bb._STYLE_POSTS.clear()
+warns_for(p)
+warns_for({'slug': 'f2', 'description': 'テストの紹介文です。', 'teaser': '', 'body': '<p>お店で見てみてください。では、また。</p>'})
+sm = bb.style_summary()
+check('まとめの1行：「[blog-style] 注意 2本（種類ごとの数）」', [sm.startswith('[blog-style] 注意 2本（'), '固定の締め1' in sm, '語尾1' in sm, '紹介文が長い1' in sm], [True, True, True, True])
+bb._STYLE_KINDS.clear(); bb._STYLE_POSTS.clear()
+warns_for({'slug': 'f3', 'description': '紹介文です。', 'teaser': '', 'body': '<p>本文。</p>'})
+check('注意が無い時はまとめの行を出さない', bb.style_summary(), '')
+check('⚠ と [blog] の組はまとめの行にも使わない', ('⚠' in sm) or ('[blog]' in sm), False)
+
+# ② 文ごとの判定：Codex の例文は警告0
+p = {'slug': 'c1', 'description': '紹介文です。', 'teaser': '',
+     'body': '<p>K11411はSOLDです。現在の在庫は商品一覧でご確認ください。</p>'}
+check('Codex の例文「K11411はSOLDです。現在の在庫は商品一覧でご確認ください。」は警告0', warns_for(p), '')
+p = {'slug': 'c2', 'description': '紹介文です。', 'teaser': '',
+     'body': '<p>K11411は在庫があります。</p>'}
+check('同じ文に SOLD の品番と「在庫」が並んだら警告（SOLD の印が無い時）', '売れた品' in warns_for(p), True)
+p = {'slug': 'c3', 'description': '紹介文です。', 'teaser': '',
+     'body': '<p><a href="/journal/k11411/">バルスター</a>は売れました。</p><p>いま店にある革ものは一覧で。</p>'}
+check('売れた品と「いま店にある」が別の文なら警告しない', '売れた品' in warns_for(p), False)
+p = {'slug': 'c4', 'description': '紹介文です。', 'teaser': '',
+     'body': '<p>K11411（SOLD）を紹介します。</p>'}
+check('品番にリンクが無くても、その文に SOLD と書いてあれば出さない', 'リンクが無い' in warns_for(p), False)
+p = {'slug': 'c5', 'description': '紹介文です。', 'teaser': '',
+     'body': '<ul><li>K11389 TOUR</li><li>在庫は一覧で。</li></ul>'}
+check('箇条書きの別の項目の「在庫」とは結びつけない', '売れた品' in warns_for(p), False)
+
+# ④ 紹介文は「1文」
+p = {'slug': 'd1', 'description': '一つ目の文です。二つ目の文です。', 'teaser': '', 'body': '<p>本文。</p>'}
+check('紹介文が2文なら注意', '2文ある' in warns_for(p), True)
+p = {'slug': 'd2', 'description': '1文だけの紹介文です。', 'teaser': '', 'body': '<p>本文。</p>'}
+check('紹介文が1文なら注意しない', '2文' in warns_for(p), False)
+
+# ③ 言葉としきい値は data/blog/style_rules.json から読む（build_blog.py に書かない）
+R = bb._style_rules()
+check('style_rules.json に言葉としきい値がある', [R.get('description_max_chars'), R.get('paragraph_max_chars'), 'ですね' in R.get('tone_words', []), R.get('description_max_sentences')], [120, 200, True, 1])
+src = open(os.path.join(HERE, 'build_blog.py'), encoding='utf-8').read()
+check('build_blog.py に決まりの言葉・数を書いていない（_RULE_FIXED_ ・ _PARA_LIMIT ・ _DESC_LIMIT が無い）', [x in src for x in ('_RULE_FIXED_OPEN', '_PARA_LIMIT', '_DESC_LIMIT', '_RULE_TONE_WORDS')], [False] * 4)
+saved = dict(R)
+R['tone_max_per_post'] = 0
+p2 = {'slug': 'j1', 'description': '紹介文です。', 'teaser': '', 'body': '<p>いい色ですね。</p>'}
+check('JSON の数を変えると点検が変わる（tone_max_per_post=0 なら1回でも注意）', 'ですね' in warns_for(p2), True)
+R.clear(); R.update(saved)
+
+# ⑤ 直した2記事は注意が出ない（実際の記事ファイルで確認）
+import json
+bb._PRODUCTS = None
+for slug in ('k11552-wpl-11935', 'kawagoe-suede-leather'):
+    post = json.load(open(os.path.join(HERE, '..', 'data', 'blog', 'posts', slug + '.json'), encoding='utf-8'))
+    check(f'直した記事 {slug} は注意が0', warns_for(post), '')
+leather = json.load(open(os.path.join(HERE, '..', 'data', 'blog', 'posts', 'kawagoe-suede-leather.json'), encoding='utf-8'))
+check('革もの記事：値段（¥）を書かず・「小判鮫にある」を使わず・営業日の案内（/guide/）へリンク', ['¥' in leather['body'], '小判鮫にある' in leather['description'] + leather['teaser'] + leather['body'], '/guide/' in leather['body']], [False, False, True])
+denim = json.load(open(os.path.join(HERE, '..', 'data', 'blog', 'posts', 'k11552-wpl-11935.json'), encoding='utf-8'))
+check('デニム記事：外のタグ（09.jpg）と内のタグ（13.jpg）を分け・紹介文は1文・実寸に単位', [denim['body'].index('photo:09.jpg') < denim['body'].index('photo:13.jpg'), denim['description'].count('。'), 'ウエスト76cm' in denim['body']], [True, 1, True])
 
 print(f'NG {ng}件／{ok + ng}' if ng else f'blog_lint：全部 OK（{ok}件）')
 sys.exit(1 if ng else 0)
