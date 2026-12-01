@@ -2434,7 +2434,9 @@ import custom_page
 try:
     with open(os.path.join(ROOT, 'data/custom.json'), encoding='utf-8') as _cf:
         CUSTOM_CFG = json.load(_cf)
-except Exception:
+except Exception as _ce:
+    # S-1201-01 Codex：設定が読めない・壊れている時は、受付を止めたページ（準備中）を作る＝安全側。ただし黙って捨てず、対象ファイルと例外の種類・内容をビルドのログに残す（受付が突然「準備中」に変わった時に原因が分かるように）
+    print('[custom] data/custom.json を読めませんでした（受付を止めた「準備中」のページを作ります）: ' + type(_ce).__name__ + ': ' + str(_ce)[:300])
     CUSTOM_CFG = {'enabled': False}
 CUSTOM_ENABLED = custom_page.build(write, head, foot, CART_ENDPOINT, SHOP['name'], CUSTOM_CFG)
 

@@ -38,12 +38,12 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
 
 (async () => {
   const b = await chromium.launch();
-  const open = async () => {
+  const open = async (opt = {}) => {
     const p = await b.newPage({ viewport: { width: 390, height: 780 } });
     const posts = [];
     await p.route('**/assets/custom/**', (r) => r.fulfill({ status: 200, contentType: 'image/png', body: PNG }));
     await p.route('https://example.invalid/**', (r) => {
-      if (r.request().method() === 'POST') { posts.push(JSON.parse(r.request().postData() || '{}')); return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, url: 'https://example.invalid/pay' }) }); }
+      if (r.request().method() === 'POST') { posts.push(JSON.parse(r.request().postData() || '{}')); if (opt.hold) return; /* 返事を返さない＝送信中 */ return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, url: 'https://example.invalid/pay' }) }); }
       return r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><body>pay' });
     });
     await p.setContent(HTML, { waitUntil: 'load' });
@@ -98,6 +98,52 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
     check('注文：前=01・後ろ=空', [body.front, body.back], ['01', '']);
     check('注文：金額（amount/total/price）は送らない', ['amount', 'total', 'price'].some((k) => k in body), false);
     await p.close();
+  }
+  {
+    // Codex P1：注文を送って返事を待つ間は、柄・サイズを変えても注文ボタンを再び押せるようにしない（2回目の POST を出さない）
+    const { p, posts } = await open({ hold: true });
+    await pick(p, 'front', 1); await p.waitForTimeout(40);
+    await p.evaluate(() => document.getElementById('cp-order').click());
+    await p.waitForTimeout(80);
+    check('送信中：注文ボタンは無効・文字は「準備中…」', [await orderDisabled(p), await p.evaluate(() => document.getElementById('cp-order').textContent)], [true, '準備中…']);
+    await pick(p, 'back', 2); await p.waitForTimeout(40);
+    check('送信中に柄を変えても、注文ボタンは再び押せない', await orderDisabled(p), true);
+    await p.evaluate(() => { var s = document.querySelectorAll('#cp-sizes button'); s[s.length - 1].click(); }); await p.waitForTimeout(40);
+    check('送信中にサイズを変えても、注文ボタンは再び押せない', await orderDisabled(p), true);
+    await p.evaluate(() => { document.getElementById('cp-order').disabled = false; document.getElementById('cp-order').click(); });   // 無理に押された時も、入口で止める
+    await p.waitForTimeout(120);
+    check('送信中は POST が1回だけ（重ねて送らない）', posts.length, 1);
+    await p.close();
+  }
+  {
+    // 失敗の返事が来たら、注文ボタンが元に戻る（もう一度押せる）
+    const { p } = await open();
+    await p.route('https://example.invalid/**', (r) => r.request().method() === 'POST' ? r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: false, code: 'error' }) }) : r.fulfill({ status: 200, body: '' }));
+    await pick(p, 'front', 1); await p.waitForTimeout(40);
+    await p.evaluate(() => document.getElementById('cp-order').click());
+    await p.waitForTimeout(150);
+    check('失敗の返事：注文ボタンが元に戻り（有効・元の文字）、もう一度押せる', [await orderDisabled(p), await p.evaluate(() => document.getElementById('cp-order').textContent)], [false, 'お支払いへ進む']);
+    await p.close();
+  }
+  {
+    // Codex P2：サイズを変えたら、合計欄の「サイズ ◯」も更新する（送る内容と一致）
+    const { p, posts } = await open();
+    await pick(p, 'front', 1); await p.waitForTimeout(40);
+    await p.evaluate(() => { var s = document.querySelectorAll('#cp-sizes button'); s[s.length - 1].click(); }); await p.waitForTimeout(40);
+    const sizeAfter = await p.evaluate(() => document.getElementById('cp-sumlines').innerHTML.split('<br>')[0]);
+    const lastSize = await p.evaluate(() => { var s = document.querySelectorAll('#cp-sizes button'); return s[s.length - 1].textContent; });
+    check('サイズを変えたら、合計欄の「サイズ」表示も変わる', sizeAfter, 'サイズ ' + lastSize);
+    await p.evaluate(() => document.getElementById('cp-order').click()); await p.waitForTimeout(120);
+    check('合計欄に出ているサイズと、注文で送るサイズが同じ', (posts[0] || {}).size, lastSize);
+    await p.close();
+  }
+  {
+    // Codex：設定の変更で作り直す（build-site.yml の paths）／公開ファイルに個人名を書かない
+    const fs = require('fs');
+    const wf = fs.readFileSync(path.join(root, '.github/workflows/build-site.yml'), 'utf8');
+    check('build-site.yml の paths に data/custom.json と tools/custom_page.py が入っている', [/-\s*'data\/custom\.json'/.test(wf), /-\s*'tools\/custom_page\.py'/.test(wf)], [true, true]);
+    const pub = ['tools/custom_page.py', 'data/custom.json'].map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
+    check('公開ファイル（custom.json・custom_page.py）に個人名・Project 名を書かない', /嶋崎|龍/.test(pub), false);
   }
   await b.close();
   console.log(ng ? '\nNG ' + ng + '件／' + (ok + ng) : '\nカスタムプリント注文ページ：全部 OK（' + ok + '件）');

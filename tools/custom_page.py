@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """小判鮫サイト カスタムプリント古着スウェット 注文ページ v1（2026-12-01 新規・S-1201-01）
-仕様書：Project「嶋崎龍3」/受付デスク「仕様書_サイト_カスタムプリントスウェット_v1.1」。食い違ったら龍さんの言葉が正。
+仕様書：受付デスク「仕様書_サイト_カスタムプリントスウェット_v1.1」。食い違ったらオーナーの指示が正。
 
 /custom/ を1枚作る。中身（柄・場所・値段・上限・注意）は data/custom.json。
 - お客さんが選ぶのは「サイズ」「場所ごとの柄」だけ。色・インクは選べない（小判鮫が決める）。
@@ -63,7 +63,7 @@ def _js(endpoint, cfg):
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function yen(n){return Number(n).toLocaleString("ja-JP")+"円"}
-var st={size:(CFG.sizes[0]||""),pick:{}};   // pick: {placeId: designId}
+var st={size:(CFG.sizes[0]||""),pick:{},busy:false};   // pick: {placeId: designId}／busy: 注文を送って返事を待っている間 true（柄・サイズを変えても注文ボタンを押せるようにしない）
 CFG.places.forEach(function(p){st.pick[p.id]=""});
 function placesChosen(){var n=0;CFG.places.forEach(function(p){if(st.pick[p.id])n++});return n}
 /* 合計（税込）。サーバー（63c）と同じ式：(ボディ + 1柄 × 場所数) × (1+税)。場所0なら0 */
@@ -94,7 +94,7 @@ function renderSum(){
   else{$("cp-total").textContent=yen(totalTax())+"（税込・送料込み）";$("cp-total").classList.add("cp-total")}
   var lines=[];CFG.places.forEach(function(p){var d=designById(st.pick[p.id]);lines.push(esc(p.label)+"："+(d?esc(d.name):"なし"))});
   $("cp-sumlines").innerHTML="サイズ "+esc(st.size)+"<br>"+lines.join("<br>");
-  var ok=CFG.enabled&&!!EP&&n>0;var btn=$("cp-order");if(btn){btn.disabled=!ok}
+  var ok=CFG.enabled&&!!EP&&n>0&&!st.busy;var btn=$("cp-order");if(btn){btn.disabled=!ok}
 }
 function renderDesigns(){
   CFG.places.forEach(function(p){
@@ -113,24 +113,25 @@ function refresh(){
 }
 function msg(t,bad){var m=$("cp-msg");if(!m)return;m.textContent=t||"";m.hidden=!t;m.className="cp-msg"+(bad?" bad":"")}
 function order(){
+  if(st.busy)return;   /* 送信中は2回目を受け付けない（返事を待つ間に柄を変えても、ボタンは再び押せない） */
   if(!CFG.enabled||!EP){msg("ただいま受付の準備中です。",true);return}
   if(!placesChosen()){msg("プリントする場所を1つ以上えらんでください。",true);return}
-  var btn=$("cp-order");btn.disabled=true;var t0=btn.textContent;btn.textContent="準備中…";
+  st.busy=true;var btn=$("cp-order");btn.disabled=true;var t0=btn.textContent;btn.textContent="準備中…";
   /* 送るのは サイズ・場所ごとの柄ID だけ（金額は送らない＝サーバーが計算し直す） */
   var body={action:"custom",size:st.size};CFG.places.forEach(function(p){body[p.id]=st.pick[p.id]||""});
   fetch(EP,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
     if(j&&j.ok&&j.url){btn.textContent="お支払いの画面へ移ります…";location.href=j.url;return}
-    btn.disabled=false;btn.textContent=t0;
+    st.busy=false;btn.textContent=t0;renderSum();
     if(j&&j.code==="full")msg("ただいま受付が混み合っています（同時にお作りできる数に達しました）。少し時間をおいてお試しください。",true);
     else if(j&&j.code==="closed")msg("ただいまカスタムプリントの受付を止めています。",true);
     else msg("うまく受け付けられませんでした。少し時間をおいて、もう一度お試しください。",true);
-  }).catch(function(){btn.disabled=false;btn.textContent=t0;msg("通信がうまくいきませんでした。電波の良い所で、もう一度お試しください。",true)});
+  }).catch(function(){st.busy=false;btn.textContent=t0;renderSum();msg("通信がうまくいきませんでした。電波の良い所で、もう一度お試しください。",true)});
 }
 document.addEventListener("DOMContentLoaded",function(){
   /* サイズ */
   var sb=$("cp-sizes");CFG.sizes.forEach(function(s){
     var b=document.createElement("button");b.type="button";b.textContent=s;b.setAttribute("aria-pressed",String(s===st.size));
-    b.onclick=function(){st.size=s;Array.prototype.forEach.call(sb.children,function(x){x.setAttribute("aria-pressed",String(x.textContent===s))})};sb.appendChild(b);
+    b.onclick=function(){st.size=s;Array.prototype.forEach.call(sb.children,function(x){x.setAttribute("aria-pressed",String(x.textContent===s))});renderSum()};sb.appendChild(b);   /* サイズを変えたら、合計欄の「サイズ ◯」も更新する（表示と送る内容を一致させる） */
   });
   /* 場所ごとの見本＋柄えらび */
   var pv=$("cp-preview"),pl=$("cp-places");
