@@ -620,12 +620,12 @@ cnt();
 /* S-1130-05・S-1130-06：ページを開いている間（見えている間）は90秒ごとにくり返す。見えなくなったら止め、戻ったらすぐ1回。同じタブで重ねないため、sessionStorage の90秒の間隔はそのまま使う。
    warm は必ず引数なしで呼ぶ（mousedown・touchstart にそのまま渡すとイベントが入って比べが NaN になり、押す直前の温めが動かなかった）。
    次の予約は固定の90秒の時計ではなく「前回の温めの時刻＋90秒」に合わせる（直前に温めたタブで、時計とのずれから約180秒空くのを防ぐ）。前の GET の返事を待っている間は重ねて送らない（30秒で打ち切る） */
-var WK="kzwarm",WI=90000,WT=0,WL=0,WF=false,WSF={};
+var WK="kzwarm",WI=90000,WT=0,WL=0,WF=false,WSF={},WSL={};
 function wlast(){var s=0;try{s=Number(sessionStorage.getItem(WK)||0)}catch(e){}return Math.max(s||0,WL)}
 function wsched(){if(WT){clearTimeout(WT);WT=0}if(document.visibilityState!=="visible")return;WT=setTimeout(function(){WT=0;warm()},Math.max(1000,wlast()+WI-Date.now()))}
 function warm(){if(!(EP&&V))return;try{if(!WF&&Date.now()-wlast()>=WI){WL=Date.now();try{sessionStorage.setItem(WK,String(WL))}catch(e){}WF=true;var c=typeof AbortController!=="undefined"?new AbortController():null,t=c?setTimeout(function(){c.abort()},30000):0,d=function(){clearTimeout(t);WF=false};fetch(EP+"?r=warm",c?{signal:c.signal}:undefined).then(d,d)}}catch(e){WF=false}wsched()}
 /* S-1130-07 item1：購入ボタンの品番を先に温める（?r=warm&sku=）＝商品一覧＋その品のSquare種別ID＋セール中は原価表を、押す前に読ませる。品番ごとに90秒に1回・返事待ちは重ねない（何も売らない・書かない）。くり返しの定期温めは上の warm()（引数なし）のまま */
-function warms(sku){if(!(EP&&V&&sku))return;try{var k=WK+":"+sku,last=0;try{last=Number(sessionStorage.getItem(k)||0)}catch(e){}if(WSF[sku]||Date.now()-last<WI)return;WSF[sku]=true;try{sessionStorage.setItem(k,String(Date.now()))}catch(e){}var c=typeof AbortController!=="undefined"?new AbortController():null,t=c?setTimeout(function(){c.abort()},30000):0,d=function(){clearTimeout(t);WSF[sku]=false};fetch(EP+"?r=warm&sku="+encodeURIComponent(sku),c?{signal:c.signal}:undefined).then(d,d)}catch(e){WSF[sku]=false}}
+function warms(sku){if(!(EP&&V&&sku))return;try{var k=WK+":"+sku,ss=0;try{ss=Number(sessionStorage.getItem(k)||0)}catch(e){}if(WSF[sku]||Date.now()-Math.max(ss||0,WSL[sku]||0)<WI)return;WSL[sku]=Date.now();try{sessionStorage.setItem(k,String(WSL[sku]))}catch(e){}WSF[sku]=true;var c=typeof AbortController!=="undefined"?new AbortController():null,ab=c?setTimeout(function(){c.abort()},30000):0,d=function(){clearTimeout(ab);WSF[sku]=false};fetch(EP+"?r=warm&sku="+encodeURIComponent(sku),c?{signal:c.signal}:undefined).then(d,d)}catch(e){WSF[sku]=false}}
 function wvis(){if(document.visibilityState==="visible")warm();else wsched()}
 if(pg||document.querySelector("a.buyc[data-sku]")){wvis();document.addEventListener("visibilitychange",wvis);var _fb=document.querySelector("a.buyc[data-sku]");if(_fb)warms(_fb.getAttribute("data-sku"))}
 /* S-1129-02：購入ボタンは1ページに3か所（上・固定バー・下）ある。どれか1つを押したら、全部を「準備中」にして2回目を受け付けない（別のボタンで2回押されて受付が2回走るのを防ぐ） */
