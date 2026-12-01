@@ -5489,7 +5489,8 @@
     "url": "https://square.link/u/pWnTAz89",
     "order_id": "RIvEXmzcvibNLXMsZKiW5O9hcJ8YY",
     "amount": 21780,
-    "created_at": "2026-10-24T11:34:17Z"
+    "created_at": "2026-10-24T11:34:17Z",
+    "closed": "deleted"
    },
    "square": "https://square.link/u/pWnTAz89",
    "mercari": "https://jp.mercari.com/shops/product/2JYwFmQ3YFcyMfAwgBsw7a"
