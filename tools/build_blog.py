@@ -643,6 +643,11 @@ def build_blog():
     _STYLE_KINDS.clear(); _STYLE_POSTS.clear()
     urls = []
     for p in posts:
+        # 2026-12-01 連載の日付出し分け：公開日（date）より前は、一覧・サイトマップだけでなく
+        # 個別ページ（/blog/<slug>/）そのものを作らない。date が TODAY 以下になった日のビルドで
+        # 初めてページが生成され、公開される（_draft は load_posts で date>TODAY のとき True）。
+        if p.get('_draft'):
+            continue
         url = build_post(p)
         urls.append(url)
     visible_urls = build_index(posts)
