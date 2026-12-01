@@ -1337,7 +1337,7 @@ header.site.sc{box-shadow:0 6px 20px -14px rgba(18,10,7,.35)}
 PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'
 
 # 英語版が無い日本語だけのページ。EN ボタンは英語のトップへ、hreflang は出さない（2026-11-14 点検）
-JA_ONLY_PREFIXES = ('/blog/', '/automation/', '/reserve/')
+JA_ONLY_PREFIXES = ('/blog/', '/automation/', '/reserve/', '/custom/')   # 2026-12-01 S-1201-01 Codex：カスタム注文ページは日本語だけ（EN ボタンが存在しない /en/custom/ に飛ばず、hreflang も出さない）
 
 def has_en_pair(path, lang):
     return not (lang == 'ja' and path.startswith(JA_ONLY_PREFIXES))

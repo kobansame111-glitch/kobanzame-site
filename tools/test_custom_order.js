@@ -142,8 +142,18 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
     const fs = require('fs');
     const wf = fs.readFileSync(path.join(root, '.github/workflows/build-site.yml'), 'utf8');
     check('build-site.yml の paths に data/custom.json と tools/custom_page.py が入っている', [/-\s*'data\/custom\.json'/.test(wf), /-\s*'tools\/custom_page\.py'/.test(wf)], [true, true]);
-    const pub = ['tools/custom_page.py', 'data/custom.json'].map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
-    check('公開ファイル（custom.json・custom_page.py）に個人名・Project 名を書かない', /嶋崎|龍/.test(pub), false);
+    // 公開リポジトリのテストに、検査したい名前そのものは書かない。検査語は非公開の環境変数 KZ_FORBIDDEN_WORDS（カンマ区切り）から読む。
+    // 未設定の時は、名前を使わない形の検査（「Project「…」」の書き方・「…さんの言葉」の書き方）だけを行い、語の検査は見送る旨を表示する。
+    const files = ['tools/custom_page.py', 'data/custom.json', 'tools/test_custom_order.js'];
+    const pubs = files.map((f) => [f, fs.readFileSync(path.join(root, f), 'utf8')]);
+    const words = String(process.env.KZ_FORBIDDEN_WORDS || '').split(',').map((x) => x.trim()).filter(Boolean);
+    const generic = [/Project「/, /さんの言葉/];
+    check('公開ファイルに、非公開の Project 名の書き方・個人の指示の書き方がない（名前を使わない形の検査）', pubs.filter(([f, t]) => f !== 'tools/test_custom_order.js' && generic.some((re) => re.test(t))).map(([f]) => f), []);
+    if (words.length) {
+      check('公開ファイル（設定・生成モジュール・このテスト）に、非公開の環境変数で渡した語が1つもない', pubs.filter(([f, t]) => words.some((w) => t.includes(w))).map(([f]) => f), []);
+    } else {
+      console.log('  -- 語の検査は見送り（KZ_FORBIDDEN_WORDS が未設定。非公開の環境で設定して実行すると、語の検査も行う）');
+    }
   }
   await b.close();
   console.log(ng ? '\nNG ' + ng + '件／' + (ok + ng) : '\nカスタムプリント注文ページ：全部 OK（' + ok + '件）');
