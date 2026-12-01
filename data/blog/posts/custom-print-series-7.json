@@ -1,0 +1,30 @@
+{
+ "slug": "custom-print-series-7",
+ "title": "タイで考えた柄の話（7）今日から受付を始めます",
+ "date": "2026-12-08",
+ "author": "小判鮫",
+ "description": "古着スウェットのカスタムプリントの受付を始めました、サイズと前後の柄を選べて価格は税込5,500円からという案内です。",
+ "access": "free",
+ "paid_from": "",
+ "teaser": "",
+ "category": "events",
+ "body": "<p>今日から、オンラインストアでカスタムプリントの古着スウェットの受付を始めました。</p>\n<ul><li>古着のスウェットに、オリジナルの柄を1色で刷ります</li><li>選べるのは、サイズと、前と後ろの柄</li><li>スウェットの色は小判鮫が選びます</li><li>1か所 5,500円（税込）、前と後ろの2か所 7,700円（税込）</li><li>お届けまでの目安は、注文ページに書いています</li></ul>\n<p>注文は、オンラインストアのカスタムプリントのページからどうぞ。</p>",
+ "cover": "custom-n3-shark.jpg",
+ "photos": [
+  {
+   "file": "custom-n3-shark.jpg",
+   "src": "/assets/blog/custom/custom-n3-shark.jpg",
+   "alt": "スケッチブックに描いた、サメとコバンザメの柄の下書き"
+  },
+  {
+   "file": "custom-n6-sweat.jpg",
+   "src": "/assets/blog/custom/custom-n6-sweat.jpg",
+   "alt": "スウェットのどこに柄を刷るかを描いた位置図（前と後ろ・1色・約12cm）"
+  }
+ ],
+ "tags": [
+  "カスタムプリント",
+  "連載",
+  "タイで考えた柄の話"
+ ]
+}
