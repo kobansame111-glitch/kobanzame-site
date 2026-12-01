@@ -35,6 +35,9 @@ CART_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwqMemm4-Eq5dUa4v7sHWsg
 # カートの受付（63c番）を通す。押した時に GAS が products.json の「その時のサイトの値段」で Square の支払いリンクを作る。
 # True にするのは 63c番のウェブアプリ（CART_ENDPOINT）が動き、試しの購入が済んでから。False の間は今までどおり（63番のリンク）。
 BUY_VIA_CART = True   # 2026-11-07 手順書14（龍さん OK）：「購入する」（1点）も 63c番の受付を通す
+# 2026-12-01 S-1130-07 item6：購入ボタンを押したあとにつなぐ先へ、商品ページとカートだけ前もって接続を開いておく（preconnect）＝押してから Square へ移るまでを少し速く。
+# 各要素は (接続先, crossorigin か)。script.google.com／script.googleusercontent.com は fetch（POST）なので crossorigin、checkout.square.site は画面移動（location.href）なので crossorigin なし。
+CART_PRECONNECT = [('https://checkout.square.site', False), ('https://script.google.com', True), ('https://script.googleusercontent.com', True)]
 # 2026-11-06 龍さん決定（お客様対応ボット 1A・2A）：サイトの「AIに質問する」欄の受付（新しい GAS のウェブアプリの URL）。
 # 空のあいだは欄を出さず、プライバシーポリシーの「AIによる自動応答」の段落も出さない（ボットを出す PR で URL を入れると、両方が同時に出る）
 BOT_ENDPOINT = ''
@@ -617,12 +620,14 @@ cnt();
 /* S-1130-05・S-1130-06：ページを開いている間（見えている間）は90秒ごとにくり返す。見えなくなったら止め、戻ったらすぐ1回。同じタブで重ねないため、sessionStorage の90秒の間隔はそのまま使う。
    warm は必ず引数なしで呼ぶ（mousedown・touchstart にそのまま渡すとイベントが入って比べが NaN になり、押す直前の温めが動かなかった）。
    次の予約は固定の90秒の時計ではなく「前回の温めの時刻＋90秒」に合わせる（直前に温めたタブで、時計とのずれから約180秒空くのを防ぐ）。前の GET の返事を待っている間は重ねて送らない（30秒で打ち切る） */
-var WK="kzwarm",WI=90000,WT=0,WL=0,WF=false;
+var WK="kzwarm",WI=90000,WT=0,WL=0,WF=false,WSF={};
 function wlast(){var s=0;try{s=Number(sessionStorage.getItem(WK)||0)}catch(e){}return Math.max(s||0,WL)}
 function wsched(){if(WT){clearTimeout(WT);WT=0}if(document.visibilityState!=="visible")return;WT=setTimeout(function(){WT=0;warm()},Math.max(1000,wlast()+WI-Date.now()))}
 function warm(){if(!(EP&&V))return;try{if(!WF&&Date.now()-wlast()>=WI){WL=Date.now();try{sessionStorage.setItem(WK,String(WL))}catch(e){}WF=true;var c=typeof AbortController!=="undefined"?new AbortController():null,t=c?setTimeout(function(){c.abort()},30000):0,d=function(){clearTimeout(t);WF=false};fetch(EP+"?r=warm",c?{signal:c.signal}:undefined).then(d,d)}}catch(e){WF=false}wsched()}
+/* S-1130-07 item1：購入ボタンの品番を先に温める（?r=warm&sku=）＝商品一覧＋その品のSquare種別ID＋セール中は原価表を、押す前に読ませる。品番ごとに90秒に1回・返事待ちは重ねない（何も売らない・書かない）。くり返しの定期温めは上の warm()（引数なし）のまま */
+function warms(sku){if(!(EP&&V&&sku))return;try{var k=WK+":"+sku,last=0;try{last=Number(sessionStorage.getItem(k)||0)}catch(e){}if(WSF[sku]||Date.now()-last<WI)return;WSF[sku]=true;try{sessionStorage.setItem(k,String(Date.now()))}catch(e){}var c=typeof AbortController!=="undefined"?new AbortController():null,t=c?setTimeout(function(){c.abort()},30000):0,d=function(){clearTimeout(t);WSF[sku]=false};fetch(EP+"?r=warm&sku="+encodeURIComponent(sku),c?{signal:c.signal}:undefined).then(d,d)}catch(e){WSF[sku]=false}}
 function wvis(){if(document.visibilityState==="visible")warm();else wsched()}
-if(pg||document.querySelector("a.buyc[data-sku]")){wvis();document.addEventListener("visibilitychange",wvis)}
+if(pg||document.querySelector("a.buyc[data-sku]")){wvis();document.addEventListener("visibilitychange",wvis);var _fb=document.querySelector("a.buyc[data-sku]");if(_fb)warms(_fb.getAttribute("data-sku"))}
 /* S-1129-02：購入ボタンは1ページに3か所（上・固定バー・下）ある。どれか1つを押したら、全部を「準備中」にして2回目を受け付けない（別のボタンで2回押されて受付が2回走るのを防ぐ） */
 var BUSY=false;
 /* S-1129-03 P1：計測の印（計測が無い・止めている端末では何もしない）。コードは英小文字だけ・16字まで（受け口の形に合わせる） */
@@ -643,10 +648,10 @@ var bar=document.querySelector(".bar"),h=bar&&bar.offsetHeight?bar.offsetHeight:
 function lock(on){BUSY=on;document.querySelectorAll("a.buyc[data-sku]").forEach(function(x){if(on){x.setAttribute("aria-busy","true");if(x.getAttribute("data-t0")===null)x.setAttribute("data-t0",x.textContent);x.textContent=T.prep}else{x.removeAttribute("aria-busy");if(x.getAttribute("data-t0")!==null){x.textContent=x.getAttribute("data-t0");x.removeAttribute("data-t0")}}})}
 /* 決済画面から「戻る」で帰ってきたとき（ブラウザが前の状態を覚えていて、ボタンが「準備中」のまま固まる）は、読み込み直して元に戻す */
 window.addEventListener("pageshow",function(ev){if(ev.persisted&&(BUSY||(typeof go!=="undefined"&&go&&go.disabled)))location.reload()});
-document.querySelectorAll("a.buyc[data-sku]").forEach(function(b){b.addEventListener("mousedown",function(){warm()});b.addEventListener("touchstart",function(){warm()},{passive:true});b.addEventListener("click",function(e){if(!EP||!V)return;e.preventDefault();if(BUSY)return;
+document.querySelectorAll("a.buyc[data-sku]").forEach(function(b){b.addEventListener("mousedown",function(){warms(b.getAttribute("data-sku"))});b.addEventListener("touchstart",function(){warms(b.getAttribute("data-sku"))},{passive:true});b.addEventListener("click",function(e){if(!EP||!V)return;e.preventDefault();if(BUSY)return;
 var s=b.getAttribute("data-sku"),m=document.querySelector(".buymsg");function say1(x){near(x);if(x===T.waitmsg){if(m)m.hidden=true;return}if(m){m.textContent=x;m.hidden=!x;if(x&&m.scrollIntoView&&!b.closest(".bar"))m.scrollIntoView({block:"center",behavior:"smooth"})}else if(x)toast(x)}   /* 待ちの長い文は黒い案内の1か所だけ（ボタンの近くの文には出さない）。失敗の文は黒い案内にも、上のボタンの近くの文にも出す（上のボタンから押した時は文の所へ動かす） */
 lock(true);say1(T.waitmsg);var t0=Date.now(),id=rid();mark("push:"+id);
-post({skus:[s],lang:L,n:id}).then(function(j){
+post({skus:[s],lang:L,n:id}).then(function(j){mark("jr:"+ms(t0)+":"+id);
 if(j&&j.ok&&j.url){mark("go:"+ms(t0)+":"+id);location.href=j.url;return}lock(false);mark("err:"+ecode(j)+":"+id);
 /* S-1129-04 K：売れた時（reason が sold・または reason が無い古い受付）だけ「売れました」。商品が無い・非公開・値段が無効など（reason=other）は失敗の文 */
 if(j&&j.code==="unavailable"&&j.reason!=="other"){say1(T.sold1)}else if(j&&j.code==="busy"){say1(T.busy)}else{say1(T.fail1)}}).catch(function(e){lock(false);mark("err:"+fcode(e)+":"+id);say1(T.fail1)})})});
@@ -666,7 +671,7 @@ fetch("/data/products.json",{cache:"no-store"}).then(function(r){return r.json()
 drop(get().map(function(x){return x.sku}).filter(function(s){return !ok[s]}),sold)}).catch(function(){});
 go.addEventListener("click",function(){var a=get();if(!a.length)return;if(!EP){say(T.preview);return}
 go.disabled=true;var g0=go.textContent;go.textContent=T.prep;say(T.waitmsg);var t0=Date.now(),id=rid();mark("push:"+id);
-post({skus:a.map(function(x){return x.sku}),lang:L,n:id}).then(function(j){
+post({skus:a.map(function(x){return x.sku}),lang:L,n:id}).then(function(j){mark("jr:"+ms(t0)+":"+id);
 if(j&&j.ok&&j.url){mark("go:"+ms(t0)+":"+id);location.href=j.url;return}go.disabled=false;go.textContent=g0;mark("err:"+ecode(j)+":"+id);
 if(j&&j.code==="unavailable"&&j.reason!=="other"){drop(j.skus)}else if(j&&j.code==="busy"){say(T.busy)}else{say(T.fail)}}).catch(function(e){go.disabled=false;go.textContent=g0;mark("err:"+fcode(e)+":"+id);say(T.fail)})})
 })();</script>'''
@@ -1391,7 +1396,7 @@ def news_items_html(items):
         f'      <li data-until="{n["until"]}"' + (f' data-from="{n["from"]}"' if n.get('from') else '') + f'><time datetime="{n["date"]}">{n["date"].replace("-", ".")}</time><p>{html.escape(n["text"])}</p></li>'
         for n in items)
 
-def head(lang, title, desc, path, og_type='website', image=None, extra_ld=None, noindex=False):
+def head(lang, title, desc, path, og_type='website', image=None, extra_ld=None, noindex=False, extra_preconnect=None):
     t = T[lang]
     if len(desc) > 160:   # 2026-10-23 SEO：検索結果で切れないよう説明文は160字まで
         desc = desc[:157].rstrip() + '…'
@@ -1414,6 +1419,8 @@ def head(lang, title, desc, path, og_type='website', image=None, extra_ld=None, 
     hreflang = (f'<link rel="alternate" hreflang="ja" href="{ja_url}">\n'
                 f'<link rel="alternate" hreflang="en" href="{en_url}">\n'
                 f'<link rel="alternate" hreflang="x-default" href="{ja_url}">\n') if has_en_pair(path, lang) else ''
+    # 2026-12-01 S-1130-07 item6：商品ページ・カートだけ、購入後につなぐ先へ前もって接続（preconnect）。extra_preconnect は (接続先, crossoriginか) の並び
+    pc = ''.join('<link rel="dns-prefetch" href="%s"><link rel="preconnect" href="%s"%s>' % (o, o, ' crossorigin' if x else '') for (o, x) in (extra_preconnect or []))
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -1433,7 +1440,7 @@ def head(lang, title, desc, path, og_type='website', image=None, extra_ld=None, 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">
 {hreflang}<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{pc}
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -2235,7 +2242,8 @@ for lang in ('ja', 'en'):
         if lang == 'en' and not has_en(p):   # 訳が無い商品の英語ページは、日本語ページと同じ説明文にしない
             pdesc = f"{_b} {CAT_EN.get(cat_of(p), 'item')} ({p['sku']}), one of a kind, at Kobanzame vintage clothing shop in Kawagoe, Japan. Full description in Japanese."
         page = head(lang, ttl + suf, pdesc, path, og_type='article',
-                    image=imgs[0], extra_ld=ld, noindex=(p.get('noindex', False) or rel == 'draft')) + f'''{draft_banner}
+                    image=imgs[0], extra_ld=ld, noindex=(p.get('noindex', False) or rel == 'draft'),
+                    extra_preconnect=(CART_PRECONNECT if buy_via_cart() else None)) + f'''{draft_banner}
 <main class="wrap">
   <div class="crumb"><a href="{P}/">HOME</a><span>／</span><a href="{P}/?cat={cat_of(p)}#list">{t['cats'][cat_of(p)]}</a><span>／</span><span>{esc(p['sku'])}</span></div>
   <div class="pdp">
@@ -2508,7 +2516,7 @@ for lang, g in GUIDE.items():
 for _cl in ('ja', 'en'):
     _c = CART_PAGE[_cl]
     _cpath = pre(_cl) + '/cart/'
-    write(_cpath + 'index.html', head(_cl, _c['title'], _c['title'], _cpath, noindex=True) + f"""
+    write(_cpath + 'index.html', head(_cl, _c['title'], _c['title'], _cpath, noindex=True, extra_preconnect=(CART_PRECONNECT if buy_via_cart() else None)) + f"""
 <main class="wrap page" id="cartpage">
   <h1>{esc(_c['h1'])}</h1>
   <p class="cartmsg" id="cartmsg" hidden></p>
