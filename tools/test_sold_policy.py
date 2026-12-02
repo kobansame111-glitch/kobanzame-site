@@ -70,7 +70,7 @@ check('実データ：売れた品は全部、売れた日が記録されてい�
 check('実データ：記録の日付は YYYY-MM-DD の形', all(len(v) == 10 and v[4] == '-' and v[7] == '-' for v in dates.values()), True)
 check('実データ：品番は重複しない', [len(products) == len({p['sku'] for p in products})], [True])
 restored = [p for p in products if p['sku'] in ('K11388', 'K11466', 'K11467', 'K11529')]
-check('戻した4点：SOLD・公開・値段は消える前のまま（税込）', sorted((p['sku'], p['status'], p['prices']['site']) for p in restored), [('K11388', 'sold', 22800), ('K11466', 'sold', 12800), ('K11467', 'sold', 20800), ('K11529', 'sold', 17800)])
+check('戻した4点：SOLD・公開・値段（税抜 prices.site）は消える前のまま', sorted((p['sku'], p['status'], p['prices']['site']) for p in restored), [('K11388', 'sold', 22800), ('K11466', 'sold', 12800), ('K11467', 'sold', 20800), ('K11529', 'sold', 17800)])
 check('戻した4点：写真のファイルが実際にある', [os.path.isdir(os.path.join(ROOT, 'assets/products', p['sku'].lower())) for p in restored], [True] * 4)
 check('戻した4点：release は live（一覧・商品ページに出る）', {p.get('release') for p in restored}, {'live'})
 recent, old = sp.partition([p for p in products if p.get('release') == 'live'], dates, '2026-12-02')
