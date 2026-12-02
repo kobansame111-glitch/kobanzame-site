@@ -38,6 +38,7 @@ def _css():
 .cp-sum .cp-total{font-size:22px;font-family:var(--mincho,serif);color:var(--kinari)}
 .cp-order{display:block;width:100%;min-height:52px;font-size:16px}
 .cp-order:disabled{opacity:.5;cursor:not-allowed}
+.cp-sizes button:disabled,.cp-designs button:disabled{opacity:.5;cursor:not-allowed}
 .cp-msg{padding:12px 14px;border:1px solid var(--kin);margin:12px 0;font-size:14px;line-height:1.7}
 .cp-msg.bad{border-color:#d9534f;color:#e8786f}
 .cp-prep{padding:14px 16px;border:1px dashed var(--line,#ccc);color:var(--usu);font-size:14px;line-height:1.8;margin:12px 0}
@@ -100,11 +101,11 @@ function renderDesigns(){
   CFG.places.forEach(function(p){
     var wrap=$("cp-designs-"+p.id);if(!wrap)return;wrap.innerHTML="";
     var none=document.createElement("button");none.type="button";none.setAttribute("aria-pressed",String(!st.pick[p.id]));
-    none.innerHTML='<small>なし</small>';none.onclick=function(){st.pick[p.id]="";refresh()};wrap.appendChild(none);
+    none.innerHTML='<small>なし</small>';none.onclick=function(){if(st.busy)return;st.pick[p.id]="";refresh()};wrap.appendChild(none);
     CFG.designs.forEach(function(d){
       var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",String(st.pick[p.id]===d.id));b.dataset.id=d.id;
       b.innerHTML='<img src="'+esc(d.file)+'" alt="'+esc(d.name)+'" loading="lazy"><small>'+esc(d.name)+'</small>';
-      b.onclick=function(){st.pick[p.id]=d.id;refresh()};wrap.appendChild(b);
+      b.onclick=function(){if(st.busy)return;st.pick[p.id]=d.id;refresh()};wrap.appendChild(b);
     });
   });
 }
@@ -112,26 +113,30 @@ function refresh(){
   renderDesigns();CFG.places.forEach(function(p){drawSlot(p.id)});renderSum();
 }
 function msg(t,bad){var m=$("cp-msg");if(!m)return;m.textContent=t||"";m.hidden=!t;m.className="cp-msg"+(bad?" bad":"")}
+/* 送信中は、注文ボタンだけでなくサイズ・柄・刷る位置の操作もすべて止める（送った内容と画面がずれないように・Codex #192 P1） */
+function cpLockControls(on){
+  Array.prototype.forEach.call(document.querySelectorAll('#cp-sizes button, [id^="cp-designs-"] button'),function(b){b.disabled=on});
+}
 function order(){
   if(st.busy)return;   /* 送信中は2回目を受け付けない（返事を待つ間に柄を変えても、ボタンは再び押せない） */
   if(!CFG.enabled||!EP){msg("ただいま受付の準備中です。",true);return}
   if(!placesChosen()){msg("プリントする場所を1つ以上えらんでください。",true);return}
-  st.busy=true;var btn=$("cp-order");btn.disabled=true;var t0=btn.textContent;btn.textContent="準備中…";
+  st.busy=true;cpLockControls(true);var btn=$("cp-order");btn.disabled=true;var t0=btn.textContent;btn.textContent="準備中…";
   /* 送るのは サイズ・場所ごとの柄ID だけ（金額は送らない＝サーバーが計算し直す） */
   var body={action:"custom",size:st.size};CFG.places.forEach(function(p){body[p.id]=st.pick[p.id]||""});
   fetch(EP,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
     if(j&&j.ok&&j.url){btn.textContent="お支払いの画面へ移ります…";location.href=j.url;return}
-    st.busy=false;btn.textContent=t0;renderSum();
+    st.busy=false;cpLockControls(false);btn.textContent=t0;renderSum();
     if(j&&j.code==="full")msg("ただいま受付が混み合っています（同時にお作りできる数に達しました）。少し時間をおいてお試しください。",true);
     else if(j&&j.code==="closed")msg("ただいまカスタムプリントの受付を止めています。",true);
     else msg("うまく受け付けられませんでした。少し時間をおいて、もう一度お試しください。",true);
-  }).catch(function(){st.busy=false;btn.textContent=t0;renderSum();msg("通信がうまくいきませんでした。電波の良い所で、もう一度お試しください。",true)});
+  }).catch(function(){st.busy=false;cpLockControls(false);btn.textContent=t0;renderSum();msg("通信がうまくいきませんでした。電波の良い所で、もう一度お試しください。",true)});
 }
 document.addEventListener("DOMContentLoaded",function(){
   /* サイズ */
   var sb=$("cp-sizes");CFG.sizes.forEach(function(s){
     var b=document.createElement("button");b.type="button";b.textContent=s;b.setAttribute("aria-pressed",String(s===st.size));
-    b.onclick=function(){st.size=s;Array.prototype.forEach.call(sb.children,function(x){x.setAttribute("aria-pressed",String(x.textContent===s))});renderSum()};sb.appendChild(b);   /* サイズを変えたら、合計欄の「サイズ ◯」も更新する（表示と送る内容を一致させる） */
+    b.onclick=function(){if(st.busy)return;st.size=s;Array.prototype.forEach.call(sb.children,function(x){x.setAttribute("aria-pressed",String(x.textContent===s))});renderSum()};sb.appendChild(b);   /* サイズを変えたら、合計欄の「サイズ ◯」も更新する（表示と送る内容を一致させる） */
   });
   /* 場所ごとの見本＋柄えらび */
   var pv=$("cp-preview"),pl=$("cp-places");

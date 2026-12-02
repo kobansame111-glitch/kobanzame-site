@@ -43,7 +43,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
     const posts = [];
     await p.route('**/assets/custom/**', (r) => r.fulfill({ status: 200, contentType: 'image/png', body: PNG }));
     await p.route('https://example.invalid/**', (r) => {
-      if (r.request().method() === 'POST') { posts.push(JSON.parse(r.request().postData() || '{}')); if (opt.hold) return; /* 返事を返さない＝送信中 */ return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, url: 'https://example.invalid/pay' }) }); }
+      if (r.request().method() === 'POST') { posts.push(JSON.parse(r.request().postData() || '{}')); if (opt.hold) return; /* 返事を返さない＝送信中 */ if (opt.failPost) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: false, code: 'full' }) }); return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, url: 'https://example.invalid/pay' }) }); }
       return r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><body>pay' });
     });
     await p.setContent(HTML, { waitUntil: 'load' });
@@ -106,13 +106,26 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
     await p.evaluate(() => document.getElementById('cp-order').click());
     await p.waitForTimeout(80);
     check('送信中：注文ボタンは無効・文字は「準備中…」', [await orderDisabled(p), await p.evaluate(() => document.getElementById('cp-order').textContent)], [true, '準備中…']);
+    // Codex P1：送信中は、サイズ・柄の選択ボタンもすべて無効にする（送った内容と画面がずれない）
+    check('送信中：サイズの選択ボタンも無効', await p.evaluate(() => Array.prototype.every.call(document.querySelectorAll('#cp-sizes button'), (b) => b.disabled)), true);
+    check('送信中：柄の選択ボタンも無効', await p.evaluate(() => Array.prototype.every.call(document.querySelectorAll('[id^="cp-designs-"] button'), (b) => b.disabled)), true);
     await pick(p, 'back', 2); await p.waitForTimeout(40);
+    check('送信中に柄を押しても選択は変わらない（後ろの見本は出ない）', await slotHas(p, 'back'), false);
     check('送信中に柄を変えても、注文ボタンは再び押せない', await orderDisabled(p), true);
-    await p.evaluate(() => { var s = document.querySelectorAll('#cp-sizes button'); s[s.length - 1].click(); }); await p.waitForTimeout(40);
-    check('送信中にサイズを変えても、注文ボタンは再び押せない', await orderDisabled(p), true);
     await p.evaluate(() => { document.getElementById('cp-order').disabled = false; document.getElementById('cp-order').click(); });   // 無理に押された時も、入口で止める
     await p.waitForTimeout(120);
     check('送信中は POST が1回だけ（重ねて送らない）', posts.length, 1);
+    await p.close();
+  }
+  {
+    // 失敗の返事が来たら、選択ボタンも注文ボタンも元に戻る（もう一度選び直して注文できる）
+    const { p } = await open({ failPost: true });
+    await pick(p, 'front', 1); await p.waitForTimeout(40);
+    await p.evaluate(() => document.getElementById('cp-order').click());
+    await p.waitForTimeout(150);
+    check('失敗後：サイズの選択ボタンが再び有効', await p.evaluate(() => Array.prototype.some.call(document.querySelectorAll('#cp-sizes button'), (b) => !b.disabled)), true);
+    check('失敗後：柄の選択ボタンが再び有効', await p.evaluate(() => Array.prototype.some.call(document.querySelectorAll('[id^="cp-designs-"] button'), (b) => !b.disabled)), true);
+    check('失敗後：場所が選ばれていれば注文ボタンも再び押せる', await orderDisabled(p), false);
     await p.close();
   }
   {
