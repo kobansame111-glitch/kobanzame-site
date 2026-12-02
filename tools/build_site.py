@@ -2429,7 +2429,7 @@ reserve_page.build(write, head, foot, CART_ENDPOINT, SHOP['name'])
 
 # ---------- カスタムプリント古着スウェット 注文ページ（2026-12-01・S-1201-01・仕様書 v1.1） ----------
 # 設定は data/custom.json。注文は 63c（CART_ENDPOINT）に action:custom を足して送る。金額はサーバーが計算し直す。
-# enabled が true のときだけサイトマップに入れる（63c のカスタム受付が本番に出てから龍さんが true にする）。
+# enabled が true のときだけサイトマップに入れる（63c のカスタム受付が本番に出てから、オーナーが true にする）。
 import custom_page
 try:
     with open(os.path.join(ROOT, 'data/custom.json'), encoding='utf-8') as _cf:
