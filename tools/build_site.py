@@ -2813,8 +2813,11 @@ write('/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="ht
       ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in pages) + '</urlset>\n')
 from build_blog import load_posts as _lp
 blog_llms = '\n'.join(f"- [{b['title']}]({BASE}/blog/{b['slug']}/): {b.get('description', '')}" for b in _lp() if not b.get('_draft'))
-items = '\n'.join(f"- [{p['title']}]({BASE}/journal/{p['slug']}/): {p['product_name']}。{money(site_price(p), 'ja')}（税込・送料込み）。{'販売終了' if is_sold(p) else '在庫1点'}"
-                  for p in live)
+# 2026-12-02 AI 向けの商品一覧（S-1201 ③・tools/ai_feed.py）：許可リストの項目だけ（名前・ブランド・サイズ・税込価格・在庫あり／SOLD・写真・ページ）。SOLD は必ず SOLD と出す
+import ai_feed
+AI_FEED = ai_feed.build(products, BASE, TODAY, lambda p: disp_name(p, 'ja'), site_price, size_of, real_images)
+write('/ai/products.json', ai_feed.dumps(AI_FEED))
+items = '\n'.join(ai_feed.llms_line(e) for e in AI_FEED['items'])
 write('/llms.txt', f'''# 古着屋 小判鮫（KOBANZAME）
 
 > 埼玉県川越市元町1-14-5の、築約80年の古民家で営業している古着屋。国内外で買い付けたヴィンテージ古着と、小判鮫オリジナルのリメイクアクセサリー「GAW」を扱う。商品はすべて一点もの。運営は{SHOP['company']}。英語ページは {BASE}/en/ 。
@@ -2849,7 +2852,8 @@ write('/llms.txt', f'''# 古着屋 小判鮫（KOBANZAME）
 ## ブログ（商品の紹介・読みもの）
 {blog_llms}
 
-## 掲載中の商品
+## 掲載中の商品（{AI_FEED['count']}点・在庫あり{AI_FEED['in_stock_count']}点）
+機械向けの一覧（JSON）: {BASE}/ai/products.json （名前・ブランド・サイズ・税込価格・在庫あり／SOLD・写真・ページのURL）。商品はすべて一点もの。SOLD と書いてある品は売れていて買えません。
 {items}
 ''')
 # ---------- Google Merchant Center 用の商品一覧（2026-10-06 龍さん決定A） ----------
