@@ -1342,6 +1342,8 @@ JA_ONLY_PREFIXES = ('/blog/', '/automation/', '/reserve/')
 def has_en_pair(path, lang):
     return not (lang == 'ja' and path.startswith(JA_ONLY_PREFIXES))
 
+JA_ONLY_PREFIXES = JA_ONLY_PREFIXES + ('/sold/',)   # 2026-12-02 S-1201-03：売れた商品の一覧は日本語だけ（EN ボタンは英語のトップへ・hreflang は出さない）
+
 def other_path(path, lang):
     """切り替え先（日本語⇔英語）のパス。英語ページが無いもの（特商法・プライバシー）は英語の法務ページへ"""
     if lang == 'ja':
@@ -1718,7 +1720,15 @@ def blog_top_html(lang, n=3):
 BLOG_SLUGS = {os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(ROOT, 'data/blog/posts/*.json'))}
 live = sorted([p for p in products if release(p) == 'live'], key=lambda p: str(p.get('published_date', '')), reverse=True)
 avail_live = [p for p in live if not is_sold(p)]
-_prices = sorted(site_price(p) for p in avail_live) or [0]
+# 2026-12-02 S-1201-03：売れた商品の扱い（tools/sold_policy.py）。売れた日は data/sold_dates.json（ビルドが初めて sold を見た日を記録＝次の自動再生成のコミットに入る）。
+#   売れてから30日は一覧に SOLD のまま残す（1ページの30%まで・在庫ありの後ろ）。過ぎた物は /sold/ に移す（商品ページはそのまま・SoldOut）
+import sold_policy
+SOLD_DATES, _sold_changed = sold_policy.stamp_new_sold(live, sold_policy.load_dates(ROOT), TODAY)
+if _sold_changed:
+    sold_policy.save_dates(ROOT, SOLD_DATES)
+recent_sold, old_sold = sold_policy.partition(live, SOLD_DATES, TODAY)
+list_live = sold_policy.listing(avail_live, recent_sold)
+_prices =sorted(site_price(p) for p in avail_live) or [0]
 PRICE_RANGE = f'¥{_prices[0]:,}〜¥{_prices[-1]:,}'
 CATS_PRESENT = [c for c in ['outer', 'tops', 'bottoms', 'dress', 'shoes', 'acc', 'other'] if any(cat_of(p) == c for p in live)]
 
@@ -1960,7 +1970,7 @@ HERO_SLIDE_JS = '' if not HERO_SLIDES else '''<script>(function(){var s=[].slice
 for lang in ('ja', 'en'):
     t = T[lang]
     P = pre(lang)
-    cards = '\n'.join(card_html(p, lang, findable=True) for p in live)   # 検索用の文字は絞り込む一覧のカードだけに付ける（ページを重くしない）
+    cards = '\n'.join(card_html(p, lang, findable=True) for p in list_live)   # 検索用の文字は絞り込む一覧のカードだけに付ける（ページを重くしない）。S-1201-03：在庫あり＋売れて30日以内の SOLD（全体の30%まで）
     top_ld = {'@context': 'https://schema.org', '@graph': [org_node(), faq_ld(lang),
               {'@type': 'WebSite', '@id': BASE + P + '/#website', 'url': BASE + P + '/', 'name': SHOP['name'], 'inLanguage': lang,
                'publisher': {'@id': BASE + '/#store'}}]}
@@ -2036,7 +2046,7 @@ for lang in ('ja', 'en'):
                {'@type': 'CollectionPage', 'name': t['jr_title'], 'url': BASE + P + '/journal/', 'inLanguage': lang,
                 'mainEntity': {'@type': 'ItemList', 'itemListElement': [
                     {'@type': 'ListItem', 'position': i + 1, 'url': BASE + P + f"/journal/{p['slug']}/", 'name': disp_name(p, lang)}
-                    for i, p in enumerate(live)]}}]}
+                    for i, p in enumerate(list_live)]}}]}
     jl = head(lang, t['jr_title'], t['jr_desc'], P + '/journal/', extra_ld=list_ld) + f'''
 <main class="wrap">
   <div class="crumb"><a href="{P}/">HOME</a><span>／</span><span>JOURNAL</span></div>
@@ -2051,6 +2061,8 @@ for lang in ('ja', 'en'):
 {list_js(lang)}
 ''' + foot(lang)
     write(P + '/journal/index.html', jl)
+    if lang == 'ja':   # S-1201-03：売れて30日を過ぎた商品の一覧（日本語のみ）
+        sold_policy.build_sold_page(write, head, foot, card_html, old_sold, BASE, SHOP['name'], org_node, lambda p: disp_name(p, 'ja'), site_price)
 
     # 商品ページ
     GAL_JS = '''<script>
@@ -2217,9 +2229,13 @@ for lang in ('ja', 'en'):
                     buy_extra += (f'<div class="intl"><b>{t["intl_h"]}</b><p>{t["intl_p"]}</p>'
                                   f'<a class="btn ghost" href="mailto:{SHOP["email"]}?subject={_sub}&body={_body}">{t["intl_btn"]}</a></div>')
         draft_banner = f'<div class="draftnote">{t["draft"]}</div>' if rel == 'draft' else ''
-        relp = reco_of(p, avail_live)   # 2026-10-29 点数づけ（reco_score）に変更
+        relp = reco_of(p, avail_live, 4 if sold else 3)   # 2026-10-29 点数づけ（reco_score）に変更。S-1201-03：SOLD の商品ページには、似ている在庫あり（点数が高い順）を4点
         rel_cards = ''.join(card_html(x, lang) for x in relp)
-        related = f'<section class="related"><h2>Recommended<small>{t["related"]}</small></h2><div class="grid">{rel_cards}</div></section>' if rel_cards else ''
+        if sold:
+            _rh = ('Similar pieces in stock<small>This piece has sold</small>' if lang == 'en' else '似ている在庫あり<small>この品は売れました</small>')
+        else:
+            _rh = f'Recommended<small>{t["related"]}</small>'
+        related = f'<section class="related"><h2>{_rh}</h2><div class="grid">{rel_cards}</div></section>' if rel_cards else ''
         # 2026-11-23 外のレビュー：日本語ページの大きな見出しに日本語が1文字も無い品（K11265 の "Leather Utility Vest" など）は、日本語の題名（title）を見出しにして、英語名は下に小さく出す。英語ページは今のまま
         _h1, _h1sub = name, loc(p, 'title', lang)
         if lang == 'ja' and name != loc(p, 'product_name', lang):   # 日本語の題名を見出しにした品（disp_name）は、英語名を見出しの下に小さく出す
@@ -2763,6 +2779,8 @@ for lang in ('ja', 'en'):
     pages += [P + '/', P + '/journal/'] + [P + f"/journal/{p['slug']}/" for p in live]
 pages += ['/tokushoho/', '/privacy/', '/en/legal/', '/guide/', '/en/guide/', '/automation/'] + (['/workshop/', '/en/workshop/'] if WS_OPEN else [])
 pages += ['/news/', '/en/news/']
+if old_sold:   # S-1201-03：売れて30日を過ぎた商品の一覧
+    pages += ['/sold/']
 pages += blog_urls   # ブログのページ
 write('/robots.txt', f'''# 小判鮫 公式サイト：検索エンジン・AI検索のどちらにも公開
 User-agent: *
