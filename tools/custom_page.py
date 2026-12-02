@@ -1,0 +1,210 @@
+# -*- coding: utf-8 -*-
+"""小判鮫サイト カスタムプリント古着スウェット 注文ページ v1（2026-12-01 新規・S-1201-01）
+仕様書：受付デスク「仕様書_サイト_カスタムプリントスウェット_v1.1」。食い違ったらオーナーの指示が正。
+
+/custom/ を1枚作る。中身（柄・場所・値段・上限・注意）は data/custom.json。
+- お客さんが選ぶのは「サイズ」「場所ごとの柄」だけ。色・インクは選べない（小判鮫が決める）。
+- 選ぶと、スウェットの前・後ろの線画に柄を重ねた見本がその場で変わる（ブラウザの中だけ。サーバーに送らない）。
+- 合計（税込）も同じ画面ですぐ変わる。場所を1つも選ばないと注文できない。
+- 注文は今の購入の仕組み（63c・CART_ENDPOINT）に「action: custom」を足して送る。送るのは「サイズ・場所ごとの柄ID」だけ（金額は送らない＝サーバーが計算し直す）。{ok,url} が返ったら Square のお支払い画面へ。
+- enabled が true でないとき（63c のカスタム受付がまだ本番に出ていない間）は「準備中」を出し、注文ボタンは出さない。見本と値段は見せる。
+"""
+import json
+
+
+def _css():
+    return """<style>
+.cp{max-width:860px;margin:0 auto}
+.cp h1{letter-spacing:.06em}
+.cp .cp-lead{color:var(--usu);font-size:14px;line-height:1.8;margin:8px 0 22px}
+.cp h2{font-size:16px;margin:26px 0 10px;letter-spacing:.06em}
+.cp-preview{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 2px}
+.cp-garment{border:1px solid var(--line,#ddd);background:var(--sumi);padding:8px}
+.cp-garment figcaption{text-align:center;font-size:12px;color:var(--usu);margin-top:4px}
+.cp-garment svg{width:100%;height:auto;display:block}
+.cp-note-ink{font-size:12px;color:var(--usu);line-height:1.7;margin:8px 0 0}
+.cp-field{margin:8px 0 2px}
+.cp-sizes,.cp-designs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.cp-sizes button,.cp-designs button{min-height:44px;padding:0 14px;border:1px solid var(--line,#ddd);background:var(--sumi);color:var(--kinari);font:inherit;cursor:pointer}
+.cp-sizes button[aria-pressed=true]{border:2px solid var(--kin);padding:0 13px}
+.cp-designs{gap:10px}
+.cp-designs button{display:flex;flex-direction:column;align-items:center;gap:4px;width:92px;padding:8px 6px;line-height:1.3}
+.cp-designs button[aria-pressed=true]{border:2px solid var(--kin);padding:7px 5px}
+.cp-designs button img{width:68px;height:68px;object-fit:contain;background:#fff}
+.cp-designs button small{font-size:11px;color:var(--usu);text-align:center}
+.cp-place{border:1px solid var(--line,#ddd);padding:12px 14px;margin:10px 0}
+.cp-place>b{font-size:14px}
+.cp-sum{border-top:1px solid var(--line,#ddd);border-bottom:1px solid var(--line,#ddd);padding:14px 0;margin:20px 0;font-size:15px;line-height:1.9}
+.cp-sum .cp-total{font-size:22px;font-family:var(--mincho,serif);color:var(--kinari)}
+.cp-order{display:block;width:100%;min-height:52px;font-size:16px}
+.cp-order:disabled{opacity:.5;cursor:not-allowed}
+.cp-msg{padding:12px 14px;border:1px solid var(--kin);margin:12px 0;font-size:14px;line-height:1.7}
+.cp-msg.bad{border-color:#d9534f;color:#e8786f}
+.cp-prep{padding:14px 16px;border:1px dashed var(--line,#ccc);color:var(--usu);font-size:14px;line-height:1.8;margin:12px 0}
+.cp-rules{color:var(--usu);font-size:13px;line-height:1.8;margin:8px 0 0;padding-left:1.1em}
+.cp-rules li{margin:4px 0}
+@media(max-width:520px){.cp-preview{grid-template-columns:1fr}}
+</style>"""
+
+
+def _js(endpoint, cfg):
+    # 画面に渡す設定（表示用）。金額の計算もここに持つが、注文時は金額を送らずサーバーが計算し直す。
+    data = {
+        'enabled': bool(cfg.get('enabled')),
+        'bodyEx': cfg.get('body_price_ex', 3000),
+        'placeEx': cfg.get('place_price_ex', 2000),
+        'tax': cfg.get('tax_rate', 0.1),
+        'printWidthCm': cfg.get('print_width_cm', 12),
+        'sizes': cfg.get('sizes', []),
+        'places': cfg.get('places', []),
+        'designs': cfg.get('designs', []),
+    }
+    return ('<script>(function(){var EP=' + json.dumps(endpoint) + ',CFG=' + json.dumps(data, ensure_ascii=False) + r''';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function yen(n){return Number(n).toLocaleString("ja-JP")+"円"}
+var st={size:(CFG.sizes[0]||""),pick:{},busy:false};   // pick: {placeId: designId}／busy: 注文を送って返事を待っている間 true（柄・サイズを変えても注文ボタンを押せるようにしない）
+CFG.places.forEach(function(p){st.pick[p.id]=""});
+function placesChosen(){var n=0;CFG.places.forEach(function(p){if(st.pick[p.id])n++});return n}
+/* 合計（税込）。サーバー（63c）と同じ式：(ボディ + 1柄 × 場所数) × (1+税)。場所0なら0 */
+function totalTax(){var n=placesChosen();if(!n)return 0;var ex=CFG.bodyEx+CFG.placeEx*n;return Math.round(ex*(1+CFG.tax))}
+function designById(id){return CFG.designs.filter(function(d){return d.id===id})[0]||null}
+
+/* スウェットの線画（前/後ろ）。body=灰・線=濃いめ。place の中央に柄を重ねる */
+function garmentSVG(placeId,backNeck){
+  var neck=backNeck?"M80,44 Q100,52 120,44":"M78,44 Q100,60 122,44";
+  var body="M70,40 Q100,31 130,40 L152,54 L182,72 L171,112 L152,102 L152,212 L48,212 L48,102 L29,112 L18,72 L48,54 Z";
+  return '<svg viewBox="0 0 200 230" role="img" aria-label="スウェットの見本">'
+    +'<path d="'+body+'" fill="#c3c3c3" stroke="#7a7a7a" stroke-width="2" stroke-linejoin="round"/>'
+    +'<path d="'+neck+'" fill="none" stroke="#7a7a7a" stroke-width="2"/>'
+    +'<line x1="48" y1="204" x2="152" y2="204" stroke="#7a7a7a" stroke-width="1.5"/>'   /* 裾リブ */
+    +'<g id="cp-slot-'+placeId+'"></g></svg>';
+}
+/* 柄を場所に重ねる（約12cm＝ボディ幅の約1/4で表示。白地の線画をそのまま patch 風に置く） */
+function placeCenter(placeId){return placeId==="back"?{x:100,y:104}:{x:100,y:120}}
+function drawSlot(placeId){
+  var g=$("cp-slot-"+placeId);if(!g)return;var id=st.pick[placeId],d=id&&designById(id);
+  if(!d){g.innerHTML="";return}
+  var w=30,c=placeCenter(placeId);   // 30 ≈ ボディ幅104pxの約29%（約12cm相当）
+  g.innerHTML='<image href="'+esc(d.file)+'" x="'+(c.x-w/2)+'" y="'+(c.y-w/2)+'" width="'+w+'" height="'+w+'" preserveAspectRatio="xMidYMid meet"/>';
+}
+function renderSum(){
+  var n=placesChosen();
+  if(!n){$("cp-total").textContent="場所を1つ以上えらんでください";$("cp-total").classList.remove("cp-total")}
+  else{$("cp-total").textContent=yen(totalTax())+"（税込・送料込み）";$("cp-total").classList.add("cp-total")}
+  var lines=[];CFG.places.forEach(function(p){var d=designById(st.pick[p.id]);lines.push(esc(p.label)+"："+(d?esc(d.name):"なし"))});
+  $("cp-sumlines").innerHTML="サイズ "+esc(st.size)+"<br>"+lines.join("<br>");
+  var ok=CFG.enabled&&!!EP&&n>0&&!st.busy;var btn=$("cp-order");if(btn){btn.disabled=!ok}
+}
+function renderDesigns(){
+  CFG.places.forEach(function(p){
+    var wrap=$("cp-designs-"+p.id);if(!wrap)return;wrap.innerHTML="";
+    var none=document.createElement("button");none.type="button";none.setAttribute("aria-pressed",String(!st.pick[p.id]));
+    none.innerHTML='<small>なし</small>';none.onclick=function(){st.pick[p.id]="";refresh()};wrap.appendChild(none);
+    CFG.designs.forEach(function(d){
+      var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",String(st.pick[p.id]===d.id));b.dataset.id=d.id;
+      b.innerHTML='<img src="'+esc(d.file)+'" alt="'+esc(d.name)+'" loading="lazy"><small>'+esc(d.name)+'</small>';
+      b.onclick=function(){st.pick[p.id]=d.id;refresh()};wrap.appendChild(b);
+    });
+  });
+}
+function refresh(){
+  renderDesigns();CFG.places.forEach(function(p){drawSlot(p.id)});renderSum();
+}
+function msg(t,bad){var m=$("cp-msg");if(!m)return;m.textContent=t||"";m.hidden=!t;m.className="cp-msg"+(bad?" bad":"")}
+function order(){
+  if(st.busy)return;   /* 送信中は2回目を受け付けない（返事を待つ間に柄を変えても、ボタンは再び押せない） */
+  if(!CFG.enabled||!EP){msg("ただいま受付の準備中です。",true);return}
+  if(!placesChosen()){msg("プリントする場所を1つ以上えらんでください。",true);return}
+  st.busy=true;var btn=$("cp-order");btn.disabled=true;var t0=btn.textContent;btn.textContent="準備中…";
+  /* 送るのは サイズ・場所ごとの柄ID だけ（金額は送らない＝サーバーが計算し直す） */
+  var body={action:"custom",size:st.size};CFG.places.forEach(function(p){body[p.id]=st.pick[p.id]||""});
+  fetch(EP,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
+    if(j&&j.ok&&j.url){btn.textContent="お支払いの画面へ移ります…";location.href=j.url;return}
+    st.busy=false;btn.textContent=t0;renderSum();
+    if(j&&j.code==="full")msg("ただいま受付が混み合っています（同時にお作りできる数に達しました）。少し時間をおいてお試しください。",true);
+    else if(j&&j.code==="closed")msg("ただいまカスタムプリントの受付を止めています。",true);
+    else msg("うまく受け付けられませんでした。少し時間をおいて、もう一度お試しください。",true);
+  }).catch(function(){st.busy=false;btn.textContent=t0;renderSum();msg("通信がうまくいきませんでした。電波の良い所で、もう一度お試しください。",true)});
+}
+document.addEventListener("DOMContentLoaded",function(){
+  /* サイズ */
+  var sb=$("cp-sizes");CFG.sizes.forEach(function(s){
+    var b=document.createElement("button");b.type="button";b.textContent=s;b.setAttribute("aria-pressed",String(s===st.size));
+    b.onclick=function(){st.size=s;Array.prototype.forEach.call(sb.children,function(x){x.setAttribute("aria-pressed",String(x.textContent===s))});renderSum()};sb.appendChild(b);   /* サイズを変えたら、合計欄の「サイズ ◯」も更新する（表示と送る内容を一致させる） */
+  });
+  /* 場所ごとの見本＋柄えらび */
+  var pv=$("cp-preview"),pl=$("cp-places");
+  CFG.places.forEach(function(p){
+    var fig=document.createElement("figure");fig.className="cp-garment";fig.innerHTML=garmentSVG(p.id,p.id==="back")+'<figcaption>'+esc(p.label)+'</figcaption>';pv.appendChild(fig);
+    var box=document.createElement("div");box.className="cp-place";box.innerHTML='<b>'+esc(p.label)+'</b><div class="cp-designs" id="cp-designs-'+p.id+'"></div>';pl.appendChild(box);
+  });
+  refresh();
+  var btn=$("cp-order");if(btn)btn.onclick=order;
+});
+})();</script>''')
+
+
+def build(write, head, foot, endpoint, shop_name, cfg):
+    """カスタムプリント注文ページ /custom/ を書き出す。enabled のとき True を返す（サイトマップに入れる）。"""
+    path = '/custom/'
+    designs = cfg.get('designs', [])
+    notices = cfg.get('notices', [])
+    enabled = bool(cfg.get('enabled'))
+    body_ex = cfg.get('body_price_ex', 3000)
+    place_ex = cfg.get('place_price_ex', 2000)
+    tax = cfg.get('tax_rate', 0.1)
+    one = round((body_ex + place_ex) * (1 + tax))
+    two = round((body_ex + place_ex * 2) * (1 + tax))
+
+    order_block = (
+        '<button type="button" class="btn kin cp-order" id="cp-order" disabled>お支払いへ進む</button>'
+        '<p class="cp-msg" id="cp-msg" hidden></p>'
+        '<p class="cp-note-ink">お支払いは Square の画面で行います。カードの番号は当店には届きません。</p>'
+    ) if enabled else (
+        '<p class="cp-prep">カスタムプリントの受付は、ただいま準備中です。はじまりましたら、このページと Instagram でお知らせします。</p>'
+    )
+
+    notices_html = ''.join('<li>' + _esc(n) + '</li>' for n in notices)
+
+    main = _css() + f'''
+<main class="wrap page cp">
+  <h1>カスタムプリント 古着スウェット</h1>
+  <p class="cp-lead">古着のスウェット1枚に、小判鮫オリジナルの柄を刷ってお送りします（オンライン限定・受注生産）。サイズと、プリントする場所ごとの柄をえらんでください。スウェットの色はランダム、インクは油性の黒か白の1色を小判鮫がえらびます。プリントの大きさは幅約{_esc(cfg.get("print_width_cm", 12))}cmです。</p>
+
+  <h2>仕上がりの見本</h2>
+  <div class="cp-preview" id="cp-preview"></div>
+  <p class="cp-note-ink">※ 見本はイメージです（ボディは灰色・インクは黒で表示）。実際のボディの色はランダム、インクは黒か白を小判鮫がえらびます。</p>
+
+  <h2>1. サイズ</h2>
+  <div class="cp-sizes" id="cp-sizes" role="group" aria-label="サイズ"></div>
+
+  <h2>2. プリントする場所と柄</h2>
+  <div id="cp-places"></div>
+
+  <h2>3. 合計とお支払い</h2>
+  <div class="cp-sum">
+    <div id="cp-sumlines"></div>
+    <div id="cp-total">場所を1つ以上えらんでください</div>
+    <p class="cp-note-ink">1か所 {yen(one)}／2か所 {yen(two)}（いずれも税込・送料込み）。金額はご注文時にサーバーで計算し直します。</p>
+  </div>
+  {order_block}
+
+  <h2>ご注文の前に</h2>
+  <ul class="cp-rules">{notices_html}
+    <li>特定商取引法に基づく表記は <a href="/tokushoho/">こちら</a> をご覧ください。</li>
+  </ul>
+</main>
+''' + _js(endpoint, cfg)
+
+    desc = 'あなたの好きな柄をえらぶ、小判鮫のカスタムプリント古着スウェット。オンライン限定・受注生産。サイズと場所ごとの柄をえらぶと、仕上がりの見本がその場で見られます。'
+    write(path + 'index.html', head('ja', 'カスタムプリント古着スウェット｜' + shop_name, desc, path, noindex=(not enabled)) + main + foot('ja'))
+    return enabled
+
+
+def _esc(s):
+    return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
+
+def yen(n):
+    return '{:,}'.format(int(n)) + '円'

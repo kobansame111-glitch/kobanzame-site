@@ -1342,7 +1342,7 @@ header.site.sc{box-shadow:0 6px 20px -14px rgba(18,10,7,.35)}
 PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'
 
 # 英語版が無い日本語だけのページ。EN ボタンは英語のトップへ、hreflang は出さない（2026-11-14 点検）
-JA_ONLY_PREFIXES = ('/blog/', '/automation/', '/reserve/')
+JA_ONLY_PREFIXES = ('/blog/', '/automation/', '/reserve/', '/custom/')   # 2026-12-01 S-1201-01 Codex：カスタム注文ページは日本語だけ（EN ボタンが存在しない /en/custom/ に飛ばず、hreflang も出さない）
 
 def has_en_pair(path, lang):
     return not (lang == 'ja' and path.startswith(JA_ONLY_PREFIXES))
@@ -2435,6 +2435,19 @@ if WS_OPEN:
 import reserve_page
 reserve_page.build(write, head, foot, CART_ENDPOINT, SHOP['name'])
 
+# ---------- カスタムプリント古着スウェット 注文ページ（2026-12-01・S-1201-01・仕様書 v1.1） ----------
+# 設定は data/custom.json。注文は 63c（CART_ENDPOINT）に action:custom を足して送る。金額はサーバーが計算し直す。
+# enabled が true のときだけサイトマップに入れる（63c のカスタム受付が本番に出てから、オーナーが true にする）。
+import custom_page
+try:
+    with open(os.path.join(ROOT, 'data/custom.json'), encoding='utf-8') as _cf:
+        CUSTOM_CFG = json.load(_cf)
+except Exception as _ce:
+    # S-1201-01 Codex：設定が読めない・壊れている時は、受付を止めたページ（準備中）を作る＝安全側。ただし黙って捨てず、対象ファイルと例外の種類・内容をビルドのログに残す（受付が突然「準備中」に変わった時に原因が分かるように）
+    print('[custom] data/custom.json を読めませんでした（受付を止めた「準備中」のページを作ります）: ' + type(_ce).__name__ + ': ' + str(_ce)[:300])
+    CUSTOM_CFG = {'enabled': False}
+CUSTOM_ENABLED = custom_page.build(write, head, foot, CART_ENDPOINT, SHOP['name'], CUSTOM_CFG)
+
 # ---------- 川越で古着屋を探している人向けの案内ページ（AI検索・検索エンジン対策 2026-10-06） ----------
 # AIや検索で「川越 古着屋」と聞かれたときに、そのまま答えになる文章を1ページにまとめる。
 # 他店との比較や「川越で一番」などの言い切りは書かない（景表法・事実確認できないため）。
@@ -2771,6 +2784,8 @@ for lang in ('ja', 'en'):
     pages += [P + '/', P + '/journal/'] + [P + f"/journal/{p['slug']}/" for p in live]
 pages += ['/tokushoho/', '/privacy/', '/en/legal/', '/guide/', '/en/guide/', '/automation/'] + (['/workshop/', '/en/workshop/'] if WS_OPEN else [])
 pages += ['/news/', '/en/news/']
+if CUSTOM_ENABLED:   # カスタムプリント注文ページ（受付が始まってから＝enabled のときだけ検索に出す）
+    pages += ['/custom/']
 pages += blog_urls   # ブログのページ
 write('/robots.txt', f'''# 小判鮫 公式サイト：検索エンジン・AI検索のどちらにも公開
 User-agent: *
