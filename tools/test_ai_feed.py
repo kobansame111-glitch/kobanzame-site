@@ -38,10 +38,10 @@ products = json.load(open(os.path.join(ROOT, 'data/products.json'), encoding='ut
 secret_p = {'sku': 'K1', 'slug': 'k1', 'status': 'available', 'published': True, 'release': 'live', 'brand': 'ACME', 'product_name': '名前',
             'prices': {'site': 5500, 'store': 5000, 'mercari': 6000}, 'images': ['/assets/products/k1/01.jpg'],
             'cost': 1234, '原価': 1234, 'supplier': '仕入れ先A', 'price_ai': {'x': 1}, 'draft_meta': {'a': 1}, 'sku_confidence': 0.4,
-            'links': {'mercari': 'https://example.invalid/m', 'square': 'https://example.invalid/s'}, 'customer': '山田花子', 'summary_text': '説明'}
+            'links': {'mercari': 'https://example.invalid/m', 'square': 'https://example.invalid/s'}, 'customer': 'CUSTOMER_PROBE', 'summary_text': '説明'}
 e = ai_feed.entry(secret_p, BASE, name_of, price_of, size_of, images_of)
 check('一覧の1件に出る項目は許可リストだけ', sorted(e.keys()), sorted(ai_feed.ALLOWED_KEYS))
-check('原価・仕入れ・値付けの記録・メルカリ／Square のリンク・お客様の情報は出ない', any(x in json.dumps(e, ensure_ascii=False) for x in ('1234', '仕入れ', 'price_ai', 'draft_meta', 'mercari', '山田', 'square', '0.4')), False)
+check('原価・仕入れ・値付けの記録・メルカリ／Square のリンク・お客様の情報は出ない', any(x in json.dumps(e, ensure_ascii=False) for x in ('1234', '仕入れ', 'price_ai', 'draft_meta', 'mercari', 'CUSTOMER_PROBE', 'square', '0.4')), False)
 check('価格は税込（税抜5500円→6050円）・写真は完全な URL・ページの URL', [e['price_jpy_tax_incl'], e['images'], e['url']], [6050, [BASE + '/assets/products/k1/01.jpg'], BASE + '/journal/k1/'])
 
 # ---------- ② SOLD は必ず SOLD ----------
