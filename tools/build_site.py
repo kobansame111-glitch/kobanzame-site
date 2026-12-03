@@ -2561,18 +2561,20 @@ SUPPORT_TAX_NOTE = '金額はすべて税抜です（消費税が別にかかり
 SUPPORT_COUNT_NOTE = '点数の数え方：下書きまで作った商品を数えます。「NG」にした物も数えます（こちらの都合で作り直した物は数えません）。'
 SUPPORT = {
   'path': '/automation/',
-  'title': 'あなたのお店だけの、ネットのお店を。｜小判鮫サポート',
-  'desc': '古着屋・一点ものの店のための、AIつきの自社ウェブ。写真を送ると、商品の説明文と採寸表をAIが用意します。売れたら在庫は自動で0、お知らせはLINEに。まずは無料で見本を作ります。お店・事業者さま向けのサービスです。',
+  # 2026-12-03 ChatGPT P-1203-02 と相談して入口を変えた（龍さん「売り物が整ってるか確かめて進めて」）：
+  #  最初に売るのは「出品作業を短くする（写真30点パック）」。自社ウェブ・月額は下に残す。自社サイトの売上を実績のように見せない。
+  'title': '古着の出品作業を、もっと短く。｜小判鮫サポート',
+  'desc': '川越の古着屋「小判鮫」が自分の店で使っている出品の仕組みを、ほかの古着屋さんにも。商品の写真や実寸から、説明文と採寸表の下書きを作ります。今の販売サイトのままで使えます。写真30点パック 3,000円（税抜）。',
   # ① いちばん上
-  'h1': 'あなたのお店だけの、ネットのお店を。',
-  'hero_sub': '古着屋・一点ものの店のための、AIつきの自社ウェブ。',
-  'cta': '無料で見本を作ってもらう',
+  'h1': '古着の出品作業を、もっと短く。',
+  'hero_sub': '川越の古着屋「小判鮫」が、自分の店で使っている出品の仕組みを、ほかの古着屋さんにも。今お使いの販売サイトは、そのままで大丈夫です。',
+  'cta': 'まず見本を見る（無料）',
   'biz': 'お店・事業者さま向けのサービスです。',
   # ② できること（絵文字, 見出し, 説明）
   'cando': [
-    ('🏠', 'お店らしさが伝わる自社ウェブ', '借りもののページではなく、あなたの店の名前で。'),
-    ('✍️', '説明文はAIが書く', '写真を送ると、商品の文と採寸表ができあがる。'),
-    ('🔔', '売れたら、勝手に片づく', '在庫は0に。お知らせはLINEに。'),
+    ('✍️', '説明文と採寸表の下書きを作る', '商品の写真と実寸を送ると、説明文と採寸表の下書きが届きます。載せるかどうかは、お店で決めます。'),
+    ('🛒', '今の販売サイトのまま', 'メルカリ用のデータもお返しします。販売サイトを変える必要はありません。'),
+    ('🏠', '必要になったら、自社ウェブも', '売れたら在庫が0になる自社ウェブや、在庫の仕組みもお手伝いできます。'),
   ],
   # ③ 時間
   'time_big': '閉店後の45分が、0分に。',
@@ -2591,11 +2593,14 @@ SUPPORT = {
   'try_h': 'まず試す',
   'try_sub': 'どれも、続けなくて大丈夫です。',
   'try_cards': [
-    ('見本を見る', '0円', '写真10枚で、あなたのお店のページの見本を作ります（約5日）。'),
-    ('写真30点パック', '3,000円', '30点分の説明文・採寸表・メルカリ用のデータをお返しします。'),
+    ('写真30点パック', '3,000円', '30点分の説明文・採寸表・メルカリ用のデータをお返しします。続けての契約は要りません。'),
+    ('見本を見る', '0円', '小判鮫で実際に使っている説明文と採寸表の見本をお送りします。写真10枚で、あなたのお店の見本を作ることもできます（約5日）。'),
     ('スタートパック', '9,800円（1か月）', 'あなたのお店のウェブを1か月使えます。売れたら在庫0・LINEでお知らせ、まで体験できます。カード決済（Square）の登録もお手伝いします。自動で続きません。'),
   ],
-  'sample': ('見本のサイトを見る（古着屋 小判鮫）', 'https://kobanzame-kawagoe.com/'),
+  'sample': ('この仕組みで作った商品ページを見る（古着屋 小判鮫）', 'https://kobanzame-kawagoe.com/'),
+  # 自社サイトの売上はまだ小さいので、売上が増える実績のようには書かない（2026-12-03 ChatGPT P-1203-02）
+  'honest': '小判鮫では、この仕組みを実際の店の運営に使っています。今確かめられている効果は、出品や売上・在庫の作業が減ったことです。自社ウェブで売上が増えるかは、まだ確かめている途中で、売上が増えることを約束するサービスではありません。',
+  'money_show': False,   # 手数料の比べ（月30万円の例）は 12/4〜12/17 の営業試験のあいだ出さない（出品料を含まない例のため）
   # ⑥ 続けるなら（名前, 金額, 小さな但し書き, 中身）
   'keep_h': '続けるなら',
   'keep_sub': '続けるプランは、どれも初期費用0円です。月額のほかに、出品を頼んだ分の出品料がかかります（税抜）。',
@@ -2642,6 +2647,12 @@ _a_money = ''.join(f'<div class="sp-cmp-row{" sp-cmp-ours" if ours else ""}"><sp
 _a_try = ''.join(f'<div class="sp-card"><span class="sp-nm">{esc(nm)}</span><span class="sp-pr">{esc(pr)}</span><p class="sp-ds">{esc(ds)}</p></div>' for nm, pr, ds in _a['try_cards'])
 _a_keep = ''.join(f'<div class="sp-card"><span class="sp-nm">{esc(nm)}</span><span class="sp-pr">{esc(pr)}</span><span class="sp-cond">{esc(cond)}</span><p class="sp-ds">{esc(ds)}</p></div>' for nm, pr, cond, ds in _a['keep_cards'])
 _a_list = ''.join(f'<div class="sp-card"><span class="sp-nm">{esc(nm)}</span><span class="sp-pr">{esc(pr)}</span><p class="sp-ds">{esc(ds)}</p></div>' for nm, pr, ds in _a['list_cards'])
+_a_money_sec = (f'''  <section class="sp-sec sp-money">
+    <p class="sp-big">{esc(_a['money_big'])}</p>
+    <div class="sp-cmp">{_a_money}</div>
+    <p class="sp-tiny">{esc(_a['money_tiny'])}</p>
+  </section>
+''' if _a.get('money_show', True) else '')
 _mn = _a['monitor']
 _a_monitor = f'<div class="sp-card sp-mon"><span class="sp-tag">条件つきの別プラン</span><span class="sp-nm">{esc(_mn[0])}</span><p class="sp-cond-lead">{esc(_mn[1])}</p><span class="sp-pr2">{esc(_mn[2])}</span></div>'
 _a_faq = ''.join(f'    <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>\n' for q, a in _a['faq'])
@@ -2690,6 +2701,7 @@ write(_a['path'] + 'index.html', head('ja', _a['title'], _a['desc'], _a['path'],
 .sp .faq details{{border-bottom:1px solid #e5e5e5;padding:12px 2px}}
 .sp .faq summary{{font-weight:700;font-size:15px}}
 .sp .faq p{{margin:8px 0 0;font-size:14px;color:#444;line-height:1.9}}
+.util .nb{{display:none}}   /* 店の臨時休業などの帯は、サポートのページでは出さない（2026-12-03） */
 .sp-contact{{text-align:center;font-size:13px;color:#555;margin:48px 0 8px;line-height:1.95}}
 </style>
 <main class="wrap page sp">
@@ -2708,18 +2720,14 @@ write(_a['path'] + 'index.html', head('ja', _a['title'], _a['desc'], _a['path'],
     <p class="sp-tiny">{esc(_a['time_tiny'])}</p>
   </section>
 
-  <section class="sp-sec sp-money">
-    <p class="sp-big">{esc(_a['money_big'])}</p>
-    <div class="sp-cmp">{_a_money}</div>
-    <p class="sp-tiny">{esc(_a['money_tiny'])}</p>
-  </section>
-
+{_a_money_sec}
   <section class="sp-sec">
     <h2 class="sp-h">{esc(_a['try_h'])}</h2>
     <p class="sp-h-sub">{esc(_a['try_sub'])}</p>
     <div class="sp-cards">{_a_try}</div>
     <div class="sp-ctawrap"><a class="sp-cta" href="{SUPPORT_LINE}" rel="noopener">{esc(_a['cta'])}</a></div>
     <p class="sp-sample"><a href="{_a['sample'][1]}">{esc(_a['sample'][0])}</a></p>
+    <p class="sp-note">{esc(_a['honest'])}</p>
   </section>
 
   <section class="sp-sec">
