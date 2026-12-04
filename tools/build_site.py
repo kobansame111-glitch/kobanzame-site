@@ -2556,7 +2556,10 @@ AUTO_MAIL = 'kobanzame.support@gmail.com'   # 予備の連絡先（申し込み�
 #  ・難しい言葉を使わない（伴走・導入・連携・最適化・DX・松竹梅は使わない）。
 #  ・言い切り（必ず・絶対・◯割減）は使わない。他店やお客さまの名前は書かない。Square は前に出さない（スタートパックで一言だけ）。
 # 値段・文言はこの SUPPORT と SUPPORT_TAX_NOTE・SUPPORT_COUNT_NOTE だけで変える（HTML は手で直さない）。金額はすべて税抜。
-SUPPORT_LINE = 'https://line.me/R/ti/p/@161gjpew'   # 小判鮫サポートの LINE（無料の見本づくりの申し込み先。ID @161gjpew）
+SUPPORT_LINE = 'https://line.me/R/ti/p/@161gjpew'   # 小判鮫サポートの LINE（「個別の見本を申し込む」用。ID @161gjpew）
+# 「まず見本を見る（無料）」の飛び先。小判鮫サポートの仕組みで作った、説明文＋採寸表のある実際の商品ページ（在庫中・NANUK ニットカーディガン）。
+# 在庫が売り切れて見られなくなったら、別の掲載中の商品ページ（実寸のある物）に差し替える。
+SUPPORT_SAMPLE = BASE + '/journal/k11546-nanuk/'
 SUPPORT_TAX_NOTE = '金額はすべて税抜です（消費税が別にかかります）。'
 SUPPORT_COUNT_NOTE = '点数の数え方：下書きまで作った商品を数えます。「NG」にした物も数えます（こちらの都合で作り直した物は数えません）。'
 SUPPORT = {
@@ -2568,7 +2571,8 @@ SUPPORT = {
   # ① いちばん上
   'h1': '古着の出品作業を、もっと短く。',
   'hero_sub': '川越の古着屋「小判鮫」が、自分の店で使っている出品の仕組みを、ほかの古着屋さんにも。今お使いの販売サイトは、そのままで大丈夫です。',
-  'cta': 'まず見本を見る（無料）',
+  'cta': 'まず見本を見る（無料）',          # 既存の商品ページ（説明文＋採寸表の見本）へ直接つなぐ
+  'cta_line': '個別の見本を申し込む（LINE）',  # LINE で、あなたのお店の個別の見本を申し込む
   'biz': 'お店・事業者さま向けのサービスです。',
   # ② できること（絵文字, 見出し, 説明）
   'cando': [
@@ -2666,7 +2670,9 @@ write(_a['path'] + 'index.html', head('ja', _a['title'], _a['desc'], _a['path'],
 .sp-hero{{background:linear-gradient(160deg,#fff7e8 0%,#eaf5ff 100%);border-radius:22px;padding:40px 22px 34px;margin:14px 0 56px;text-align:center}}
 .sp-hero h1{{font-size:clamp(27px,7.6vw,40px);line-height:1.4;font-weight:800;margin:0 0 14px;letter-spacing:.01em}}
 .sp-hero .sp-sub{{font-size:15px;color:#333;font-weight:700;margin:0 0 24px;line-height:1.8}}
-.sp-cta{{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 28px;border-radius:999px;background:#06c755;color:#fff;font-size:17px;font-weight:800;text-decoration:none;letter-spacing:.03em;max-width:100%}}
+.sp-cta{{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 28px;border-radius:999px;background:#1d1d1f;color:#fff;font-size:17px;font-weight:800;text-decoration:none;letter-spacing:.03em;max-width:100%}}
+.sp-cta-sub{{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:#06c755;color:#fff;font-size:15px;font-weight:800;text-decoration:none;letter-spacing:.03em;max-width:100%}}
+.sp-cta-row{{display:flex;flex-direction:column;align-items:center;gap:12px}}
 .sp-biz{{font-size:12px;color:#666;margin:18px 0 0}}
 .sp-cando{{display:grid;gap:18px}}
 .sp-do{{background:#fff;border:1px solid #ececec;border-radius:16px;padding:20px;box-shadow:0 1px 5px rgba(0,0,0,.04)}}
@@ -2708,7 +2714,7 @@ write(_a['path'] + 'index.html', head('ja', _a['title'], _a['desc'], _a['path'],
   <section class="sp-hero">
     <h1>{esc(_a['h1'])}</h1>
     <p class="sp-sub">{esc(_a['hero_sub'])}</p>
-    <div><a class="sp-cta" href="{SUPPORT_LINE}" rel="noopener">{esc(_a['cta'])}</a></div>
+    <div class="sp-cta-row"><a class="sp-cta" href="{SUPPORT_SAMPLE}">{esc(_a['cta'])}</a><a class="sp-cta-sub" href="{SUPPORT_LINE}" rel="noopener">{esc(_a['cta_line'])}</a></div>
     <p class="sp-biz">{esc(_a['biz'])}</p>
   </section>
 
@@ -2725,7 +2731,7 @@ write(_a['path'] + 'index.html', head('ja', _a['title'], _a['desc'], _a['path'],
     <h2 class="sp-h">{esc(_a['try_h'])}</h2>
     <p class="sp-h-sub">{esc(_a['try_sub'])}</p>
     <div class="sp-cards">{_a_try}</div>
-    <div class="sp-ctawrap"><a class="sp-cta" href="{SUPPORT_LINE}" rel="noopener">{esc(_a['cta'])}</a></div>
+    <div class="sp-ctawrap sp-cta-row"><a class="sp-cta" href="{SUPPORT_SAMPLE}">{esc(_a['cta'])}</a><a class="sp-cta-sub" href="{SUPPORT_LINE}" rel="noopener">{esc(_a['cta_line'])}</a></div>
     <p class="sp-sample"><a href="{_a['sample'][1]}">{esc(_a['sample'][0])}</a></p>
     <p class="sp-note">{esc(_a['honest'])}</p>
   </section>
