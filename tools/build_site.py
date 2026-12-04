@@ -639,6 +639,8 @@ function fcode(e){return e&&e.name==="AbortError"?"timeout":"net"}
 function ms(t0){return Math.min(999999,Math.max(0,Date.now()-t0))}
 /* S-1129-04 P（Codex の案）：1回の「押した」ごとに、でたらめな短い番号（英小文字・数字の8字。お客様とは結びつかない・保存しない）を作り、計測の印（push／go／err）と受付への依頼（n）の両方に入れる＝「押した → 返事が来た → 移動を始めた → 払った」を1本の線でつなぐ */
 function rid(){var a="abcdefghijklmnopqrstuvwxyz0123456789",o="",i,v;try{v=new Uint8Array(8);crypto.getRandomValues(v);for(i=0;i<8;i++)o+=a.charAt(v[i]%36)}catch(e){o="";for(i=0;i<8;i++)o+=a.charAt(Math.floor(Math.random()*36))}return o}
+/* 2026-12-04 来た道：最初のページで LAND_JS が入れた流入元・最初のページ・UTM（sessionStorage）を、受付への依頼に一緒に入れる。読めなければ null（受付は「来た道：不明」にするだけで、購入は止めない） */
+function land(){try{var o=JSON.parse(sessionStorage.getItem("kzland1")||"null");return o&&typeof o==="object"?o:null}catch(e){return null}}
 /* S-1129-04 J：受付の返事を待つのは20秒まで。過ぎたら中断して、失敗の文を出し、ボタンを戻す（「数秒かかります」のまま待ち続けない）。AbortController が無い古いブラウザでは、今までどおり待つ */
 var TMO=20000;
 function post(body){var c=typeof AbortController!=="undefined"?new AbortController():null,t=c?setTimeout(function(){c.abort()},TMO):0;
@@ -653,7 +655,7 @@ window.addEventListener("pageshow",function(ev){if(ev.persisted&&(BUSY||(typeof 
 document.querySelectorAll("a.buyc[data-sku]").forEach(function(b){b.addEventListener("mousedown",function(){warms(b.getAttribute("data-sku"))});b.addEventListener("touchstart",function(){warms(b.getAttribute("data-sku"))},{passive:true});b.addEventListener("click",function(e){if(!EP||!V)return;e.preventDefault();if(BUSY)return;
 var s=b.getAttribute("data-sku"),m=document.querySelector(".buymsg");function say1(x){near(x);if(x===T.waitmsg){if(m)m.hidden=true;return}if(m){m.textContent=x;m.hidden=!x;if(x&&m.scrollIntoView&&!b.closest(".bar"))m.scrollIntoView({block:"center",behavior:"smooth"})}else if(x)toast(x)}   /* 待ちの長い文は黒い案内の1か所だけ（ボタンの近くの文には出さない）。失敗の文は黒い案内にも、上のボタンの近くの文にも出す（上のボタンから押した時は文の所へ動かす） */
 lock(true);say1(T.waitmsg);var t0=Date.now(),id=rid();mark("push:"+id);
-post({skus:[s],lang:L,n:id}).then(function(j){mark("jr:"+ms(t0)+":"+id);
+post({skus:[s],lang:L,n:id,land:land()}).then(function(j){mark("jr:"+ms(t0)+":"+id);
 if(j&&j.ok&&j.url){mark("go:"+ms(t0)+":"+id);location.href=j.url;return}lock(false);mark("err:"+ecode(j)+":"+id);
 /* S-1129-04 K：売れた時（reason が sold・または reason が無い古い受付）だけ「売れました」。商品が無い・非公開・値段が無効など（reason=other）は失敗の文 */
 if(j&&j.code==="unavailable"&&j.reason!=="other"){say1(T.sold1)}else if(j&&j.code==="busy"){say1(T.busy)}else{say1(T.fail1)}}).catch(function(e){lock(false);mark("err:"+fcode(e)+":"+id);say1(T.fail1)})})});
@@ -673,7 +675,7 @@ fetch("/data/products.json",{cache:"no-store"}).then(function(r){return r.json()
 drop(get().map(function(x){return x.sku}).filter(function(s){return !ok[s]}),sold)}).catch(function(){});
 go.addEventListener("click",function(){var a=get();if(!a.length)return;if(!EP){say(T.preview);return}
 go.disabled=true;var g0=go.textContent;go.textContent=T.prep;say(T.waitmsg);var t0=Date.now(),id=rid();mark("push:"+id);
-post({skus:a.map(function(x){return x.sku}),lang:L,n:id}).then(function(j){mark("jr:"+ms(t0)+":"+id);
+post({skus:a.map(function(x){return x.sku}),lang:L,n:id,land:land()}).then(function(j){mark("jr:"+ms(t0)+":"+id);
 if(j&&j.ok&&j.url){mark("go:"+ms(t0)+":"+id);location.href=j.url;return}go.disabled=false;go.textContent=g0;mark("err:"+ecode(j)+":"+id);
 if(j&&j.code==="unavailable"&&j.reason!=="other"){drop(j.skus)}else if(j&&j.code==="busy"){say(T.busy)}else{say(T.fail)}}).catch(function(e){go.disabled=false;go.textContent=g0;mark("err:"+fcode(e)+":"+id);say(T.fail)})})
 })();</script>'''
@@ -1362,6 +1364,16 @@ def other_path(path, lang):
     p = path[3:] if path.startswith('/en') else path
     return '/tokushoho/' if p == '/legal/' else (p or '/')
 
+# 2026-12-04 来た道（kobanzame-brain の 63e）：その訪問（タブ）の最初のページで、流入元・最初のページ・UTM を sessionStorage に1回だけ入れる。
+#   購入ボタン・カートの「まとめて購入する」が、品番と一緒に受付（63c）へ送る＝売れた時の台帳と LINE に「来た道：Google → /en/journal/…（英語）」が出る。
+#   流入元は 64番の計測（TRACK_JS）と同じ考え方：referrer の hostname だけ（パス・クエリは取らない）。自分のサイトからは "(site)"、referrer が無ければ空（＝直接）。
+#   最初のページはパスだけ＋utm_source／utm_medium／utm_campaign だけ（ほかのクエリ・# は取らない）。utm は英数字と . _ - だけ・小文字。
+#   localStorage・Cookie・IP・端末の情報は使わない（sessionStorage はタブを閉じると消える）。どこにも送らない（購入の時に受付へ渡すだけ）。
+LAND_JS = r"""<script>(function(){try{var K="kzland1";if(sessionStorage.getItem(K))return;var r="";try{var h=document.referrer?new URL(document.referrer).hostname.toLowerCase():"";r=h&&h===location.hostname?"(site)":h}catch(e){r=""}
+var q=location.search,g=function(k){var m=q.match(new RegExp("[?&]utm_"+k+"=([A-Za-z0-9._-]{1,60})(?:&|$)"));return m?m[1].toLowerCase():""},us=g("source"),um=g("medium"),uc=g("campaign"),u=[];
+if(us)u.push("utm_source="+us);if(um)u.push("utm_medium="+um);if(uc)u.push("utm_campaign="+uc);
+sessionStorage.setItem(K,JSON.stringify({ref:r,lp:location.pathname.slice(0,200)+(u.length?"?"+u.join("&"):""),us:us,um:um,uc:uc}))}catch(e){}})();</script>"""
+
 # 64番：ページが開かれた時と、決まったボタン（購入・メルカリ・取り置き・Instagram・地図）が押された時に1件ずつ送る。
 # 2026-10-28：リンクに ?utm_source=threads&utm_campaign=new-20261028 のような印があれば、流入元（ref）をその印にする（Threads からのクリック数を数えるため）。
 # 2026-11-05（AI値付けの段階0）：一覧の商品カード（売れていないもの）が画面に半分以上見えたら品番を覚え、ページを離れる時にまとめて1件（t:'imp'・最大40品番ずつ）送る。
@@ -1449,7 +1461,7 @@ def head(lang, title, desc, path, og_type='website', image=None, extra_ld=None, 
 <link rel="icon" type="image/png" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 {jld(add_crumb_ld(ld, lang, title, path))}
-{beacon}{track}
+{LAND_JS}{beacon}{track}
 {verify}</head>
 <body>
 {bf_band(lang)}{hol_band(lang)}{site_notice_js(lang)}<div class="util">{wrap_ship(t['util'])}</div>{NEWS_JS if NEWS else ''}
