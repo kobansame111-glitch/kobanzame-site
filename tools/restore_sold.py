@@ -31,13 +31,18 @@ def history():
     return [tuple(l.split()) for l in out.splitlines() if l.strip()]
 
 
-def scan(revs):
-    """履歴を1回なぞって、{品番: 最後に見た商品} と {品番: 初めて sold を見た日} を返す"""
-    last, first_sold = {}, {}
+def scan(revs, show=None):
+    """履歴を1回なぞって、{品番: 最後に見た商品}・{品番: 初めて sold を見た日}・[(読めなかったコミット, 理由)] を返す。
+    2026-12-04 Codex P1：読めないコミットを黙って飛ばさない（売れた日・最後の状態を取り違えるため）。失敗はすべて返して、main() が書き込みを止める"""
+    show = show or (lambda h: git('show', '%s:%s' % (h, PRODUCTS)))
+    last, first_sold, failed = {}, {}, []
     for h, d in revs:
         try:
-            data = json.loads(git('show', '%s:%s' % (h, PRODUCTS)))
-        except Exception:
+            data = json.loads(show(h))
+            if not isinstance(data, list):
+                raise ValueError('商品データが配列ではありません（%s）' % type(data).__name__)
+        except Exception as e:
+            failed.append((h, '%s: %s' % (type(e).__name__, str(e)[:200])))
             continue
         for p in data:
             s = p.get('sku')
@@ -46,7 +51,7 @@ def scan(revs):
             last[s] = p
             if p.get('status') == 'sold' and s not in first_sold:
                 first_sold[s] = d
-    return last, first_sold
+    return last, first_sold, failed
 
 
 def has_photos(sku):
@@ -79,11 +84,17 @@ def main(argv=None):
     with open(os.path.join(ROOT, PRODUCTS), encoding='utf-8') as f:
         now_products = json.load(f)
     revs = history()
-    last, first_sold = scan(revs)
+    last, first_sold, failed = scan(revs)
     restore, skipped = plan(now_products, last, first_sold)
     print('履歴のコミット %d 件・履歴の品 %d 点・今の商品 %d 点' % (len(revs), len(last), len(now_products)))
+    if failed:
+        print('履歴のうち %d 件のコミットを読めませんでした（売れた日・最後の状態がずれるおそれがあるので、--apply でも書きません）：' % len(failed))
+        for h, why in failed:
+            print('  %s  %s' % (h[:10], why))
+    if not revs:
+        print('履歴のコミットが0件でした（git の履歴が取れていない＝浅い clone など）。書きません。')
     for p in restore:
-        print('  戻す：%s  %s  税込%s円  売れた日（初めて sold を見た日）%s' % (p['sku'], p.get('slug'), (p.get('prices') or {}).get('site'), first_sold.get(p['sku'])))
+        print('  戻す：%s  %s  税抜%s円  売れた日（初めて sold を見た日）%s' % (p['sku'], p.get('slug'), (p.get('prices') or {}).get('site'), first_sold.get(p['sku'])))
     if skipped:
         print('  写真が無いので戻さない：' + ' '.join(skipped))
     dates = {s: first_sold[s] for s in sorted(first_sold) if s in {p['sku'] for p in now_products} | {p['sku'] for p in restore} and (
@@ -92,6 +103,9 @@ def main(argv=None):
     if not a.apply:
         print('（--apply を付けると書きます）')
         return 0
+    if failed or not revs:
+        print('書き込みを止めました（上の理由）。')
+        return 1
     merged = now_products + restore
     with open(os.path.join(ROOT, PRODUCTS), 'w', encoding='utf-8') as f:
         json.dump(merged, f, ensure_ascii=False, indent=1)

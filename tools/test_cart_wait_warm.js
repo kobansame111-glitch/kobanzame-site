@@ -49,10 +49,15 @@ const buildPage = () => {
   const b = await chromium.launch();
   const open = async (opt = {}) => {
     const p = await b.newPage({ viewport: { width: 375, height: 700 } });
-    const n = { warm: 0, post: 0 };
+    const n = { warm: 0, warms: 0, post: 0 };   // warm＝定期温め（?r=warm）／warms＝品番つき温め（&sku=）を別に数える
+    const logs = [];
+    p.on('console', (m) => { try { logs.push(m.text()); } catch (e) {} });
     await p.route('https://example.invalid/**', (r) => {
       if (r.request().method() === 'POST') { n.post++; /* 返事を返さない＝待ちの途中のまま */ return; }
-      n.warm++; if (opt.hold) return;   /* 返事を返さない＝前の GET の返事を待っている最中 */
+      const isSku = /[?&]sku=/.test(r.request().url());
+      if (isSku) n.warms++; else n.warm++;
+      if (opt.failWarm && isSku) return r.abort();   /* 品番つき温めだけ通信失敗させる（Codex #190） */
+      if (opt.hold) return;   /* 返事を返さない＝前の GET の返事を待っている最中 */
       r.fulfill({ status: 200, body: '{}' });
     });
     await p.route('http://t.test/', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: buildPage() }));
@@ -60,7 +65,7 @@ const buildPage = () => {
     if (opt.prevAgoMs !== undefined) await p.addInitScript((ago) => { try { sessionStorage.setItem('kzwarm', String(Date.now() - ago)); } catch (e) {} }, opt.prevAgoMs);   // 直前に温めた記録があるタブ
     await p.goto('http://t.test/');
     await p.waitForTimeout(150);
-    return { p, n };
+    return { p, n, logs };
   };
 
   console.log('[① 固定バーの購入ボタン]');
@@ -125,14 +130,14 @@ const buildPage = () => {
     check('（前提）見えない間は定期の温めが動かない・開いた時の1回のまま', n.warm, 1);
     await p.dispatchEvent('.bar .buyc', 'touchstart');
     await p.waitForTimeout(100);
-    check('前回の温めから91秒たった状態で touchstart → GET が1回', n.warm, 2);
+    check('前回の温めから91秒たった状態で touchstart → GET が1回', n.warms, 2);
     await p.dispatchEvent('.bar .buyc', 'touchstart'); await p.dispatchEvent('.bar .buyc', 'mousedown');
     await p.waitForTimeout(100);
-    check('すぐ続けて touchstart・mousedown しても重ならない（90秒の間隔・返事待ちの間は送らない）', n.warm, 2);
+    check('すぐ続けて touchstart・mousedown しても重ならない（90秒の間隔・返事待ちの間は送らない）', n.warms, 2);
     await p.clock.runFor(91000); await p.waitForTimeout(80);
     await p.dispatchEvent('.bar .buyc', 'mousedown');
     await p.waitForTimeout(100);
-    check('さらに91秒たって mousedown → GET が1回（mousedown も同じ）', n.warm, 3);
+    check('さらに91秒たって mousedown → GET が1回（mousedown も同じ）', n.warms, 3);
     await p.close();
   }
   for (const ago of [0, 1000, 30000, 80000]) {
@@ -157,6 +162,18 @@ const buildPage = () => {
     check('打ち切り後も、前回の温めから90秒たつまでは送らない', n.warm, 1);
     await p.clock.runFor(10000); await p.waitForTimeout(80);
     check('打ち切り後、前回の温めから90秒たったら次の1回', n.warm, 2);
+    await p.close();
+  }
+  console.log('[S-1130-07 品番つき温めの失敗ログ（Codex #190）]');
+  {
+    const { p, logs } = await open({ failWarm: true });   // 品番つき温め（?r=warm&sku=）の通信を失敗させる
+    await p.waitForTimeout(150);   // 開いた時の warms(K1) が失敗する
+    check('品番つき温めが失敗したら console に理由を残す（握りつぶさない）', logs.some((t) => /\[warm\]/.test(t) && /K1/.test(t)), true);
+    const before = logs.length;
+    await p.click('.bar .buyc');   // 温めが失敗していても購入は進む
+    await p.waitForTimeout(100);
+    const txt = await p.evaluate(() => document.querySelector('.bar .buyc').textContent);
+    check('温めが失敗しても購入ボタンは押せる（準備中…になる）', txt, '準備中…');
     await p.close();
   }
   await b.close();

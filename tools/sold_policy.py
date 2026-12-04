@@ -74,6 +74,14 @@ def listing(avail, recent_sold, max_share=SOLD_MAX_SHARE):
     return list(avail) + list(recent_sold)[:max_sold]
 
 
+def sold_link(lang, n_old):
+    """一覧（トップ・/journal/）の下に出す、/sold/ へのリンク（2026-12-04 Codex P2）。/sold/ は日本語だけなので日本語の一覧にだけ出す。0点なら空"""
+    if lang != 'ja' or n_old <= 0:
+        return ''
+    return ('  <p class="sold-more" style="margin:24px 0 0;text-align:center;font-size:14px">'
+            '<a href="/sold/">売れて%d日をすぎた商品の一覧を見る（%d点）</a></p>\n') % (SOLD_KEEP_DAYS, n_old)
+
+
 def sold_page_ld(items, base, lang_prefix, name_of, price_of):
     """/sold/ の構造化データ（売れた商品の一覧）。各品の Offer の availability は SoldOut"""
     elems = []

@@ -62,6 +62,22 @@ check('/sold/ を書き出す（カードと件数）', [wrote, '<card S0>' in h
 check('/sold/ の構造化データ：各品の availability は SoldOut・InStock は出ない', ['https://schema.org/SoldOut' in html, html.count('https://schema.org/SoldOut'), 'InStock' in html], [True, 2, False])
 check('売れた商品が0点なら /sold/ を書かない', [sp.build_sold_page(write, head, foot, card, [], 'https://example.invalid', 'x', org, str, str), len(out)], [False, 1])
 
+# ---- 2026-12-04 Codex P2：一覧から /sold/ へのリンク ----
+check('/sold/ へのリンク：日本語の一覧で1点以上ある時だけ出す', ['href="/sold/"' in sp.sold_link('ja', 3), '3点' in sp.sold_link('ja', 3), sp.sold_link('ja', 0), sp.sold_link('en', 3)], [True, True, '', ''])
+
+# ---- 2026-12-04 Codex P1：履歴の読み取り失敗を黙って飛ばさない ----
+import restore_sold as rs
+def _show(h):
+    if h == 'bad':
+        raise RuntimeError('git show failed')
+    if h == 'broken':
+        return '{not json'
+    return json.dumps([{'sku': 'K9', 'status': 'sold'}])
+_last, _first, _failed = rs.scan([('good', '2026-11-01'), ('bad', '2026-11-02'), ('broken', '2026-11-03')], show=_show)
+check('履歴：読めたコミットは使い、読めないコミットは理由つきで返す', [sorted(_last), _first, [h for h, _ in _failed]], [['K9'], {'K9': '2026-11-01'}, ['bad', 'broken']])
+_l2, _f2, _bad2 = rs.scan([('obj', '2026-11-01')], show=lambda h: '{"a": 1}')
+check('履歴：商品データが配列でないコミットも失敗として返す', [len(_bad2), _l2], [1, {}])
+
 # ---- 実データ（products.json・sold_dates.json）----
 products = json.load(open(os.path.join(ROOT, 'data/products.json'), encoding='utf-8'))
 dates = sp.load_dates(ROOT)
