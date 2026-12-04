@@ -3120,7 +3120,8 @@
     "amount": 11880,
     "created_at": "2026-10-14T11:34:17Z"
    },
-   "square": "https://square.link/u/NFnYpRYO"
+   "square": "https://square.link/u/NFnYpRYO",
+   "mercari": "https://jp.mercari.com/shops/product/2JZDsxQRaAMBsp35z6vxMJ"
   },
   "images": [
    "/assets/products/k10614/v2_front.jpg",
@@ -6451,7 +6452,8 @@
     "amount": 19580,
     "created_at": "2026-11-08T11:34:15Z"
    },
-   "square": "https://square.link/u/auY8tf7C"
+   "square": "https://square.link/u/auY8tf7C",
+   "mercari": "https://jp.mercari.com/shops/product/2JZVEbgdomyyZB3YAARcXi"
   },
   "images": [
    "/assets/products/k11450/v2_front.jpg",
@@ -6598,7 +6600,8 @@
     "amount": 18480,
     "created_at": "2026-11-08T11:34:15Z"
    },
-   "square": "https://square.link/u/7Tv8TKBa"
+   "square": "https://square.link/u/7Tv8TKBa",
+   "mercari": "https://jp.mercari.com/shops/product/2JaTUiJCoaNVRPPFUQgA7B"
   },
   "images": [
    "/assets/products/k10562/v2_front.jpg",
@@ -6753,7 +6756,9 @@
    "/assets/products/k11494/12.jpg"
   ],
   "lead": "ラルフローレンのピーコートです。",
-  "links": {},
+  "links": {
+   "mercari": "https://jp.mercari.com/shops/product/2JaTUiLmbUapVyepzX8bK6"
+  },
   "material": "綿100%",
   "photo_v2": {
    "error": "RuntimeError('Gemini HTTP 402：{\\n  \"error\": {\\n    \"code\": 402,\\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\\n    \"status\": \"RESOU",
@@ -6839,7 +6844,8 @@
     "amount": 4950,
     "created_at": "2026-11-09T11:34:18Z"
    },
-   "square": "https://square.link/u/ErXSpWgS"
+   "square": "https://square.link/u/ErXSpWgS",
+   "mercari": "https://jp.mercari.com/shops/product/2JZVEbdNns7SVCc9cUvxHm"
   },
   "images": [
    "/assets/products/k11288/01.jpg",
@@ -6956,7 +6962,8 @@
     "amount": 15180,
     "created_at": "2026-11-09T11:34:19Z"
    },
-   "square": "https://square.link/u/jkBcIjVL"
+   "square": "https://square.link/u/jkBcIjVL",
+   "mercari": "https://jp.mercari.com/shops/product/2JZVEbdKeNrymwuVT3aYbh"
   },
   "images": [
    "/assets/products/k11286/01.jpg",
@@ -7077,7 +7084,8 @@
     "amount": 16280,
     "created_at": "2026-11-09T11:34:20Z"
    },
-   "square": "https://square.link/u/uqb06sAN"
+   "square": "https://square.link/u/uqb06sAN",
+   "mercari": "https://jp.mercari.com/shops/product/2JZVEbfjsXcqTDRME7kWEm"
   },
   "images": [
    "/assets/products/k11509/01.jpg",
@@ -7191,7 +7199,9 @@
    "mercari": 3740
   },
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-10",
-  "links": {},
+  "links": {
+   "mercari": "https://jp.mercari.com/shops/product/2JZVEbfvwYjdTpFH8CBkKZ"
+  },
   "images": [
    "/assets/products/k11512/01.jpg",
    "/assets/products/k11512/02.jpg",
@@ -7313,7 +7323,9 @@
    "/assets/products/k11517/11.jpg"
   ],
   "lead": "ヤシの葉（パームリーフ）を赤とベージュに染め、球形に手編みしたビーズと、赤色のガラスシードビーズを黒糸で交互に繋いだ、メキシコ製のロザリオです。",
-  "links": {},
+  "links": {
+   "mercari": "https://jp.mercari.com/shops/product/2JZVEbk8UkJJ3pUz9icfuf"
+  },
   "material": "",
   "photo_v2": {
    "error": "RuntimeError('Gemini HTTP 402：{\\n  \"error\": {\\n    \"code\": 402,\\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\\n    \"status\": \"RESOU",
@@ -7373,7 +7385,9 @@
    "mercari": 4950
   },
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-10",
-  "links": {},
+  "links": {
+   "mercari": "https://jp.mercari.com/shops/product/2JZVEbiHSKjNEPMucmV6xv"
+  },
   "images": [
    "/assets/products/k11290/01.jpg",
    "/assets/products/k11290/02.jpg",
@@ -7489,7 +7503,9 @@
    "/assets/products/k10538/12.jpg"
   ],
   "lead": "アクリル70%・ウール30%の混紡で織られた、クルーネックのジャガードニットです。",
-  "links": {},
+  "links": {
+   "mercari": "https://jp.mercari.com/shops/product/2JZVEbkAz3HCggFgniDRxA"
+  },
   "material": "70%アクリル・30%ウール",
   "photo_v2": {
    "error": "RuntimeError('Gemini HTTP 402：{\\n  \"error\": {\\n    \"code\": 402,\\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\\n    \"status\": \"RESOU",
@@ -8880,7 +8896,9 @@
    "mercari": 85800
   },
   "price_rule": "Square が0円（未登録）のため値札の価格（税別）をサイトの値段にした（龍さんルール 2026-10-14・AI値付け 2A）。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-19",
-  "links": {},
+  "links": {
+   "mercari": "https://jp.mercari.com/shops/product/2JaTUiQGGXHUHmnjzNGTLC"
+  },
   "images": [
    "/assets/products/k11525/v2_front.jpg",
    "/assets/products/k11525/v2_back.jpg",
@@ -9018,7 +9036,9 @@
    "mercari": 36080
   },
   "price_rule": "Square が0円（未登録）のため値札の価格（税別）をサイトの値段にした（龍さんルール 2026-10-14・AI値付け 2A）。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-19",
-  "links": {},
+  "links": {
+   "mercari": "https://jp.mercari.com/shops/product/2JaTUiUUg6NwmT2W5XxHun"
+  },
   "images": [
    "/assets/products/k11530/01.jpg",
    "/assets/products/k11530/02.jpg",
@@ -9253,7 +9273,9 @@
    "mercari": 27280
   },
   "price_rule": "Square が0円（未登録）のため値札の価格（税別）をサイトの値段にした（龍さんルール 2026-10-14・AI値付け 2A）。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-20",
-  "links": {},
+  "links": {
+   "mercari": "https://jp.mercari.com/shops/product/2JaTUiYYs5CnxJ4cxQST2z"
+  },
   "images": [
    "/assets/products/k11524/v2_front.jpg",
    "/assets/products/k11524/v2_back.jpg",
@@ -9391,7 +9413,9 @@
    "mercari": 25080
   },
   "price_rule": "Square が0円（未登録）のため値札の価格（税別）をサイトの値段にした（龍さんルール 2026-10-14・AI値付け 2A）。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-20",
-  "links": {},
+  "links": {
+   "mercari": "https://jp.mercari.com/shops/product/2JaTUia7kVuW4hzeEWwW8J"
+  },
   "images": [
    "/assets/products/k11523/v2_front.jpg",
    "/assets/products/k11523/v2_back.jpg",
@@ -9532,7 +9556,9 @@
    "mercari": 19800
   },
   "price_rule": "Square が0円（未登録）のため値札の価格（税別）をサイトの値段にした（龍さんルール 2026-10-14・AI値付け 2A）。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-20",
-  "links": {},
+  "links": {
+   "mercari": "https://jp.mercari.com/shops/product/2JaTUieQuqE5Hk6Qc5D94Z"
+  },
   "images": [
    "/assets/products/k11526/v2_front.jpg",
    "/assets/products/k11526/v2_back.jpg",
@@ -9774,7 +9800,9 @@
    "mercari": 10780
   },
   "price_rule": "Square が0円（未登録）のため値札の価格（税別）をサイトの値段にした（龍さんルール 2026-10-14・AI値付け 2A）。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-20",
-  "links": {},
+  "links": {
+   "mercari": "https://jp.mercari.com/shops/product/2JaTUibfxoav2JWpXZFhoD"
+  },
   "images": [
    "/assets/products/k11560/v2_front.jpg",
    "/assets/products/k11560/ai_wear_F02.jpg",
@@ -9906,7 +9934,9 @@
    "mercari": 38280
   },
   "price_rule": "Square が0円（未登録）のため値札の価格（税別）をサイトの値段にした（龍さんルール 2026-10-14・AI値付け 2A）。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-21",
-  "links": {},
+  "links": {
+   "mercari": "https://jp.mercari.com/shops/product/2JaTUiiRdE5C9M2PaPgBiQ"
+  },
   "images": [
    "/assets/products/k11549/v2_front.jpg",
    "/assets/products/k11549/v2_back.jpg",
@@ -10457,7 +10487,7 @@
   "title": "1980〜90年代頃 J.B.BROOKS デニムウエスタンシャツ メンズ",
   "product_name": "1980〜90年代頃 J.B.BROOKS デニムウエスタンシャツ メンズ",
   "brand": "J.B.BROOKS",
-  "category": "メンズ／パンツ／デニム",
+  "category": "メンズ／トップス／シャツ",
   "material": "100% コットン（タグに「100% SOMULD」＝デンマーク語で綿）",
   "published_date": "2026-11-25",
   "prices": {
@@ -10528,8 +10558,8 @@
    ]
   ],
   "sku_confidence": "確定",
-  "genre": "bottoms",
-  "genre_by": "auto-keyword-2026-11-21",
+  "genre": "tops",
+  "genre_by": "manual-2026-12-04",
   "draft_meta": {
    "made_by": "67_draft_maker_v1",
    "version": "v1.9",
@@ -10726,7 +10756,9 @@
    "mercari": 8580
   },
   "price_rule": "Square が0円（未登録）のため値札の価格（税別）をサイトの値段にした（龍さんルール 2026-10-14・AI値付け 2A）。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-21",
-  "links": {},
+  "links": {
+   "mercari": "https://jp.mercari.com/shops/product/2JaTUiipixny7YWbvjqrK9"
+  },
   "images": [
    "/assets/products/k11546/v2_front.jpg",
    "/assets/products/k11546/v2_back.jpg",
