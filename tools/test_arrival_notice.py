@@ -24,6 +24,7 @@ check('日本語の文', '今週の水曜（"+r.m+"/"+r.d+"）は、新着の入
 check('英語の文', 'No new arrivals this Wednesday (' in an.html('en', ''), True)
 check('変な latest は入れない', 'data-latest=""' in an.html('ja', '"><script>'), True)
 check('読む先は announce.json', 'fetch("/data/announce.json"' in h, True)
+check('読めない時は理由をコンソールに残す（握りつぶさない）', ['console.warn(' in h, 'throw new Error("HTTP "+x.status)' in h, '.catch(function(){})' in h], [True, True, False])
 
 # ---- 判定（JS）----
 JST = 9 * 3600000

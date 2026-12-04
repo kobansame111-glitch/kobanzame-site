@@ -7,6 +7,7 @@
 元になる事実：data/announce.json（火曜 21:05 ごろに tools/announce.py が書く。水曜に公開予定の商品が0点なら count が 0）。
   announce.json が変わっても build-site は動かない（announce.yml の説明のとおり）ので、ページを作る時には埋め込まず、
   お客さんのブラウザが /data/announce.json を読んで決める。読めない・形が違う時は何も出さない（今と同じ表示）。
+  読めなかった理由（HTTP の番号・解析の失敗）は、ブラウザのコンソールに console.warn で残す（黙って捨てない）。
 
 出す条件（全部そろった時だけ）：
   1. count がちょうど 0（数字）
@@ -57,7 +58,7 @@ def html(lang, latest=''):
     return (CSS + f'<p class="noarr" id="noarr" role="status" hidden data-latest="{latest}"></p>'
             '<script>(function(){' + JS_DECIDE +
             'var e=document.getElementById("noarr");if(!e||!window.fetch)return;'
-            f'fetch("{SRC}",{{cache:"no-cache"}}).then(function(x){{return x.ok?x.json():null;}}).then(function(meta){{'
+            f'fetch("{SRC}",{{cache:"no-cache"}}).then(function(x){{if(!x.ok)throw new Error("HTTP "+x.status);return x.json();}}).then(function(meta){{'
             'var r=noarrDecide(meta,Date.now(),e.getAttribute("data-latest")||"");if(!r)return;'
             'e.textContent=' + text + ';e.hidden=false;'
-            '}).catch(function(){});})();</script>')
+            '}).catch(function(err){if(window.console&&console.warn)console.warn("[noarr] ' + SRC + ' を読めませんでした（入荷の案内は出しません）:",err&&err.message||err);});})();</script>')
