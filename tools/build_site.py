@@ -1857,6 +1857,7 @@ def pfaq_html(p, lang):
     body = ''.join(f'<dt>{esc(q)}</dt><dd>{wrap_ship(esc(a))}</dd>' for q, a in items)
     return f'<details{" open" if own else ""}><summary>{"よくある質問" if lang == "ja" else "Questions"}</summary><dl class="pfaq">{body}</dl></details>'
 
+import arrival_notice
 NEWTOP_N = 6   # 2026-11-03 龍さん決定A：トップの1画面目に今週の新着の実物（写真・値段・身幅）
 
 def newtop_html(lang):
@@ -1870,6 +1871,7 @@ def newtop_html(lang):
     return (f'<section class="newtop" aria-label="{"今週の新着" if ja else "New this week"}"><div class="wrap">'
             f'<div class="bhead"><h2>NEW ARRIVAL<small>{"毎週水曜20時に新着" if ja else "New pieces every Wednesday, 8 pm JST"}</small></h2>'
             f'<a class="ball" href="{P}/?cat=new#list">{"新着をすべて見る" if ja else "See all new"}</a></div>'
+            f'{arrival_notice.html(lang, arrival_notice.latest_date(avail_live))}'   # 2026-12-04 C-1123-01：入荷の無い水曜だけ1行出す（tools/arrival_notice.py）
             f'<div class="grid">{cards}</div></div></section>')
 
 def tiles_html(lang):
