@@ -305,6 +305,8 @@ _SHIP_PHRASES = [
   'Dispatched from our Kawagoe shop within 3 days of payment (closed Mondays)',
   # S-1129-02：ガイドページの「遠くて行けないとき」の文が囲まれず、休業中も「3日以内」のままだったので足した
   '決済確認後3日以内（定休日を除く）に川越の店舗から発送します',
+  # 2026-12-04：英語の特定商取引法ページ（/en/tokushoho/）の「引渡時期」も休業中に差し替わるように足した
+  'Dispatched within 3 days of payment (excluding closed days)',
 ]
 def wrap_ship(html):
     """発送の時期の文言を .shipwhen で包む（発送期間中だけJSが差し替える）。長い語句から先に処理。"""
@@ -416,7 +418,7 @@ T = {
   'byline': 'Words: Ryu, owner & buyer at Kobanzame',
   'related': 'You might also like these', 'draft': 'Draft (not yet published) | goes live on Wednesday morning',
   'journal_h': 'Journal', 'journal_s': 'Where each piece comes from',
-  'legal': [('/en/legal/', 'Legal notice & privacy')],
+  'legal': [('/en/legal/', 'Legal notice & privacy'), ('/en/tokushoho/', 'Specified Commercial Transactions Act')],
   'gm': 'Google Maps', 'rank_new': 'New, unused', 'rank_vin': 'Vintage (signs of age)', 'rank': 'Condition {r}',
   'cats': {'outer': 'Outerwear', 'tops': 'Tops', 'bottoms': 'Pants & skirts', 'dress': 'Dresses', 'shoes': 'Shoes', 'acc': 'Accessories & GAW', 'other': 'Goods'},
   'nf_p': 'We could not find that page. Sold pieces usually stay on the site marked SOLD.', 'nf_btn': 'See the pieces',
@@ -1350,7 +1352,9 @@ def has_en_pair(path, lang):
 def other_path(path, lang):
     """切り替え先（日本語⇔英語）のパス。英語ページが無いもの（特商法・プライバシー）は英語の法務ページへ"""
     if lang == 'ja':
-        if path in ('/tokushoho/', '/privacy/'):
+        if path == '/tokushoho/':
+            return '/en/tokushoho/'   # 2026-12-04 英語の特商法ページができたので、特商法は英語の特商法ページへ（プライバシーは英語の法務要約へ）
+        if path == '/privacy/':
             return '/en/legal/'
         if not has_en_pair(path, lang):
             return '/en/'
@@ -2347,6 +2351,32 @@ write('/tokushoho/index.html', head('ja', '特定商取引法に基づく表記�
 <main class="wrap page lawtable"><h1>特定商取引法に基づく表記</h1><dl>{law_html}</dl><p style="color:var(--usu);font-size:13px;margin-top:24px">制定：2026年9月30日</p></main>
 ''' + foot('ja'))
 
+# ---------- 特定商取引法に基づく表記（英語訳。正式な表記は日本語ページ） ----------
+# 2026-12-04：海外のお客さまへの返事に付けるため、/tokushoho/ の全項目を英語に訳したページ。項目は日本語と同じ・足さない。
+LAW_EN = [
+    ('Seller', 'Plug Inc. (Kobanzame)'),
+    ('Operations manager', 'Ryu Shimazaki'),
+    ('Address', ADDR['en']),
+    ('Phone number', 'Disclosed without delay upon request.'),
+    ('Email', SHOP['email']),
+    ('Sale price', 'Shown on each item page including tax. ' + PRICE_NOTE['en'] + ' ' + PRICE_AT_ORDER['en']),
+    ('Fees other than the product price', 'Shipping is included in the sale price (we cover it). There are no payment-processing fees.'),
+    ('Payment method', "Credit card (processed on Square's checkout page)."),
+    ('Payment timing', 'Payment is confirmed at the time of your order.'),
+    ('Delivery timing', 'Dispatched within 3 days of payment (excluding closed days).'),
+    ('Quantity for sale', 'One piece only for each item.'),
+    ('Returns and exchanges', "As these are secondhand, one-of-a-kind items, we do not accept returns or exchanges for customer reasons (such as size). If an item differs significantly from its description, or we sent the wrong item, please email us within 4 days of the item's arrival; we will cover the return shipping and respond with a refund or an exchange."),
+    ('Withdrawal and cancellation of orders', 'Cooling-off does not apply to mail-order sales. The conditions under "Returns and exchanges" above apply.'),
+    ('If an item is out of stock', 'If an item sells first in the shop or through another channel, we may be unable to accept your order. In that case we will contact you and give a full refund.'),
+    ('Secondhand dealer licence', 'Saitama Prefectural Public Safety Commission No. 431080060786 (Plug Inc.)'),
+]
+law_en_html = ''.join(f'<dt>{esc(k)}</dt><dd>{wrap_ship(esc(v)) if k == "Delivery timing" else esc(v)}</dd>' for k, v in LAW_EN)
+write('/en/tokushoho/index.html', head('en', 'Specified Commercial Transactions Act notice | Kobanzame', 'English translation of the legal notice (Specified Commercial Transactions Act) for Kobanzame (Plug Inc.): seller, address, prices, payment, delivery, returns and exchanges, and secondhand dealer licence.', '/en/tokushoho/') + f'''
+<main class="wrap page lawtable"><h1>Specified Commercial Transactions Act notice</h1>
+<p class="lawnote" style="margin-bottom:20px">This is an English translation of our Japanese legal notice (<a href="/tokushoho/">/tokushoho/</a>, established September 30, 2026). If there is any difference, the Japanese version applies.</p>
+<dl>{law_en_html}</dl><p style="color:var(--usu);font-size:13px;margin-top:24px">Established: September 30, 2026</p></main>
+''' + foot('en'))
+
 # 2026-11-06 龍さん決定（ボット 2A）：ボットが動いている間だけ出す段落（BOT_ENDPOINT が空なら出さない）
 _PRIV_BOT_JA = ('  <h2>AIによる自動応答</h2><p>サイトの「AIに質問する」欄に書かれた質問は、返事を作るために AI のサービス（外部の事業者）へ送ります。'
                 '記録に残すのは質問の種類と要点・商品番号までで、お名前・連絡先は残しません。'
@@ -2541,6 +2571,7 @@ for _cl in ('ja', 'en'):
     <p class="ship cartship" style="margin:0 0 12px">{wrap_ship(esc(_c['ship']))}</p>
     <button type="button" class="btn kin" id="cartgo" style="width:100%">{esc(_c['go'])}</button>
     <ul class="assure" style="margin-top:12px">{''.join(f'<li>{esc(x)}</li>' for x in _c['notes'])}</ul>
+    <p class="cartlegal" style="margin-top:12px;font-size:12px"><a href="{pre(_cl)}/tokushoho/">{'特定商取引法に基づく表記' if _cl == 'ja' else 'Specified Commercial Transactions Act notice'}</a></p>
   </div>
 </main>
 """ + foot(_cl))
