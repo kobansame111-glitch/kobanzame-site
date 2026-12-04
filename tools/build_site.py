@@ -305,6 +305,8 @@ _SHIP_PHRASES = [
   'Dispatched from our Kawagoe shop within 3 days of payment (closed Mondays)',
   # S-1129-02：ガイドページの「遠くて行けないとき」の文が囲まれず、休業中も「3日以内」のままだったので足した
   '決済確認後3日以内（定休日を除く）に川越の店舗から発送します',
+  # 2026-12-04：英語の特定商取引法ページ（/en/tokushoho/）の「引渡時期」も休業中に差し替わるように足した
+  'Dispatched within 3 days of payment (excluding closed days)',
 ]
 def wrap_ship(html):
     """発送の時期の文言を .shipwhen で包む（発送期間中だけJSが差し替える）。長い語句から先に処理。"""
@@ -416,7 +418,7 @@ T = {
   'byline': 'Words: Ryu, owner & buyer at Kobanzame',
   'related': 'You might also like these', 'draft': 'Draft (not yet published) | goes live on Wednesday morning',
   'journal_h': 'Journal', 'journal_s': 'Where each piece comes from',
-  'legal': [('/en/legal/', 'Legal notice & privacy')],
+  'legal': [('/en/legal/', 'Legal notice & privacy'), ('/en/tokushoho/', 'Specified Commercial Transactions Act')],
   'gm': 'Google Maps', 'rank_new': 'New, unused', 'rank_vin': 'Vintage (signs of age)', 'rank': 'Condition {r}',
   'cats': {'outer': 'Outerwear', 'tops': 'Tops', 'bottoms': 'Pants & skirts', 'dress': 'Dresses', 'shoes': 'Shoes', 'acc': 'Accessories & GAW', 'other': 'Goods'},
   'nf_p': 'We could not find that page. Sold pieces usually stay on the site marked SOLD.', 'nf_btn': 'See the pieces',
@@ -1350,7 +1352,9 @@ def has_en_pair(path, lang):
 def other_path(path, lang):
     """切り替え先（日本語⇔英語）のパス。英語ページが無いもの（特商法・プライバシー）は英語の法務ページへ"""
     if lang == 'ja':
-        if path in ('/tokushoho/', '/privacy/'):
+        if path == '/tokushoho/':
+            return '/en/tokushoho/'   # 2026-12-04 英語の特商法ページができたので、特商法は英語の特商法ページへ（プライバシーは英語の法務要約へ）
+        if path == '/privacy/':
             return '/en/legal/'
         if not has_en_pair(path, lang):
             return '/en/'
@@ -2347,6 +2351,32 @@ write('/tokushoho/index.html', head('ja', '特定商取引法に基づく表記�
 <main class="wrap page lawtable"><h1>特定商取引法に基づく表記</h1><dl>{law_html}</dl><p style="color:var(--usu);font-size:13px;margin-top:24px">制定：2026年9月30日</p></main>
 ''' + foot('ja'))
 
+# ---------- 特定商取引法に基づく表記（英語訳。正式な表記は日本語ページ） ----------
+# 2026-12-04：海外のお客さまへの返事に付けるため、/tokushoho/ の全項目を英語に訳したページ。項目は日本語と同じ・足さない。
+LAW_EN = [
+    ('Seller', 'Plug Inc. (Kobanzame)'),
+    ('Operations manager', 'Ryu Shimazaki'),
+    ('Address', ADDR['en']),
+    ('Phone number', 'Disclosed without delay upon request.'),
+    ('Email', SHOP['email']),
+    ('Sale price', 'Shown on each item page including tax. ' + PRICE_NOTE['en'] + ' ' + PRICE_AT_ORDER['en']),
+    ('Fees other than the product price', 'Shipping is included in the sale price (we cover it). There are no payment-processing fees.'),
+    ('Payment method', "Credit card (processed on Square's checkout page)."),
+    ('Payment timing', 'Payment is confirmed at the time of your order.'),
+    ('Delivery timing', 'Dispatched within 3 days of payment (excluding closed days).'),
+    ('Quantity for sale', 'One piece only for each item.'),
+    ('Returns and exchanges', "As these are secondhand, one-of-a-kind items, we do not accept returns or exchanges for customer reasons (such as size). If an item differs significantly from its description, or we sent the wrong item, please email us within 4 days of the item's arrival; we will cover the return shipping and respond with a refund or an exchange."),
+    ('Withdrawal and cancellation of orders', 'Cooling-off does not apply to mail-order sales. The conditions under "Returns and exchanges" above apply.'),
+    ('If an item is out of stock', 'If an item sells first in the shop or through another channel, we may be unable to accept your order. In that case we will contact you and give a full refund.'),
+    ('Secondhand dealer licence', 'Saitama Prefectural Public Safety Commission No. 431080060786 (Plug Inc.)'),
+]
+law_en_html = ''.join(f'<dt>{esc(k)}</dt><dd>{wrap_ship(esc(v)) if k == "Delivery timing" else esc(v)}</dd>' for k, v in LAW_EN)
+write('/en/tokushoho/index.html', head('en', 'Specified Commercial Transactions Act notice | Kobanzame', 'English translation of the legal notice (Specified Commercial Transactions Act) for Kobanzame (Plug Inc.): seller, address, prices, payment, delivery, returns and exchanges, and secondhand dealer licence.', '/en/tokushoho/') + f'''
+<main class="wrap page lawtable"><h1>Specified Commercial Transactions Act notice</h1>
+<p class="lawnote" style="margin-bottom:20px">This is an English translation of our Japanese legal notice (<a href="/tokushoho/">/tokushoho/</a>, established September 30, 2026). If there is any difference, the Japanese version applies.</p>
+<dl>{law_en_html}</dl><p style="color:var(--usu);font-size:13px;margin-top:24px">Established: September 30, 2026</p></main>
+''' + foot('en'))
+
 # 2026-11-06 龍さん決定（ボット 2A）：ボットが動いている間だけ出す段落（BOT_ENDPOINT が空なら出さない）
 _PRIV_BOT_JA = ('  <h2>AIによる自動応答</h2><p>サイトの「AIに質問する」欄に書かれた質問は、返事を作るために AI のサービス（外部の事業者）へ送ります。'
                 '記録に残すのは質問の種類と要点・商品番号までで、お名前・連絡先は残しません。'
@@ -2541,6 +2571,7 @@ for _cl in ('ja', 'en'):
     <p class="ship cartship" style="margin:0 0 12px">{wrap_ship(esc(_c['ship']))}</p>
     <button type="button" class="btn kin" id="cartgo" style="width:100%">{esc(_c['go'])}</button>
     <ul class="assure" style="margin-top:12px">{''.join(f'<li>{esc(x)}</li>' for x in _c['notes'])}</ul>
+    <p class="cartlegal" style="margin-top:12px;font-size:12px"><a href="{pre(_cl)}/tokushoho/">{'特定商取引法に基づく表記' if _cl == 'ja' else 'Specified Commercial Transactions Act notice'}</a></p>
   </div>
 </main>
 """ + foot(_cl))
@@ -2556,23 +2587,38 @@ AUTO_MAIL = 'kobanzame.support@gmail.com'   # 予備の連絡先（申し込み�
 #  ・難しい言葉を使わない（伴走・導入・連携・最適化・DX・松竹梅は使わない）。
 #  ・言い切り（必ず・絶対・◯割減）は使わない。他店やお客さまの名前は書かない。Square は前に出さない（スタートパックで一言だけ）。
 # 値段・文言はこの SUPPORT と SUPPORT_TAX_NOTE・SUPPORT_COUNT_NOTE だけで変える（HTML は手で直さない）。金額はすべて税抜。
-SUPPORT_LINE = 'https://line.me/R/ti/p/@161gjpew'   # 小判鮫サポートの LINE（無料の見本づくりの申し込み先。ID @161gjpew）
+SUPPORT_LINE = 'https://line.me/R/ti/p/@161gjpew'   # 小判鮫サポートの LINE（「個別の見本を申し込む」用。ID @161gjpew）
+# 「まず見本を見る（無料）」の飛び先。小判鮫サポートの仕組みで作った、説明文＋採寸表のある実際の商品ページ（在庫中・NANUK ニットカーディガン）。
+# 在庫が売り切れて見られなくなったら、別の掲載中の商品ページ（実寸のある物）に差し替える。
+SUPPORT_SAMPLE = BASE + '/journal/k11546-nanuk/'
 SUPPORT_TAX_NOTE = '金額はすべて税抜です（消費税が別にかかります）。'
 SUPPORT_COUNT_NOTE = '点数の数え方：下書きまで作った商品を数えます。「NG」にした物も数えます（こちらの都合で作り直した物は数えません）。'
 SUPPORT = {
   'path': '/automation/',
-  'title': 'あなたのお店だけの、ネットのお店を。｜小判鮫サポート',
-  'desc': '古着屋・一点ものの店のための、AIつきの自社ウェブ。写真を送ると、商品の説明文と採寸表をAIが用意します。売れたら在庫は自動で0、お知らせはLINEに。まずは無料で見本を作ります。お店・事業者さま向けのサービスです。',
+  # 2026-12-03 ChatGPT P-1203-02 と相談して入口を変えた（龍さん「売り物が整ってるか確かめて進めて」）：
+  #  最初に売るのは「出品作業を短くする（写真30点パック）」。自社ウェブ・月額は下に残す。自社サイトの売上を実績のように見せない。
+  'title': '古着の出品作業を、もっと短く。｜小判鮫サポート',
+  'desc': '川越の古着屋「小判鮫」が自分の店で使っている出品の仕組みを、ほかの古着屋さんにも。商品の写真や実寸から、説明文と採寸表の下書きを作ります。今の販売サイトのままで使えます。写真30点パック 3,000円（税抜）。',
   # ① いちばん上
-  'h1': 'あなたのお店だけの、ネットのお店を。',
-  'hero_sub': '古着屋・一点ものの店のための、AIつきの自社ウェブ。',
-  'cta': '無料で見本を作ってもらう',
+  'h1': '古着の出品作業を、もっと短く。',
+  'hero_sub': '古着の写真と実寸から、商品説明と採寸表を。今の販売先はそのままで。',
+  'cta': '説明文と採寸表の見本を見る',        # ①の見本カードと同じ商品ページ（説明文＋採寸表の実物）へ
+  'cta_line': '自分の店の見本を頼む（LINE）',  # LINE で、あなたのお店用の見本を申し込む
   'biz': 'お店・事業者さま向けのサービスです。',
+  # ①の説明のすぐ下に出す「実物の見本」カード（実際の出品例 K11546 NANUK・写真は元画像=v2_でない 01.jpg。売れた後も見本として読めるよう「在庫中」は固定で書かない）
+  'sample_card': {
+    'img': '/assets/products/k11546/01.jpg',
+    'alt': '小判鮫サポートで作った実際の出品例。NANUK ネイビー ニットカーディガンの商品写真（品番 K11546）',
+    'name': 'NANUK ネイビー ニットカーディガン（品番 K11546）',
+    'excerpt': '素材：ウール50%・アクリル50%。色：ネイビー地・フェアアイル調マルチカラー幾何学柄（赤・グレー・白・緑・紫）。状態：ピリング（毛玉）多数、正面中央に毛羽立ち・ほつれ、内側にスナッグ多数。',
+    'size': '実寸　身幅58cm・着丈71cm・肩幅59cm',
+    'note': 'これは小判鮫サポートの仕組みで作った実際の出品例（商品ページ）です。ボタンから全体を見られます。',
+  },
   # ② できること（絵文字, 見出し, 説明）
   'cando': [
-    ('🏠', 'お店らしさが伝わる自社ウェブ', '借りもののページではなく、あなたの店の名前で。'),
-    ('✍️', '説明文はAIが書く', '写真を送ると、商品の文と採寸表ができあがる。'),
-    ('🔔', '売れたら、勝手に片づく', '在庫は0に。お知らせはLINEに。'),
+    ('✍️', '説明文と採寸表の下書きを作る', '商品の写真と実寸を送ると、説明文と採寸表の下書きが届きます。載せるかどうかは、お店で決めます。'),
+    ('🛒', '今の販売サイトのまま', 'メルカリ用のデータもお返しします。販売サイトを変える必要はありません。'),
+    ('🏠', '必要になったら、自社ウェブも', '売れたら在庫が0になる自社ウェブや、在庫の仕組みもお手伝いできます。'),
   ],
   # ③ 時間
   'time_big': '閉店後の45分が、0分に。',
@@ -2591,11 +2637,13 @@ SUPPORT = {
   'try_h': 'まず試す',
   'try_sub': 'どれも、続けなくて大丈夫です。',
   'try_cards': [
-    ('見本を見る', '0円', '写真10枚で、あなたのお店のページの見本を作ります（約5日）。'),
-    ('写真30点パック', '3,000円', '30点分の説明文・採寸表・メルカリ用のデータをお返しします。'),
+    ('写真30点パック', '3,000円', '送るもの：商品の写真と実寸。返るもの：商品説明・採寸表・メルカリ用データ。30点 3,000円（税抜）・継続契約なし。'),
+    ('見本を見る', '0円', '小判鮫で実際に使っている説明文と採寸表の見本をお送りします。商品の写真と実寸をいただければ、あなたのお店の見本も作れます（写真10枚ほど・約5日）。'),
     ('スタートパック', '9,800円（1か月）', 'あなたのお店のウェブを1か月使えます。売れたら在庫0・LINEでお知らせ、まで体験できます。カード決済（Square）の登録もお手伝いします。自動で続きません。'),
   ],
-  'sample': ('見本のサイトを見る（古着屋 小判鮫）', 'https://kobanzame-kawagoe.com/'),
+  # 自社サイトの売上はまだ小さいので、売上が増える実績のようには書かない（2026-12-03 ChatGPT P-1203-02）
+  'honest': '小判鮫では、この仕組みを実際の店の運営に使っています。今確かめられている効果は、出品や売上・在庫の作業が減ったことです。自社ウェブで売上が増えるかは、まだ確かめている途中で、売上が増えることを約束するサービスではありません。',
+  'money_show': False,   # 手数料の比べ（月30万円の例）は 12/4〜12/17 の営業試験のあいだ出さない（出品料を含まない例のため）
   # ⑥ 続けるなら（名前, 金額, 小さな但し書き, 中身）
   'keep_h': '続けるなら',
   'keep_sub': '続けるプランは、どれも初期費用0円です。月額のほかに、出品を頼んだ分の出品料がかかります（税抜）。',
@@ -2618,12 +2666,12 @@ SUPPORT = {
   'stop_h': 'やめたいとき・よくあるご質問',
   'stop_p': 'ひとりでは、毎月いつでもやめられます。いっしょに・まるごとプロデュースは、最低6か月です。やめても仕組みはお店に残ります（直しと改善は止まります）。',
   # 2026-11-26：Manus のレビュー（営業メールから来た人がつまずかない5問）を足した。言い切りすぎない・料金は条件ごと書く。
-  'faq': [('AIはどこまで作りますか？', '写真から、商品の説明文と採寸表の下書きを作ります。お店は中身を見て、気になる下書きだけ「NG」と返せば大丈夫です。載せるかどうかの最後の判断は、お店でお願いします。'),
+  'faq': [('AIはどこまで作りますか？', '商品の写真と実寸から、商品の説明文と採寸表の下書きを作ります。お店は中身を見て、気になる下書きだけ「NG」と返せば大丈夫です。載せるかどうかの最後の判断は、お店でお願いします。'),
           ('写真やお客さまの情報をAIに送っても大丈夫ですか？', '送っていただくのは、商品の写真と採寸に要る情報だけです。お客さまの名前・住所・電話番号などは送らないでください。写真は弊社（株式会社プラグ）のGoogleドライブに保存し、ご契約の期間が終わるまで保管します。期間が終わったら消します。'),
           ('料金は？　売れなかった月は？', '続けるプランは初期費用0円です。ひとりでは月1,980円（税抜）で、ネットの売上が月6万円未満の月は0円です。お試しはスタートパック9,800円（1か月・自動で続きません）。別に、出品を頼んだ分の出品料（1点300円〜・税抜）がかかります。'),
           ('途中でやめられますか？　データはどうなりますか？', 'ひとりでは毎月いつでもやめられます。いっしょに・まるごとプロデュースは最低6か月です。やめても仕組みはお店に残ります（直しと改善は止まります）。データは小判鮫サポートの公式LINEでお渡しします。くわしい渡し方・消し方は、お申し込みのあとに別にご案内します。'),
           ('在庫の間違いや二重販売は起きませんか？', '売れた商品は在庫が自動で0になり、LINEでお知らせが届きます。ただ、店頭やほかの売り場でほぼ同時に売れることはあり、ゼロにはできません。注文が入ったら、お店でも在庫を確かめてください。'),
-          ('パソコンやプログラミングの知識は要りますか？', '要りません。お店がするのは、写真をとることと、気になる下書きだけ「NG」と返すことです。'),
+          ('パソコンやプログラミングの知識は要りますか？', '要りません。お店がするのは、商品の写真を撮り、実寸を添えて送ることと、気になる下書きだけ「NG」と返すことです。'),
           ('どんな道具が要りますか？', 'スマホとLINE、Googleのアカウントがあれば始められます。'),
           ('どこの地域でも頼めますか？', '全国どこでも伺います（沖縄でも）。打ち合わせはオンラインでもできます。訪問の交通費は、場所に合わせてご相談します。')],
 }
@@ -2642,9 +2690,22 @@ _a_money = ''.join(f'<div class="sp-cmp-row{" sp-cmp-ours" if ours else ""}"><sp
 _a_try = ''.join(f'<div class="sp-card"><span class="sp-nm">{esc(nm)}</span><span class="sp-pr">{esc(pr)}</span><p class="sp-ds">{esc(ds)}</p></div>' for nm, pr, ds in _a['try_cards'])
 _a_keep = ''.join(f'<div class="sp-card"><span class="sp-nm">{esc(nm)}</span><span class="sp-pr">{esc(pr)}</span><span class="sp-cond">{esc(cond)}</span><p class="sp-ds">{esc(ds)}</p></div>' for nm, pr, cond, ds in _a['keep_cards'])
 _a_list = ''.join(f'<div class="sp-card"><span class="sp-nm">{esc(nm)}</span><span class="sp-pr">{esc(pr)}</span><p class="sp-ds">{esc(ds)}</p></div>' for nm, pr, ds in _a['list_cards'])
+_a_money_sec = (f'''  <section class="sp-sec sp-money">
+    <p class="sp-big">{esc(_a['money_big'])}</p>
+    <div class="sp-cmp">{_a_money}</div>
+    <p class="sp-tiny">{esc(_a['money_tiny'])}</p>
+  </section>
+''' if _a.get('money_show', True) else '')
 _mn = _a['monitor']
 _a_monitor = f'<div class="sp-card sp-mon"><span class="sp-tag">条件つきの別プラン</span><span class="sp-nm">{esc(_mn[0])}</span><p class="sp-cond-lead">{esc(_mn[1])}</p><span class="sp-pr2">{esc(_mn[2])}</span></div>'
 _a_faq = ''.join(f'    <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>\n' for q, a in _a['faq'])
+_sc = _a['sample_card']
+_a_excard = (f'<figure class="sp-ex"><img src="{_sc["img"]}" alt="{esc(_sc["alt"])}" decoding="async">'
+             f'<figcaption class="sp-ex-body"><span class="sp-ex-tag">これが見本（実際に作ったもの）</span>'
+             f'<b class="sp-ex-name">{esc(_sc["name"])}</b>'
+             f'<p class="sp-ex-ds">{esc(_sc["excerpt"])}</p>'
+             f'<p class="sp-ex-size">{esc(_sc["size"])}</p>'
+             f'<span class="sp-ex-note">{esc(_sc["note"])}</span></figcaption></figure>')
 write(_a['path'] + 'index.html', head('ja', _a['title'], _a['desc'], _a['path'], extra_ld=_a_ld) + f"""
 <style>
 .sp{{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;color:#1d1d1f;letter-spacing:.02em}}
@@ -2655,7 +2716,17 @@ write(_a['path'] + 'index.html', head('ja', _a['title'], _a['desc'], _a['path'],
 .sp-hero{{background:linear-gradient(160deg,#fff7e8 0%,#eaf5ff 100%);border-radius:22px;padding:40px 22px 34px;margin:14px 0 56px;text-align:center}}
 .sp-hero h1{{font-size:clamp(27px,7.6vw,40px);line-height:1.4;font-weight:800;margin:0 0 14px;letter-spacing:.01em}}
 .sp-hero .sp-sub{{font-size:15px;color:#333;font-weight:700;margin:0 0 24px;line-height:1.8}}
-.sp-cta{{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 28px;border-radius:999px;background:#06c755;color:#fff;font-size:17px;font-weight:800;text-decoration:none;letter-spacing:.03em;max-width:100%}}
+.sp-cta{{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 28px;border-radius:999px;background:#1d1d1f;color:#fff;font-size:17px;font-weight:800;text-decoration:none;letter-spacing:.03em;max-width:100%}}
+.sp-cta-sub{{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:#06c755;color:#fff;font-size:15px;font-weight:800;text-decoration:none;letter-spacing:.03em;max-width:100%}}
+.sp-cta-row{{display:flex;flex-direction:column;align-items:center;gap:12px}}
+.sp-ex{{background:#fff;border:1px solid #e8e8e8;border-radius:16px;padding:14px;margin:0 0 22px;text-align:left;box-shadow:0 1px 6px rgba(0,0,0,.06)}}
+.sp-ex img{{width:100%;max-height:260px;object-fit:cover;border-radius:10px;display:block}}
+.sp-ex-body{{padding:12px 4px 2px;margin:0}}
+.sp-ex-tag{{display:inline-block;background:#1d1d1f;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;margin:0 0 8px;letter-spacing:.03em}}
+.sp-ex-name{{font-size:15px;font-weight:800;display:block;line-height:1.5;margin:0 0 6px}}
+.sp-ex-ds{{font-size:13px;color:#444;line-height:1.85;margin:0 0 6px}}
+.sp-ex-size{{font-size:13px;font-weight:700;color:#1d1d1f;margin:0 0 6px}}
+.sp-ex-note{{font-size:11px;color:#777;line-height:1.7;margin:0}}
 .sp-biz{{font-size:12px;color:#666;margin:18px 0 0}}
 .sp-cando{{display:grid;gap:18px}}
 .sp-do{{background:#fff;border:1px solid #ececec;border-radius:16px;padding:20px;box-shadow:0 1px 5px rgba(0,0,0,.04)}}
@@ -2690,36 +2761,27 @@ write(_a['path'] + 'index.html', head('ja', _a['title'], _a['desc'], _a['path'],
 .sp .faq details{{border-bottom:1px solid #e5e5e5;padding:12px 2px}}
 .sp .faq summary{{font-weight:700;font-size:15px}}
 .sp .faq p{{margin:8px 0 0;font-size:14px;color:#444;line-height:1.9}}
+.util .nb{{display:none}}   /* 店の臨時休業などの帯は、サポートのページでは出さない（2026-12-03） */
 .sp-contact{{text-align:center;font-size:13px;color:#555;margin:48px 0 8px;line-height:1.95}}
 </style>
 <main class="wrap page sp">
   <section class="sp-hero">
     <h1>{esc(_a['h1'])}</h1>
     <p class="sp-sub">{esc(_a['hero_sub'])}</p>
-    <div><a class="sp-cta" href="{SUPPORT_LINE}" rel="noopener">{esc(_a['cta'])}</a></div>
+    {_a_excard}
+    <div class="sp-cta-row"><a class="sp-cta" href="{SUPPORT_SAMPLE}">{esc(_a['cta'])}</a><a class="sp-cta-sub" href="{SUPPORT_LINE}" rel="noopener">{esc(_a['cta_line'])}</a></div>
     <p class="sp-biz">{esc(_a['biz'])}</p>
   </section>
 
   <section class="sp-sec sp-cando">{_a_cando}</section>
 
-  <section class="sp-sec sp-time">
-    <p class="sp-big">{esc(_a['time_big'])}</p>
-    <p class="sp-mid">{esc(_a['time_mid'])}</p>
-    <p class="sp-tiny">{esc(_a['time_tiny'])}</p>
-  </section>
-
-  <section class="sp-sec sp-money">
-    <p class="sp-big">{esc(_a['money_big'])}</p>
-    <div class="sp-cmp">{_a_money}</div>
-    <p class="sp-tiny">{esc(_a['money_tiny'])}</p>
-  </section>
-
+{_a_money_sec}
   <section class="sp-sec">
     <h2 class="sp-h">{esc(_a['try_h'])}</h2>
     <p class="sp-h-sub">{esc(_a['try_sub'])}</p>
     <div class="sp-cards">{_a_try}</div>
-    <div class="sp-ctawrap"><a class="sp-cta" href="{SUPPORT_LINE}" rel="noopener">{esc(_a['cta'])}</a></div>
-    <p class="sp-sample"><a href="{_a['sample'][1]}">{esc(_a['sample'][0])}</a></p>
+    <div class="sp-ctawrap sp-cta-row"><a class="sp-cta" href="{SUPPORT_SAMPLE}">{esc(_a['cta'])}</a><a class="sp-cta-sub" href="{SUPPORT_LINE}" rel="noopener">{esc(_a['cta_line'])}</a></div>
+    <p class="sp-note">{esc(_a['honest'])}</p>
   </section>
 
   <section class="sp-sec">
@@ -2733,6 +2795,12 @@ write(_a['path'] + 'index.html', head('ja', _a['title'], _a['desc'], _a['path'],
     <p class="sp-h-sub">{esc(_a['list_sub'])}</p>
     <div class="sp-cards">{_a_list}{_a_monitor}</div>
     <p class="sp-note">{esc(SUPPORT_COUNT_NOTE)}<br>{esc(SUPPORT_TAX_NOTE)}</p>
+  </section>
+
+  <section class="sp-sec sp-time">
+    <p class="sp-big">{esc(_a['time_big'])}</p>
+    <p class="sp-mid">{esc(_a['time_mid'])}</p>
+    <p class="sp-tiny">{esc(_a['time_tiny'])}</p>
   </section>
 
   <section class="sp-sec">
