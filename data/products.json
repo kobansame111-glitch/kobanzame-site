@@ -11815,5 +11815,502 @@
     "bg": "normal"
    }
   }
+ },
+ {
+  "sku": "K11388",
+  "slug": "k11388-sicoll-sicoll-of-europe-sicoll-made-in-italy",
+  "published": true,
+  "release": "live",
+  "status": "sold",
+  "title": "Euro Leather JKT green",
+  "product_name": "Euro Leather JKT green",
+  "brand": "Sicoll（襟裏タグ「Sicoll OF EUROPE」・内ポケットのタグ「Sicoll MADE IN ITALY」）",
+  "category": "メンズ／アウター／ジャケット",
+  "material": "",
+  "published_date": "2026-10-23",
+  "prices": {
+   "store": 22800,
+   "site": 22800,
+   "mercari": 25080
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-10-23",
+  "links": {},
+  "images": [
+   "/assets/products/k11388/v2_front.jpg",
+   "/assets/products/k11388/v2_mannequin.jpg",
+   "/assets/products/k11388/v2_back.jpg",
+   "/assets/products/k11388/02.jpg",
+   "/assets/products/k11388/03.jpg",
+   "/assets/products/k11388/04.jpg",
+   "/assets/products/k11388/05.jpg",
+   "/assets/products/k11388/06.jpg",
+   "/assets/products/k11388/07.jpg",
+   "/assets/products/k11388/08.jpg",
+   "/assets/products/k11388/10.jpg",
+   "/assets/products/k11388/11.jpg",
+   "/assets/products/k11388/12.jpg"
+  ],
+  "thumb": "/assets/products/k11388/v2_thumb.jpg",
+  "summary_text": "イタリアのブランド「Sicoll」の、オリーブグリーンのレザーライダースです。1980年代頃のものです。",
+  "summary_points": [
+   "オリーブグリーン無地（リブ・裏地もオリーブ）のレザージャケット（シングルライダース型・リブ襟・リブ袖口・裾ゴム）（ブランド：Sicoll（襟裏タグ「Sicoll OF EUROPE」・内ポケットのタグ「Sicoll MADE IN ITALY」））",
+   "実寸 身幅53cm・着丈64.5cm・肩幅43.5cm"
+  ],
+  "lead": "「Sicoll OF EUROPE」の襟裏タグと「Sicoll MADE IN ITALY」の内タグが付いた、シングルライダース型のレザージャケットです。",
+  "body_html": "<h2>この一着のこと</h2><p>「Sicoll OF EUROPE」の襟裏タグと「Sicoll MADE IN ITALY」の内タグが付いた、シングルライダース型のレザージャケットです。</p><p>ヨーロッパサイズ50表記のメンズサイズです。年代は1980年代頃です。</p><p>革はやわらかく薄手です。リブはニット、裏地は光沢のある化繊です。</p><p>リブ襟・リブ袖口・裾ゴムの作りで、リブと裏地も本体と同じオリーブグリーンです。</p><h2>状態</h2><p>革全体にシワと経年のツヤムラがあります。</p><p>袖に小さな点状の跡が1か所あります。</p><p>写真で確認できる範囲に、目立つ破れはありません。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "Sicoll（襟裏タグ「Sicoll OF EUROPE」・内ポケットのタグ「Sicoll MADE IN ITALY」）"
+   ],
+   [
+    "色",
+    "オリーブグリーン無地（リブ・裏地もオリーブ）"
+   ],
+   [
+    "サイズ",
+    "実寸 身幅53cm・着丈64.5cm・肩幅43.5cm"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "outer",
+  "genre_by": "auto-keyword-2026-10-23",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v1.3",
+   "made_at": "2026-10-23",
+   "needs": [
+    "性別は自動判定：メンズ（写真の見立て：メンズ（ヨーロッパのメンズサイズ50の表記から））→ 違えばClaudeへ",
+    "素材が確定していない（推定のまま or 不明）→ 仕様表に載せていない",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "見出し（title）は物語の一言から自動で作った → 気に入らなければClaudeへ",
+    "商品名は STORY_SEED／値札の文言そのまま → ブランド・年代・産地が確定した事実か確認",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "ジャンルはキーワードで自動判定（outer）→ 違えばClaudeへ"
+   ],
+   "approved_at": "2026-10-23"
+  },
+  "gender_by": "写真の見立て：メンズ（ヨーロッパのメンズサイズ50の表記から）",
+  "images_orig": [
+   "/assets/products/k11388/01.jpg",
+   "/assets/products/k11388/02.jpg",
+   "/assets/products/k11388/03.jpg",
+   "/assets/products/k11388/04.jpg",
+   "/assets/products/k11388/05.jpg",
+   "/assets/products/k11388/06.jpg",
+   "/assets/products/k11388/07.jpg",
+   "/assets/products/k11388/08.jpg",
+   "/assets/products/k11388/09.jpg",
+   "/assets/products/k11388/10.jpg",
+   "/assets/products/k11388/11.jpg",
+   "/assets/products/k11388/12.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-10-23",
+   "front_i": 0,
+   "back_i": 8,
+   "front_url": "/assets/products/k11388/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.1,
+    "garment_l": 114.8,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k11388/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.1,
+    "garment_l": 113,
+    "bg": "normal"
+   },
+   "mannequin": "pending",
+   "mannequin_url": "/assets/products/k11388/v2_mannequin.jpg",
+   "mannequin_body": "身長175cm・胸囲90cm",
+   "measures": {
+    "身幅": 53,
+    "着丈": 64.5,
+    "肩幅": 43.5
+   }
+  }
+ },
+ {
+  "sku": "K11466",
+  "slug": "k11466-fendi-ff",
+  "published": true,
+  "release": "live",
+  "status": "sold",
+  "title": "1980〜90年代頃 FENDI / FF 長袖ボタンダウンシャツ メンズ",
+  "product_name": "1980〜90年代頃 FENDI / FF 長袖ボタンダウンシャツ メンズ",
+  "brand": "FENDI / FF",
+  "category": "メンズ／トップス／シャツ",
+  "material": "",
+  "published_date": "2026-11-16",
+  "prices": {
+   "store": 12800,
+   "site": 12800,
+   "mercari": 14080
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-16",
+  "links": {},
+  "images": [
+   "/assets/products/k11466/v2_front.jpg",
+   "/assets/products/k11466/v2_back.jpg",
+   "/assets/products/k11466/03.jpg",
+   "/assets/products/k11466/04.jpg",
+   "/assets/products/k11466/05.jpg",
+   "/assets/products/k11466/06.jpg",
+   "/assets/products/k11466/07.jpg",
+   "/assets/products/k11466/08.jpg",
+   "/assets/products/k11466/09.jpg",
+   "/assets/products/k11466/10.jpg",
+   "/assets/products/k11466/11.jpg",
+   "/assets/products/k11466/12.jpg"
+  ],
+  "thumb": "/assets/products/k11466/v2_thumb.jpg",
+  "summary_text": "FENDIのFFロゴが入った、ライトブルー×オフホワイトのヘリンボーンのドレスシャツです。1980〜90年代頃の MADE IN ITALY です。",
+  "summary_points": [
+   "ライトブルー×オフホワイト ヘリンボーン織り柄の長袖ボタンダウンシャツ（ドレスシャツ）（ブランド：FENDI / FF）",
+   "実寸 身幅59cm・着丈78.5cm・肩幅49cm"
+  ],
+  "lead": "FENDIのFFロゴが入った、MADE IN ITALYのボタンダウンのドレスシャツです。",
+  "body_html": "<h2>この一着のこと</h2><p>FENDIのFFロゴが入った、MADE IN ITALYのボタンダウンのドレスシャツです。</p><p>ライトブルーとオフホワイトのヘリンボーン織りで、表面に細かな綾目と光沢があります。</p><p>ドレスシャツとしては厚手の生地です。</p><p>年代は1980〜90年代頃です。</p><h2>状態</h2><p>左胸ポケットの近くに小さなほつれがあります。</p><p>そのほかに、大きな破れや汚れはありません。</p><p>気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "FENDI / FF"
+   ],
+   [
+    "タグの表記",
+    "FENDI / FF（ダブルF）ロゴ / MADE IN ITALY"
+   ],
+   [
+    "店頭での名前",
+    "FENDI helingbone made in Italy"
+   ],
+   [
+    "色",
+    "ライトブルー×オフホワイト ヘリンボーン織り柄"
+   ],
+   [
+    "サイズ",
+    "実寸 身幅59cm・着丈78.5cm・肩幅49cm"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "tops",
+  "genre_by": "auto-keyword-2026-11-16",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v1.8",
+   "made_at": "2026-11-16",
+   "needs": [
+    "性別は自動判定：メンズ（写真：メンズ（ボタンが着る人から見て右側に付いている））→ 違えばClaudeへ",
+    "ブランド欄は短い名前（FENDI / FF）にした。タグの表記の全文は仕様表「タグの表記」",
+    "素材が確定していない（推定のまま or 不明）→ 仕様表に載せていない",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "着こなし・雰囲気の文を 2文外した（決まり2・3）",
+    "「と思われます」がある → 言い切るか、分からないなら消す（決まり4）",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（tops）→ 違えばClaudeへ"
+   ],
+   "approved_at": "2026-11-16"
+  },
+  "gender_by": "写真：メンズ（ボタンが着る人から見て右側に付いている）",
+  "images_orig": [
+   "/assets/products/k11466/01.jpg",
+   "/assets/products/k11466/02.jpg",
+   "/assets/products/k11466/03.jpg",
+   "/assets/products/k11466/04.jpg",
+   "/assets/products/k11466/05.jpg",
+   "/assets/products/k11466/06.jpg",
+   "/assets/products/k11466/07.jpg",
+   "/assets/products/k11466/08.jpg",
+   "/assets/products/k11466/09.jpg",
+   "/assets/products/k11466/10.jpg",
+   "/assets/products/k11466/11.jpg",
+   "/assets/products/k11466/12.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-11-16",
+   "front_i": 0,
+   "back_i": 1,
+   "front_url": "/assets/products/k11466/v2_front.jpg",
+   "front_check": {
+    "brighten": 0,
+    "garment_l": 180.8,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k11466/v2_back.jpg",
+   "back_check": {
+    "brighten": 0,
+    "garment_l": 186.8,
+    "bg": "light_item"
+   }
+  }
+ },
+ {
+  "sku": "K11467",
+  "slug": "k11467",
+  "published": true,
+  "release": "live",
+  "status": "sold",
+  "title": "1960〜70年代頃 レザー ボディ：バーガンディ スタジャン メンズ 古着",
+  "product_name": "1960〜70年代頃 レザー ボディ：バーガンディ スタジャン メンズ 古着",
+  "brand": "表記なし",
+  "category": "メンズ／アウター／ジャケット",
+  "material": "ボディ・ニット部：100%ウール、スリーブ：カウハイド（牛革）、ライニング：レーヨン",
+  "published_date": "2026-11-18",
+  "prices": {
+   "store": 20800,
+   "site": 20800,
+   "mercari": 22880
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-18",
+  "links": {},
+  "images": [
+   "/assets/products/k11467/v2_front.jpg",
+   "/assets/products/k11467/v2_back.jpg",
+   "/assets/products/k11467/02.jpg",
+   "/assets/products/k11467/04.jpg",
+   "/assets/products/k11467/05.jpg",
+   "/assets/products/k11467/06.jpg",
+   "/assets/products/k11467/07.jpg",
+   "/assets/products/k11467/08.jpg",
+   "/assets/products/k11467/09.jpg",
+   "/assets/products/k11467/10.jpg",
+   "/assets/products/k11467/11.jpg",
+   "/assets/products/k11467/12.jpg"
+  ],
+  "thumb": "/assets/products/k11467/v2_thumb.jpg",
+  "summary_text": "バーガンディのウールの身頃に、クリームのカウハイドの袖を付けたスタジャンです。タグに「NO MILLS」の文字が読めます。1960〜70年代頃のものです。",
+  "summary_points": [
+   "ボディ：バーガンディ（マルーン）、スリーブ：クリーム／オフホワイト、リブ：バーガンディ×ゴールドストライプのスタジャン（アワードジャケット／レタードジャケット）",
+   "素材：ボディ・ニット部：100%ウール、スリーブ：カウハイド（牛革）、ライニング：レーヨン",
+   "実寸 身幅61cm・着丈62cm・肩幅49cm"
+  ],
+  "lead": "身頃はバーガンディ（マルーン）のウール、袖はクリームのカウハイド（牛革）のスタジャンです。",
+  "body_html": "<h2>この一着のこと</h2><p>身頃はバーガンディ（マルーン）のウール、袖はクリームのカウハイド（牛革）です。</p><p>リブはバーガンディとゴールドのストライプです。</p><p>前はスナップボタンで、裏地はレーヨンです。</p><p>タグは褪色していて全文は読めませんが、「NO MILLS」の文字が読めます。</p><p>年代は1960〜70年代頃です。</p><h2>状態</h2><p>革の袖に、経年のシワとひび割れがあります。</p><p>タグの染料に褪色とにじみがあります。</p><p>ウールの部分に、目立つ汚れや破れはありません。</p><p>気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "表記なし"
+   ],
+   [
+    "店頭での名前",
+    "60's 70's Albion award JKT"
+   ],
+   [
+    "素材",
+    "ボディ・ニット部：100%ウール、スリーブ：カウハイド（牛革）、ライニング：レーヨン"
+   ],
+   [
+    "色",
+    "ボディ：バーガンディ（マルーン）、スリーブ：クリーム／オフホワイト、リブ：バーガンディ×ゴールドストライプ"
+   ],
+   [
+    "サイズ",
+    "実寸 身幅61cm・着丈62cm・肩幅49cm"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "outer",
+  "genre_by": "auto-keyword-2026-11-18",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v1.9",
+   "made_at": "2026-11-18",
+   "needs": [
+    "性別は自動判定：メンズ（写真：メンズ（着る人から見て右側にボタンが付いている＝メンズ仕様））→ 違えばClaudeへ",
+    "ブランド（刻印・タグ）が確定していない → 「表記なし」にしてある",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "着こなし・雰囲気の文を 1文外した（決まり2・3）",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（outer）→ 違えばClaudeへ"
+   ],
+   "approved_at": "2026-11-18"
+  },
+  "gender_by": "写真：メンズ（着る人から見て右側にボタンが付いている＝メンズ仕様）",
+  "images_orig": [
+   "/assets/products/k11467/01.jpg",
+   "/assets/products/k11467/02.jpg",
+   "/assets/products/k11467/03.jpg",
+   "/assets/products/k11467/04.jpg",
+   "/assets/products/k11467/05.jpg",
+   "/assets/products/k11467/06.jpg",
+   "/assets/products/k11467/07.jpg",
+   "/assets/products/k11467/08.jpg",
+   "/assets/products/k11467/09.jpg",
+   "/assets/products/k11467/10.jpg",
+   "/assets/products/k11467/11.jpg",
+   "/assets/products/k11467/12.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-11-18",
+   "front_i": 0,
+   "back_i": 2,
+   "front_url": "/assets/products/k11467/v2_front.jpg",
+   "front_check": {
+    "brighten": 0,
+    "garment_l": 56,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k11467/v2_back.jpg",
+   "back_check": {
+    "brighten": 0,
+    "garment_l": 54.1,
+    "bg": "normal"
+   }
+  }
+ },
+ {
+  "sku": "K11529",
+  "slug": "k11529-echt-leder",
+  "published": true,
+  "release": "live",
+  "status": "sold",
+  "title": "1980〜90年代頃 「ECHT LEDER」 グレー レザージャケット メンズ",
+  "product_name": "1980〜90年代頃 「ECHT LEDER」 グレー レザージャケット メンズ",
+  "brand": "「ECHT LEDER」",
+  "category": "メンズ／アウター／レザージャケット",
+  "material": "表地：本革（ECHT LEDER表記より）、裏地：100% ナイロン（POLYAMIDE）",
+  "published_date": "2026-11-20",
+  "prices": {
+   "store": 0,
+   "site": 17800,
+   "mercari": 19580
+  },
+  "price_rule": "Square が0円（未登録）のため値札の価格（税別）をサイトの値段にした（龍さんルール 2026-10-14・AI値付け 2A）。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-20",
+  "links": {},
+  "images": [
+   "/assets/products/k11529/v2_back.jpg",
+   "/assets/products/k11529/01.jpg",
+   "/assets/products/k11529/02.jpg",
+   "/assets/products/k11529/04.jpg",
+   "/assets/products/k11529/05.jpg",
+   "/assets/products/k11529/06.jpg",
+   "/assets/products/k11529/07.jpg",
+   "/assets/products/k11529/08.jpg",
+   "/assets/products/k11529/09.jpg",
+   "/assets/products/k11529/10.jpg",
+   "/assets/products/k11529/11.jpg",
+   "/assets/products/k11529/12.jpg",
+   "/assets/products/k11529/13.jpg",
+   "/assets/products/k11529/14.jpg",
+   "/assets/products/k11529/15.jpg",
+   "/assets/products/k11529/16.jpg",
+   "/assets/products/k11529/17.jpg",
+   "/assets/products/k11529/18.jpg",
+   "/assets/products/k11529/19.jpg",
+   "/assets/products/k11529/20.jpg"
+  ],
+  "thumb": "/assets/products/k11529/v2_thumb.jpg",
+  "summary_text": "「ECHT LEDER（本革）」の表記が入った、オリーブグレーの本革のボンバージャケットです。1980〜90年代頃のものです。",
+  "summary_points": [
+   "グレー（薄いオリーブグレー）無地のレザージャケット（ボンバー型／ハリントン型）（ブランド：「ECHT LEDER」）",
+   "素材：表地：本革（ECHT LEDER表記より）、裏地：100% ナイロン（POLYAMIDE）",
+   "実寸 身幅56.5cm・着丈67cm・肩幅51.5cm"
+  ],
+  "lead": "表地は本革、裏地はナイロン100%。",
+  "body_html": "<h2>この一着のこと</h2><p>表地は本革、裏地はナイロン100%です。</p><p>タグには、ドイツ語で「本革」を意味する「ECHT LEDER」の表記だけが入っています。ブランド名の表記はありません。</p><p>色はオリーブがかった薄いグレーです。</p><p>リブの裾・リブの袖口・スナップボタンの前開きの作りです。</p><p>年代は1980〜90年代頃です。</p><h2>状態</h2><p>全体に細かいシワと革の経年変化があり、表面にひび割れがあります。</p><p>目立つ破れや大きな傷はありません。</p><p>気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "「ECHT LEDER」"
+   ],
+   [
+    "タグの表記",
+    "「ECHT LEDER」（ドイツ語で「本革」の意）のみ確認、ブランド名は不明"
+   ],
+   [
+    "店頭での名前",
+    "Leather Jacket"
+   ],
+   [
+    "素材",
+    "表地：本革（ECHT LEDER表記より）、裏地：100% ナイロン（POLYAMIDE）"
+   ],
+   [
+    "色",
+    "グレー（薄いオリーブグレー）無地"
+   ],
+   [
+    "サイズ",
+    "実寸 身幅56.5cm・着丈67cm・肩幅51.5cm"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "outer",
+  "genre_by": "auto-keyword-2026-11-20",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v1.9",
+   "made_at": "2026-11-20",
+   "needs": [
+    "性別は自動判定：メンズ（表記にメンズ・写真の見立て：メンズ（フロントジッパーが着る人から見て右側に引き手、かつ全体的なシルエット・サイズ感）・実寸が大きめ（肩幅51.5・身幅56.5））→ 違えばClaudeへ",
+    "ブランド欄は短い名前（「ECHT LEDER」）にした。タグの表記の全文は仕様表「タグの表記」",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "着こなし・雰囲気の文を 2文外した（決まり2・3）",
+    "「と思われます」がある → 言い切るか、分からないなら消す（決まり4）",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "Square の値段が0円（未登録）なので、値札の 17800 円（税別）をサイトの値段にした（龍さんルール 2026-10-14・AI値付け 2A）。店頭の Square にも値段を入れると、メルカリにも出せる",
+    "ジャンルはキーワードで自動判定（outer）→ 違えばClaudeへ"
+   ],
+   "approved_at": "2026-11-20"
+  },
+  "gender_by": "表記にメンズ・写真の見立て：メンズ（フロントジッパーが着る人から見て右側に引き手、かつ全体的なシルエット・サイズ感）・実寸が大きめ（肩幅51.5・身幅56.5）",
+  "images_orig": [
+   "/assets/products/k11529/01.jpg",
+   "/assets/products/k11529/02.jpg",
+   "/assets/products/k11529/03.jpg",
+   "/assets/products/k11529/04.jpg",
+   "/assets/products/k11529/05.jpg",
+   "/assets/products/k11529/06.jpg",
+   "/assets/products/k11529/07.jpg",
+   "/assets/products/k11529/08.jpg",
+   "/assets/products/k11529/09.jpg",
+   "/assets/products/k11529/10.jpg",
+   "/assets/products/k11529/11.jpg",
+   "/assets/products/k11529/12.jpg",
+   "/assets/products/k11529/13.jpg",
+   "/assets/products/k11529/14.jpg",
+   "/assets/products/k11529/15.jpg",
+   "/assets/products/k11529/16.jpg",
+   "/assets/products/k11529/17.jpg",
+   "/assets/products/k11529/18.jpg",
+   "/assets/products/k11529/19.jpg",
+   "/assets/products/k11529/20.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-11-20",
+   "front_i": 0,
+   "back_i": 2,
+   "front_error": "RuntimeError('仕上がり確認で不合格：服の一部が切り取られています。')",
+   "back_url": "/assets/products/k11529/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.2,
+    "garment_l": 147.2,
+    "bg": "normal"
+   }
+  }
  }
 ]
