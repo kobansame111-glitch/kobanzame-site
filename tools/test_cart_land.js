@@ -103,12 +103,15 @@ const CART = (lang) => page(lang, '<div id="cartpage"><p id="cartempty"></p><div
 
   console.log('[④ sessionStorage が使えない端末]');
   o = await open({ noSession: true });
-  const errs = [];
+  const errs = [], warns = [];
   o.p.on('pageerror', (e) => errs.push(String(e)));
+  o.p.on('console', (m) => { if (m.type() === 'warning') warns.push(m.text()); });
   await o.p.goto(SITE + '/journal/k10001-x/', { referer: 'https://www.google.com/' });
   sent = await buy(o);
   check('購入の依頼は出る・land は null（受付は「来た道：不明」）', sent && [sent.skus, sent.land], [['K11541'], null]);
   check('ページのエラーにならない', errs, []);
+  check('覚えられない・読めない理由を console に残す（握りつぶさない）', [warns.some((w) => /\[land\] 来た道を覚えられず/.test(w)), warns.some((w) => /\[land\] 来た道を読めず/.test(w))], [true, true]);
+  check('警告に URL・流入元・保存の中身を入れない', warns.filter((w) => /\[land\]/.test(w)).some((w) => /https?:|google|k10001|\/journal/.test(w)), false);
   await o.ctx.close();
 
   await b.close();

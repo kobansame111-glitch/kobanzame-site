@@ -640,7 +640,7 @@ function ms(t0){return Math.min(999999,Math.max(0,Date.now()-t0))}
 /* S-1129-04 P（Codex の案）：1回の「押した」ごとに、でたらめな短い番号（英小文字・数字の8字。お客様とは結びつかない・保存しない）を作り、計測の印（push／go／err）と受付への依頼（n）の両方に入れる＝「押した → 返事が来た → 移動を始めた → 払った」を1本の線でつなぐ */
 function rid(){var a="abcdefghijklmnopqrstuvwxyz0123456789",o="",i,v;try{v=new Uint8Array(8);crypto.getRandomValues(v);for(i=0;i<8;i++)o+=a.charAt(v[i]%36)}catch(e){o="";for(i=0;i<8;i++)o+=a.charAt(Math.floor(Math.random()*36))}return o}
 /* 2026-12-04 来た道：最初のページで LAND_JS が入れた流入元・最初のページ・UTM（sessionStorage）を、受付への依頼に一緒に入れる。読めなければ null（受付は「来た道：不明」にするだけで、購入は止めない） */
-function land(){try{var o=JSON.parse(sessionStorage.getItem("kzland1")||"null");return o&&typeof o==="object"?o:null}catch(e){return null}}
+function land(){try{var o=JSON.parse(sessionStorage.getItem("kzland1")||"null");return o&&typeof o==="object"?o:null}catch(e){try{console.warn("[land] 来た道を読めず（購入は続けます・来た道は不明）理由="+(e&&e.name||"error"))}catch(_e){}return null}}
 /* S-1129-04 J：受付の返事を待つのは20秒まで。過ぎたら中断して、失敗の文を出し、ボタンを戻す（「数秒かかります」のまま待ち続けない）。AbortController が無い古いブラウザでは、今までどおり待つ */
 var TMO=20000;
 function post(body){var c=typeof AbortController!=="undefined"?new AbortController():null,t=c?setTimeout(function(){c.abort()},TMO):0;
@@ -1372,7 +1372,7 @@ def other_path(path, lang):
 LAND_JS = r"""<script>(function(){try{var K="kzland1";if(sessionStorage.getItem(K))return;var r="";try{var h=document.referrer?new URL(document.referrer).hostname.toLowerCase():"";r=h&&h===location.hostname?"(site)":h}catch(e){r=""}
 var q=location.search,g=function(k){var m=q.match(new RegExp("[?&]utm_"+k+"=([A-Za-z0-9._-]{1,60})(?:&|$)"));return m?m[1].toLowerCase():""},us=g("source"),um=g("medium"),uc=g("campaign"),u=[];
 if(us)u.push("utm_source="+us);if(um)u.push("utm_medium="+um);if(uc)u.push("utm_campaign="+uc);
-sessionStorage.setItem(K,JSON.stringify({ref:r,lp:location.pathname.slice(0,200)+(u.length?"?"+u.join("&"):""),us:us,um:um,uc:uc}))}catch(e){}})();</script>"""
+sessionStorage.setItem(K,JSON.stringify({ref:r,lp:location.pathname.slice(0,200)+(u.length?"?"+u.join("&"):""),us:us,um:um,uc:uc}))}catch(e){try{console.warn("[land] 来た道を覚えられず（購入は止まりません）理由="+(e&&e.name||"error"))}catch(_e){}}})();</script>"""
 
 # 64番：ページが開かれた時と、決まったボタン（購入・メルカリ・取り置き・Instagram・地図）が押された時に1件ずつ送る。
 # 2026-10-28：リンクに ?utm_source=threads&utm_campaign=new-20261028 のような印があれば、流入元（ref）をその印にする（Threads からのクリック数を数えるため）。
