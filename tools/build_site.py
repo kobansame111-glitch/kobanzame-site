@@ -2570,10 +2570,19 @@ SUPPORT = {
   'desc': '川越の古着屋「小判鮫」が自分の店で使っている出品の仕組みを、ほかの古着屋さんにも。商品の写真や実寸から、説明文と採寸表の下書きを作ります。今の販売サイトのままで使えます。写真30点パック 3,000円（税抜）。',
   # ① いちばん上
   'h1': '古着の出品作業を、もっと短く。',
-  'hero_sub': '川越の古着屋「小判鮫」が、自分の店で使っている出品の仕組みを、ほかの古着屋さんにも。今お使いの販売サイトは、そのままで大丈夫です。',
-  'cta': 'まず見本を見る（無料）',          # 既存の商品ページ（説明文＋採寸表の見本）へ直接つなぐ
-  'cta_line': '個別の見本を申し込む（LINE）',  # LINE で、あなたのお店の個別の見本を申し込む
+  'hero_sub': '古着の写真と実寸から、商品説明と採寸表を。今の販売先はそのままで。',
+  'cta': '説明文と採寸表の見本を見る',        # ①の見本カードと同じ商品ページ（説明文＋採寸表の実物）へ
+  'cta_line': '自分の店の見本を頼む（LINE）',  # LINE で、あなたのお店用の見本を申し込む
   'biz': 'お店・事業者さま向けのサービスです。',
+  # ①の説明のすぐ下に出す「実物の見本」カード（実際の出品例 K11546 NANUK・写真は元画像=v2_でない 01.jpg。売れた後も見本として読めるよう「在庫中」は固定で書かない）
+  'sample_card': {
+    'img': '/assets/products/k11546/01.jpg',
+    'alt': '小判鮫サポートで作った実際の出品例。NANUK ネイビー ニットカーディガンの商品写真（品番 K11546）',
+    'name': 'NANUK ネイビー ニットカーディガン（品番 K11546）',
+    'excerpt': '素材：アクリル。色：ネイビー地・フェアアイル調マルチカラー幾何学柄（赤・グレー・白・緑・紫）。状態：ピリング（毛玉）多数、正面中央に毛羽立ち・ほつれ、内側にスナッグ多数。',
+    'size': '実寸　身幅58cm・着丈71cm・肩幅59cm',
+    'note': 'これは小判鮫サポートの仕組みで作った実際の出品例（商品ページ）です。ボタンから全体を見られます。',
+  },
   # ② できること（絵文字, 見出し, 説明）
   'cando': [
     ('✍️', '説明文と採寸表の下書きを作る', '商品の写真と実寸を送ると、説明文と採寸表の下書きが届きます。載せるかどうかは、お店で決めます。'),
@@ -2597,11 +2606,10 @@ SUPPORT = {
   'try_h': 'まず試す',
   'try_sub': 'どれも、続けなくて大丈夫です。',
   'try_cards': [
-    ('写真30点パック', '3,000円', '30点分の説明文・採寸表・メルカリ用のデータをお返しします。続けての契約は要りません。'),
-    ('見本を見る', '0円', '小判鮫で実際に使っている説明文と採寸表の見本をお送りします。写真10枚で、あなたのお店の見本を作ることもできます（約5日）。'),
+    ('写真30点パック', '3,000円', '送るもの：商品の写真と実寸。返るもの：商品説明・採寸表・メルカリ用データ。30点 3,000円（税抜）・継続契約なし。'),
+    ('見本を見る', '0円', '小判鮫で実際に使っている説明文と採寸表の見本をお送りします。商品の写真と実寸をいただければ、あなたのお店の見本も作れます（写真10枚ほど・約5日）。'),
     ('スタートパック', '9,800円（1か月）', 'あなたのお店のウェブを1か月使えます。売れたら在庫0・LINEでお知らせ、まで体験できます。カード決済（Square）の登録もお手伝いします。自動で続きません。'),
   ],
-  'sample': ('この仕組みで作った商品ページを見る（古着屋 小判鮫）', 'https://kobanzame-kawagoe.com/'),
   # 自社サイトの売上はまだ小さいので、売上が増える実績のようには書かない（2026-12-03 ChatGPT P-1203-02）
   'honest': '小判鮫では、この仕組みを実際の店の運営に使っています。今確かめられている効果は、出品や売上・在庫の作業が減ったことです。自社ウェブで売上が増えるかは、まだ確かめている途中で、売上が増えることを約束するサービスではありません。',
   'money_show': False,   # 手数料の比べ（月30万円の例）は 12/4〜12/17 の営業試験のあいだ出さない（出品料を含まない例のため）
@@ -2627,12 +2635,12 @@ SUPPORT = {
   'stop_h': 'やめたいとき・よくあるご質問',
   'stop_p': 'ひとりでは、毎月いつでもやめられます。いっしょに・まるごとプロデュースは、最低6か月です。やめても仕組みはお店に残ります（直しと改善は止まります）。',
   # 2026-11-26：Manus のレビュー（営業メールから来た人がつまずかない5問）を足した。言い切りすぎない・料金は条件ごと書く。
-  'faq': [('AIはどこまで作りますか？', '写真から、商品の説明文と採寸表の下書きを作ります。お店は中身を見て、気になる下書きだけ「NG」と返せば大丈夫です。載せるかどうかの最後の判断は、お店でお願いします。'),
+  'faq': [('AIはどこまで作りますか？', '商品の写真と実寸から、商品の説明文と採寸表の下書きを作ります。お店は中身を見て、気になる下書きだけ「NG」と返せば大丈夫です。載せるかどうかの最後の判断は、お店でお願いします。'),
           ('写真やお客さまの情報をAIに送っても大丈夫ですか？', '送っていただくのは、商品の写真と採寸に要る情報だけです。お客さまの名前・住所・電話番号などは送らないでください。写真は弊社（株式会社プラグ）のGoogleドライブに保存し、ご契約の期間が終わるまで保管します。期間が終わったら消します。'),
           ('料金は？　売れなかった月は？', '続けるプランは初期費用0円です。ひとりでは月1,980円（税抜）で、ネットの売上が月6万円未満の月は0円です。お試しはスタートパック9,800円（1か月・自動で続きません）。別に、出品を頼んだ分の出品料（1点300円〜・税抜）がかかります。'),
           ('途中でやめられますか？　データはどうなりますか？', 'ひとりでは毎月いつでもやめられます。いっしょに・まるごとプロデュースは最低6か月です。やめても仕組みはお店に残ります（直しと改善は止まります）。データは小判鮫サポートの公式LINEでお渡しします。くわしい渡し方・消し方は、お申し込みのあとに別にご案内します。'),
           ('在庫の間違いや二重販売は起きませんか？', '売れた商品は在庫が自動で0になり、LINEでお知らせが届きます。ただ、店頭やほかの売り場でほぼ同時に売れることはあり、ゼロにはできません。注文が入ったら、お店でも在庫を確かめてください。'),
-          ('パソコンやプログラミングの知識は要りますか？', '要りません。お店がするのは、写真をとることと、気になる下書きだけ「NG」と返すことです。'),
+          ('パソコンやプログラミングの知識は要りますか？', '要りません。お店がするのは、商品の写真を撮り、実寸を添えて送ることと、気になる下書きだけ「NG」と返すことです。'),
           ('どんな道具が要りますか？', 'スマホとLINE、Googleのアカウントがあれば始められます。'),
           ('どこの地域でも頼めますか？', '全国どこでも伺います（沖縄でも）。打ち合わせはオンラインでもできます。訪問の交通費は、場所に合わせてご相談します。')],
 }
@@ -2660,6 +2668,13 @@ _a_money_sec = (f'''  <section class="sp-sec sp-money">
 _mn = _a['monitor']
 _a_monitor = f'<div class="sp-card sp-mon"><span class="sp-tag">条件つきの別プラン</span><span class="sp-nm">{esc(_mn[0])}</span><p class="sp-cond-lead">{esc(_mn[1])}</p><span class="sp-pr2">{esc(_mn[2])}</span></div>'
 _a_faq = ''.join(f'    <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>\n' for q, a in _a['faq'])
+_sc = _a['sample_card']
+_a_excard = (f'<figure class="sp-ex"><img src="{_sc["img"]}" alt="{esc(_sc["alt"])}" decoding="async">'
+             f'<figcaption class="sp-ex-body"><span class="sp-ex-tag">これが見本（実際に作ったもの）</span>'
+             f'<b class="sp-ex-name">{esc(_sc["name"])}</b>'
+             f'<p class="sp-ex-ds">{esc(_sc["excerpt"])}</p>'
+             f'<p class="sp-ex-size">{esc(_sc["size"])}</p>'
+             f'<span class="sp-ex-note">{esc(_sc["note"])}</span></figcaption></figure>')
 write(_a['path'] + 'index.html', head('ja', _a['title'], _a['desc'], _a['path'], extra_ld=_a_ld) + f"""
 <style>
 .sp{{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;color:#1d1d1f;letter-spacing:.02em}}
@@ -2673,6 +2688,14 @@ write(_a['path'] + 'index.html', head('ja', _a['title'], _a['desc'], _a['path'],
 .sp-cta{{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 28px;border-radius:999px;background:#1d1d1f;color:#fff;font-size:17px;font-weight:800;text-decoration:none;letter-spacing:.03em;max-width:100%}}
 .sp-cta-sub{{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:#06c755;color:#fff;font-size:15px;font-weight:800;text-decoration:none;letter-spacing:.03em;max-width:100%}}
 .sp-cta-row{{display:flex;flex-direction:column;align-items:center;gap:12px}}
+.sp-ex{{background:#fff;border:1px solid #e8e8e8;border-radius:16px;padding:14px;margin:0 0 22px;text-align:left;box-shadow:0 1px 6px rgba(0,0,0,.06)}}
+.sp-ex img{{width:100%;max-height:260px;object-fit:cover;border-radius:10px;display:block}}
+.sp-ex-body{{padding:12px 4px 2px;margin:0}}
+.sp-ex-tag{{display:inline-block;background:#1d1d1f;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;margin:0 0 8px;letter-spacing:.03em}}
+.sp-ex-name{{font-size:15px;font-weight:800;display:block;line-height:1.5;margin:0 0 6px}}
+.sp-ex-ds{{font-size:13px;color:#444;line-height:1.85;margin:0 0 6px}}
+.sp-ex-size{{font-size:13px;font-weight:700;color:#1d1d1f;margin:0 0 6px}}
+.sp-ex-note{{font-size:11px;color:#777;line-height:1.7;margin:0}}
 .sp-biz{{font-size:12px;color:#666;margin:18px 0 0}}
 .sp-cando{{display:grid;gap:18px}}
 .sp-do{{background:#fff;border:1px solid #ececec;border-radius:16px;padding:20px;box-shadow:0 1px 5px rgba(0,0,0,.04)}}
@@ -2714,17 +2737,12 @@ write(_a['path'] + 'index.html', head('ja', _a['title'], _a['desc'], _a['path'],
   <section class="sp-hero">
     <h1>{esc(_a['h1'])}</h1>
     <p class="sp-sub">{esc(_a['hero_sub'])}</p>
+    {_a_excard}
     <div class="sp-cta-row"><a class="sp-cta" href="{SUPPORT_SAMPLE}">{esc(_a['cta'])}</a><a class="sp-cta-sub" href="{SUPPORT_LINE}" rel="noopener">{esc(_a['cta_line'])}</a></div>
     <p class="sp-biz">{esc(_a['biz'])}</p>
   </section>
 
   <section class="sp-sec sp-cando">{_a_cando}</section>
-
-  <section class="sp-sec sp-time">
-    <p class="sp-big">{esc(_a['time_big'])}</p>
-    <p class="sp-mid">{esc(_a['time_mid'])}</p>
-    <p class="sp-tiny">{esc(_a['time_tiny'])}</p>
-  </section>
 
 {_a_money_sec}
   <section class="sp-sec">
@@ -2732,7 +2750,6 @@ write(_a['path'] + 'index.html', head('ja', _a['title'], _a['desc'], _a['path'],
     <p class="sp-h-sub">{esc(_a['try_sub'])}</p>
     <div class="sp-cards">{_a_try}</div>
     <div class="sp-ctawrap sp-cta-row"><a class="sp-cta" href="{SUPPORT_SAMPLE}">{esc(_a['cta'])}</a><a class="sp-cta-sub" href="{SUPPORT_LINE}" rel="noopener">{esc(_a['cta_line'])}</a></div>
-    <p class="sp-sample"><a href="{_a['sample'][1]}">{esc(_a['sample'][0])}</a></p>
     <p class="sp-note">{esc(_a['honest'])}</p>
   </section>
 
@@ -2747,6 +2764,12 @@ write(_a['path'] + 'index.html', head('ja', _a['title'], _a['desc'], _a['path'],
     <p class="sp-h-sub">{esc(_a['list_sub'])}</p>
     <div class="sp-cards">{_a_list}{_a_monitor}</div>
     <p class="sp-note">{esc(SUPPORT_COUNT_NOTE)}<br>{esc(SUPPORT_TAX_NOTE)}</p>
+  </section>
+
+  <section class="sp-sec sp-time">
+    <p class="sp-big">{esc(_a['time_big'])}</p>
+    <p class="sp-mid">{esc(_a['time_mid'])}</p>
+    <p class="sp-tiny">{esc(_a['time_tiny'])}</p>
   </section>
 
   <section class="sp-sec">
