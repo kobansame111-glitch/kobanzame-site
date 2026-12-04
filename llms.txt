@@ -153,7 +153,7 @@
 - [トルコ製 シルバー925 フィリグリーのフラワーペンダント](https://kobanzame-kawagoe.com/blog/k10965-turkish-silver-filigree-flower/): トルコ製のシルバー925フィリグリーネックレス。銀の糸で編まれた花のトップ、チェーン40cm、トップ縦4cm。写真と一緒に紹介します。
 - [Finn Comfort レザーブーツ（ドイツ製・デッドストック）](https://kobanzame-kawagoe.com/blog/k10837-finn-comfort-leather-boots/): ドイツの Finn Comfort のレザーブーツ。未使用デッドストック、EU38（24cm）。インソールの表記と面ファスナーの作りを写真で紹介します。
 
-## 掲載中の商品（97点・在庫あり76点）
+## 掲載中の商品（97点・在庫あり75点）
 機械向けの一覧（JSON）: https://kobanzame-kawagoe.com/ai/products.json （名前・ブランド・サイズ・税込価格・在庫あり／SOLD・写真・ページのURL）。商品はすべて一点もの。SOLD と書いてある品は売れていて買えません。
 - [A.P.C. RUE DE FLEURUS PARIS ミリタリー系フィールドジャケット／ワークジャケット](https://kobanzame-kawagoe.com/journal/k11493-a-p-c-rue-de-fleurus-paris/): ブランド: A.P.C. RUE DE FLEURUS PARIS／サイズ: 身幅44cm／税込 ¥24,200（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11493/v2_front.jpg
 - [1950〜70年代頃 ILGWU バーントオレンジ ニットセーター レディース](https://kobanzame-kawagoe.com/journal/k11488-ilgwu/): ブランド: ILGWU／サイズ: 身幅51cm／税込 ¥12,980（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11488/01.jpg
@@ -179,7 +179,6 @@
 - [2000年代頃 AEROPOSTALE チャコールグレー ボーダー サーマル長袖Tシャツ メンズ](https://kobanzame-kawagoe.com/journal/k11459-aeropostale-nineteen-eighty-seven-authentic-brand-aerony-athletic-dept/): ブランド: AEROPOSTALE／サイズ: 身幅50cm／税込 ¥4,620（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11459/v2_front.jpg
 - [2000〜10年代頃 GIADA Fashion 長袖ハーフジップポロシャツ](https://kobanzame-kawagoe.com/journal/k11537-giada-fashion/): ブランド: GIADA Fashion／サイズ: 身幅44cm／税込 ¥4,510（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11537/v2_front.jpg
 - [GAP 1969 EXTRASLIM FIT STRETCH デニムパンツ](https://kobanzame-kawagoe.com/journal/k11455-gap-1969-extraslim-fit-stretch/): ブランド: GAP 1969 EXTRASLIM FIT STRETCH／サイズ: ウエスト80cm／税込 ¥3,960（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11455/v2_front.jpg
-- [2000年代前後頃 conbipel ダークブラウン スエード レザージャケット レディース](https://kobanzame-kawagoe.com/journal/k11541-conbipel-vera-pelle-tg-48-made-in-china/): ブランド: conbipel／サイズ: 身幅55cm／税込 ¥32,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11541/v2_front.jpg
 - [Brooks Brothers ノンアイロンストレッチ ホワイト ウィンドウペーンチェック ドレスシャツ メンズ](https://kobanzame-kawagoe.com/journal/k10824-brooks-brothers-est-1818-regular-15-31-non-iron-stretch-96-supima-cotton-4-spandex-made-in-vietnam/): ブランド: Brooks Brothers／サイズ: 身幅57.5cm／税込 ¥8,580（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k10824/v2_front.jpg
 - [2000年代頃 RALPH LAUREN ライトピンク ボタンダウンシャツ メンズ](https://kobanzame-kawagoe.com/journal/k11474-ralph-lauren/): ブランド: RALPH LAUREN／サイズ: 身幅52cm／税込 ¥9,680（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11474/v2_front.jpg
 - [1970〜80年代頃 Wrangler レッド ウエスタンシャツ メンズ](https://kobanzame-kawagoe.com/journal/k11472-wrangler/): ブランド: Wrangler／サイズ: 身幅49cm／税込 ¥8,580（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11472/v2_front.jpg
@@ -231,6 +230,7 @@
 - [90s Wild's Palace of Poison 1994 リユニオン記念Tシャツ（Fruit of the Loom BEST・XXL・USA製）](https://kobanzame-kawagoe.com/journal/k10015-wilds-palace-of-poison-tee/): ブランド: Fruit of the Loom／サイズ: XXL／税込 ¥15,490（送料込み）／在庫あり（1点）。写真: https://assets.mercari-shops-static.com/-/large/plain/2JREXfbvsuBN8FPd6YZ6ZD.jpg
 - [70〜80s Bon Vivant リネン混テーラードジャケット（デッドストック・JCPenney値札付き）](https://kobanzame-kawagoe.com/journal/k10889-bonvivant-deadstock-jacket/): ブランド: Bon Vivant Collection／サイズ: 肩幅45cm／税込 ¥19,800（送料込み）／在庫あり（1点）。写真: https://assets.mercari-shops-static.com/-/large/plain/2JRMi8D4LG5G3uouLwyVYH.jpg
 - [80s MISTY WEATHER ナイロン ロングトレンチコート（ブラック・着丈105cm）](https://kobanzame-kawagoe.com/journal/k10715-misty-weather-nylon-trench/): ブランド: MISTY WEATHER／サイズ: 6／税込 ¥8,580（送料込み）／在庫あり（1点）。写真: https://assets.mercari-shops-static.com/-/large/plain/2JNC3EeehsV26vgUvaWiNK.jpg
+- [2000年代前後頃 conbipel ダークブラウン スエード レザージャケット レディース](https://kobanzame-kawagoe.com/journal/k11541-conbipel-vera-pelle-tg-48-made-in-china/): ブランド: conbipel／サイズ: 身幅55cm／税込 ¥32,780（送料込み）／SOLD。写真: https://kobanzame-kawagoe.com/assets/products/k11541/v2_front.jpg
 - [1990〜2000年代頃 ブルー コーデュロイ調 長袖トップス メンズ 古着](https://kobanzame-kawagoe.com/journal/k11452/): ブランド: 表記なし／サイズ: 身幅59cm／税込 ¥4,730（送料込み）／SOLD。写真: https://kobanzame-kawagoe.com/assets/products/k11452/v2_front.jpg
 - [1990年代頃 TOUR スエードレザージャケット ブルドッグ刺繍 タンブラウン メンズ](https://kobanzame-kawagoe.com/journal/k11389-tour/): ブランド: TOUR／サイズ: 身幅63cm／税込 ¥19,800（送料込み）／SOLD。写真: https://kobanzame-kawagoe.com/assets/products/k11389/v2_front.jpg
 - [DUKEDOM 日本製 ニットカーディガン バーガンディ×ブラック ボウリング型 メンズ](https://kobanzame-kawagoe.com/journal/k11437-dukedom/): ブランド: DUKEDOM／サイズ: 身幅47cm／税込 ¥4,730（送料込み）／SOLD。写真: https://kobanzame-kawagoe.com/assets/products/k11437/v2_front.jpg
