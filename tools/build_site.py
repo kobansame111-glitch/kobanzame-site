@@ -2513,6 +2513,14 @@ except Exception as _ce:
     CUSTOM_CFG = {'enabled': False}
 CUSTOM_ENABLED = custom_page.build(write, head, foot, CART_ENDPOINT, SHOP['name'], CUSTOM_CFG)
 
+# ---------- レンタルスペース「ハコ」の1枚ページ /hako/（2026-12-04・tools/hako_page.py） ----------
+# 中身は data/hako.json。enabled が true でない間は作らない（公開はオーナーの OK のあと）。サイトマップ・メニューには入れない。
+import hako_page
+HAKO_CFG, _hako_err = hako_page.load(ROOT)
+if _hako_err:
+    print('[hako] data/hako.json を読めませんでした（/hako/ は作りません）: ' + _hako_err)
+hako_page.build(write, head, foot, SHOP['name'], HAKO_CFG)
+
 # ---------- 川越で古着屋を探している人向けの案内ページ（AI検索・検索エンジン対策 2026-10-06） ----------
 # AIや検索で「川越 古着屋」と聞かれたときに、そのまま答えになる文章を1ページにまとめる。
 # 他店との比較や「川越で一番」などの言い切りは書かない（景表法・事実確認できないため）。
