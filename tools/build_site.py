@@ -2499,6 +2499,7 @@ write('/en/tokushoho/index.html', head('en', 'Specified Commercial Transactions 
 
 # ---------- 特定商取引法に基づく表記（足した言語の訳 /th/tokushoho/・/zh-tw/tokushoho/。正式な表記は日本語ページ） ----------
 # 2026-12-05：英語の訳（LAW_EN）と同じ項目・同じ中身を、data/i18n/<言語>.json の訳で出す。項目は足さない。訳が無い項目は英語のまま出る。
+XT.ph['{manager}'] = dict(LAW_EN)['Operations manager']   # 責任者の名前は訳のファイルに書かない（公開リポジトリの決まり）。札にして、訳さずそのまま出す
 for _L in I18N.EXTRA_LANGS:
     _xpre = I18N.prefix(_L)
     _law_x =''.join(f'<dt>{esc(tr(_L, k))}</dt><dd>{esc(tr(_L, v))}</dd>' for k, v in LAW_EN)
