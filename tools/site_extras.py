@@ -91,24 +91,38 @@ def ja_name(p, loc):
     return t if (not _JP_CHAR.search(n or '') and _JP_CHAR.search(t)) else n
 
 
-def items_json(live, loc, site_price, is_sold, thumb_of):
-    """お気に入りページが読む、掲載中の商品の小さな一覧（/assets/items.json）。英語の訳が無い商品は日本語のまま"""
+def items_json(live, loc, site_price, is_sold, thumb_of, extra=None):
+    """お気に入りページが読む、掲載中の商品の小さな一覧（/assets/items.json）。英語の訳が無い商品は日本語のまま。
+    extra（2026-12-05）：足した言語の商品の訳 {言語: {品番: 訳}}。訳がある商品だけ、名前（n）にその言語を足す（素材・サイズは英語のまま出る）"""
     rows = []
     for p in live:
         ja, en = p.get('spec', []), loc(p, 'spec', 'en')
         mat_ja = p.get('material', '') or _spec(ja, ('素材',))
+        names = {'ja': ja_name(p, loc), 'en': loc(p, 'product_name', 'en')}
+        for xl, xp in (extra or {}).items():
+            if p.get('sku') in xp and xp[p['sku']].get('product_name'):
+                names[xl] = xp[p['sku']]['product_name']
         rows.append({'s': p['slug'], 'b': p.get('brand', ''),
-                     'n': {'ja': ja_name(p, loc), 'en': loc(p, 'product_name', 'en')},
+                     'n': names,
                      'p': site_price(p), 'sold': 1 if is_sold(p) else 0, 't': thumb_of(p), 'm': measures(p),
                      'mat': {'ja': mat_ja, 'en': _spec(en, ('Materials', 'Material')) or mat_ja},
                      'sz': {'ja': _spec(ja, ('サイズ',)), 'en': _spec(en, ('Size',)) or _spec(ja, ('サイズ',))}})
     return json.dumps({'items': rows}, ensure_ascii=False, separators=(',', ':'))
 
 
+def _pre(lang):
+    """ページの住所の頭（日本語 ''・英語 '/en'・足した言語 '/th' など）"""
+    return '' if lang == 'ja' else '/' + lang
+
+
+# 足した言語（/th/・/zh-tw/）で、英語の文を訳す関数。tools/build_site.py が入れる（入れなければ英語のまま）
+TR = lambda lang, s: s
+
+
 def product_buy_html(p, lang, sold, hours_line, addr, gmaps):
     """買うボタンの下：お気に入り（A）と店頭で見たい（B）"""
     t = TX[lang]
-    P = '/en' if lang == 'en' else ''
+    P = _pre(lang)
     fav = (f'<div class="kxfav"><button type="button" class="btn ghost" id="favbtn" data-slug="{html.escape(p["slug"])}" '
            f'data-off="{t["fav_add"]}" data-on="{t["fav_on"]}" aria-pressed="false">{t["fav_add"]}</button>'
            f'<a class="kxsee" id="favsee" href="{P}/favorites/" hidden>{t["fav_see"]}</a>'
@@ -228,7 +242,7 @@ EXTRAS_JS_TPL = r'''<script>
 def extras_js(lang, holiday_mondays, newhours_from, closed_weekdays_js):
     t = TX[lang]
     return (EXTRAS_JS_TPL.replace('__L__', json.dumps({'fit_empty': t['fit_empty'], 'fit_item': t['fit_item'], 'fit_mine': t['fit_mine'],
-                                                       'fit_same': t['fit_same'], 'fit_bigger': t['fit_bigger'], 'fit_smaller': t['fit_smaller'], 'sep': '：' if lang == 'ja' else ': ', 'word': 'この服のほうが{n}cm{w}' if lang == 'ja' else 'this piece is {n}cm {w}'}, ensure_ascii=False))
+                                                       'fit_same': t['fit_same'], 'fit_bigger': t['fit_bigger'], 'fit_smaller': t['fit_smaller'], 'sep': '：' if lang == 'ja' else ': ', 'word': 'この服のほうが{n}cm{w}' if lang == 'ja' else TR(lang, 'this piece is {n}cm {w}')}, ensure_ascii=False))
             .replace('__FK__', FAV_KEY).replace('__MK__', MY_KEY).replace('__MAX__', str(FAV_MAX))
             .replace('__HOL__', json.dumps(holiday_mondays)).replace('__NHF__', newhours_from).replace('__CW__', closed_weekdays_js)
             .replace('__SHAPE__', _shape_js()).replace('__LAB__', json.dumps(MEASURE_LABEL[lang], ensure_ascii=False)))
@@ -296,7 +310,7 @@ FAV_JS_TPL = r'''<script>
 
 def favorites_page_main(lang):
     t = TX[lang]
-    P = '/en' if lang == 'en' else ''
+    P = _pre(lang)
     return f'''<main class="wrap">
   <div class="sec-head jhead"><h1>{t['fav_title']}<small>{t['fav_sub']}</small></h1></div>
   <p class="howto">{t['fav_local']}</p>
@@ -312,11 +326,15 @@ def favorites_page_main(lang):
 def favorites_js(lang):
     t = TX[lang]
     L = {k: t[k] for k in ('fav_remove', 'fav_cmp', 'cmp_h', 'cmp_price', 'cmp_state', 'cmp_mat', 'cmp_size', 'cmp_sold', 'cmp_one', 'cmp_mine')}
-    L['load_err'] = 'お気に入りを読み込めませんでした。時間をおいて開き直してください' if lang == 'ja' else 'Could not load favorites. Please reload later'
+    L['load_err'] = 'お気に入りを読み込めませんでした。時間をおいて開き直してください' if lang == 'ja' else TR(lang, 'Could not load favorites. Please reload later')
     L['gone'] = t['gone']
     L['po'], L['pc'] = ('（', '）') if lang == 'ja' else (' (', ')')
-    return (FAV_JS_TPL.replace('__L__', json.dumps(L, ensure_ascii=False)).replace('__LAB__', json.dumps(MEASURE_LABEL[lang], ensure_ascii=False))
-            .replace('__P__', '/en' if lang == 'en' else '').replace('__LANG__', lang).replace('__FK__', FAV_KEY).replace('__MK__', MY_KEY))
+    tpl = FAV_JS_TPL
+    if lang not in ('ja', 'en'):   # 足した言語：その言語の名前が無い商品は英語（それも無ければ日本語）で出す。日本語・英語のページの JS は今までどおり
+        tpl = (tpl.replace('x.n[lang]||x.n.ja', 'x.n[lang]||x.n.en||x.n.ja')
+                  .replace('x.mat[lang]||x.mat.ja', 'x.mat[lang]||x.mat.en||x.mat.ja').replace('x.sz[lang]||x.sz.ja', 'x.sz[lang]||x.sz.en||x.sz.ja'))
+    return (tpl.replace('__L__', json.dumps(L, ensure_ascii=False)).replace('__LAB__', json.dumps(MEASURE_LABEL[lang], ensure_ascii=False))
+            .replace('__P__', _pre(lang)).replace('__LANG__', lang).replace('__FK__', FAV_KEY).replace('__MK__', MY_KEY))
 
 
 EXTRAS_CSS = """
