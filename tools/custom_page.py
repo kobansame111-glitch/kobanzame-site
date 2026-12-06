@@ -289,7 +289,7 @@ def build(write, head, foot, endpoint, shop_name, cfg):
   <p class="cp-msg" id="cp-msg" hidden></p>
   {'' if ordering else prep}
   <p class="cp-note-ink">※ ボディの色・ブランド・インクの色（白か黒）はご指定いただけません。値段は型ごとに決まっています（税込・送料込み。ご注文時にサーバーで計算し直します）。</p>
-  <p class="cp-note-ink">お支払いは Square の画面で行います。カードの番号は当店には届きません。</p>
+  <p class="cp-note-ink">お支払いは Square の画面で行います。カード番号や個人情報などは Square が管理し、当店では保管いたしません（お届け先は発送のためだけに使います）。</p>
 
   <details>
     <summary>ご注文の中身・ご注文の前に</summary>
