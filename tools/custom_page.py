@@ -119,7 +119,8 @@ function garmentSVG(side){var b=(CFG.bodies||{})[side]||{};
 /* 首の内側のプリントタグ（全部の型に付く）。外からは見えないので、点線の枠と薄い色で表す */
 function tagSVG(side){var t=CFG.tag||{};if(!t.file||t.side!==side)return "";
   var k=CFG.pxPerCm||3,w=(Number(t.w_cm)||6)*k,h=(Number(t.h_cm)||6)*k,x=Number(t.x)-w/2,y=Number(t.top);
-  return '<g id="cp-tag"><image href="'+esc(t.file)+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" opacity=".55"/>'
+  return '<g id="cp-tag" opacity=".6"><image href="'+esc(t.file)+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>'
+    +'<text id="cp-tag-size" x="'+(x+w*(Number(t.size_x)||.85))+'" y="'+(y+h*(Number(t.size_y)||.79))+'" font-size="'+(h*(Number(t.size_font)||.19))+'" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#111" font-family="sans-serif">'+esc(st.size)+'</text></g>'
     +'<rect x="'+(x-4)+'" y="'+(y-4)+'" width="'+(w+8)+'" height="'+(h+8)+'" fill="none" stroke="#333" stroke-width="2.5" stroke-dasharray="7 5"/></g>';
 }
 /* 柄を場所に重ねる（見本の画像は1cm＝px_per_cm。x＝柄の中心・top＝柄の上の端） */
@@ -130,6 +131,7 @@ function drawSlot(placeId){
   g.innerHTML='<image href="'+esc(d.file)+'" x="'+(Number(p.x)-w/2)+'" y="'+Number(p.top)+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid meet"/>';
 }
 function renderSum(){
+  var ts=$("cp-tag-size");if(ts)ts.textContent=st.size;   /* プリントタグのサイズの欄＝えらんだサイズ */
   var n=placesChosen();
   if(!n){$("cp-total").textContent="型をえらんでください";$("cp-total").classList.remove("cp-total")}
   else{$("cp-total").textContent=yen(totalTax())+"（税込・送料込み）";$("cp-total").classList.add("cp-total")}
@@ -243,7 +245,7 @@ def build(write, head, foot, endpoint, shop_name, cfg):
   <p class="cp-note-ink" id="cp-chosen-h" hidden>えらんだ柄を大きく表示しています（実際の大きさは上の見本のとおり）。</p>
   <div class="cp-chosen" id="cp-chosen"></div>
   <p class="cp-note-ink">※ 見本はイメージです（ボディは灰色・インクは黒で表示）。届くボディの色とインクの色（白か黒）は、1着ずつ違います。</p>
-  <p class="cp-note-ink">※ 後ろの首の下の点線の枠は、首の内側（タグを付ける所）に刷る小判鮫のプリントタグです（全部の型に付きます・外からは見えません）。</p>
+  <p class="cp-note-ink">※ 後ろの首の下の点線の枠は、首の内側（もともとタグが付いている所）に刷る、サイズ入りの小判鮫のプリントタグです（全部の型に付きます・外からは見えません）。</p>
 
   <h2>1. サイズ</h2>
   <div class="cp-sizes" id="cp-sizes" role="group" aria-label="サイズ"></div>

@@ -65,6 +65,8 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
     check('はじめ：先頭の型 GOOD CATCH がえらばれ、合計 8,800円', [await p.evaluate(() => document.querySelector('#cp-presets button[aria-pressed=true]').dataset.id), (await totalText(p)).indexOf('8,800円') >= 0], ['good-catch', true]);
     check('はじめ：見本に左胸と背中の大きい柄が出る', [await slotHas(p, 'f_tr'), await slotHas(p, 'b_big'), await slotHas(p, 'f_big')], [true, true, false]);
     check('プリントタグ：後ろの見本の首の内側に出る（前には出ない）', await p.evaluate(() => { const g = document.getElementById('cp-tag'); return !!g && !!g.closest('svg').getAttribute('aria-label').match(/後ろ/) && document.querySelectorAll('#cp-tag').length === 1; }), true);
+    await p.evaluate(() => { var s = document.querySelectorAll('#cp-sizes button'); s[2].click(); }); await p.waitForTimeout(40);
+    check('プリントタグ：サイズの欄はえらんだサイズ', await p.evaluate(() => [document.getElementById('cp-tag-size').textContent, document.querySelectorAll('#cp-sizes button')[2].textContent]).then((x) => x[0] === x[1]), true);
     check('プリントタグ：えらんだ柄の一覧にも出る', await p.evaluate(() => Array.from(document.querySelectorAll('#cp-chosen figcaption')).some((f) => f.textContent.indexOf('プリントタグ') >= 0)), true);
     check('はじめ：注文ボタンが押せる・柄のプルダウンは出ない', [await orderDisabled(p), await p.evaluate(() => document.getElementById('cp-choose').hidden)], [false, true]);
     check('自由な組み合わせの入口は無い（型だけ）', await p.evaluate(() => [document.querySelector('#cp-presets button[data-id="free"]'), document.getElementById('cp-free')].every((x) => !x)), true);
