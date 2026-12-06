@@ -12347,5 +12347,199 @@
     "bg": "normal"
    }
   }
+ },
+ {
+  "sku": "K11580",
+  "slug": "k11580-anvil",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "2000年代頃 anvil ブラック Tシャツ メンズ",
+  "product_name": "2000年代頃 anvil ブラック Tシャツ メンズ",
+  "brand": "anvil",
+  "category": "メンズ／トップス／Tシャツ",
+  "material": "100% COTTON / COTON",
+  "published_date": "2026-12-06",
+  "prices": {
+   "store": 22800,
+   "site": 22800,
+   "mercari": 25080
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-06",
+  "links": {},
+  "images": [
+   "/assets/products/k11580/01.jpg",
+   "/assets/products/k11580/02.jpg",
+   "/assets/products/k11580/03.jpg",
+   "/assets/products/k11580/04.jpg",
+   "/assets/products/k11580/05.jpg",
+   "/assets/products/k11580/06.jpg",
+   "/assets/products/k11580/07.jpg",
+   "/assets/products/k11580/08.jpg",
+   "/assets/products/k11580/09.jpg",
+   "/assets/products/k11580/10.jpg",
+   "/assets/products/k11580/11.jpg",
+   "/assets/products/k11580/12.jpg"
+  ],
+  "thumb": "/assets/products/k11580/thumb.jpg",
+  "summary_text": "2002年公開のサム・ライミ版スパイダーマン第1作、コロンビア・ピクチャーズとマーベルの版権表記が入った公式ライセンスのムービーTシャツです。フェードの入ったブラックが、いま着てもちょうどいい抜け感を持っています。",
+  "summary_points": [
+   "ブラック（フェード・経年退色あり）/ 胸面：スパイダーマンロゴ小（赤×白）/ 背面：スパイダーマン映画スチールフォトプリント（カラー）のTシャツ（半袖・クルーネック）（ブランド：anvil）",
+   "素材：100% COTTON / COTON",
+   "実寸 身幅61cm・着丈74cm・肩幅56.5cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- 2000年代頃 anvil Tシャツ<br>- Quality：100% COTTON / COTON<br>- Color：ブラック（フェード・経年退色あり）/ 胸面：スパイダーマンロゴ小（赤×白）/ 背面：スパイダーマン映画スチールフォトプリント（カラー）<br>- Size：身幅61cm（XLくらいのサイズ感）</p><p>anvilのTシャツです。</p><p>綿は、肌ざわりがやわらかく、汗をよく吸う素材です。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "anvil"
+   ],
+   [
+    "タグの表記",
+    "anvil（タグ読み取り）／版権表記：©2002 Columbia Pictures Industries Inc. Spider-Man, the character TM & ©2002 Marvel Characters Inc."
+   ],
+   [
+    "店頭での名前",
+    "2002 Spider-Man Movie Tee"
+   ],
+   [
+    "素材",
+    "100% COTTON / COTON"
+   ],
+   [
+    "色",
+    "ブラック（フェード・経年退色あり）/ 胸面：スパイダーマンロゴ小（赤×白）/ 背面：スパイダーマン映画スチールフォトプリント（カラー）"
+   ],
+   [
+    "サイズ",
+    "実寸 身幅61cm・着丈74cm・肩幅56.5cm"
+   ],
+   [
+    "年代・生産",
+    "2002年（版権表記より）サム・ライミ監督版スパイダーマン第1作公開年のムービーTシャツ"
+   ],
+   [
+    "原産国",
+    "ASSEMBLED IN EL SALVADOR OF U.S.A. FABRIC"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "tops",
+  "genre_by": "auto-keyword-2026-12-06",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.1",
+   "made_at": "2026-12-06",
+   "needs": [
+    "性別は自動判定：メンズ（写真の見立て：メンズ（アメリカン規格XL・形状・ムービーTシャツのカット）・実寸が大きめ（肩幅56.5・身幅61））→ 違えばClaudeへ",
+    "値札の価格が読めない → KMS の 22,800 円（税別）で作った",
+    "ブランド欄は短い名前（anvil）にした。タグの表記の全文は仕様表「タグの表記」",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（tops）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "写真の見立て：メンズ（アメリカン規格XL・形状・ムービーTシャツのカット）・実寸が大きめ（肩幅56.5・身幅61）"
+ },
+ {
+  "sku": "K11588",
+  "slug": "k11588-el-ltimo-de-la-fila",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "1990年代頃 el último de la fila ロングスリーブTシャツ",
+  "product_name": "1990年代頃 el último de la fila ロングスリーブTシャツ",
+  "brand": "el último de la fila",
+  "category": "トップス／Tシャツ",
+  "material": "100% COTTON",
+  "published_date": "2026-12-06",
+  "prices": {
+   "store": 9800,
+   "site": 9800,
+   "mercari": 10780
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-06",
+  "links": {},
+  "images": [
+   "/assets/products/k11588/01.jpg",
+   "/assets/products/k11588/02.jpg",
+   "/assets/products/k11588/03.jpg",
+   "/assets/products/k11588/04.jpg",
+   "/assets/products/k11588/05.jpg",
+   "/assets/products/k11588/06.jpg",
+   "/assets/products/k11588/07.jpg",
+   "/assets/products/k11588/08.jpg",
+   "/assets/products/k11588/09.jpg",
+   "/assets/products/k11588/10.jpg",
+   "/assets/products/k11588/11.jpg",
+   "/assets/products/k11588/12.jpg",
+   "/assets/products/k11588/13.jpg",
+   "/assets/products/k11588/14.jpg"
+  ],
+  "thumb": "/assets/products/k11588/thumb.jpg",
+  "summary_text": "スペインのデュオバンド「el último de la fila」、1993年ツアーTシャツ。スプレー染めのムラと30年分の経年が重なった、日本の古着市場ではまず出会えない一枚です。",
+  "summary_points": [
+   "ホワイトベース／ブラックスプレー染め（ムラ染め・タイダイ風）／フロント：グレー＆ブラックのグラフィックプリント＋レッドロゴ「el último de la fila」、バック：レッドプリント「el último de la fila / tour 93 / astronomia razonable」＋スペイン地図モチーフのロングスリーブTシャツ（バンドT・ツアーT）（ブランド：el último de la fila）",
+   "素材：100% COTTON"
+  ],
+  "lead": "",
+  "body_html": "<p>- 1990年代頃 el último de la fila ロングスリーブTシャツ<br>- Quality：100% COTTON<br>- Color：ホワイトベース／ブラックスプレー染め（ムラ染め・タイダイ風）／フロント：グレー＆ブラックのグラフィックプリント＋レッドロゴ「el último de la fila」、バック：レッドプリント「el último de la fila / tour 93 / astronomia razonable」＋スペイン地図モチーフ</p><p>el último de la filaのロングスリーブTシャツです。</p><p>綿は、肌ざわりがやわらかく、汗をよく吸う素材です。</p><h2>状態</h2><p>状態：全体的なスプレー染め加工（意図的デザインの可能性あり）／フロント下部に小穴1か所（着る人から見て中央やや右下）／右袖・左袖にブラックスプレーの濃淡ムラ／全体的な経年による薄汚れ・黄ばみあり／ブランドタグが一部剥離・破損。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "el último de la fila"
+   ],
+   [
+    "タグの表記",
+    "el último de la fila（スペインのデュオバンド）"
+   ],
+   [
+    "店頭での名前",
+    "KOBANZAME 1993 El Ultimo de la Fila Tour L/S Tee"
+   ],
+   [
+    "素材",
+    "100% COTTON"
+   ],
+   [
+    "色",
+    "ホワイトベース／ブラックスプレー染め（ムラ染め・タイダイ風）／フロント：グレー＆ブラックのグラフィックプリント＋レッドロゴ「el último de la fila」、バック：レッドプリント「el último de la fila / tour 93 / astronomia razonable」＋スペイン地図モチーフ"
+   ],
+   [
+    "年代・生産",
+    "1993年（バックプリントに「tour 93」の表記あり）"
+   ],
+   [
+    "状態",
+    "全体的なスプレー染め加工（意図的デザインの可能性あり）／フロント下部に小穴1か所（着る人から見て中央やや右下）／右袖・左袖にブラックスプレーの濃淡ムラ／全体的な経年による薄汚れ・黄ばみあり／ブランドタグが一部剥離・破損"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "tops",
+  "genre_by": "auto-keyword-2026-12-06",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.1",
+   "made_at": "2026-12-06",
+   "needs": [
+    "性別を決められなかった（手がかりなし）→ 性別なしの分類にしてある。マネキンはメンズ、メルカリのカテゴリは空欄になる",
+    "ブランド欄は短い名前（el último de la fila）にした。タグの表記の全文は仕様表「タグの表記」",
+    "実寸が無い（採寸の紙が読めていない）→ 仕様表のサイズ欄なし",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（tops）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "手がかりなし"
  }
 ]
