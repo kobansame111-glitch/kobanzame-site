@@ -3,10 +3,9 @@
 仕様書：受付デスク「仕様書_サイト_カスタムプリントスウェット_v1.1」。食い違ったらオーナーの指示が正。
 
 /custom/ を1枚作る。中身（柄・場所・値段・上限・注意）は data/custom.json。
-- 主役は店が組み合わせを決めた「型」（data/custom.json の presets）。お客さんはサイズと型をえらぶだけ。
-  自分で組み合わせたい人は「自分で組み合わせる」から、場所ごとに柄をえらぶ（今までの作り）。色・インクは選べない（小判鮫が決める）。
-- 柄には大小がある（kind）。大きい柄は前・後ろの真ん中（大きい柄の場所）だけ、小さい柄は十字で4つに分けたマスだけに置ける。
-  前（後ろ）は「大きい柄1つ」か「小さい柄を4マスまで」のどちらか（重なる選び方をしたら、先にえらんでいた方を外して知らせる）。
+- 店が組み合わせを決めた「型」（data/custom.json の presets）だけで売る。お客さんはサイズと型をえらぶだけ（自由な組み合わせはやめた・2026-12-06）。
+  ONE POINT だけ、左胸の柄をプルダウンで5つからえらべる。色・インクは選べない（小判鮫が決める）。
+- 注文で送るのは「サイズ・型のID・（ONE POINT なら）柄のID」だけ。場所・金額は送らない（サーバー 66番 が型の中身と金額を決める）。
 - 選ぶと、スウェットの前・後ろの見本の画像（data/custom.json の bodies）に柄を重ねた見本がその場で変わる（ブラウザの中だけ。サーバーに送らない）。
 - 合計（税込）も同じ画面ですぐ変わる。場所を1つも選ばないと注文できない。
 - 注文は今の購入の仕組み（63c・CART_ENDPOINT）に「action: custom」を足して送る。送るのは「サイズ・場所ごとの柄ID」だけ（金額は送らない＝サーバーが計算し直す）。{ok,url} が返ったら Square のお支払い画面へ。
@@ -65,8 +64,9 @@ def _css():
 .cp-presets button small{display:block;font-size:12px;color:var(--usu)}
 .cp-presets button .cp-price{display:block;font-size:14px;margin-top:4px;color:var(--kin)}
 .cp-presets button:disabled{opacity:.5;cursor:not-allowed}
-.cp-free-lead{font-size:13px;color:var(--usu);line-height:1.8;margin:12px 0 4px}
-.cp-place .cp-kind{font-size:11px;color:var(--usu);margin-left:6px}
+.cp-choose{margin:12px 0 4px;font-size:14px}
+.cp-choose label{display:block;margin-bottom:6px}
+.cp-choose select{min-height:44px;width:100%;max-width:360px;padding:0 10px;font:inherit;font-size:16px;background:var(--sumi);color:var(--kinari);border:1px solid var(--line,#ddd)}
 @media(max-width:520px){.cp-preview,.cp-concept{grid-template-columns:1fr}}
 </style>"""
 
@@ -78,6 +78,7 @@ def _js(endpoint, cfg):
         'bodyEx': cfg.get('body_price_ex', 3000),
         'placeEx': cfg.get('place_price_ex', 2000),
         'placeExL': cfg.get('place_price_ex_l', 3000),
+        'placeExO': cfg.get('place_price_ex_o', 2500),
         'tax': cfg.get('tax_rate', 0.1),
         'sizes': cfg.get('sizes', []),
         'places': cfg.get('places', []),
@@ -90,7 +91,7 @@ def _js(endpoint, cfg):
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function yen(n){return Number(n).toLocaleString("ja-JP")+"円"}
-/* pick: {placeId: designId}／mode: えらんだ型のID・"free"（自分で組み合わせる）・""（まだ）／busy: 注文を送って返事を待っている間 true
+/* pick: {placeId: designId}／mode: えらんだ型のID・""（まだ）／busy: 注文を送って返事を待っている間 true
    key: 同じ選び方で送り直したときは同じ合言葉（サーバーが同じ支払いリンクを返す＝二度押しで二重にならない） */
 var st={size:(CFG.sizes[0]||""),pick:{},mode:"",busy:false,key:"",keySig:""};
 CFG.places.forEach(function(p){st.pick[p.id]=""});
@@ -98,9 +99,10 @@ function placeById(id){return CFG.places.filter(function(p){return p.id===id})[0
 function designById(id){return CFG.designs.filter(function(d){return d.id===id})[0]||null}
 function presetById(id){return CFG.presets.filter(function(p){return p.id===id})[0]||null}
 function placesChosen(){var n=0;CFG.places.forEach(function(p){if(st.pick[p.id])n++});return n}
-/* 合計（税込）。サーバー（66番）と同じ式：(ボディ + 場所ごとの値段（小さい柄の場所・大きい柄の場所）) × (1+税)。場所0なら0 */
-function totalOf(pick){var ex=CFG.bodyEx,n=0;CFG.places.forEach(function(p){if(pick[p.id]){n++;ex+=(p.kind==="L"?CFG.placeExL:CFG.placeEx)}});return n?Math.round(ex*(1+CFG.tax)):0}
-function totalTax(){return totalOf(st.pick)}
+/* 合計（税込）。サーバー（66番）と同じ式：(ボディ + 場所ごとの値段) × (1+税)。ONE POINT（えらべる左胸）は 1か所 placeExO。場所0なら0 */
+function totalOf(pick,pr){var ex=CFG.bodyEx,n=0;CFG.places.forEach(function(p){if(pick[p.id]){n++;ex+=(pr&&pr.choose?CFG.placeExO:(p.kind==="L"?CFG.placeExL:CFG.placeEx))}});return n?Math.round(ex*(1+CFG.tax)):0}
+function picksOf(pr){var k={};if(pr.choose){k[pr.choose.place]=pr.choose.default||pr.choose.designs[0]}else{Object.keys(pr.picks||{}).forEach(function(id){k[id]=pr.picks[id]})}return k}
+function totalTax(){return totalOf(st.pick,presetById(st.mode))}
 /* 柄の実際の大きさ（cm）：場所の枠（横×縦）に、柄の縦横の比のまま収める */
 function sizeOf(d,p){var bw=Number(p.box_w_cm)||8,bh=Number(p.box_h_cm)||10,rw=Number(d.ratio_w)||1,rh=Number(d.ratio_h)||1,w=bw,h=bw*rh/rw;if(h>bh){h=bh;w=bh*rw/rh}return{w:Math.round(w*2)/2,h:Math.round(h*2)/2}}
 function sizeText(d,p){var z=sizeOf(d,p);return "横"+z.w+"×縦"+z.h+"cm"}
@@ -121,49 +123,34 @@ function drawSlot(placeId){
 }
 function renderSum(){
   var n=placesChosen();
-  if(!n){$("cp-total").textContent="型をえらぶか、場所を1つ以上えらんでください";$("cp-total").classList.remove("cp-total")}
+  if(!n){$("cp-total").textContent="型をえらんでください";$("cp-total").classList.remove("cp-total")}
   else{$("cp-total").textContent=yen(totalTax())+"（税込・送料込み）";$("cp-total").classList.add("cp-total")}
   var pr=presetById(st.mode),lines=[];
   CFG.places.forEach(function(p){var d=designById(st.pick[p.id]);if(d)lines.push(esc(p.label)+"："+esc(d.name)+"（"+sizeText(d,p)+"）")});
-  $("cp-sumlines").innerHTML="サイズ "+esc(st.size)+"<br>"+(pr?"型："+esc(pr.name)+"<br>":(st.mode==="free"?"自分で組み合わせる<br>":""))+lines.join("<br>");
-  var ok=CFG.enabled&&!!EP&&n>0&&!st.busy;var btn=$("cp-order");if(btn){btn.disabled=!ok}
+  $("cp-sumlines").innerHTML="サイズ "+esc(st.size)+"<br>"+(pr?"型："+esc(pr.name)+"<br>":"")+lines.join("<br>");
+  var ok=CFG.enabled&&!!EP&&n>0&&!!pr&&!st.busy;var btn=$("cp-order");if(btn){btn.disabled=!ok}
 }
 function renderPresets(){
   var wrap=$("cp-presets");if(!wrap)return;wrap.innerHTML="";
   CFG.presets.forEach(function(pr){
     var b=document.createElement("button");b.type="button";b.dataset.id=pr.id;b.setAttribute("aria-pressed",String(st.mode===pr.id));
-    b.innerHTML='<b>'+esc(pr.name)+'</b><small>'+esc(pr.desc)+'</small><span class="cp-price">'+yen(totalOf(pr.picks||{}))+'（税込）</span>';
+    b.innerHTML='<b>'+esc(pr.name)+'</b><small>'+esc(pr.desc)+'</small><span class="cp-price">'+yen(totalOf(picksOf(pr),pr))+'（税込）</span>';
     b.onclick=function(){if(st.busy)return;choosePreset(pr)};wrap.appendChild(b);
   });
-  var f=document.createElement("button");f.type="button";f.dataset.id="free";f.setAttribute("aria-pressed",String(st.mode==="free"));
-  f.innerHTML='<b>自分で組み合わせる</b><small>場所ごとに、柄を自由にえらべます。</small><span class="cp-price">'+yen(totalOf({f_tr:"x"}))+'〜（税込）</span>';
-  f.onclick=function(){if(st.busy)return;st.mode="free";msg("");refresh()};wrap.appendChild(f);
-  $("cp-free").hidden=st.mode!=="free";
+  /* ONE POINT のときだけ、左胸の柄をえらぶプルダウン */
+  var pr=presetById(st.mode),box=$("cp-choose");if(!box)return;
+  if(!pr||!pr.choose){box.hidden=true;box.innerHTML="";return}
+  var p=placeById(pr.choose.place),cur=st.pick[pr.choose.place];
+  box.hidden=false;
+  box.innerHTML='<label for="cp-choose-sel">'+esc(pr.name)+'：'+esc(p?p.label:"")+'の柄をえらぶ</label><select id="cp-choose-sel">'
+    +pr.choose.designs.map(function(id){var d=designById(id);return d?'<option value="'+esc(id)+'"'+(id===cur?' selected':'')+'>'+esc(d.name)+'（'+sizeText(d,p)+'）</option>':''}).join('')+'</select>';
+  var sel=$("cp-choose-sel");sel.disabled=st.busy;
+  sel.onchange=function(){if(st.busy){sel.value=st.pick[pr.choose.place];return}if(pr.choose.designs.indexOf(sel.value)<0)return;st.pick[pr.choose.place]=sel.value;refresh()};
 }
 function choosePreset(pr){
   CFG.places.forEach(function(p){st.pick[p.id]=""});
-  Object.keys(pr.picks||{}).forEach(function(id){if(placeById(id))st.pick[id]=pr.picks[id]});
+  var k=picksOf(pr);Object.keys(k).forEach(function(id){if(placeById(id))st.pick[id]=k[id]});
   st.mode=pr.id;msg("");refresh();
-}
-/* 自分で組み合わせる：場所に柄を置く。同じ面で大きい柄と小さい柄が重なる時は、先にえらんでいた方を外して知らせる */
-function pickDesign(p,id){
-  st.mode="free";st.pick[p.id]=id;var cleared=false;
-  if(id)CFG.places.forEach(function(q){if(q.side===p.side&&q.kind!==p.kind&&st.pick[q.id]){st.pick[q.id]="";cleared=true}});
-  var face=p.side==="back"?"後ろ":"前";
-  msg(cleared?(p.kind==="L"?face+"に大きい柄をえらんだので、"+face+"の小さい柄は外しました。":face+"に小さい柄をえらんだので、"+face+"の大きい柄は外しました。"):"");
-  refresh();
-}
-function renderDesigns(){
-  CFG.places.forEach(function(p){
-    var wrap=$("cp-designs-"+p.id);if(!wrap)return;wrap.innerHTML="";
-    var none=document.createElement("button");none.type="button";none.setAttribute("aria-pressed",String(!st.pick[p.id]));
-    none.innerHTML='<small>なし</small>';none.onclick=function(){if(st.busy)return;pickDesign(p,"")};wrap.appendChild(none);
-    CFG.designs.filter(function(d){return d.kind===p.kind}).forEach(function(d){
-      var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",String(st.pick[p.id]===d.id));b.dataset.id=d.id;
-      b.innerHTML='<img src="'+esc(d.file)+'" alt="'+esc(d.name)+'" loading="lazy"><small>'+esc(d.name)+'<br>'+sizeText(d,p)+'</small>';
-      b.onclick=function(){if(st.busy)return;pickDesign(p,d.id)};wrap.appendChild(b);
-    });
-  });
 }
 function renderChosen(){
   var box=$("cp-chosen");if(!box)return;var html="";
@@ -172,20 +159,20 @@ function renderChosen(){
   box.innerHTML=html;$("cp-chosen-h").hidden=!html;
 }
 function refresh(){
-  renderPresets();renderDesigns();CFG.places.forEach(function(p){drawSlot(p.id)});renderChosen();renderSum();
+  renderPresets();CFG.places.forEach(function(p){drawSlot(p.id)});renderChosen();renderSum();
 }
 function msg(t,bad){var m=$("cp-msg");if(!m)return;m.textContent=t||"";m.hidden=!t;m.className="cp-msg"+(bad?" bad":"")}
 /* 送信中は、注文ボタンだけでなくサイズ・型・柄の操作もすべて止める（送った内容と画面がずれないように・Codex #192 P1） */
 function cpLockControls(on){
-  Array.prototype.forEach.call(document.querySelectorAll('#cp-sizes button, #cp-presets button, [id^="cp-designs-"] button'),function(b){b.disabled=on});
+  Array.prototype.forEach.call(document.querySelectorAll('#cp-sizes button, #cp-presets button, #cp-choose select'),function(b){b.disabled=on});
 }
 function order(){
   if(st.busy)return;   /* 送信中は2回目を受け付けない（返事を待つ間に柄を変えても、ボタンは再び押せない） */
   if(!CFG.enabled||!EP){msg("ただいま受付の準備中です。",true);return}
-  if(!placesChosen()){msg("型をえらぶか、プリントする場所を1つ以上えらんでください。",true);return}
+  var pr=presetById(st.mode);if(!pr||!placesChosen()){msg("型をえらんでください。",true);return}
   st.busy=true;cpLockControls(true);var btn=$("cp-order");btn.disabled=true;var t0=btn.textContent;btn.textContent="準備中…";
-  /* 送るのは サイズ・場所ごとの柄ID だけ（金額は送らない＝サーバーが計算し直す） */
-  var body={action:"custom",size:st.size};CFG.places.forEach(function(p){body[p.id]=st.pick[p.id]||""});
+  /* 送るのは サイズ・型のID・（ONE POINT なら）柄のID だけ（場所・金額は送らない＝サーバーが型の中身と金額を決める） */
+  var body={action:"custom",size:st.size,menu:pr.id,design:(pr.choose?(st.pick[pr.choose.place]||""):"")};
   var sig=JSON.stringify(body);if(!st.key||st.keySig!==sig){st.key="k"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);st.keySig=sig}body.key=st.key;
   fetch(EP,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
     if(j&&j.ok&&j.url){btn.textContent="お支払いの画面へ移ります…";location.href=j.url;return}
@@ -201,13 +188,10 @@ document.addEventListener("DOMContentLoaded",function(){
     var b=document.createElement("button");b.type="button";b.textContent=s;b.setAttribute("aria-pressed",String(s===st.size));
     b.onclick=function(){if(st.busy)return;st.size=s;Array.prototype.forEach.call(sb.children,function(x){x.setAttribute("aria-pressed",String(x.textContent===s))});renderSum()};sb.appendChild(b);   /* サイズを変えたら、合計欄の「サイズ ◯」も更新する（表示と送る内容を一致させる） */
   });
-  /* 見本＋自分で組み合わせる時の場所ごとの柄えらび（大きい柄の場所・小さい柄の場所の順） */
-  var pv=$("cp-preview"),pl=$("cp-places");
+  /* 見本（前・後ろ） */
+  var pv=$("cp-preview");
   [["front","前（正面から見た向き）"],["back","後ろ（背中側から見た向き）"]].forEach(function(sd){
     var fig=document.createElement("figure");fig.className="cp-garment";fig.innerHTML=garmentSVG(sd[0])+'<figcaption>'+esc(sd[1])+'</figcaption>';pv.appendChild(fig);
-  });
-  CFG.places.forEach(function(p){
-    var box=document.createElement("div");box.className="cp-place";box.innerHTML='<b>'+esc(p.label)+'</b><span class="cp-kind">'+(p.kind==="L"?"大きい柄":"小さい柄")+'</span><div class="cp-designs" id="cp-designs-'+p.id+'"></div>';pl.appendChild(box);
   });
   if(CFG.presets.length)choosePreset(CFG.presets[0]);else refresh();   /* はじめは先頭の型をえらんだ状態で見せる */
   var btn=$("cp-order");if(btn)btn.onclick=order;
@@ -220,13 +204,6 @@ def build(write, head, foot, endpoint, shop_name, cfg):
     path = '/custom/'
     notices = cfg.get('notices', [])
     enabled = bool(cfg.get('enabled'))
-    body_ex = cfg.get('body_price_ex', 3000)
-    place_ex = cfg.get('place_price_ex', 2000)
-    place_ex_l = cfg.get('place_price_ex_l', 3000)
-    tax = cfg.get('tax_rate', 0.1)
-    body_t = round(body_ex * (1 + tax))
-    small_t = round(place_ex * (1 + tax))
-    large_t = round(place_ex_l * (1 + tax))
 
     order_block = (
         '<button type="button" class="btn kin cp-order" id="cp-order" disabled>お支払いへ進む</button>'
@@ -248,7 +225,7 @@ def build(write, head, foot, endpoint, shop_name, cfg):
   <div class="cp-concept">{concept_html}</div>
   <ol class="cp-steps">
     <li><b>サイズ</b>をえらぶ（S・M・L・XL）</li>
-    <li><b>型</b>をえらぶ：柄の組み合わせは小判鮫が決めています。自分で組み合わせることもできます</li>
+    <li><b>型</b>をえらぶ：柄の組み合わせは小判鮫が決めています（ONE POINT だけ、左胸の柄を5つからえらべます）</li>
     <li><b>見本と合計</b>を確かめて、お支払いへ</li>
   </ol>
 
@@ -263,16 +240,13 @@ def build(write, head, foot, endpoint, shop_name, cfg):
 
   <h2>2. 型をえらぶ</h2>
   <div class="cp-presets" id="cp-presets" role="group" aria-label="型"></div>
-  <div id="cp-free" hidden>
-    <p class="cp-free-lead">前と後ろは、それぞれ「真ん中に大きい柄を1つ」か「十字で4つに分けたマスに小さい柄」のどちらかです（両方はえらべません）。大きい柄はサメとコバンザメ・招き猫パンサー、小さい柄はそれ以外の3つです。</p>
-    <div id="cp-places"></div>
-  </div>
+  <div class="cp-choose" id="cp-choose" hidden></div>
 
   <h2>3. 合計とお支払い</h2>
   <div class="cp-sum">
     <div id="cp-sumlines"></div>
-    <div id="cp-total">型をえらぶか、場所を1つ以上えらんでください</div>
-    <p class="cp-note-ink">ボディ {yen(body_t)}＋小さい柄 1か所 {yen(small_t)}／大きい柄 1か所 {yen(large_t)}（いずれも税込・送料込み）。金額はご注文時にサーバーで計算し直します。</p>
+    <div id="cp-total">型をえらんでください</div>
+    <p class="cp-note-ink">値段は型ごとに決まっています（税込・送料込み）。金額はご注文時にサーバーで計算し直します。</p>
   </div>
   {order_block}
 

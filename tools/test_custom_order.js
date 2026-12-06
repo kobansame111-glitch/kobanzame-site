@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 /* カスタムプリント注文ページ（/custom/・S-1201-01）のテスト（Playwright・Chromium。ネットにもAIにもつながない）
  * 見る所（仕様書 v1.1 §9）：
- *   - 型（GOOD CATCH・ONE POINT・SIGNATURE・DOUBLE）→ 合計（税込）が 8,800円／5,500円／6,600円／8,800円
- *   - 柄の大小（大きい柄は真ん中だけ・小さい柄は4マスだけ）・前後で大小が重ならない（後からえらんだ方を残す）
- *   - 場所を何も選ばないと注文できない（ボタンが押せない）
- *   - 注文で 63c に送るのは「size・場所ごとの柄ID」だけ（金額は送らない＝サーバーが計算し直す）
+ *   - 型（GOOD CATCH・ONE POINT・SIGNATURE・DOUBLE）→ 合計（税込）が 8,800円／6,050円／6,600円／8,800円
+ *   - ONE POINT だけ左胸の柄をプルダウンでえらべる。自由な組み合わせの入口は無い
+ *   - 注文で 63c に送るのは「size・型のID・（ONE POINT なら）柄のID」だけ（場所・金額は送らない＝サーバーが決める）
  *   - 選ぶと見本（SVG に柄）が変わる
  * 使い方：node tools/test_custom_order.js（NG が1つでもあれば終了コード1）
  */
@@ -59,68 +58,59 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
 
   console.log('[カスタムプリント注文ページ]');
   const presetClick = (p, id) => p.evaluate((x) => document.querySelector('#cp-presets button[data-id="' + x + '"]').click(), id);
-  const pickId = (p, place, did) => p.evaluate(([pl, d]) => { const b = Array.from(document.querySelectorAll('#cp-designs-' + pl + ' button')).find((x) => (x.dataset.id || '') === d); if (!b) throw new Error('no button ' + pl + ' ' + d); b.click(); }, [place, did]);
-  const msgText = (p) => p.evaluate(() => { const m = document.getElementById('cp-msg'); return m && !m.hidden ? m.textContent : ''; });
+  const chooseSel = (p, v) => p.evaluate((x) => { const s = document.getElementById('cp-choose-sel'); s.value = x; s.dispatchEvent(new Event('change')); }, v);
   {
     const { p } = await open();
     // はじめは先頭の型（GOOD CATCH＝左胸に HAND PICKED・背中に大きいサメ）
     check('はじめ：先頭の型 GOOD CATCH がえらばれ、合計 8,800円', [await p.evaluate(() => document.querySelector('#cp-presets button[aria-pressed=true]').dataset.id), (await totalText(p)).indexOf('8,800円') >= 0], ['good-catch', true]);
     check('はじめ：見本に左胸と背中の大きい柄が出る', [await slotHas(p, 'f_tr'), await slotHas(p, 'b_big'), await slotHas(p, 'f_big')], [true, true, false]);
-    check('はじめ：注文ボタンが押せる', await orderDisabled(p), false);
-    check('はじめ：自分で組み合わせる所は隠れている', await p.evaluate(() => document.getElementById('cp-free').hidden), true);
+    check('はじめ：注文ボタンが押せる・柄のプルダウンは出ない', [await orderDisabled(p), await p.evaluate(() => document.getElementById('cp-choose').hidden)], [false, true]);
+    check('自由な組み合わせの入口は無い（型だけ）', await p.evaluate(() => [document.querySelector('#cp-presets button[data-id="free"]'), document.getElementById('cp-free')].every((x) => !x)), true);
+    check('型のボタンに税込みの値段が出る', await p.evaluate(() => Array.from(document.querySelectorAll('#cp-presets button .cp-price')).map((x) => x.textContent)), ['8,800円（税込）', '6,050円（税込）', '6,600円（税込）', '8,800円（税込）']);
     await presetClick(p, 'one-point'); await p.waitForTimeout(40);
-    check('型 ONE POINT：5,500円・左胸だけ', [(await totalText(p)).indexOf('5,500円') >= 0, await slotHas(p, 'f_tr'), await slotHas(p, 'b_big')], [true, true, false]);
+    check('ONE POINT：6,050円・左胸だけ・はじめの柄は招き猫', [(await totalText(p)).indexOf('6,050円') >= 0, await slotHas(p, 'f_tr'), await slotHas(p, 'b_big'), await p.evaluate(() => document.getElementById('cp-choose-sel').value)], [true, true, false, '04']);
+    check('ONE POINT：プルダウンに5つの柄', await p.evaluate(() => Array.from(document.querySelectorAll('#cp-choose-sel option')).map((o) => o.value)), ['04', '01', '02', '05', '03']);
+    await chooseSel(p, '02'); await p.waitForTimeout(40);
+    check('ONE POINT：柄を変えると見本と合計欄が変わる（値段は同じ）', [await p.evaluate(() => document.querySelector('#cp-slot-f_tr image').getAttribute('href')), (await p.evaluate(() => document.getElementById('cp-sumlines').textContent)).indexOf('HAND PICKED') >= 0, (await totalText(p)).indexOf('6,050円') >= 0], ['/assets/custom/02.png', true, true]);
     await presetClick(p, 'signature'); await p.waitForTimeout(40);
-    check('型 SIGNATURE：6,600円・前の真ん中だけ', [(await totalText(p)).indexOf('6,600円') >= 0, await slotHas(p, 'f_big'), await slotHas(p, 'f_tr')], [true, true, false]);
+    check('型 SIGNATURE：6,600円・前の真ん中だけ・プルダウンは消える', [(await totalText(p)).indexOf('6,600円') >= 0, await slotHas(p, 'f_big'), await slotHas(p, 'f_tr'), await p.evaluate(() => document.getElementById('cp-choose').hidden)], [true, true, false, true]);
     await presetClick(p, 'double'); await p.waitForTimeout(40);
-    check('型 DOUBLE：8,800円', (await totalText(p)).indexOf('8,800円') >= 0, true);
-    check('型のボタンに税込みの値段が出る', await p.evaluate(() => Array.from(document.querySelectorAll('#cp-presets button .cp-price')).map((x) => x.textContent)), ['8,800円（税込）', '5,500円（税込）', '6,600円（税込）', '8,800円（税込）', '5,500円〜（税込）']);
-    // 自分で組み合わせる
-    await presetClick(p, 'free'); await p.waitForTimeout(40);
-    check('自分で組み合わせる：場所の欄が出る', await p.evaluate(() => document.getElementById('cp-free').hidden), false);
-    check('大小：4マスには小さい柄だけ・真ん中には大きい柄だけが出る', [await p.evaluate(() => Array.from(document.querySelectorAll('#cp-designs-f_tl button')).map((b) => b.dataset.id || '')), await p.evaluate(() => Array.from(document.querySelectorAll('#cp-designs-b_big button')).map((b) => b.dataset.id || ''))], [['', '02', '03', '05'], ['', '01', '04']]);
-    for (const pl of ['f_big', 'b_tl']) await pickId(p, pl, '');
-    await p.waitForTimeout(40);
-    check('全部なし：注文できない（ボタン無効）', [await orderDisabled(p), (await totalText(p)).indexOf('えらんでください') >= 0], [true, true]);
-    await pickId(p, 'f_tl', '02'); await p.waitForTimeout(40);
-    check('小さい柄1か所：5,500円', (await totalText(p)).indexOf('5,500円') >= 0, true);
-    await pickId(p, 'b_big', '01'); await p.waitForTimeout(40);
-    check('小さい柄1か所＋大きい柄1か所：8,800円', (await totalText(p)).indexOf('8,800円') >= 0, true);
-    await pickId(p, 'f_big', '04'); await p.waitForTimeout(40);
-    check('重なり：前に大きい柄をえらぶと、前の小さい柄が外れて知らせる', [await slotHas(p, 'f_tl'), await slotHas(p, 'f_big'), (await msgText(p)).indexOf('前の小さい柄は外しました') >= 0], [false, true, true]);
-    check('大きい柄2か所：9,900円', (await totalText(p)).indexOf('9,900円') >= 0, true);
-    await pickId(p, 'b_bl', '05'); await p.waitForTimeout(40);
-    check('重なり：後ろに小さい柄をえらぶと、後ろの大きい柄が外れる', [await slotHas(p, 'b_big'), await slotHas(p, 'b_bl'), (await msgText(p)).indexOf('後ろの大きい柄は外しました') >= 0], [false, true, true]);
+    check('型 DOUBLE：8,800円・前の真ん中と後ろの左上', [(await totalText(p)).indexOf('8,800円') >= 0, await slotHas(p, 'f_big'), await slotHas(p, 'b_tl')], [true, true, true]);
     await p.close();
   }
   {
-    // 注文の送信：size・場所ごとの柄IDだけ送る（金額は送らない）。型 ONE POINT
+    // 注文の送信：サイズ・型のID・（ONE POINT なら）柄のIDだけ送る（場所・金額は送らない）
     const { p, posts } = await open();
     await presetClick(p, 'one-point'); await p.waitForTimeout(40);
+    await chooseSel(p, '05'); await p.waitForTimeout(40);
     await p.evaluate(() => document.getElementById('cp-order').click());
     await p.waitForTimeout(120);
     check('注文：63c に1回 POST する', posts.length, 1);
     const body = posts[0] || {};
-    check('注文：action は custom', body.action, 'custom');
+    check('注文：action は custom・型は one-point・柄は 05', [body.action, body.menu, body.design], ['custom', 'one-point', '05']);
     check('注文：size が入る', typeof body.size === 'string' && body.size.length > 0, true);
-    check('注文：左胸=05・ほかは空（10か所すべて送る）', [body.f_tr, body.f_big, body.b_big, Object.keys(body).filter((k) => /^[fb]_/.test(k)).length], ['05', '', '', 10]);
-    check('注文：金額（amount/total/price）は送らない', ['amount', 'total', 'price'].some((k) => k in body), false);
+    check('注文：場所（f_/b_）と金額（amount/total/price）は送らない', Object.keys(body).filter((k) => /^[fb]_/.test(k) || ['amount', 'total', 'price'].includes(k)), []);
     await p.close();
   }
   {
-    // Codex P1：注文を送って返事を待つ間は、柄・サイズを変えても注文ボタンを再び押せるようにしない（2回目の POST を出さない）
+    const { p, posts } = await open();
+    await presetClick(p, 'signature'); await p.waitForTimeout(40);
+    await p.evaluate(() => document.getElementById('cp-order').click()); await p.waitForTimeout(120);
+    check('注文（決まった型）：型は signature・柄は空', [(posts[0] || {}).menu, (posts[0] || {}).design], ['signature', '']);
+    await p.close();
+  }
+  {
+    // Codex P1：注文を送って返事を待つ間は、型・サイズを変えても注文ボタンを再び押せるようにしない（2回目の POST を出さない）
     const { p, posts } = await open({ hold: true });
-    await pick(p, 'f_tl', 1); await p.waitForTimeout(40);
+    await presetClick(p, 'one-point'); await p.waitForTimeout(40);
     await p.evaluate(() => document.getElementById('cp-order').click());
     await p.waitForTimeout(80);
     check('送信中：注文ボタンは無効・文字は「準備中…」', [await orderDisabled(p), await p.evaluate(() => document.getElementById('cp-order').textContent)], [true, '準備中…']);
-    // Codex P1：送信中は、サイズ・柄の選択ボタンもすべて無効にする（送った内容と画面がずれない）
     check('送信中：サイズの選択ボタンも無効', await p.evaluate(() => Array.prototype.every.call(document.querySelectorAll('#cp-sizes button'), (b) => b.disabled)), true);
-    check('送信中：柄の選択ボタンも無効', await p.evaluate(() => Array.prototype.every.call(document.querySelectorAll('[id^="cp-designs-"] button'), (b) => b.disabled)), true);
-    check('送信中：型のボタンも無効', await p.evaluate(() => Array.prototype.every.call(document.querySelectorAll('#cp-presets button'), (b) => b.disabled)), true);
-    await pick(p, 'b_br', 2); await p.waitForTimeout(40);
-    check('送信中に柄を押しても選択は変わらない（後ろの見本は出ない）', await slotHas(p, 'b_br'), false);
-    check('送信中に柄を変えても、注文ボタンは再び押せない', await orderDisabled(p), true);
+    check('送信中：型のボタンと柄のプルダウンも無効', await p.evaluate(() => Array.prototype.every.call(document.querySelectorAll('#cp-presets button, #cp-choose select'), (b) => b.disabled)), true);
+    await presetClick(p, 'double'); await p.waitForTimeout(40);
+    check('送信中に型を押しても選択は変わらない（後ろの見本は出ない）', await slotHas(p, 'b_tl'), false);
+    check('送信中に型を変えても、注文ボタンは再び押せない', await orderDisabled(p), true);
     await p.evaluate(() => { document.getElementById('cp-order').disabled = false; document.getElementById('cp-order').click(); });   // 無理に押された時も、入口で止める
     await p.waitForTimeout(120);
     check('送信中は POST が1回だけ（重ねて送らない）', posts.length, 1);
@@ -129,19 +119,17 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
   {
     // 失敗の返事が来たら、選択ボタンも注文ボタンも元に戻る（もう一度選び直して注文できる）
     const { p } = await open({ failPost: true });
-    await pick(p, 'f_tl', 1); await p.waitForTimeout(40);
     await p.evaluate(() => document.getElementById('cp-order').click());
     await p.waitForTimeout(150);
     check('失敗後：サイズの選択ボタンが再び有効', await p.evaluate(() => Array.prototype.some.call(document.querySelectorAll('#cp-sizes button'), (b) => !b.disabled)), true);
-    check('失敗後：柄の選択ボタンが再び有効', await p.evaluate(() => Array.prototype.some.call(document.querySelectorAll('[id^="cp-designs-"] button'), (b) => !b.disabled)), true);
-    check('失敗後：場所が選ばれていれば注文ボタンも再び押せる', await orderDisabled(p), false);
+    check('失敗後：型のボタンが再び有効', await p.evaluate(() => Array.prototype.some.call(document.querySelectorAll('#cp-presets button'), (b) => !b.disabled)), true);
+    check('失敗後：型が選ばれていれば注文ボタンも再び押せる', await orderDisabled(p), false);
     await p.close();
   }
   {
     // 失敗の返事が来たら、注文ボタンが元に戻る（もう一度押せる）
     const { p } = await open();
     await p.route('https://example.invalid/**', (r) => r.request().method() === 'POST' ? r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: false, code: 'error' }) }) : r.fulfill({ status: 200, body: '' }));
-    await pick(p, 'f_tl', 1); await p.waitForTimeout(40);
     await p.evaluate(() => document.getElementById('cp-order').click());
     await p.waitForTimeout(150);
     check('失敗の返事：注文ボタンが元に戻り（有効・元の文字）、もう一度押せる', [await orderDisabled(p), await p.evaluate(() => document.getElementById('cp-order').textContent)], [false, 'お支払いへ進む']);
@@ -150,7 +138,6 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
   {
     // Codex P2：サイズを変えたら、合計欄の「サイズ ◯」も更新する（送る内容と一致）
     const { p, posts } = await open();
-    await pick(p, 'f_tl', 1); await p.waitForTimeout(40);
     await p.evaluate(() => { var s = document.querySelectorAll('#cp-sizes button'); s[s.length - 1].click(); }); await p.waitForTimeout(40);
     const sizeAfter = await p.evaluate(() => document.getElementById('cp-sumlines').innerHTML.split('<br>')[0]);
     const lastSize = await p.evaluate(() => { var s = document.querySelectorAll('#cp-sizes button'); return s[s.length - 1].textContent; });
