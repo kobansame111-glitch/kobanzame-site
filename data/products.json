@@ -5029,6 +5029,9 @@
    "measures": {
     "ウエスト": 78
    }
+  },
+  "photo_rotate": {
+   "02.jpg": 270
   }
  },
  {
@@ -7563,7 +7566,10 @@
   ],
   "summary_text": "Made in Italy Expressly for Hess'sのクルーネックニットです。ブラウン×オフホワイトのダイヤ格子ジャガードに、ボルドーとブラックのスクエア柄が入っています。アクリル70%・ウール30%、身幅60cm。",
   "thumb": "/assets/products/k10538/thumb.jpg",
-  "title": "Made in Italy Expressly for Hess's クルーネックニットセーター"
+  "title": "Made in Italy Expressly for Hess's クルーネックニットセーター",
+  "photo_rotate": {
+   "06.jpg": 270
+  }
  },
  {
   "sku": "K11541",
@@ -8652,8 +8658,7 @@
    "/assets/products/k11511/04.jpg",
    "/assets/products/k11511/05.jpg",
    "/assets/products/k11511/06.jpg",
-   "/assets/products/k11511/07.jpg",
-   "/assets/products/k11511/08.jpg"
+   "/assets/products/k11511/07.jpg"
   ],
   "thumb": "/assets/products/k11511/v2_thumb.jpg",
   "summary_text": "ガーネットと思われる天然石チップビーズを細かく連ねた、チェーン約48cmのネックレスです。深みのあるダークレッドが、首元にそのまま色を添えます。",
@@ -8769,8 +8774,7 @@
    "/assets/products/k11453/16.jpg",
    "/assets/products/k11453/17.jpg",
    "/assets/products/k11453/18.jpg",
-   "/assets/products/k11453/19.jpg",
-   "/assets/products/k11453/20.jpg"
+   "/assets/products/k11453/19.jpg"
   ],
   "thumb": "/assets/products/k11453/v2_thumb.jpg",
   "summary_text": "amherstのコーデュロイ長袖シャツです。ネイビー地にテラコッタのドットとオリーブグリーンのリーフ柄を混ぜたプリントで、綿100%。身幅57cm・着丈68cm・肩幅49cm。",
@@ -8892,10 +8896,10 @@
   "published_date": "2026-11-25",
   "prices": {
    "store": 0,
-   "site": 78000,
-   "mercari": 85800
+   "site": 18000,
+   "mercari": 19800
   },
-  "price_rule": "Square が0円（未登録）のため値札の価格（税別）をサイトの値段にした（龍さんルール 2026-10-14・AI値付け 2A）。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-19",
+  "price_rule": "Square が0円（未登録）のため値札の価格（税別）をサイトの値段にした（龍さんルール 2026-10-14・AI値付け 2A）。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-19 2026-12-06 値札の読み違い（¥18,000 を 78000 と読んだ）を直した（龍さん指摘）。",
   "links": {
    "mercari": "https://jp.mercari.com/shops/product/2JaTUiQGGXHUHmnjzNGTLC"
   },
@@ -11057,8 +11061,7 @@
    "/assets/products/k11492/14.jpg",
    "/assets/products/k11492/15.jpg",
    "/assets/products/k11492/16.jpg",
-   "/assets/products/k11492/17.jpg",
-   "/assets/products/k11492/18.jpg"
+   "/assets/products/k11492/17.jpg"
   ],
   "thumb": "/assets/products/k11492/v2_thumb.jpg",
   "summary_text": "1970〜80年代頃のヴィンテージデニム。ストーンウォッシュのミディアムブルーに、シルバーリベットとゴールドステッチが映える一本です。",
