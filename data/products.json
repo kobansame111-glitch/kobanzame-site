@@ -12368,8 +12368,8 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-06",
   "links": {},
   "images": [
-   "/assets/products/k11580/01.jpg",
-   "/assets/products/k11580/02.jpg",
+   "/assets/products/k11580/v2_front.jpg",
+   "/assets/products/k11580/v2_back.jpg",
    "/assets/products/k11580/03.jpg",
    "/assets/products/k11580/04.jpg",
    "/assets/products/k11580/05.jpg",
@@ -12381,7 +12381,7 @@
    "/assets/products/k11580/11.jpg",
    "/assets/products/k11580/12.jpg"
   ],
-  "thumb": "/assets/products/k11580/thumb.jpg",
+  "thumb": "/assets/products/k11580/v2_thumb.jpg",
   "summary_text": "2002年公開のサム・ライミ版スパイダーマン第1作、コロンビア・ピクチャーズとマーベルの版権表記が入った公式ライセンスのムービーTシャツです。フェードの入ったブラックが、いま着てもちょうどいい抜け感を持っています。",
   "summary_points": [
    "ブラック（フェード・経年退色あり）/ 胸面：スパイダーマンロゴ小（赤×白）/ 背面：スパイダーマン映画スチールフォトプリント（カラー）のTシャツ（半袖・クルーネック）（ブランド：anvil）",
@@ -12448,7 +12448,38 @@
    ],
    "approved_at": "2026-12-06"
   },
-  "gender_by": "写真の見立て：メンズ（アメリカン規格XL・形状・ムービーTシャツのカット）・実寸が大きめ（肩幅56.5・身幅61）"
+  "gender_by": "写真の見立て：メンズ（アメリカン規格XL・形状・ムービーTシャツのカット）・実寸が大きめ（肩幅56.5・身幅61）",
+  "images_orig": [
+   "/assets/products/k11580/01.jpg",
+   "/assets/products/k11580/02.jpg",
+   "/assets/products/k11580/03.jpg",
+   "/assets/products/k11580/04.jpg",
+   "/assets/products/k11580/05.jpg",
+   "/assets/products/k11580/06.jpg",
+   "/assets/products/k11580/07.jpg",
+   "/assets/products/k11580/08.jpg",
+   "/assets/products/k11580/09.jpg",
+   "/assets/products/k11580/10.jpg",
+   "/assets/products/k11580/11.jpg",
+   "/assets/products/k11580/12.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-06",
+   "front_i": 0,
+   "back_i": 1,
+   "front_url": "/assets/products/k11580/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.0,
+    "garment_l": 68.1,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k11580/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.0,
+    "garment_l": 63.0,
+    "bg": "normal"
+   }
+  }
  },
  {
   "sku": "K11588",
@@ -12563,7 +12594,8 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-06",
   "links": {},
   "images": [
-   "/assets/products/k11616/01.jpg",
+   "/assets/products/k11616/v2_front.jpg",
+   "/assets/products/k11616/v2_back.jpg",
    "/assets/products/k11616/02.jpg",
    "/assets/products/k11616/03.jpg",
    "/assets/products/k11616/04.jpg",
@@ -12571,13 +12603,12 @@
    "/assets/products/k11616/06.jpg",
    "/assets/products/k11616/07.jpg",
    "/assets/products/k11616/08.jpg",
-   "/assets/products/k11616/09.jpg",
    "/assets/products/k11616/10.jpg",
    "/assets/products/k11616/11.jpg",
    "/assets/products/k11616/12.jpg",
    "/assets/products/k11616/13.jpg"
   ],
-  "thumb": "/assets/products/k11616/thumb.jpg",
+  "thumb": "/assets/products/k11616/v2_thumb.jpg",
   "summary_text": "コットン100%、XLのボックスシルエットで、20年分の使用感がそのまま残っています。",
   "summary_points": [
    "ブラック無地・フロントにLinkin Park Meteoraアルバムアートワーク白黒プリント・バック上部にLP03ロゴプリントのバンドTシャツ（半袖クルーネック）（ブランド：LINKIN PARK）",
@@ -12638,7 +12669,39 @@
    ],
    "approved_at": "2026-12-06"
   },
-  "gender_by": "実寸が大きめ（肩幅55・身幅61）"
+  "gender_by": "実寸が大きめ（肩幅55・身幅61）",
+  "images_orig": [
+   "/assets/products/k11616/01.jpg",
+   "/assets/products/k11616/02.jpg",
+   "/assets/products/k11616/03.jpg",
+   "/assets/products/k11616/04.jpg",
+   "/assets/products/k11616/05.jpg",
+   "/assets/products/k11616/06.jpg",
+   "/assets/products/k11616/07.jpg",
+   "/assets/products/k11616/08.jpg",
+   "/assets/products/k11616/09.jpg",
+   "/assets/products/k11616/10.jpg",
+   "/assets/products/k11616/11.jpg",
+   "/assets/products/k11616/12.jpg",
+   "/assets/products/k11616/13.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-06",
+   "front_i": 0,
+   "back_i": 8,
+   "front_url": "/assets/products/k11616/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.0,
+    "garment_l": 52.3,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k11616/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.1,
+    "garment_l": 50.0,
+    "bg": "normal"
+   }
+  }
  },
  {
   "sku": "K11617",
