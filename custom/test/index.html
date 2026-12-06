@@ -49,7 +49,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 </script>
 </head>
 <body>
-<style>.bfband{background:#111;color:#fff;text-align:center;font-size:13px;letter-spacing:.04em;padding:7px 12px;font-weight:600;line-height:1.4}.bfhero{background:#111;color:#fff;text-align:center;padding:30px 16px;border-top:3px solid var(--kin,#d4af37);border-bottom:3px solid var(--kin,#d4af37)}.bfhero-in{display:flex;flex-direction:column;align-items:center;gap:8px;line-height:1.1}.bfhero-k{font-family:var(--roman,"Libre Caslon Text",serif);font-weight:700;letter-spacing:.16em;font-size:clamp(32px,10vw,64px);color:var(--kin,#d4af37)}.bfhero-t{font-size:clamp(14px,4.2vw,20px);letter-spacing:.03em;font-weight:700}.bfpill{display:block;margin:4px 0 0;color:#6b5847;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.4;white-space:normal;overflow-wrap:anywhere;max-width:100%}.bfpill[hidden]{display:none}.bar .bfpill{display:block;margin:2px 0 0;padding:0;font-size:10px;width:max-content;max-width:100%;color:inherit;opacity:.8}.bar .bfpill[hidden]{display:none}.bfnote{margin:0 0 12px;padding:10px 12px;border:1px solid var(--kin,#d4af37);border-radius:8px;font-size:13px;line-height:1.7;font-weight:600}.bfnote[hidden]{display:none}.bfcount{font-family:var(--roman,"Libre Caslon Text",serif);font-weight:700;font-size:clamp(20px,5.5vw,34px);letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--kin,#d4af37);margin-top:2px}.bfcount small{font-size:.5em;font-weight:600;letter-spacing:.12em;opacity:.85;margin-right:.5em;vertical-align:.2em}.bffw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}</style><div class="bfband" id="bfband" role="status" hidden></div><script>(function(){function go(){var P=[{"f": 1794409200000, "t": 1794754800000, "tf": 1794322800000, "x": "BLACK FRIDAY ｜ オンライン限定・カートで全品20%引き（11/15まで）", "h": "オンラインストア限定 ｜ カートで全品20%引き（11月15日まで）", "pl": "カートで20%引き（11/15まで）", "tx": "BLACK FRIDAY ｜ オンライン限定・まもなく開始・カートで全品20%引き（11/12 0:00〜11/15）", "th": "オンラインストア限定 ｜ まもなく開始 ｜ カートで全品20%引き（11/12 0:00〜11/15）", "tpl": "まもなく20%引き"}, {"f": 1795705200000, "t": 1795964400000, "tf": 1795618800000, "x": "BLACK FRIDAY｜カートで最大20%引き（11/29まで）", "h": "オンラインストア限定 ｜ カートで最大20%引き（11月29日まで）｜ この期間のご注文は12/3以降に順次発送", "pl": "カートで最大20%引き", "tx": "BLACK FRIDAY ｜ オンライン限定・まもなく開始・カートで最大20%引き（11/27 0:00〜11/29）・ご注文は12/3以降に順次発送", "th": "オンラインストア限定 ｜ まもなく開始 ｜ カートで最大20%引き（11/27 0:00〜11/29）｜ ご注文は12/3以降に順次発送", "tpl": "まもなく最大20%引き"}],CL={pre:"オープンまで あと ",d:"日",h:"時間",m:"分",s:"秒"},n=Date.now(),st=null,per=null;for(var i=0;i<P.length;i++){var p=P[i];if(n>=p.f&&n<p.t){st="a";per=p;break;}if(n>=p.tf&&n<p.f){st="t";per=p;break;}}var ns=document.querySelectorAll(".bfnote");function nt(){var t=Date.now(),a=false;for(var u=0;u<P.length;u++){if(t>=P[u].f&&t<P[u].t){a=true;break;}}for(var j=0;j<ns.length;j++){ns[j].hidden=!a;}}if(ns.length){nt();setInterval(nt,30000);}if(!st)return;var band=document.getElementById("bfband"),hero=document.getElementById("bfhero"),ht=hero?hero.querySelector("[data-bfhero-text]"):null,cnt=document.getElementById("bfcount"),ps=document.querySelectorAll(".bfpill");function setT(x,h,pl){if(band){band.textContent=x;band.hidden=false;}if(ht)ht.textContent=h;if(hero)hero.hidden=false;for(var j=0;j<ps.length;j++){ps[j].textContent=pl;ps[j].hidden=false;}}var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;function fw(){if(RM)return;var c=document.createElement("canvas");c.className="bffw";document.body.appendChild(c);var ctx=c.getContext("2d"),DPR=Math.min(2,devicePixelRatio||1),W,H;function sz(){W=c.width=innerWidth*DPR;H=c.height=innerHeight*DPR;}sz();addEventListener("resize",sz);var Q=[],CO=["#ffd700","#ff6b6b","#4ecdc4","#ffffff","#ffa94d","#b197fc"];function burst(x,y){var col=CO[(Math.random()*CO.length)|0];for(var k=0;k<64;k++){var a=6.283*k/64,sp=(2+Math.random()*4)*DPR;Q.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,c:col});}}var t0=Date.now(),sh=0;function lp(){var el=Date.now()-t0;ctx.clearRect(0,0,W,H);if(sh<6&&el>sh*450){burst((0.15+Math.random()*0.7)*W,(0.15+Math.random()*0.45)*H);sh++;}for(var k=Q.length-1;k>=0;k--){var q=Q[k];q.x+=q.vx;q.y+=q.vy;q.vy+=0.045*DPR;q.vx*=0.99;q.l-=0.012;if(q.l<=0){Q.splice(k,1);continue;}ctx.globalAlpha=Math.max(0,q.l);ctx.fillStyle=q.c;ctx.beginPath();ctx.arc(q.x,q.y,2.6*DPR,0,7);ctx.fill();}if(el<5000||Q.length){requestAnimationFrame(lp);}else{c.remove();}}lp();}if(st==="a"){setT(per.x,per.h,per.pl);nt();if(cnt)cnt.hidden=true;if(n<per.f+600000)fw();return;}setT(per.tx,per.th,per.tpl);if(cnt){cnt.hidden=false;var iv;function tk(){var d=per.f-Date.now();if(d<=0){clearInterval(iv);setT(per.x,per.h,per.pl);nt();cnt.hidden=true;fw();return;}var s=Math.floor(d/1000),dd=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60),ss=s%60,o="";if(dd>0)o+=dd+CL.d;o+=hh+CL.h+mm+CL.m+ss+CL.s;cnt.innerHTML="<small>"+CL.pre+"</small>"+o;}tk();iv=setInterval(tk,1000);}}if(document.readyState!=="loading"){go();}else{document.addEventListener("DOMContentLoaded",go);}})();</script><style>.holband{background:#3b4a73;color:#fff;text-align:center;font-size:13px;letter-spacing:.02em;padding:7px 12px;line-height:1.5}.holnotice{background:var(--susu,#EAE4D8);color:var(--kinari,#120A07);border:1px solid var(--line,#DCD3C3);border-radius:10px;padding:14px 16px;margin:18px var(--gutter,16px);font-size:14px;line-height:1.9}.holnotice b{display:block;margin-bottom:4px;letter-spacing:.04em}</style><script>(function(){function go(){var n=Date.now();if(n>=1794927600000&&n<1796396400000){["holband","holnotice"].forEach(function(id){var e=document.getElementById(id);if(e)e.hidden=false;});}if(n>=1795446000000&&n<1796223600000){var ps=document.querySelectorAll(".shipwhen");for(var i=0;i<ps.length;i++){ps[i].textContent="11月24日以降のご注文は、12月3日から順に発送します";}var ts=document.querySelectorAll(".shiptile");for(var k=0;k<ts.length;k++){var tb=ts[k].querySelector("b"),tp=ts[k].querySelector("span");if(tb)tb.textContent="12/3から順に発送";if(tp)tp.textContent="11/24以降のご注文";}}}if(document.readyState!=="loading"){go();}else{document.addEventListener("DOMContentLoaded",go);}})();</script><div class="util"><span class="nb" data-until="2026-12-14"><b>12月7日<wbr>（月）<wbr>・<wbr>8日<wbr>（火）は<wbr>臨時休業いたします。<wbr>代わりに<wbr>12月14日<wbr>（月）は<wbr>振替で<wbr>営業します。<wbr>ご不便を<wbr>おかけしますが、<wbr>よろしく<wbr>お願いいたします。</b>　</span><b>毎週<wbr>水曜 新着入荷</b>　送料込み・<span class="shipwhen">決済確認後<wbr>3日以内に<wbr>発送<wbr>（月曜定休を<wbr>除く）</span></div><script>document.addEventListener('DOMContentLoaded',function(){try{var d=new Date(Date.now()+324e5).toISOString().slice(0,10);document.querySelectorAll('[data-until],[data-from]').forEach(function(e){var u=e.getAttribute('data-until'),f=e.getAttribute('data-from');if((u&&u<d)||(f&&f>d))e.hidden=true;});}catch(x){}});</script>
+<style>.bfband{background:#111;color:#fff;text-align:center;font-size:13px;letter-spacing:.04em;padding:7px 12px;font-weight:600;line-height:1.4}.bfhero{background:#111;color:#fff;text-align:center;padding:30px 16px;border-top:3px solid var(--kin,#d4af37);border-bottom:3px solid var(--kin,#d4af37)}.bfhero-in{display:flex;flex-direction:column;align-items:center;gap:8px;line-height:1.1}.bfhero-k{font-family:var(--roman,"Libre Caslon Text",serif);font-weight:700;letter-spacing:.16em;font-size:clamp(32px,10vw,64px);color:var(--kin,#d4af37)}.bfhero-t{font-size:clamp(14px,4.2vw,20px);letter-spacing:.03em;font-weight:700}.bfpill{display:block;margin:4px 0 0;color:#6b5847;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.4;white-space:normal;overflow-wrap:anywhere;max-width:100%}.bfpill[hidden]{display:none}.bar .bfpill{display:block;margin:2px 0 0;padding:0;font-size:10px;width:max-content;max-width:100%;color:inherit;opacity:.8}.bar .bfpill[hidden]{display:none}.bfnote{margin:0 0 12px;padding:10px 12px;border:1px solid var(--kin,#d4af37);border-radius:8px;font-size:13px;line-height:1.7;font-weight:600}.bfnote[hidden]{display:none}.bfcount{font-family:var(--roman,"Libre Caslon Text",serif);font-weight:700;font-size:clamp(20px,5.5vw,34px);letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--kin,#d4af37);margin-top:2px}.bfcount small{font-size:.5em;font-weight:600;letter-spacing:.12em;opacity:.85;margin-right:.5em;vertical-align:.2em}.bffw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}</style><div class="bfband" id="bfband" role="status" hidden></div><script>(function(){function go(){var P=[{"f": 1794409200000, "t": 1794754800000, "tf": 1794322800000, "x": "BLACK FRIDAY ｜ オンライン限定・カートで全品20%引き（11/15まで）", "h": "オンラインストア限定 ｜ カートで全品20%引き（11月15日まで）", "pl": "カートで20%引き（11/15まで）", "tx": "BLACK FRIDAY ｜ オンライン限定・まもなく開始・カートで全品20%引き（11/12 0:00〜11/15）", "th": "オンラインストア限定 ｜ まもなく開始 ｜ カートで全品20%引き（11/12 0:00〜11/15）", "tpl": "まもなく20%引き"}, {"f": 1795705200000, "t": 1795964400000, "tf": 1795618800000, "x": "BLACK FRIDAY｜カートで最大20%引き（11/29まで）", "h": "オンラインストア限定 ｜ カートで最大20%引き（11月29日まで）｜ この期間のご注文は12/3以降に順次発送", "pl": "カートで最大20%引き", "tx": "BLACK FRIDAY ｜ オンライン限定・まもなく開始・カートで最大20%引き（11/27 0:00〜11/29）・ご注文は12/3以降に順次発送", "th": "オンラインストア限定 ｜ まもなく開始 ｜ カートで最大20%引き（11/27 0:00〜11/29）｜ ご注文は12/3以降に順次発送", "tpl": "まもなく最大20%引き"}],CL={pre:"オープンまで あと ",d:"日",h:"時間",m:"分",s:"秒"},n=Date.now(),st=null,per=null;for(var i=0;i<P.length;i++){var p=P[i];if(n>=p.f&&n<p.t){st="a";per=p;break;}if(n>=p.tf&&n<p.f){st="t";per=p;break;}}var ns=document.querySelectorAll(".bfnote");function nt(){var t=Date.now(),a=false;for(var u=0;u<P.length;u++){if(t>=P[u].f&&t<P[u].t){a=true;break;}}for(var j=0;j<ns.length;j++){ns[j].hidden=!a;}}if(ns.length){nt();setInterval(nt,30000);}if(!st)return;var band=document.getElementById("bfband"),hero=document.getElementById("bfhero"),ht=hero?hero.querySelector("[data-bfhero-text]"):null,cnt=document.getElementById("bfcount"),ps=document.querySelectorAll(".bfpill");function setT(x,h,pl){if(band){band.textContent=x;band.hidden=false;}if(ht)ht.textContent=h;if(hero)hero.hidden=false;for(var j=0;j<ps.length;j++){ps[j].textContent=pl;ps[j].hidden=false;}}var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;function fw(){if(RM)return;var c=document.createElement("canvas");c.className="bffw";document.body.appendChild(c);var ctx=c.getContext("2d"),DPR=Math.min(2,devicePixelRatio||1),W,H;function sz(){W=c.width=innerWidth*DPR;H=c.height=innerHeight*DPR;}sz();addEventListener("resize",sz);var Q=[],CO=["#ffd700","#ff6b6b","#4ecdc4","#ffffff","#ffa94d","#b197fc"];function burst(x,y){var col=CO[(Math.random()*CO.length)|0];for(var k=0;k<64;k++){var a=6.283*k/64,sp=(2+Math.random()*4)*DPR;Q.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,c:col});}}var t0=Date.now(),sh=0;function lp(){var el=Date.now()-t0;ctx.clearRect(0,0,W,H);if(sh<6&&el>sh*450){burst((0.15+Math.random()*0.7)*W,(0.15+Math.random()*0.45)*H);sh++;}for(var k=Q.length-1;k>=0;k--){var q=Q[k];q.x+=q.vx;q.y+=q.vy;q.vy+=0.045*DPR;q.vx*=0.99;q.l-=0.012;if(q.l<=0){Q.splice(k,1);continue;}ctx.globalAlpha=Math.max(0,q.l);ctx.fillStyle=q.c;ctx.beginPath();ctx.arc(q.x,q.y,2.6*DPR,0,7);ctx.fill();}if(el<5000||Q.length){requestAnimationFrame(lp);}else{c.remove();}}lp();}if(st==="a"){setT(per.x,per.h,per.pl);nt();if(cnt)cnt.hidden=true;if(n<per.f+600000)fw();return;}setT(per.tx,per.th,per.tpl);if(cnt){cnt.hidden=false;var iv;function tk(){var d=per.f-Date.now();if(d<=0){clearInterval(iv);setT(per.x,per.h,per.pl);nt();cnt.hidden=true;fw();return;}var s=Math.floor(d/1000),dd=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60),ss=s%60,o="";if(dd>0)o+=dd+CL.d;o+=hh+CL.h+mm+CL.m+ss+CL.s;cnt.innerHTML="<small>"+CL.pre+"</small>"+o;}tk();iv=setInterval(tk,1000);}}if(document.readyState!=="loading"){go();}else{document.addEventListener("DOMContentLoaded",go);}})();</script><style>.holband{background:#3b4a73;color:#fff;text-align:center;font-size:13px;letter-spacing:.02em;padding:7px 12px;line-height:1.5}.holnotice{background:var(--susu,#EAE4D8);color:var(--kinari,#120A07);border:1px solid var(--line,#DCD3C3);border-radius:10px;padding:14px 16px;margin:18px var(--gutter,16px);font-size:14px;line-height:1.9}.holnotice b{display:block;margin-bottom:4px;letter-spacing:.04em}</style><script>(function(){function go(){var n=Date.now();if(n>=1794927600000&&n<1796396400000){["holband","holnotice"].forEach(function(id){var e=document.getElementById(id);if(e)e.hidden=false;});}if(n>=1795446000000&&n<1796223600000){var ps=document.querySelectorAll(".shipwhen");for(var i=0;i<ps.length;i++){ps[i].textContent="11月24日以降のご注文は、12月3日から順に発送します";}var ts=document.querySelectorAll(".shiptile");for(var k=0;k<ts.length;k++){var tb=ts[k].querySelector("b"),tp=ts[k].querySelector("span");if(tb)tb.textContent="12/3から順に発送";if(tp)tp.textContent="11/24以降のご注文";}}}if(document.readyState!=="loading"){go();}else{document.addEventListener("DOMContentLoaded",go);}})();</script><div class="util"><span class="nb" data-until="2026-12-14"><b>12月7日（月）・8日（火）は臨時休業いたします。代わりに12月14日（月）は振替で営業します。ご不便をおかけしますが、よろしくお願いいたします。</b>　</span><b>毎週水曜 新着入荷</b>　送料込み・<span class="shipwhen">決済確認後3日以内に発送（月曜定休を除く）</span></div><script>document.addEventListener('DOMContentLoaded',function(){try{var d=new Date(Date.now()+324e5).toISOString().slice(0,10);document.querySelectorAll('[data-until],[data-from]').forEach(function(e){var u=e.getAttribute('data-until'),f=e.getAttribute('data-from');if((u&&u<d)||(f&&f>d))e.hidden=true;});}catch(x){}});</script>
 <header class="site"><div class="wrap">
   <div class="hl"><button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="drawer"><i aria-hidden="true"></i>メニュー</button><a class="cartlink" href="/cart/" aria-label="カート" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8zm3 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="ct">カート</span><span class="cartn"></span></a></div>
   <a class="logo" href="/" aria-label="小判鮫 KOBANZAME"><img src="/assets/seal-128.png" alt="" width="44" height="44"><span class="wm"><b>KOBANZAME</b><span>小判鮫 ・ KAWAGOE</span></span></a>
@@ -61,7 +61,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 <nav class="drawer" id="drawer" aria-label="メニュー" aria-hidden="true">
   <div class="dh"><b>小判鮫</b><button type="button" class="x" id="drawerx">閉じる</button></div>
   <h3>ジャンルで選ぶ</h3>
-  <ul><li><a href="/#list" data-cat="">すべての商品<small>74</small></a></li><li><a href="/?cat=outer#list" data-cat="outer">アウター<small>21</small></a></li><li><a href="/?cat=tops#list" data-cat="tops">トップス<small>23</small></a></li><li><a href="/?cat=bottoms#list" data-cat="bottoms">パンツ・スカート<small>13</small></a></li><li><a href="/?cat=dress#list" data-cat="dress">ワンピース<small>3</small></a></li><li><a href="/?cat=shoes#list" data-cat="shoes">靴<small>3</small></a></li><li><a href="/?cat=acc#list" data-cat="acc">アクセサリー・<wbr>GAW<small>9</small></a></li><li><a href="/?cat=other#list" data-cat="other">小物・雑貨<small>2</small></a></li></ul>
+  <ul><li><a href="/#list" data-cat="">すべての商品<small>74</small></a></li><li><a href="/?cat=outer#list" data-cat="outer">アウター<small>21</small></a></li><li><a href="/?cat=tops#list" data-cat="tops">トップス<small>23</small></a></li><li><a href="/?cat=bottoms#list" data-cat="bottoms">パンツ・スカート<small>13</small></a></li><li><a href="/?cat=dress#list" data-cat="dress">ワンピース<small>3</small></a></li><li><a href="/?cat=shoes#list" data-cat="shoes">靴<small>3</small></a></li><li><a href="/?cat=acc#list" data-cat="acc">アクセサリー・GAW<small>9</small></a></li><li><a href="/?cat=other#list" data-cat="other">小物・雑貨<small>2</small></a></li></ul>
   <h3>お店のこと</h3>
   <ul><li><a href="/blog/">ブログ</a></li><li><a href="/#store">店舗</a></li><li><a href="/#faq">Q&amp;A</a></li><li><a href="/workshop/">ワークショップ（予約準備中）</a></li><li><a href="/favorites/">♡ お気に入り</a></li></ul>
 </nav>
@@ -83,103 +83,110 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 })();
 </script>
 <style>
-.cp{max-width:860px;margin:0 auto}
-.cp h1{letter-spacing:.06em}
-.cp .cp-lead{color:var(--usu);font-size:14px;line-height:1.8;margin:8px 0 22px}
-.cp h2{font-size:16px;margin:26px 0 10px;letter-spacing:.06em}
-.cp-preview{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 2px}
-.cp-garment{border:1px solid var(--line,#ddd);background:var(--sumi);padding:8px}
-.cp-garment figcaption{text-align:center;font-size:12px;color:var(--usu);margin-top:4px}
-.cp-garment svg{width:100%;height:auto;display:block}
-.cp-note-ink{font-size:12px;color:var(--usu);line-height:1.7;margin:8px 0 0}
-.cp-field{margin:8px 0 2px}
-.cp-sizes,.cp-designs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
-.cp-sizes button,.cp-designs button{min-height:44px;padding:0 14px;border:1px solid var(--line,#ddd);background:var(--sumi);color:var(--kinari);font:inherit;cursor:pointer}
-.cp-sizes button[aria-pressed=true]{border:2px solid var(--kin);padding:0 13px}
-.cp-designs{gap:10px}
-.cp-designs button{display:flex;flex-direction:column;align-items:center;gap:4px;width:92px;padding:8px 6px;line-height:1.3}
-.cp-designs button[aria-pressed=true]{border:2px solid var(--kin);padding:7px 5px}
-.cp-designs button img{width:68px;height:68px;object-fit:contain;background:#fff}
-.cp-chosen{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0 0}
-.cp-chosen figure{margin:0;border:1px solid var(--line,#ddd);padding:8px;text-align:center;background:#c8c8c8}
-.cp-chosen img{width:100%;height:130px;object-fit:contain;display:block}
-.cp-chosen figcaption{font-size:12px;line-height:1.5;margin-top:6px;color:#222}
-.cp-steps{margin:0 0 22px;padding-left:1.4em;font-size:14px;line-height:1.9}
-.cp-steps li{margin:2px 0}
-.cp-steps b{color:var(--kinari)}
-.cp-designs button small{font-size:11px;color:var(--usu);text-align:center}
-.cp-place{border:1px solid var(--line,#ddd);padding:12px 14px;margin:10px 0}
-.cp-place>b{font-size:14px}
-.cp-sum{border-top:1px solid var(--line,#ddd);border-bottom:1px solid var(--line,#ddd);padding:14px 0;margin:20px 0;font-size:15px;line-height:1.9}
-.cp-sum .cp-total{font-size:22px;font-family:var(--mincho,serif);color:var(--kinari)}
-.cp-order{display:block;width:100%;min-height:52px;font-size:16px}
-.cp-order:disabled{opacity:.5;cursor:not-allowed}
-.cp-sizes button:disabled,.cp-designs button:disabled{opacity:.5;cursor:not-allowed}
-.cp-msg{padding:12px 14px;border:1px solid var(--kin);margin:12px 0;font-size:14px;line-height:1.7}
+.cp{max-width:860px;margin:0 auto;padding-bottom:120px}
+.cp h1{letter-spacing:.06em;margin-bottom:6px}
+.cp .cp-lead{color:var(--usu);font-size:14px;line-height:1.7;margin:4px 0 14px}
+.cp h2{font-size:15px;margin:22px 0 10px;letter-spacing:.06em}
+.cp h2 .cp-no{display:inline-block;min-width:26px;font-family:var(--mincho,serif);color:var(--kin)}
+.cp-concept{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.cp-concept div{border:1px solid var(--line,#ddd);padding:10px 12px}
+.cp-concept b{display:block;font-family:var(--mincho,serif);font-size:16px;letter-spacing:.08em;color:var(--kinari);margin-bottom:4px}
+.cp-concept p{margin:0;font-size:12px;line-height:1.7;color:var(--usu)}
+/* 見本：前後を横に並べ、選んでいる間は上に止めておく（ヘッダーの下） */
+.cp-stick{position:sticky;top:var(--hh,68px);z-index:12;background:var(--sumi);box-shadow:0 0 0 100vmax var(--sumi);clip-path:inset(0 -100vmax);padding:6px 0 8px;border-bottom:1px solid var(--line,#ddd)}
+.cp-preview{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cp-garment{margin:0;border:1px solid var(--line,#ddd);background:var(--sumi);padding:4px;cursor:zoom-in}
+.cp-garment svg{width:100%;height:min(150px,20dvh);display:block}
+.cp-garment figcaption{text-align:center;font-size:11px;color:var(--usu);margin-top:2px}
+.cp-stick .cp-hint{font-size:11px;color:var(--usu);text-align:center;margin:4px 0 0}
+/* 型のカード（2列×2段・前後の小さい見本つき） */
+.cp-presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0}
+.cp-presets button{position:relative;display:block;text-align:left;min-height:48px;padding:8px 8px 10px;border:1px solid var(--line,#ddd);background:var(--sumi);color:var(--kinari);font:inherit;cursor:pointer;line-height:1.5}
+.cp-presets button[aria-pressed=true]{border:2px solid var(--kinari);padding:7px 7px 9px}
+.cp-presets button[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--kinari);color:var(--sumi);font-size:13px;line-height:22px;text-align:center}
+.cp-presets .cp-mini{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:6px}
+.cp-presets .cp-mini svg{width:100%;height:auto;display:block}
+.cp-presets b{display:block;font-size:14px;letter-spacing:.05em}
+.cp-presets small{display:block;font-size:11px;color:var(--usu);line-height:1.5}
+.cp-presets .cp-price{display:block;font-size:14px;margin-top:2px;color:var(--kin)}
+/* 柄（ONE POINT）：絵つきの四角いボタン */
+.cp-choose{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:4px 0}
+.cp-choose button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;padding:4px 2px 6px;border:1px solid var(--line,#ddd);background:#c8c8c8;color:#222;font:inherit;cursor:pointer;border-radius:6px}
+.cp-choose button[aria-pressed=true]{border:2px solid var(--kinari);padding:3px 1px 5px;box-shadow:0 0 0 1px var(--kinari)}
+.cp-choose img{width:56px;height:56px;max-width:100%;object-fit:contain;display:block}
+.cp-choose small{font-size:10px;line-height:1.3;text-align:center}
+.cp-sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0}
+.cp-sizes button{min-height:48px;border:1px solid var(--line,#ddd);background:var(--sumi);color:var(--kinari);font:inherit;font-size:16px;cursor:pointer}
+.cp-sizes button[aria-pressed=true]{border:2px solid var(--kinari);background:var(--kinari);color:var(--sumi)}
+.cp-presets button:disabled,.cp-choose button:disabled,.cp-sizes button:disabled{opacity:.5;cursor:not-allowed}
+.cp-note-ink{font-size:12px;color:var(--usu);line-height:1.7;margin:6px 0 0}
+.cp-msg{padding:10px 12px;border:1px solid var(--kin);margin:10px 0;font-size:13px;line-height:1.7}
 .cp-msg.bad{border-color:#d9534f;color:#e8786f}
-.cp-prep{padding:14px 16px;border:1px dashed var(--line,#ccc);color:var(--usu);font-size:14px;line-height:1.8;margin:12px 0}
-.cp-rules{color:var(--usu);font-size:13px;line-height:1.8;margin:8px 0 0;padding-left:1.1em}
+.cp-prep{padding:12px 14px;border:1px dashed var(--line,#ccc);color:var(--usu);font-size:14px;line-height:1.8;margin:10px 0}
+.cp-rules{color:var(--usu);font-size:13px;line-height:1.8;margin:6px 0 0;padding-left:1.1em}
 .cp-rules li{margin:4px 0}
-.cp-concept{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 22px}
-.cp-concept div{border:1px solid var(--line,#ddd);padding:12px 14px}
-.cp-concept b{display:block;font-family:var(--mincho,serif);font-size:18px;letter-spacing:.08em;color:var(--kinari);margin-bottom:6px}
-.cp-concept p{margin:0;font-size:13px;line-height:1.8;color:var(--usu)}
-.cp-presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:6px 0}
-.cp-presets button{display:block;text-align:left;min-height:44px;padding:12px 14px;border:1px solid var(--line,#ddd);background:var(--sumi);color:var(--kinari);font:inherit;cursor:pointer;line-height:1.6}
-.cp-presets button[aria-pressed=true]{border:2px solid var(--kin);padding:11px 13px}
-.cp-presets button b{display:block;font-size:16px;letter-spacing:.06em}
-.cp-presets button small{display:block;font-size:12px;color:var(--usu)}
-.cp-presets button .cp-price{display:block;font-size:14px;margin-top:4px;color:var(--kin)}
-.cp-presets button:disabled{opacity:.5;cursor:not-allowed}
-.cp-choose{margin:12px 0 4px;font-size:14px}
-.cp-choose label{display:block;margin-bottom:6px}
-.cp-choose select{min-height:44px;width:100%;max-width:360px;padding:0 10px;font:inherit;font-size:16px;background:var(--sumi);color:var(--kinari);border:1px solid var(--line,#ddd)}
-@media(max-width:520px){.cp-preview,.cp-concept{grid-template-columns:1fr}}
+.cp details{margin:10px 0;border-top:1px solid var(--line,#ddd);padding-top:8px}
+.cp summary{cursor:pointer;font-size:14px;min-height:44px;display:flex;align-items:center}
+/* 画面の下に止める合計とボタン */
+.cp-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--sumi);border-top:1px solid var(--kin);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px}
+.cp-bar .cp-sum{flex:1;min-width:0;line-height:1.35}
+.cp-bar .cp-total{font-size:22px;font-family:var(--mincho,serif);color:var(--kinari);white-space:nowrap}
+.cp-bar .cp-what{font-size:11px;color:var(--usu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-bar .cp-order{flex:0 0 auto;width:auto;margin:0;min-height:52px;padding:0 18px;font-size:15px}
+.cp-order:disabled{opacity:.5;cursor:not-allowed}
+@media(min-width:861px){.cp-bar{left:50%;right:auto;width:860px;transform:translateX(-50%)}}
+/* 見本の拡大（タップで開く） */
+.cp-zoom{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px}
+.cp-zoom[hidden]{display:none}
+.cp-zoom .cp-zoom-in{width:min(560px,100%);max-height:100%;overflow:auto;background:var(--sumi);padding:8px}
+.cp-zoom svg{width:100%;height:auto;display:block}
+.cp-zoom button{display:block;width:100%;min-height:48px;margin-top:8px;font:inherit}
+@media(max-width:520px){.cp-concept{grid-template-columns:1fr}}
 </style>
 <main class="wrap page cp">
-  <p class="cp-prep">【テスト用の<wbr>ページ】公開前の<wbr>試しです。<wbr>お支払いの<wbr>画面まで<wbr>進めます<wbr>（払わずに<wbr>戻れば<wbr>何も<wbr>起きません）。</p><h1>カスタムプリント 古着スウェット</h1>
-  <p class="cp-lead">古着の<wbr>スウェット1枚に、<wbr>小判鮫オリジナルの<wbr>タトゥー柄を<wbr>刷ってお届けします<wbr>（オンライン限定・受注生産）。</p>
-  <div class="cp-concept"><div><b>HAND PICKED.</b><p>一着ずつ、<wbr>自分たちの<wbr>目で<wbr>選んで<wbr>買い付けてきた<wbr>古着です。<wbr>その<wbr>中から、<wbr>その<wbr>日の<wbr>気分で<wbr>一着<wbr>選びます。<wbr>何色の、<wbr>どこの<wbr>ブランドが<wbr>届くかは<wbr>僕たち次第。</p></div><div><b>BLACK or WHITE.</b><p>インクは<wbr>白か<wbr>黒しか<wbr>使いません。<wbr>どっちで<wbr>刷るかは、<wbr>ボディを<wbr>目の<wbr>前に<wbr>した<wbr>刷り手が<wbr>決めます。</p></div></div>
-  <ol class="cp-steps">
-    <li><b>サイズ</b>を<wbr>えらぶ<wbr>（S・M・L・XL）</li>
-    <li><b>型</b>を<wbr>えらぶ：柄の<wbr>組み合わせは<wbr>小判鮫が<wbr>決めています<wbr>（ONE POINT だけ、<wbr>左胸の<wbr>柄を<wbr>5つから<wbr>えらべます）</li>
-    <li><b>見本と合計</b>を<wbr>確かめて、<wbr>お支払いへ</li>
-  </ol>
+  <p class="cp-prep">【テスト用のページ】公開前の試しです。お支払いの画面まで進めます（払わずに戻れば何も起きません）。</p><h1>カスタムプリント 古着スウェット</h1>
+  <p class="cp-lead">古着のスウェット1枚に、小判鮫オリジナルのタトゥー柄を刷ってお届けします（オンライン限定・受注生産）。</p>
+  <div class="cp-concept"><div><b>HAND PICKED.</b><p>一着ずつ、自分たちの目で選んで買い付けてきた古着です。その中から、その日の気分で一着選びます。何色の、どこのブランドが届くかは僕たち次第。</p></div><div><b>BLACK or WHITE.</b><p>インクは白か黒しか使いません。どっちで刷るかは、ボディを目の前にした刷り手が決めます。</p></div></div>
 
-  <h2>仕上がりの見本</h2>
-  <div class="cp-preview" id="cp-preview"></div>
-  <p class="cp-note-ink" id="cp-chosen-h" hidden>えらんだ柄を<wbr>大きく<wbr>表示しています<wbr>（実際の<wbr>大きさは<wbr>上の<wbr>見本の<wbr>とおり）。</p>
-  <div class="cp-chosen" id="cp-chosen"></div>
-  <p class="cp-note-ink">※ 見本は<wbr>イメージです<wbr>（ボディは<wbr>灰色・インクは<wbr>黒で<wbr>表示）。<wbr>届く<wbr>ボディの<wbr>色と<wbr>インクの<wbr>色<wbr>（白か<wbr>黒）は、<wbr>1着ずつ<wbr>違います。</p>
-  <p class="cp-note-ink">※ 前の<wbr>見本の<wbr>首の<wbr>奥に<wbr>見えるのは、<wbr>首の<wbr>内側<wbr>（もともと<wbr>タグが<wbr>付いている<wbr>所）に<wbr>刷る、<wbr>サイズ入りの<wbr>小判鮫の<wbr>プリントタグです<wbr>（全部の<wbr>型に<wbr>付きます）。</p>
-
-  <h2>1. サイズ</h2>
-  <div class="cp-sizes" id="cp-sizes" role="group" aria-label="サイズ"></div>
-
-  <h2>2. 型を<wbr>えらぶ</h2>
-  <div class="cp-presets" id="cp-presets" role="group" aria-label="型"></div>
-  <div class="cp-choose" id="cp-choose" hidden></div>
-
-  <h2>3. 合計と<wbr>お支払い</h2>
-  <div class="cp-sum">
-    <div id="cp-sumlines"></div>
-    <div id="cp-total">型を<wbr>えらんでください</div>
-    <p class="cp-note-ink">値段は<wbr>型ごとに<wbr>決まっています<wbr>（税込・送料込み）。<wbr>金額は<wbr>ご注文時に<wbr>サーバーで<wbr>計算し直します。</p>
+  <div class="cp-stick">
+    <div class="cp-preview" id="cp-preview"></div>
+    <p class="cp-hint">見本はイメージ（灰色のボディ・黒のインク）。タップで拡大</p>
   </div>
-  <button type="button" class="btn kin cp-order" id="cp-order" disabled>お支払いへ進む</button><p class="cp-msg" id="cp-msg" hidden></p><p class="cp-note-ink">※ ボディの<wbr>色・ブランド・インクの<wbr>色は<wbr>ご指定いただけません。</p>
 
-  <h2>ご注文の前に</h2>
-  <ul class="cp-rules"><li>受注生産の<wbr>ため、<wbr>お客様の<wbr>ご都合での<wbr>返品・交換は<wbr>できません。<wbr>プリントの<wbr>まちがい・説明と<wbr>違う<wbr>サイズ・不良品は、<wbr>当店が<wbr>対応します。</li><li>古着の<wbr>スウェットを<wbr>使います。<wbr>軽い色あせ・毛玉など、<wbr>使っていた<wbr>跡が<wbr>ある<wbr>場合が<wbr>あります<wbr>（<wbr>大きな<wbr>穴や<wbr>目立つ汚れの<wbr>ある<wbr>物は<wbr>使いません）。</li><li>ボディの<wbr>色・ブランド・インクの<wbr>色<wbr>（白か<wbr>黒）は<wbr>お選びいただけません。</li><li>後ろの<wbr>首の<wbr>内側<wbr>（もともと<wbr>タグが<wbr>付いている<wbr>所）に、<wbr>ご注文の<wbr>サイズ入りの<wbr>小判鮫の<wbr>プリントタグを<wbr>刷ります<wbr>（全部の<wbr>型に<wbr>付きます）。<wbr>元の<wbr>古着の<wbr>タグは<wbr>切らずに<wbr>残し、<wbr>その<wbr>下に<wbr>刷ります。</li><li>プリントの<wbr>大きさは<wbr>柄ごとに<wbr>決めています<wbr>（小さい<wbr>柄は<wbr>横8cm前後・前の<wbr>大きい柄は<wbr>横26cm・背中の<wbr>大きい柄は<wbr>横30cm）。<wbr>スウェットの<wbr>サイズに<wbr>よって<wbr>変わりません。</li><li>刷る<wbr>位置は<wbr>見本と<wbr>わずかに<wbr>ずれる<wbr>ことがあります<wbr>（1<wbr>着ずつ手で<wbr>刷る<wbr>ため）。</li><li>発送までの<wbr>目安：2週間前後<wbr>（最新は<wbr>お問い合わせ<wbr>ください）。</li>
-    <li>特定商取引法に<wbr>基づく<wbr>表記は<wbr> <a href="/tokushoho/">こちら</a> を<wbr>ご覧ください。</li>
-  </ul>
+  <h2><span class="cp-no">01</span>型をえらぶ</h2>
+  <div class="cp-presets" id="cp-presets" role="group" aria-label="型"></div>
+
+  <section id="cp-choose-sec" hidden>
+    <h2><span class="cp-no">02</span>左胸の柄をえらぶ</h2>
+    <div class="cp-choose" id="cp-choose" role="group" aria-label="左胸の柄"></div>
+  </section>
+
+  <h2><span class="cp-no">03</span>サイズをえらぶ</h2>
+  <div class="cp-sizes" id="cp-sizes" role="group" aria-label="サイズ"></div>
+  <p class="cp-note-ink">古着なので、同じサイズでも1着ずつ大きさが少し違います。</p>
+
+  <p class="cp-msg" id="cp-msg" hidden></p>
+  
+  <p class="cp-note-ink">※ ボディの色・ブランド・インクの色（白か黒）はご指定いただけません。値段は型ごとに決まっています（税込・送料込み。ご注文時にサーバーで計算し直します）。</p>
+  <p class="cp-note-ink">お支払いは Square の画面で行います。カードの番号は当店には届きません。</p>
+
+  <details>
+    <summary>ご注文の中身・ご注文の前に</summary>
+    <div class="cp-note-ink" id="cp-sumlines"></div>
+    <ul class="cp-rules"><li>受注生産のため、お客様のご都合での返品・交換はできません。プリントのまちがい・説明と違うサイズ・不良品は、当店が対応します。</li><li>古着のスウェットを使います。軽い色あせ・毛玉など、使っていた跡がある場合があります（大きな穴や目立つ汚れのある物は使いません）。</li><li>ボディの色・ブランド・インクの色（白か黒）はお選びいただけません。</li><li>後ろの首の内側（もともとタグが付いている所）に、ご注文のサイズ入りの小判鮫のプリントタグを刷ります（全部の型に付きます）。元の古着のタグは切らずに残し、その下に刷ります。</li><li>プリントの大きさは柄ごとに決めています（小さい柄は横8cm前後・前の大きい柄は横26cm・背中の大きい柄は横30cm）。スウェットのサイズによって変わりません。</li><li>刷る位置は見本とわずかにずれることがあります（1着ずつ手で刷るため）。</li><li>発送までの目安：2週間前後（最新はお問い合わせください）。</li>
+      <li>特定商取引法に基づく表記は <a href="/tokushoho/">こちら</a> をご覧ください。</li>
+    </ul>
+  </details>
 </main>
-<script>(function(){var EP="https://script.google.com/macros/s/AKfycbwqMemm4-Eq5dUa4v7sHWsgQAHxd5sLTJf_Pn50UGC5HK68hN3QoaUo5F7sd1EctPRC9w/exec",CFG={"enabled": true, "bodyEx": 3000, "placeEx": 2000, "placeExL": 3000, "placeExO": 2500, "tax": 0.1, "sizes": ["S", "M", "L", "XL"], "places": [{"id": "f_big", "side": "front", "kind": "L", "label": "前・真ん中（大きい柄）", "x": 371, "top": 186, "box_w_cm": 26, "box_h_cm": 30}, {"id": "f_tl", "side": "front", "kind": "S", "label": "前・左上（着たときの右胸）", "x": 273, "top": 204, "box_w_cm": 8, "box_h_cm": 10}, {"id": "f_tr", "side": "front", "kind": "S", "label": "前・右上（着たときの左胸）", "x": 469, "top": 204, "box_w_cm": 8, "box_h_cm": 10}, {"id": "f_bl", "side": "front", "kind": "S", "label": "前・左下（着たときの右すそ寄り）", "x": 273, "top": 470, "box_w_cm": 8, "box_h_cm": 10}, {"id": "f_br", "side": "front", "kind": "S", "label": "前・右下（着たときの左すそ寄り）", "x": 469, "top": 470, "box_w_cm": 8, "box_h_cm": 10}, {"id": "b_big", "side": "back", "kind": "L", "label": "後ろ・真ん中（大きい柄）", "x": 366, "top": 125, "box_w_cm": 30, "box_h_cm": 35}, {"id": "b_tl", "side": "back", "kind": "S", "label": "後ろ・左上（左の肩甲骨のあたり）", "x": 268, "top": 130, "box_w_cm": 8, "box_h_cm": 10}, {"id": "b_tr", "side": "back", "kind": "S", "label": "後ろ・右上（右の肩甲骨のあたり）", "x": 464, "top": 130, "box_w_cm": 8, "box_h_cm": 10}, {"id": "b_bl", "side": "back", "kind": "S", "label": "後ろ・左下（左のすそ寄り）", "x": 268, "top": 470, "box_w_cm": 8, "box_h_cm": 10}, {"id": "b_br", "side": "back", "kind": "S", "label": "後ろ・右下（右のすそ寄り）", "x": 464, "top": 470, "box_w_cm": 8, "box_h_cm": 10}], "designs": [{"id": "01", "name": "サメとコバンザメ", "file": "/assets/custom/01.png", "kind": "L", "ratio_w": 10.5, "ratio_h": 10.0}, {"id": "02", "name": "短刀とハートとバラ（HAND PICKED）", "file": "/assets/custom/02.png", "kind": "S", "ratio_w": 9.5, "ratio_h": 11.0}, {"id": "03", "name": "ツバメと時の鐘", "file": "/assets/custom/03.png", "kind": "S", "ratio_w": 10.5, "ratio_h": 10.5}, {"id": "04", "name": "招き猫パンサー", "file": "/assets/custom/04.png", "kind": "L", "ratio_w": 10.0, "ratio_h": 11.5}, {"id": "05", "name": "錨とコバンザメ", "file": "/assets/custom/05.png", "kind": "S", "ratio_w": 8.5, "ratio_h": 12.5}], "presets": [{"id": "good-catch", "name": "GOOD CATCH", "desc": "左胸に小さい HAND PICKED、背中に大きいサメとコバンザメ。", "picks": {"f_tr": "02", "b_big": "01"}}, {"id": "one-point", "name": "ONE POINT", "desc": "左胸にワンポイント。柄を5つの中からえらべます。", "choose": {"place": "f_tr", "designs": ["04", "01", "02", "05", "03"], "default": "04"}}, {"id": "signature", "name": "SIGNATURE", "desc": "前に大きいサメとコバンザメ。", "picks": {"f_big": "01"}}, {"id": "double", "name": "DOUBLE", "desc": "前に大きい招き猫パンサー、背中の上に小さいツバメと時の鐘。", "picks": {"f_big": "04", "b_tl": "03"}}], "tag": {"file": "/assets/custom/tag.png", "side": "front", "x": 376, "top": 36, "w_cm": 7, "h_cm": 4.2, "size_x": 0.85, "size_y": 0.79, "size_font": 0.19, "label": "首の内側のプリントタグ（全部の型に付きます・サイズ入り）"}, "pxPerCm": 8.9, "bodies": {"front": {"file": "/assets/custom/body_front.webp", "w": 744, "h": 715, "cx": 371, "left": 148, "right": 594, "top": 130, "mid": 385, "bottom": 640}, "back": {"file": "/assets/custom/body_back.webp", "w": 744, "h": 715, "cx": 366, "left": 143, "right": 589, "top": 130, "mid": 385, "bottom": 640}}};
+<div class="cp-zoom" id="cp-zoom" hidden><div class="cp-zoom-in"><div id="cp-zoom-svg"></div><button type="button" class="btn" id="cp-zoom-close">閉じる</button></div></div>
+<div class="cp-bar" id="cp-bar"><div class="cp-sum"><div class="cp-total" id="cp-total">型をえらんでください</div><div class="cp-what" id="cp-what"></div></div><button type="button" class="btn kin cp-order" id="cp-order" disabled>お支払いへ進む</button></div>
+<script>(function(){var EP="https://script.google.com/macros/s/AKfycbwqMemm4-Eq5dUa4v7sHWsgQAHxd5sLTJf_Pn50UGC5HK68hN3QoaUo5F7sd1EctPRC9w/exec",CFG={"enabled": true, "bodyEx": 3000, "placeEx": 2000, "placeExL": 3000, "placeExO": 2500, "tax": 0.1, "sizes": ["S", "M", "L", "XL"], "places": [{"id": "f_big", "side": "front", "kind": "L", "label": "前・真ん中（大きい柄）", "x": 371, "top": 186, "box_w_cm": 26, "box_h_cm": 30}, {"id": "f_tl", "side": "front", "kind": "S", "label": "前・左上（着たときの右胸）", "x": 273, "top": 204, "box_w_cm": 8, "box_h_cm": 10}, {"id": "f_tr", "side": "front", "kind": "S", "label": "前・右上（着たときの左胸）", "x": 469, "top": 204, "box_w_cm": 8, "box_h_cm": 10}, {"id": "f_bl", "side": "front", "kind": "S", "label": "前・左下（着たときの右すそ寄り）", "x": 273, "top": 470, "box_w_cm": 8, "box_h_cm": 10}, {"id": "f_br", "side": "front", "kind": "S", "label": "前・右下（着たときの左すそ寄り）", "x": 469, "top": 470, "box_w_cm": 8, "box_h_cm": 10}, {"id": "b_big", "side": "back", "kind": "L", "label": "後ろ・真ん中（大きい柄）", "x": 366, "top": 125, "box_w_cm": 30, "box_h_cm": 35}, {"id": "b_tl", "side": "back", "kind": "S", "label": "後ろ・左上（左の肩甲骨のあたり）", "x": 268, "top": 130, "box_w_cm": 8, "box_h_cm": 10}, {"id": "b_tr", "side": "back", "kind": "S", "label": "後ろ・右上（右の肩甲骨のあたり）", "x": 464, "top": 130, "box_w_cm": 8, "box_h_cm": 10}, {"id": "b_bl", "side": "back", "kind": "S", "label": "後ろ・左下（左のすそ寄り）", "x": 268, "top": 470, "box_w_cm": 8, "box_h_cm": 10}, {"id": "b_br", "side": "back", "kind": "S", "label": "後ろ・右下（右のすそ寄り）", "x": 464, "top": 470, "box_w_cm": 8, "box_h_cm": 10}], "designs": [{"id": "01", "name": "サメとコバンザメ", "file": "/assets/custom/01.png?v=537d87f3", "kind": "L", "ratio_w": 10.5, "ratio_h": 10.0, "short": "サメ"}, {"id": "02", "name": "短刀とハートとバラ（HAND PICKED）", "file": "/assets/custom/02.png?v=73a59d52", "kind": "S", "ratio_w": 9.5, "ratio_h": 11.0, "short": "HAND PICKED"}, {"id": "03", "name": "ツバメと時の鐘", "file": "/assets/custom/03.png?v=4d94213f", "kind": "S", "ratio_w": 10.5, "ratio_h": 10.5, "short": "時の鐘"}, {"id": "04", "name": "招き猫パンサー", "file": "/assets/custom/04.png?v=f1136bd0", "kind": "L", "ratio_w": 10.0, "ratio_h": 11.5, "short": "招き猫"}, {"id": "05", "name": "錨とコバンザメ", "file": "/assets/custom/05.png?v=c1db9644", "kind": "S", "ratio_w": 8.5, "ratio_h": 12.5, "short": "錨"}], "presets": [{"id": "good-catch", "name": "GOOD CATCH", "desc": "左胸に小さい HAND PICKED、背中に大きいサメとコバンザメ。", "picks": {"f_tr": "02", "b_big": "01"}}, {"id": "one-point", "name": "ONE POINT", "desc": "左胸にワンポイント。柄を5つの中からえらべます。", "choose": {"place": "f_tr", "designs": ["04", "01", "02", "05", "03"], "default": "04"}}, {"id": "signature", "name": "SIGNATURE", "desc": "前に大きいサメとコバンザメ。", "picks": {"f_big": "01"}}, {"id": "double", "name": "DOUBLE", "desc": "前に大きい招き猫パンサー、背中の上に小さいツバメと時の鐘。", "picks": {"f_big": "04", "b_tl": "03"}}], "tag": {"file": "/assets/custom/tag.png?v=29f0f756", "side": "front", "x": 376, "top": 36, "w_cm": 7, "h_cm": 4.2, "size_x": 0.85, "size_y": 0.79, "size_font": 0.19, "label": "首の内側のプリントタグ（全部の型に付きます・サイズ入り）"}, "pxPerCm": 8.9, "bodies": {"front": {"file": "/assets/custom/body_front.webp?v=bc6a1455", "w": 744, "h": 715, "cx": 371, "left": 148, "right": 594, "top": 130, "mid": 385, "bottom": 640}, "back": {"file": "/assets/custom/body_back.webp?v=ab447793", "w": 744, "h": 715, "cx": 366, "left": 143, "right": 589, "top": 130, "mid": 385, "bottom": 640}}};
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function yen(n){return Number(n).toLocaleString("ja-JP")+"円"}
-/* pick: {placeId: designId}／mode: えらんだ型のID・""（まだ）／busy: 注文を送って返事を待っている間 true
+/* pick: {placeId: designId}／mode: えらんだ型のID・""（まだ）／size: えらんだサイズ（はじめは ""＝まだ）／busy: 注文を送って返事を待っている間 true
    key: 同じ選び方で送り直したときは同じ合言葉（サーバーが同じ支払いリンクを返す＝二度押しで二重にならない） */
-var st={size:(CFG.sizes[0]||""),pick:{},mode:"",busy:false,key:"",keySig:""};
+var st={size:"",pick:{},mode:"",busy:false,key:"",keySig:""};
 CFG.places.forEach(function(p){st.pick[p.id]=""});
 function placeById(id){return CFG.places.filter(function(p){return p.id===id})[0]||null}
 function designById(id){return CFG.designs.filter(function(d){return d.id===id})[0]||null}
@@ -193,78 +200,84 @@ function totalTax(){return totalOf(st.pick,presetById(st.mode))}
 function sizeOf(d,p){var bw=Number(p.box_w_cm)||8,bh=Number(p.box_h_cm)||10,rw=Number(d.ratio_w)||1,rh=Number(d.ratio_h)||1,w=bw,h=bw*rh/rw;if(h>bh){h=bh;w=bh*rw/rh}return{w:Math.round(w*2)/2,h:Math.round(h*2)/2}}
 function sizeText(d,p){var z=sizeOf(d,p);return "横"+z.w+"×縦"+z.h+"cm"}
 
-/* 見本のボディ（前/後ろ）。ChatGPT で作ったスウェットの画像（背景は透明・data/custom.json の bodies） */
-function garmentSVG(side){var b=(CFG.bodies||{})[side]||{};
-  var W=Number(b.w)||744,H=Number(b.h)||715;
+/* 見本（前/後ろ）の SVG。pick の柄を、見本の画像の縮尺（1cm＝px_per_cm）で重ねる。ids=true のときだけ要素に ID を付ける（大きい見本用） */
+function garmentSVG(side,pick,ids){var b=(CFG.bodies||{})[side]||{};
+  var W=Number(b.w)||744,H=Number(b.h)||715,k=CFG.pxPerCm||3,out="";
+  CFG.places.filter(function(p){return p.side===side}).forEach(function(p){
+    var d=pick[p.id]&&designById(pick[p.id]),g="";
+    if(d){var z=sizeOf(d,p),w=z.w*k,h=z.h*k;g='<image href="'+esc(d.file)+'" x="'+(Number(p.x)-w/2)+'" y="'+Number(p.top)+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid meet"/>'}
+    out+='<g'+(ids?' id="cp-slot-'+p.id+'"':'')+'>'+g+'</g>';
+  });
   return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="スウェットの見本（'+(side==="back"?"後ろ":"前")+'）">'
-    +'<image href="'+esc(b.file||"")+'" x="0" y="0" width="'+W+'" height="'+H+'"/>'
-    +tagSVG(side)
-    +CFG.places.filter(function(p){return p.side===side}).map(function(p){return '<g id="cp-slot-'+p.id+'"></g>'}).join('')+'</svg>';
+    +'<image href="'+esc(b.file||"")+'" x="0" y="0" width="'+W+'" height="'+H+'"/>'+tagSVG(side,ids)+out+'</svg>';
 }
 /* 首の内側のプリントタグ（全部の型に付く）。前から見たときに、首の開きの奥（後ろ身頃の内側）に見える位置に置く */
-function tagSVG(side){var t=CFG.tag||{};if(!t.file||t.side!==side)return "";
+function tagSVG(side,ids){var t=CFG.tag||{};if(!t.file||t.side!==side)return "";
   var k=CFG.pxPerCm||3,w=(Number(t.w_cm)||6)*k,h=(Number(t.h_cm)||6)*k,x=Number(t.x)-w/2,y=Number(t.top);
-  return '<g id="cp-tag" opacity=".85"><image href="'+esc(t.file)+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>'
-    +'<text id="cp-tag-size" x="'+(x+w*(Number(t.size_x)||.85))+'" y="'+(y+h*(Number(t.size_y)||.79))+'" font-size="'+(h*(Number(t.size_font)||.19))+'" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#111" font-family="sans-serif">'+esc(st.size)+'</text></g>';
+  return '<g'+(ids?' id="cp-tag"':'')+' opacity=".85"><image href="'+esc(t.file)+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>'
+    +'<text'+(ids?' id="cp-tag-size"':'')+' x="'+(x+w*(Number(t.size_x)||.85))+'" y="'+(y+h*(Number(t.size_y)||.79))+'" font-size="'+(h*(Number(t.size_font)||.19))+'" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#111" font-family="sans-serif">'+esc(st.size||"")+'</text></g>';
 }
-/* 柄を場所に重ねる（見本の画像は1cm＝px_per_cm。x＝柄の中心・top＝柄の上の端） */
-function drawSlot(placeId){
-  var g=$("cp-slot-"+placeId);if(!g)return;var p=placeById(placeId),id=st.pick[placeId],d=id&&designById(id);
-  if(!d||!p){g.innerHTML="";return}
-  var k=CFG.pxPerCm||3,z=sizeOf(d,p),w=z.w*k,h=z.h*k;
-  g.innerHTML='<image href="'+esc(d.file)+'" x="'+(Number(p.x)-w/2)+'" y="'+Number(p.top)+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid meet"/>';
+function renderPreview(){
+  var pv=$("cp-preview");if(!pv)return;
+  pv.innerHTML=[["front","前"],["back","後ろ"]].map(function(sd){return '<figure class="cp-garment" data-side="'+sd[0]+'">'+garmentSVG(sd[0],st.pick,true)+'<figcaption>'+sd[1]+'</figcaption></figure>'}).join('');
+  Array.prototype.forEach.call(pv.querySelectorAll(".cp-garment"),function(f){f.onclick=function(){openZoom(f.dataset.side)}});
 }
-function renderSum(){
-  var ts=$("cp-tag-size");if(ts)ts.textContent=st.size;   /* プリントタグのサイズの欄＝えらんだサイズ */
-  var n=placesChosen();
-  if(!n){$("cp-total").textContent="型をえらんでください";$("cp-total").classList.remove("cp-total")}
-  else{$("cp-total").textContent=yen(totalTax())+"（税込・送料込み）";$("cp-total").classList.add("cp-total")}
-  var pr=presetById(st.mode),lines=[];
-  CFG.places.forEach(function(p){var d=designById(st.pick[p.id]);if(d)lines.push(esc(p.label)+"："+esc(d.name)+"（"+sizeText(d,p)+"）")});
-  $("cp-sumlines").innerHTML="サイズ "+esc(st.size)+"<br>"+(pr?"型："+esc(pr.name)+"<br>":"")+lines.join("<br>");
-  var ok=CFG.enabled&&!!EP&&n>0&&!!pr&&!st.busy;var btn=$("cp-order");if(btn){btn.disabled=!ok}
-}
+function openZoom(side){var z=$("cp-zoom");if(!z)return;$("cp-zoom-svg").innerHTML=garmentSVG(side,st.pick,false);z.hidden=false}
 function renderPresets(){
   var wrap=$("cp-presets");if(!wrap)return;wrap.innerHTML="";
   CFG.presets.forEach(function(pr){
+    var pk=(st.mode===pr.id)?st.pick:picksOf(pr);   /* えらんでいる型は、今の柄（ONE POINT の柄の変更も）で小さい見本を描く */
     var b=document.createElement("button");b.type="button";b.dataset.id=pr.id;b.setAttribute("aria-pressed",String(st.mode===pr.id));
-    b.innerHTML='<b>'+esc(pr.name)+'</b><small>'+esc(pr.desc)+'</small><span class="cp-price">'+yen(totalOf(picksOf(pr),pr))+'（税込）</span>';
+    b.innerHTML='<span class="cp-mini">'+garmentSVG("front",pk,false)+garmentSVG("back",pk,false)+'</span><b>'+esc(pr.name)+'</b><small>'+esc(pr.desc)+'</small><span class="cp-price">'+yen(totalOf(picksOf(pr),pr))+'（税込）</span>';
     b.onclick=function(){if(st.busy)return;choosePreset(pr)};wrap.appendChild(b);
   });
-  /* ONE POINT のときだけ、左胸の柄をえらぶプルダウン */
-  var pr=presetById(st.mode),box=$("cp-choose");if(!box)return;
-  if(!pr||!pr.choose){box.hidden=true;box.innerHTML="";return}
-  var p=placeById(pr.choose.place),cur=st.pick[pr.choose.place];
-  box.hidden=false;
-  box.innerHTML='<label for="cp-choose-sel">'+esc(pr.name)+'：'+esc(p?p.label:"")+'の柄をえらぶ</label><select id="cp-choose-sel">'
-    +pr.choose.designs.map(function(id){var d=designById(id);return d?'<option value="'+esc(id)+'"'+(id===cur?' selected':'')+'>'+esc(d.name)+'（'+sizeText(d,p)+'）</option>':''}).join('')+'</select>';
-  var sel=$("cp-choose-sel");sel.disabled=st.busy;
-  sel.onchange=function(){if(st.busy){sel.value=st.pick[pr.choose.place];return}if(pr.choose.designs.indexOf(sel.value)<0)return;st.pick[pr.choose.place]=sel.value;refresh()};
+}
+/* ONE POINT のときだけ、左胸の柄を絵つきの四角いボタンで5つ並べる */
+function renderChoose(){
+  var pr=presetById(st.mode),sec=$("cp-choose-sec"),box=$("cp-choose");if(!sec||!box)return;
+  if(!pr||!pr.choose){sec.hidden=true;box.innerHTML="";return}
+  var p=placeById(pr.choose.place),cur=st.pick[pr.choose.place];sec.hidden=false;box.innerHTML="";
+  pr.choose.designs.forEach(function(id){var d=designById(id);if(!d)return;
+    var b=document.createElement("button");b.type="button";b.dataset.id=id;b.setAttribute("aria-pressed",String(id===cur));b.title=d.name+"（"+sizeText(d,p)+"）";
+    b.innerHTML='<img src="'+esc(d.file)+'" alt="'+esc(d.name)+'"><small>'+esc(d.short||d.name)+'</small>';
+    b.onclick=function(){if(st.busy)return;st.pick[pr.choose.place]=id;refresh()};box.appendChild(b);
+  });
+}
+function renderSizes(){
+  var sb=$("cp-sizes");if(!sb)return;
+  Array.prototype.forEach.call(sb.children,function(x){x.setAttribute("aria-pressed",String(x.textContent===st.size))});
+}
+function renderSum(){
+  var ts=$("cp-tag-size");if(ts)ts.textContent=st.size||"";   /* プリントタグのサイズの欄＝えらんだサイズ */
+  var pr=presetById(st.mode),n=placesChosen();
+  var tot=$("cp-total");
+  if(!pr||!n){tot.textContent="型をえらんでください"}else{tot.textContent=yen(totalTax())}
+  var what=[];if(pr)what.push(pr.name);
+  if(pr&&pr.choose){var d=designById(st.pick[pr.choose.place]);if(d)what.push(d.short||d.name)}
+  what.push(st.size?("サイズ "+st.size):"サイズをえらんでください");
+  $("cp-what").textContent=what.join(" ／ ")+(pr&&n?"（税込・送料込み）":"");
+  /* 注文の中身（くわしく）：場所と柄と大きさ */
+  var lines=[];CFG.places.forEach(function(p){var d=designById(st.pick[p.id]);if(d)lines.push(esc(p.label)+"："+esc(d.name)+"（"+sizeText(d,p)+"）")});
+  var t=CFG.tag||{};if(t.file&&n)lines.push(esc(t.label||"")+"（横"+esc(t.w_cm)+"×縦"+esc(t.h_cm)+"cm）");
+  $("cp-sumlines").innerHTML=(st.size?"サイズ "+esc(st.size):"サイズ：まだ")+"<br>"+(pr?"型："+esc(pr.name)+"<br>":"")+lines.join("<br>");
+  var ok=CFG.enabled&&!!EP&&n>0&&!!pr&&!!st.size&&!st.busy;var btn=$("cp-order");if(btn){btn.disabled=!ok}
 }
 function choosePreset(pr){
   CFG.places.forEach(function(p){st.pick[p.id]=""});
   var k=picksOf(pr);Object.keys(k).forEach(function(id){if(placeById(id))st.pick[id]=k[id]});
   st.mode=pr.id;msg("");refresh();
 }
-function renderChosen(){
-  var box=$("cp-chosen");if(!box)return;var html="";
-  CFG.places.forEach(function(p){var d=designById(st.pick[p.id]);if(!d)return;
-    html+='<figure><img src="'+esc(d.file)+'" alt="'+esc(d.name)+'"><figcaption>'+esc(p.label)+'<br>'+esc(d.name)+'（'+sizeText(d,p)+'）</figcaption></figure>'});
-  var t=CFG.tag||{};if(html&&t.file)html+='<figure><img src="'+esc(t.file)+'" alt="プリントタグ"><figcaption>'+esc(t.label||"")+'<br>（横'+esc(t.w_cm)+'×縦'+esc(t.h_cm)+'cm）</figcaption></figure>';
-  box.innerHTML=html;$("cp-chosen-h").hidden=!html;
-}
-function refresh(){
-  renderPresets();CFG.places.forEach(function(p){drawSlot(p.id)});renderChosen();renderSum();
-}
+function refresh(){renderPreview();renderPresets();renderChoose();renderSizes();renderSum()}
 function msg(t,bad){var m=$("cp-msg");if(!m)return;m.textContent=t||"";m.hidden=!t;m.className="cp-msg"+(bad?" bad":"")}
 /* 送信中は、注文ボタンだけでなくサイズ・型・柄の操作もすべて止める（送った内容と画面がずれないように・Codex #192 P1） */
 function cpLockControls(on){
-  Array.prototype.forEach.call(document.querySelectorAll('#cp-sizes button, #cp-presets button, #cp-choose select'),function(b){b.disabled=on});
+  Array.prototype.forEach.call(document.querySelectorAll('#cp-sizes button, #cp-presets button, #cp-choose button'),function(b){b.disabled=on});
 }
 function order(){
   if(st.busy)return;   /* 送信中は2回目を受け付けない（返事を待つ間に柄を変えても、ボタンは再び押せない） */
   if(!CFG.enabled||!EP){msg("ただいま受付の準備中です。",true);return}
   var pr=presetById(st.mode);if(!pr||!placesChosen()){msg("型をえらんでください。",true);return}
+  if(!st.size){msg("サイズをえらんでください。",true);return}
   st.busy=true;cpLockControls(true);var btn=$("cp-order");btn.disabled=true;var t0=btn.textContent;btn.textContent="準備中…";
   /* 送るのは サイズ・型のID・（ONE POINT なら）柄のID だけ（場所・金額は送らない＝サーバーが型の中身と金額を決める） */
   var body={action:"custom",size:st.size,menu:pr.id,design:(pr.choose?(st.pick[pr.choose.place]||""):"")};
@@ -278,26 +291,22 @@ function order(){
   }).catch(function(){st.busy=false;cpLockControls(false);btn.textContent=t0;renderSum();msg("通信がうまくいきませんでした。電波の良い所で、もう一度お試しください。",true)});
 }
 document.addEventListener("DOMContentLoaded",function(){
-  /* サイズ */
+  /* サイズ（はじめは何もえらばない・まちがってSで頼む事故を防ぐ） */
   var sb=$("cp-sizes");CFG.sizes.forEach(function(s){
-    var b=document.createElement("button");b.type="button";b.textContent=s;b.setAttribute("aria-pressed",String(s===st.size));
-    b.onclick=function(){if(st.busy)return;st.size=s;Array.prototype.forEach.call(sb.children,function(x){x.setAttribute("aria-pressed",String(x.textContent===s))});renderSum()};sb.appendChild(b);   /* サイズを変えたら、合計欄の「サイズ ◯」も更新する（表示と送る内容を一致させる） */
+    var b=document.createElement("button");b.type="button";b.textContent=s;b.setAttribute("aria-pressed","false");
+    b.onclick=function(){if(st.busy)return;st.size=s;msg("");renderSizes();renderSum()};sb.appendChild(b);
   });
-  /* 見本（前・後ろ） */
-  var pv=$("cp-preview");
-  [["front","前（正面から見た向き）"],["back","後ろ（背中側から見た向き）"]].forEach(function(sd){
-    var fig=document.createElement("figure");fig.className="cp-garment";fig.innerHTML=garmentSVG(sd[0])+'<figcaption>'+esc(sd[1])+'</figcaption>';pv.appendChild(fig);
-  });
+  var z=$("cp-zoom");if(z){z.onclick=function(e){if(e.target===z||e.target.id==="cp-zoom-close")z.hidden=true}}
   if(CFG.presets.length)choosePreset(CFG.presets[0]);else refresh();   /* はじめは先頭の型をえらんだ状態で見せる */
   var btn=$("cp-order");if(btn)btn.onclick=order;
 });
 })();</script><footer class="site"><div class="wrap">
   <div class="big"><img src="/assets/seal-light-256.png" alt="" width="64" height="64">Kobanzame</div>
-  <nav class="fcols" aria-label="サイトの案内"><div class="fcol"><h3>お買い物</h3><ul><li><a href="/#list">すべての商品</a></li><li><a href="/?cat=outer#list">アウター</a></li><li><a href="/?cat=tops#list">トップス</a></li><li><a href="/?cat=bottoms#list">パンツ・スカート</a></li><li><a href="/?cat=dress#list">ワンピース</a></li><li><a href="/?cat=shoes#list">靴</a></li><li><a href="/?cat=acc#list">アクセサリー・<wbr>GAW</a></li><li><a href="/?cat=other#list">小物・雑貨</a></li><li><a href="https://jp.mercari.com/shops/profile/mCEGcCeE7gengRWWZYg9zV" rel="noopener">メルカリShops</a></li></ul></div><div class="fcol"><h3>読みもの</h3><ul><li><a href="/blog/">ブログ</a></li><li><a href="/guide/">川越で<wbr>古着屋を<wbr>探している<wbr>方へ</a></li><li><a href="/news/">お知らせ</a></li><li><a href="/automation/">小判鮫サポート<wbr>（お店の<wbr>仕組みづくり）</a></li></ul></div><div class="fcol"><h3>お店</h3><ul><li><a href="/#store">場所・営業時間</a></li><li><a href="/#faq">よくある質問</a></li><li><a href="/workshop/">ワークショップ（予約準備中）</a></li><li><a href="https://www.google.com/maps/search/%E5%8F%A4%E7%9D%80%E5%B1%8B+%E5%B0%8F%E5%88%A4%E9%AE%AB+%E5%B7%9D%E8%B6%8A" rel="noopener">Googleマップ</a></li><li><a href="https://www.instagram.com/remora__used372/" rel="noopener">Instagram</a></li></ul></div></nav>
+  <nav class="fcols" aria-label="サイトの案内"><div class="fcol"><h3>お買い物</h3><ul><li><a href="/#list">すべての商品</a></li><li><a href="/?cat=outer#list">アウター</a></li><li><a href="/?cat=tops#list">トップス</a></li><li><a href="/?cat=bottoms#list">パンツ・スカート</a></li><li><a href="/?cat=dress#list">ワンピース</a></li><li><a href="/?cat=shoes#list">靴</a></li><li><a href="/?cat=acc#list">アクセサリー・GAW</a></li><li><a href="/?cat=other#list">小物・雑貨</a></li><li><a href="https://jp.mercari.com/shops/profile/mCEGcCeE7gengRWWZYg9zV" rel="noopener">メルカリShops</a></li></ul></div><div class="fcol"><h3>読みもの</h3><ul><li><a href="/blog/">ブログ</a></li><li><a href="/guide/">川越で古着屋を探している方へ</a></li><li><a href="/news/">お知らせ</a></li><li><a href="/automation/">小判鮫サポート（お店の仕組みづくり）</a></li></ul></div><div class="fcol"><h3>お店</h3><ul><li><a href="/#store">場所・営業時間</a></li><li><a href="/#faq">よくある質問</a></li><li><a href="/workshop/">ワークショップ（予約準備中）</a></li><li><a href="https://www.google.com/maps/search/%E5%8F%A4%E7%9D%80%E5%B1%8B+%E5%B0%8F%E5%88%A4%E9%AE%AB+%E5%B7%9D%E8%B6%8A" rel="noopener">Googleマップ</a></li><li><a href="https://www.instagram.com/remora__used372/" rel="noopener">Instagram</a></li></ul></div></nav>
   <div class="hair"></div>
   <div>古着屋 小判鮫／〒350-0062 埼玉県川越市元町1-14-5／13:00–20:00・月曜定休<br>
     古物商許可：埼玉県公安委員会 第431080060786号<br>
-    <a href="/tokushoho/">特定商取引法に<wbr>基づく<wbr>表記</a>　・　<a href="/privacy/">プライバシーポリシー</a>
+    <a href="/tokushoho/">特定商取引法に基づく表記</a>　・　<a href="/privacy/">プライバシーポリシー</a>
   </div>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
