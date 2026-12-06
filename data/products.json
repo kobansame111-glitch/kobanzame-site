@@ -12541,5 +12541,193 @@
    ]
   },
   "gender_by": "手がかりなし"
+ },
+ {
+  "sku": "K11616",
+  "slug": "k11616-linkin-park",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "2000年代頃 LINKIN PARK ブラック無 バンドTシャツ メンズ",
+  "product_name": "2000年代頃 LINKIN PARK ブラック無 バンドTシャツ メンズ",
+  "brand": "LINKIN PARK",
+  "category": "メンズ／トップス／Tシャツ",
+  "material": "100 % COTTON",
+  "published_date": "2026-12-06",
+  "prices": {
+   "store": 8800,
+   "site": 8800,
+   "mercari": 9680
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-06",
+  "links": {},
+  "images": [
+   "/assets/products/k11616/01.jpg",
+   "/assets/products/k11616/02.jpg",
+   "/assets/products/k11616/03.jpg",
+   "/assets/products/k11616/04.jpg",
+   "/assets/products/k11616/05.jpg",
+   "/assets/products/k11616/06.jpg",
+   "/assets/products/k11616/07.jpg",
+   "/assets/products/k11616/08.jpg",
+   "/assets/products/k11616/09.jpg",
+   "/assets/products/k11616/10.jpg",
+   "/assets/products/k11616/11.jpg",
+   "/assets/products/k11616/12.jpg",
+   "/assets/products/k11616/13.jpg"
+  ],
+  "thumb": "/assets/products/k11616/thumb.jpg",
+  "summary_text": "コットン100%、XLのボックスシルエットで、20年分の使用感がそのまま残っています。",
+  "summary_points": [
+   "ブラック無地・フロントにLinkin Park Meteoraアルバムアートワーク白黒プリント・バック上部にLP03ロゴプリントのバンドTシャツ（半袖クルーネック）（ブランド：LINKIN PARK）",
+   "素材：100 % COTTON",
+   "実寸 身幅61cm・着丈73.5cm・肩幅55cm・袖丈24cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- 2000年代頃 LINKIN PARK バンドTシャツ<br>- Quality：100 % COTTON<br>- Color：ブラック無地・フロントにLinkin Park Meteoraアルバムアートワーク白黒プリント・バック上部にLP03ロゴプリント<br>- Size：身幅61cm（XLくらいのサイズ感）</p><p>LINKIN PARKのバンドTシャツです。</p><p>綿は、肌ざわりがやわらかく、汗をよく吸う素材です。</p><h2>状態</h2><p>状態：全体的に使用感あり・首元内側に白い粉吹き状の色褪せ・フロントプリントにわずかなひび割れ・目立つ破れや穴なし。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "LINKIN PARK"
+   ],
+   [
+    "店頭での名前",
+    "Linkin Park Meteora Tee"
+   ],
+   [
+    "素材",
+    "100 % COTTON"
+   ],
+   [
+    "色",
+    "ブラック無地・フロントにLinkin Park Meteoraアルバムアートワーク白黒プリント・バック上部にLP03ロゴプリント"
+   ],
+   [
+    "サイズ",
+    "実寸 身幅61cm・着丈73.5cm・肩幅55cm・袖丈24cm"
+   ],
+   [
+    "年代・生産",
+    "2003年（バック[LP]03表記・Meteoraアルバムリリース年と一致）"
+   ],
+   [
+    "原産国",
+    "MADE IN HONDURAS"
+   ],
+   [
+    "状態",
+    "全体的に使用感あり・首元内側に白い粉吹き状の色褪せ・フロントプリントにわずかなひび割れ・目立つ破れや穴なし"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "tops",
+  "genre_by": "auto-keyword-2026-12-06",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.1",
+   "made_at": "2026-12-06",
+   "needs": [
+    "性別は自動判定：メンズ（実寸が大きめ（肩幅55・身幅61））→ 違えばClaudeへ",
+    "値札の価格が読めない → KMS の 8,800 円（税別）で作った",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（tops）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "実寸が大きめ（肩幅55・身幅61）"
+ },
+ {
+  "sku": "K11617",
+  "slug": "k11617-yungblud",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "2010年代頃 yUNgBLud オフホワイト 長袖Tシャツ",
+  "product_name": "2010年代頃 yUNgBLud オフホワイト 長袖Tシャツ",
+  "brand": "yUNgBLud",
+  "category": "トップス／Tシャツ",
+  "material": "100% COTTON MADE IN NICARAGUA",
+  "published_date": "2026-12-06",
+  "prices": {
+   "store": 8800,
+   "site": 8800,
+   "mercari": 9680
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-06",
+  "links": {},
+  "images": [
+   "/assets/products/k11617/01.jpg",
+   "/assets/products/k11617/02.jpg",
+   "/assets/products/k11617/03.jpg",
+   "/assets/products/k11617/04.jpg",
+   "/assets/products/k11617/05.jpg",
+   "/assets/products/k11617/06.jpg",
+   "/assets/products/k11617/07.jpg",
+   "/assets/products/k11617/08.jpg"
+  ],
+  "thumb": "/assets/products/k11617/thumb.jpg",
+  "summary_text": "YUNGBLUDの2019年ツアーマーチャンダイズ。コットン100%のロングスリーブTee、オフホワイト地にグラフィックとヒョウ柄風ハートが刷られた一枚です。",
+  "summary_points": [
+   "オフホワイト地／フロントにYUNGBLUD人物グラフィック＋Tour 2019文字プリント、バックにツアー都市リスト＋ヒョウ柄風ハートプリント、右袖口にピンクのブロークンハートプリントの長袖Tシャツ（ロングスリーブTee）（ブランド：yUNgBLud）",
+   "素材：100% COTTON MADE IN NICARAGUA"
+  ],
+  "lead": "",
+  "body_html": "<p>- 2010年代頃 yUNgBLud 長袖Tシャツ<br>- Quality：100% COTTON MADE IN NICARAGUA<br>- Color：オフホワイト地／フロントにYUNGBLUD人物グラフィック＋Tour 2019文字プリント、バックにツアー都市リスト＋ヒョウ柄風ハートプリント、右袖口にピンクのブロークンハートプリント</p><p>yUNgBLudの長袖Tシャツです。</p><p>綿は、肌ざわりがやわらかく、汗をよく吸う素材です。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "yUNgBLud"
+   ],
+   [
+    "タグの表記",
+    "yUNgBLud（ネックラベル・フロントネックリブ・バックプリント）"
+   ],
+   [
+    "店頭での名前",
+    "2019 YUNGBLUD Tour L/S Tee"
+   ],
+   [
+    "素材",
+    "100% COTTON MADE IN NICARAGUA"
+   ],
+   [
+    "色",
+    "オフホワイト地／フロントにYUNGBLUD人物グラフィック＋Tour 2019文字プリント、バックにツアー都市リスト＋ヒョウ柄風ハートプリント、右袖口にピンクのブロークンハートプリント"
+   ],
+   [
+    "年代・生産",
+    "2019年（©2019 YUNGBLUD タグ表記）"
+   ],
+   [
+    "原産国",
+    "MADE IN NICARAGUA"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "tops",
+  "genre_by": "auto-keyword-2026-12-06",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.1",
+   "made_at": "2026-12-06",
+   "needs": [
+    "性別を決められなかった（手がかりなし）→ 性別なしの分類にしてある。マネキンはメンズ、メルカリのカテゴリは空欄になる",
+    "ブランド欄は短い名前（yUNgBLud）にした。タグの表記の全文は仕様表「タグの表記」",
+    "実寸が無い（採寸の紙が読めていない）→ 仕様表のサイズ欄なし",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（tops）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "手がかりなし"
  }
 ]
