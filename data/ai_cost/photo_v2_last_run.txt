@@ -1,10 +1,8 @@
-2026-12-06 10:38
-K10562_M06.jpg：21.22円
-K11449_M06.jpg：21.22円
-K11309_M05.jpg：21.17円
-K11450_F06.jpg：21.31円
-K11494_F06.jpg：21.03円
-K10614_M05.jpg：21.17円
-K11308_F06.jpg：21.09円
+2026-12-06 10:56
+K11309_M05_cheap.jpg：5.21円
+K10614_M05_cheap.jpg：5.23円
+K11494_F06_cheap.jpg：5.22円
+K11450_F06_cheap.jpg：5.23円
+K10562_M06_cheap.jpg：5.22円
 着せる試しを /home/runner/work/kobanzame-site/kobanzame-site/data/ai_cost/tryon/20261206 に作りました（TRYON_REQUEST は消しました）
-今月のこの処理のAI代（概算）：612.9円／上限 1000円
+今月のこの処理のAI代（概算）：639.0円／上限 1000円
