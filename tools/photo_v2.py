@@ -44,7 +44,7 @@ SAMPLE_FILE = os.path.join(COST_DIR, 'SAMPLE_REQUEST')   # 見本を作る頼み
 SAMPLE_DIR = os.path.join(COST_DIR, 'samples')
 MODEL_FILE = os.path.join(COST_DIR, 'MODEL_REQUEST')     # 2026-11-27：AIの固定モデル（着用画像の人）を作る頼み。中身は M01〜M04・F01〜F04 のどれか（1行に1つ）か all
 MODEL_DIR = os.path.join(COST_DIR, 'models')
-TRYON_FILE = os.path.join(COST_DIR, 'TRYON_REQUEST')     # 2026-11-27：固定モデルに商品を着せる試し。1行に「品番 モデル」（例 K10153 M02）。12/6 の4人は1着だけ着せる（部品方式）
+TRYON_FILE = os.path.join(COST_DIR, 'TRYON_REQUEST')     # 2026-11-27：固定モデルに商品を着せる試し。1行に「品番 モデル」（例 K10153 M02）。12/6 の4人は1着だけ着せる（部品方式）。行の後ろに cheap で安い型（12/6）
 TRYON_DIR = os.path.join(COST_DIR, 'tryon')
 MODEL_PICK = {'M01': '20261127/M01_1', 'M02': '20261127/M02_2', 'F01': '20261127/F01_1', 'F02': '20261127/F02_2',
               'M03': '20261128/M03_1', 'M04': '20261128/M04_1', 'F03': '20261128/F03_2', 'F04': '20261128/F04_1',
@@ -903,6 +903,31 @@ def tryon_poses(text):
     return out
 
 
+# 2026-12-06 龍さん：着用画像を1つ下の安い型（IMAGE_MODEL＝マネキン・背景そろえと同じ型）でも作って、上の型と比べる。
+# TRYON_REQUEST の行の後ろに cheap と書くと、その行は安い型で作る（書かなければ今までどおり PRO_IMAGE_MODEL）。
+# 安い型の行は front だけ・ファイル名は <品番>_<モデル>_cheap.jpg（上の型の絵を上書きしない・検品と掲載の正規表現に当たらない＝サイトに出ない）。
+TRYON_CHEAP_MODEL = IMAGE_MODEL
+# 安い型は 1K だけなので大きさ（imageSize）は指定しない（MANNEQUIN_GEN と同じ）。縦 4:5 は上の型（MODEL_GEN）と同じに頼む
+TRYON_CHEAP_GEN = {'responseModalities': ['IMAGE', 'TEXT'], 'imageConfig': {'aspectRatio': '4:5'}}
+
+
+def tryon_cheap(text):
+    """TRYON_REQUEST の中身 → 安い型で作る（品番, モデル）の集まり（行の後ろに cheap・純粋関数・テスト対象）"""
+    out = set()
+    for line in text.splitlines():
+        m = re.match(r'\s*(K\d{5})\s+([MF]0[1-8])\b(.*)', line.strip(), re.I)
+        if m and 'cheap' in re.findall(r'[a-z]+', m.group(3).lower()):
+            out.add((m.group(1).upper(), m.group(2).upper()))
+    return out
+
+
+def tryon_out_name(sku, mid, pose, cheap=False):
+    """着せた絵のファイル名（純粋関数・テスト対象）。安い型は front だけで <品番>_<モデル>_cheap.jpg"""
+    if cheap:
+        return f'{sku}_{mid}_cheap.jpg'
+    return f'{sku}_{mid}.jpg' if pose == 'front' else f'{sku}_{mid}_{pose}.jpg'
+
+
 def back_image(p):
     """背面の写真（v2_back）の場所。無ければ None（推測で選ばない・純粋関数・テスト対象）"""
     for u in p.get('images') or []:
@@ -1060,8 +1085,12 @@ def make_tryon(products, budget):
     pairs = tryon_requests(text)
     poses = tryon_poses(text)
     by = {p.get('sku'): p for p in products}
+    cheap_pairs = tryon_cheap(text)
     od = os.path.join(TRYON_DIR, now_jst().strftime('%Y%m%d')); os.makedirs(od, exist_ok=True)
-    lines = [f'着せる試し（{now_jst():%Y-%m-%d %H:%M}・型 {PRO_IMAGE_MODEL}）']
+    head = f'着せる試し（{now_jst():%Y-%m-%d %H:%M}・型 {PRO_IMAGE_MODEL}'
+    if cheap_pairs:
+        head += f'／cheap の行は {TRYON_CHEAP_MODEL}'
+    lines = [f'===== {head}） =====']
     for sku, mid in pairs:
         p = by.get(sku)
         if not p:
@@ -1070,11 +1099,16 @@ def make_tryon(products, budget):
         if kind is None:
             lines.append(f'{sku} {mid}：作らず（服の種類が トップス・アウター・パンツ のどれでもない：{p.get("category")}）'); log(lines[-1]); continue
         sku_poses = poses.get(sku, ['front'])
+        cheap = (sku, mid) in cheap_pairs
+        if cheap and sku_poses != ['front']:
+            lines.append(f'{sku} {mid}：安い型（cheap）は front だけ作る（{"・".join(x for x in sku_poses if x != "front")} は作らず）'); log(lines[-1])
+            sku_poses = ['front']
         if kind == 'bottom' and sku_poses != ['front']:
             lines.append(f'{sku} {mid}：パンツは front だけ作る（{"・".join(x for x in sku_poses if x != "front")} は作らず）'); log(lines[-1])
             sku_poses = ['front']
         for pose in sku_poses:
-            name = f'{sku}_{mid}.jpg' if pose == 'front' else f'{sku}_{mid}_{pose}.jpg'
+            name = tryon_out_name(sku, mid, pose, cheap)
+            model, gen = (TRYON_CHEAP_MODEL, TRYON_CHEAP_GEN) if cheap else (PRO_IMAGE_MODEL, MODEL_GEN)
             src_url = back_image(p) if pose == 'back' else front_image(p) if mid in MODEL_V2 else (p.get('images') or [None])[0]
             if not src_url:
                 lines.append(f'{name}：背面の写真（v2_back）が無いので作らず'); log(lines[-1]); continue
@@ -1085,9 +1119,9 @@ def make_tryon(products, budget):
                 g_im = load_image(src_url)
                 g_im.thumbnail((1200, 1500))
                 before = budget.spent
-                res, y = gemini_logged(budget, sku, f'着せる試し {mid} {pose}', PRO_IMAGE_MODEL,
+                res, y = gemini_logged(budget, sku, f'着せる試し {mid} {pose}' + (' cheap（安い型）' if cheap else ''), model,
                                        [img_part(model_im), img_part(g_im), {'text': tryon_pose_text(pose) + (tryon_prompt(p, mid, pose) if mid in MODEL_V2 else tryon_prompt(p) if pose == 'front' else tryon_prompt(p).replace('same face, hair, body shape, pose, background, lighting and camera', 'same face, hair, body shape, background and lighting'))}],
-                                       MODEL_GEN, images=1)
+                                       gen, images=1)
                 if y > TRYON_PER_IMAGE_YEN:
                     Budget.stop(f'着せる試し {sku} の1枚が {y:.1f}円（上限 {TRYON_PER_IMAGE_YEN:.0f}円）')
                 image_from_response(res).save(os.path.join(od, name), quality=90, optimize=True)
@@ -1096,8 +1130,10 @@ def make_tryon(products, budget):
             except Exception as e:
                 lines.append(f'{name}：失敗 {e!r}'[:300])
             log(lines[-1])
-    with open(os.path.join(od, 'README.txt'), 'w', encoding='utf-8') as f:
-        f.write('\n'.join(lines) + '\n')
+    # 2026-12-06：上書きでなく追記にする（同じ日に2回動かすと前の回の行が消えていたため）。回ごとに見出し行（=====）を付ける
+    rp = os.path.join(od, 'README.txt')
+    with open(rp, 'a', encoding='utf-8') as f:
+        f.write(('\n' if os.path.exists(rp) and os.path.getsize(rp) else '') + '\n'.join(lines) + '\n')
     for name in sorted(os.listdir(od)):
         if name.endswith('.jpg') and '_src' not in name:
             dump_b64(os.path.join(od, name))

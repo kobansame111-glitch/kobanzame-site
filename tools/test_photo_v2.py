@@ -3,7 +3,7 @@ import os
 """tools/photo_v2.py の模擬テスト（2026-11-09・Gemini にはつながない。お金はかからない）
 使い方：python3 tools/test_photo_v2.py（NG が1つでもあれば終了コード1）
 見ること：新しい型と料金・Batch（まとめて頼む）の頼み方と受け取り方・見本の頼み・上限の計算・--check の数え方"""
-import base64, csv, importlib.util, io, json, os, sys, tempfile
+import base64, csv, importlib.util, io, json, os, re, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('photo_v2', os.path.join(HERE, 'photo_v2.py'))
@@ -416,6 +416,81 @@ check('向き：答えが読めなければ回さない', pv.fix_orientation({'s
 pv.gemini_http = _save_http
 pv.ORIENT_ON = False
 check('向き：台帳に「写真の向き」が残る', any('写真の向き' in l for l in open(pv.COST_CSV, encoding='utf-8')), True)
+
+# ---- 安い型との比べ（2026-12-06・cheap） ----
+_req = open(os.path.join(HERE, '..', 'data', 'ai_cost', 'TRYON_REQUEST'), encoding='utf-8').read()
+check('cheap：今日の頼み5行が全部 cheap', sorted(pv.tryon_cheap(_req)),
+      sorted([('K11309', 'M05'), ('K10614', 'M05'), ('K11494', 'F06'), ('K11450', 'F06'), ('K10562', 'M06')]))
+check('cheap：書かなければ安い型にしない・小文字も・品番とモデルの組で見る',
+      pv.tryon_cheap('K10562 M06 front\nk11309 m05 front CHEAP\nK11450 F06 cheapest'), {('K11309', 'M05')})
+check('cheap：cheap は向きとしては読まない（front のまま）', pv.tryon_poses('K11309 M05 front cheap\nK10614 M05 cheap'),
+      {'K11309': ['front'], 'K10614': ['front']})
+check('cheap：組の読み方は今までどおり', pv.tryon_requests('K11309 M05 front cheap'), [('K11309', 'M05')])
+check('cheap：安い型＝マネキン・背景そろえと同じ型', pv.TRYON_CHEAP_MODEL, pv.IMAGE_MODEL)
+check('cheap：設定は 4:5・画像と文字・大きさの指定なし（1K だけの型）',
+      (pv.TRYON_CHEAP_GEN['imageConfig'], pv.TRYON_CHEAP_GEN['responseModalities'], 'imageSize' in pv.TRYON_CHEAP_GEN['imageConfig']),
+      ({'aspectRatio': '4:5'}, ['IMAGE', 'TEXT'], False))
+check('cheap：ファイル名', (pv.tryon_out_name('K11309', 'M05', 'front', True), pv.tryon_out_name('K11309', 'M05', 'front'),
+                         pv.tryon_out_name('K11309', 'M05', 'back')), ('K11309_M05_cheap.jpg', 'K11309_M05.jpg', 'K11309_M05_back.jpg'))
+_rx = r'(K\d{5})_([MF]0[1-8])\.jpg$'
+check('cheap：検品・掲載の正規表現は _cheap を拾わない', (bool(re.match(_rx, 'K11309_M05_cheap.jpg')), bool(re.match(_rx, 'K11309_M05.jpg'))), (False, True))
+check('cheap：掲載の計画に _cheap は入らない',
+      pv.publish_plan([{'sku': 'K11309', 'status': 'available', 'images': ['/assets/products/k11309/01.jpg']}],
+                      {'K11309_M05_cheap.jpg': {'状態': '合格'}}, '20261206'), [])
+check('cheap：photo_v2.py の正規表現も同じ（2か所）', open(os.path.join(HERE, 'photo_v2.py'), encoding='utf-8').read().count("r'(K\\d{5})_([MF]0[1-8])\\.jpg$'"), 2)
+
+# 模擬：make_tryon を Gemini なしで通す（5枚が _cheap.jpg・README は追記・台帳に cheap）
+_t = tempfile.mkdtemp()
+pv.TRYON_DIR = os.path.join(_t, 'tryon'); pv.TRYON_FILE = os.path.join(_t, 'TRYON_REQUEST')
+pv.MODEL_DIR = os.path.join(_t, 'models'); pv.STOP_FILE = os.path.join(_t, 'STOP')
+pv.ROOT = _t
+os.makedirs(pv.COST_DIR, exist_ok=True)
+pv.load_image = lambda u: Image.new('RGB', (900, 1200), (120, 120, 120))
+pv.dump_b64 = lambda path, width=8000: None
+_tc = []
+
+
+def _tryon_http(path, body=None, timeout=180):
+    _tc.append((path, body))
+    m = path.split('/')[1].split(':')[0]
+    return {'candidates': [{'content': {'parts': [{'inlineData': {'mimeType': 'image/png', 'data': PNG64}}]}}],
+            'usageMetadata': {'promptTokenCount': 2700, 'candidatesTokenCount': 1590,
+                              'candidatesTokensDetails': [{'modality': 'IMAGE', 'tokenCount': 1120}]} if m == pv.IMAGE_MODEL else
+                             {'promptTokenCount': 850, 'candidatesTokenCount': 1550}}
+
+
+pv.gemini_http = _tryon_http
+_od = os.path.join(pv.TRYON_DIR, pv.now_jst().strftime('%Y%m%d')); os.makedirs(_od)
+open(os.path.join(_od, 'README.txt'), 'w', encoding='utf-8').write('着せる試し（前の回）\nK10562_M06.jpg：21.22円\n')
+Image.new('RGB', (10, 10)).save(os.path.join(_od, 'K11309_M05.jpg'))
+_before = open(os.path.join(_od, 'K11309_M05.jpg'), 'rb').read()
+_tp = [{'sku': s, 'status': 'available', 'genre': g, 'category': c, 'images': ['/assets/products/x/01.jpg'], 'spec': [['サイズ', '着丈70cm・身幅55cm']]}
+       for s, g, c in (('K11309', 'tops', 'トップス／シャツ'), ('K10614', 'outer', 'アウター／ジャケット'), ('K11494', 'tops', 'トップス／ニット'),
+                       ('K11450', 'tops', 'トップス／スウェット'), ('K10562', 'bottoms', 'パンツ／デニム'))]
+open(pv.TRYON_FILE, 'w', encoding='utf-8').write(_req)
+_b2 = pv.Budget(); _sp0 = _b2.spent
+pv.make_tryon(_tp, _b2)
+_made = sorted(n for n in os.listdir(_od) if n.endswith('_cheap.jpg'))
+check('模擬：5枚が _cheap.jpg の名前でできる', _made,
+      sorted(f'{s}_{m}_cheap.jpg' for s, m in (('K11309', 'M05'), ('K10614', 'M05'), ('K11494', 'F06'), ('K11450', 'F06'), ('K10562', 'M06'))))
+check('模擬：上の型の絵（K11309_M05.jpg）は上書きしない', open(os.path.join(_od, 'K11309_M05.jpg'), 'rb').read() == _before, True)
+check('模擬：Gemini は安い型だけを5回・4:5 で呼ぶ', [(p.split('/')[1].split(':')[0], b['generationConfig']) for p, b in _tc],
+      [(pv.IMAGE_MODEL, pv.TRYON_CHEAP_GEN)] * 5)
+check('模擬：1回に画像2枚（モデル＋商品）と頼み文', [[('inline_data' in x, 'text' in x) for x in b['contents'][0]['parts']] for p, b in _tc][0],
+      [(True, False), (True, False), (False, True)])
+_rd = open(os.path.join(_od, 'README.txt'), encoding='utf-8').read()
+check('模擬：README は追記（前の回の行が残る）', '前の回' in _rd and 'K10562_M06.jpg：21.22円' in _rd, True)
+check('模擬：README に回の見出し行と5枚', (_rd.count('===== 着せる試し'), sum(1 for l in _rd.splitlines() if '_cheap.jpg：' in l)), (1, 5))
+_rows = [r for r in csv.DictReader(open(pv.COST_CSV, encoding='utf-8')) if '着せる試し' in r['処理']]
+check('模擬：台帳の処理に cheap・型は安い型', [('cheap' in r['処理'], r['モデル']) for r in _rows], [(True, pv.IMAGE_MODEL)] * 5)
+_one = [float(r['概算円']) for r in _rows]
+check('模擬：1枚 約5.3円（15円・40円の上限の内側）', (all(5.0 < y < 6.0 for y in _one), abs((_b2.spent - _sp0) - sum(_one)) < 0.05), (True, True))
+check('模擬：頼みのファイルは消える', os.path.exists(pv.TRYON_FILE), False)
+open(pv.TRYON_FILE, 'w', encoding='utf-8').write('K11309 M05 front back cheap\n')
+_tc.clear(); pv.make_tryon(_tp, _b2)
+_rd2 = open(os.path.join(_od, 'README.txt'), encoding='utf-8').read()
+check('模擬：同じ日の2回目も追記（見出し2つ・前の5枚が残る）', (_rd2.count('===== 着せる試し'), sum(1 for l in _rd2.splitlines() if '_cheap.jpg：' in l)), (2, 6))
+check('模擬：cheap は back を作らない', (len(_tc), any(n.endswith('_back.jpg') and 'K11309_M05' in n for n in os.listdir(_od))), (1, False))
 
 print(f'NG {ng}件／{ok + ng}' if ng else f'photo_v2：全部 OK（{ok}件）')
 sys.exit(1 if ng else 0)
