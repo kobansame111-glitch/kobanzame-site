@@ -4,7 +4,7 @@
 
 /custom/ を1枚作る。中身（柄・場所・値段・上限・注意）は data/custom.json。
 - お客さんが選ぶのは「サイズ」「場所ごとの柄」だけ。色・インクは選べない（小判鮫が決める）。
-- 選ぶと、スウェットの前・後ろの線画に柄を重ねた見本がその場で変わる（ブラウザの中だけ。サーバーに送らない）。
+- 選ぶと、スウェットの前・後ろの見本の画像（data/custom.json の bodies）に柄を重ねた見本がその場で変わる（ブラウザの中だけ。サーバーに送らない）。
 - 合計（税込）も同じ画面ですぐ変わる。場所を1つも選ばないと注文できない。
 - 注文は今の購入の仕組み（63c・CART_ENDPOINT）に「action: custom」を足して送る。送るのは「サイズ・場所ごとの柄ID」だけ（金額は送らない＝サーバーが計算し直す）。{ok,url} が返ったら Square のお支払い画面へ。
 - enabled が true でないとき（63c のカスタム受付がまだ本番に出ていない間）は「準備中」を出し、注文ボタンは出さない。見本と値段は見せる。
@@ -66,6 +66,7 @@ def _js(endpoint, cfg):
         'places': cfg.get('places', []),
         'designs': cfg.get('designs', []),
         'pxPerCm': cfg.get('px_per_cm', 3),
+        'bodies': {k: v for k, v in (cfg.get('bodies') or {}).items() if not k.startswith('_')},
     }
     return ('<script>(function(){var EP=' + json.dumps(endpoint) + ',CFG=' + json.dumps(data, ensure_ascii=False) + r''';
 var $=function(id){return document.getElementById(id)};
@@ -78,28 +79,22 @@ function placesChosen(){var n=0;CFG.places.forEach(function(p){if(st.pick[p.id])
 function totalTax(){var n=placesChosen();if(!n)return 0;var ex=CFG.bodyEx+CFG.placeEx*n;return Math.round(ex*(1+CFG.tax))}
 function designById(id){return CFG.designs.filter(function(d){return d.id===id})[0]||null}
 
-/* スウェットの線画（前/後ろ）。body=灰・線=濃いめ。place の中央に柄を重ねる */
-function garmentSVG(side){var back=side==="back";
-  /* スウェット（長そで・そで口と裾にリブ）。身幅150px≒Sサイズの身幅約50cm＝1cm 3px */
-  var body="M92,34 L148,34 L196,48 L230,180 L212,188 L194,98 L194,214 L46,214 L46,98 L28,188 L10,180 L44,48 Z";
-  var neck=back?"M92,34 Q120,46 148,34":"M92,34 Q120,58 148,34";
-  return '<svg viewBox="0 0 240 222" role="img" aria-label="スウェットの見本">'
-    +'<path d="'+body+'" fill="#c8c8c8" stroke="#7a7a7a" stroke-width="2" stroke-linejoin="round"/>'
-    +'<path d="'+neck+'" fill="none" stroke="#7a7a7a" stroke-width="2"/>'
-    +(back?'':'<path d="M98,36 Q120,52 142,36" fill="none" stroke="#9a9a9a" stroke-width="1.2"/>')   /* 前の首リブ */
-    +'<line x1="46" y1="200" x2="194" y2="200" stroke="#7a7a7a" stroke-width="1.5"/>'   /* 裾リブ */
-    +'<line x1="14" y1="168" x2="31" y2="174" stroke="#7a7a7a" stroke-width="1.5"/><line x1="226" y1="168" x2="209" y2="174" stroke="#7a7a7a" stroke-width="1.5"/>'   /* そで口リブ */
-    +'<line x1="120" y1="'+(back?40:50)+'" x2="120" y2="200" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>'   /* 十字の目安（4つに分ける） */
-    +'<line x1="46" y1="123" x2="194" y2="123" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>'
+/* 見本のボディ（前/後ろ）。ChatGPT で作ったスウェットの画像（背景は透明・data/custom.json の bodies）。place の中央に柄を重ねる */
+function garmentSVG(side){var b=(CFG.bodies||{})[side]||{};
+  var W=Number(b.w)||744,H=Number(b.h)||715,cx=Number(b.cx)||W/2,L=Number(b.left)||0,R=Number(b.right)||W,T=Number(b.top)||0,M=Number(b.mid)||H/2,B=Number(b.bottom)||H;
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="スウェットの見本（'+(side==="back"?"後ろ":"前")+'）">'
+    +'<image href="'+esc(b.file||"")+'" x="0" y="0" width="'+W+'" height="'+H+'"/>'
+    +'<line x1="'+cx+'" y1="'+T+'" x2="'+cx+'" y2="'+B+'" stroke="#555" stroke-width="2.5" stroke-dasharray="10 8" opacity=".7"/>'   /* 十字の目安（4つに分ける） */
+    +'<line x1="'+L+'" y1="'+M+'" x2="'+R+'" y2="'+M+'" stroke="#555" stroke-width="2.5" stroke-dasharray="10 8" opacity=".7"/>'
     +CFG.places.filter(function(p){return p.side===side}).map(function(p){return '<g id="cp-slot-'+p.id+'"></g>'}).join('')+'</svg>';
 }
 
-/* 柄を場所に重ねる（約12cm＝ボディ幅の約1/4で表示。白地の線画をそのまま patch 風に置く） */
+/* 柄を場所に重ねる（柄ごとの横×縦cmを、見本の画像の縮尺で置く。柄の背景は透明） */
 function placeCenter(placeId){var p=CFG.places.filter(function(x){return x.id===placeId})[0]||{};return {x:Number(p.x)||100,y:Number(p.y)||110}}
 function drawSlot(placeId){
   var g=$("cp-slot-"+placeId);if(!g)return;var id=st.pick[placeId],d=id&&designById(id);
   if(!d){g.innerHTML="";return}
-  var k=CFG.pxPerCm||3,w=(Number(d.w_cm)||10)*k,h=(Number(d.h_cm)||10)*k,c=placeCenter(placeId);   // 見本の絵は1cm＝3px（Sサイズの身幅約50cm＝150px）。柄ごとの横×縦（data/custom.json）
+  var k=CFG.pxPerCm||3,w=(Number(d.w_cm)||10)*k,h=(Number(d.h_cm)||10)*k,c=placeCenter(placeId);   // 見本の画像は1cm＝px_per_cm（身幅約50cm）。柄ごとの横×縦（data/custom.json）
   g.innerHTML='<image href="'+esc(d.file)+'" x="'+(c.x-w/2)+'" y="'+(c.y-h/2)+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid meet"/>';
 }
 function renderSum(){
