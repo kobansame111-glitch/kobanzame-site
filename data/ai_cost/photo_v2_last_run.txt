@@ -1,11 +1,10 @@
-2026-12-06 10:27
-M05_1.jpg：21.16円
-M05_2.jpg：20.97円
-M06_1.jpg：20.98円
-M06_2.jpg：20.98円
-F05_1.jpg：21.10円
-F05_2.jpg：21.11円
-F06_1.jpg：21.01円
-F06_2.jpg：21.13円
-固定モデルの候補を /home/runner/work/kobanzame-site/kobanzame-site/data/ai_cost/models/20261206 に作りました（MODEL_REQUEST は消しました）
-今月のこの処理のAI代（概算）：464.7円／上限 1000円
+2026-12-06 10:38
+K10562_M06.jpg：21.22円
+K11449_M06.jpg：21.22円
+K11309_M05.jpg：21.17円
+K11450_F06.jpg：21.31円
+K11494_F06.jpg：21.03円
+K10614_M05.jpg：21.17円
+K11308_F06.jpg：21.09円
+着せる試しを /home/runner/work/kobanzame-site/kobanzame-site/data/ai_cost/tryon/20261206 に作りました（TRYON_REQUEST は消しました）
+今月のこの処理のAI代（概算）：612.9円／上限 1000円
