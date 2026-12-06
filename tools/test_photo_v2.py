@@ -221,6 +221,12 @@ tp = {'spec': {'サイズ': '実寸 身幅57cm・着丈73cm・肩幅53cm・袖�
 check('着せる試し：寸法を拾う', (pv.spec_cm(tp, '身幅'), pv.spec_cm(tp, '着丈'), pv.spec_cm(tp, '股下')), (57.0, 73.0, None))
 tq = pv.tryon_prompt(tp)
 check('着せる試し：頼み文に寸法と「描き直さない」', all(w in tq for w in ('chest width (flat) 57 cm', 'Do not add, remove, redraw')), True)
+# 2026-12-06 ラルフローレン型の3枚（全身の正面・後ろ姿・胸から上）
+check('着せる試し：向き（書かなければ front・知らない語は無視）', pv.tryon_poses('K10562 M02 front back bust\nK11309 M01\nK11450 F02 bust side'),
+      {'K10562': ['front', 'back', 'bust'], 'K11309': ['front'], 'K11450': ['bust']})
+check('着せる試し：向きを書いても組は今までどおり', pv.tryon_requests('K10562 M02 front back bust'), [('K10562', 'M02')])
+check('着せる試し：背面は v2_back だけ（無ければ作らない）', (pv.back_image({'images': ['/a/v2_front.jpg', '/a/v2_back.jpg']}), pv.back_image({'images': ['/a/01.jpg', '/a/02.jpg']})), ('/a/v2_back.jpg', None))
+check('着せる試し：後ろ姿・胸から上の頼み文', ('behind' in pv.tryon_pose_text('back'), 'mid-chest' in pv.tryon_pose_text('bust'), pv.tryon_pose_text('front')), (True, True, ''))
 
 # ---- 着せた写真の検品（2026-11-28） ----
 allsame = {'items': {k: 'same' for k in pv.CHECK_ITEMS}, 'problem': ''}

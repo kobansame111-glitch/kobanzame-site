@@ -872,6 +872,43 @@ def tryon_requests(text):
     return out[:TRYON_MAX]
 
 
+# 2026-12-06 龍さん：ラルフローレンの商品ページの並び（全身の正面・後ろ姿・胸から上）を参考にする。
+# TRYON_REQUEST の行の後ろに front／back／bust を書くと、その向きを作る（書かなければ今までどおり front だけ）。
+TRYON_POSES = ('front', 'back', 'bust')
+
+
+def tryon_poses(text):
+    """TRYON_REQUEST の中身 → {品番: [向き…]}（書かなければ ['front']・純粋関数・テスト対象）"""
+    out = {}
+    for line in text.splitlines():
+        m = re.match(r'\s*(K\d{5})\s+[MF]0[1-4]\b(.*)', line.strip(), re.I)
+        if m:
+            poses = [w for w in re.findall(r'[a-z]+', m.group(2).lower()) if w in TRYON_POSES]
+            out.setdefault(m.group(1).upper(), list(dict.fromkeys(poses)) or ['front'])
+    return out
+
+
+def back_image(p):
+    """背面の写真（v2_back）の場所。無ければ None（推測で選ばない・純粋関数・テスト対象）"""
+    for u in p.get('images') or []:
+        if 'v2_back' in str(u):
+            return u
+    return None
+
+
+def tryon_pose_text(pose):
+    """向きごとの頼み文の頭（純粋関数）"""
+    if pose == 'back':
+        return ('Image 2 shows the BACK of the garment. Create a photo of the SAME person from image 1, seen from directly behind '
+                '(back view, full body, standing naturally, same background, lighting and camera distance), wearing the garment. '
+                'Show the back of the garment exactly as in image 2. ')
+    if pose == 'bust':
+        return ('Create a close-up photo of the SAME person from image 1, framed from the mid-chest up to the top of the head, '
+                'facing the camera, same background and lighting, wearing the garment. Show the collar, neckline, fabric texture '
+                'and upper buttons clearly. ')
+    return ''
+
+
 def spec_cm(p, word):
     """商品の説明（spec・サイズの欄）から「身幅57cm」などの数字を拾う（無ければ None・純粋関数・テスト対象）"""
     sp = p.get('spec') or {}
@@ -900,7 +937,9 @@ def tryon_prompt(p):
 
 def make_tryon(products, budget):
     """TRYON_REQUEST の組を作り、tryon/YYYYMMDD/ に置く（商品データ・サイトは変えない）"""
-    pairs = tryon_requests(open(TRYON_FILE, encoding='utf-8').read())
+    text = open(TRYON_FILE, encoding='utf-8').read()
+    pairs = tryon_requests(text)
+    poses = tryon_poses(text)
     by = {p.get('sku'): p for p in products}
     od = os.path.join(TRYON_DIR, now_jst().strftime('%Y%m%d')); os.makedirs(od, exist_ok=True)
     lines = [f'着せる試し（{now_jst():%Y-%m-%d %H:%M}・型 {PRO_IMAGE_MODEL}）']
@@ -908,23 +947,29 @@ def make_tryon(products, budget):
         p = by.get(sku)
         if not p:
             lines.append(f'{sku} {mid}：商品データに無い'); log(lines[-1]); continue
-        if os.path.exists(STOP_FILE) or not budget.can_spend(TRYON_PER_IMAGE_YEN):
-            lines.append(f'{sku} {mid}：お金の上限で作らず'); log(lines[-1]); continue
-        try:
-            model_im = load_image('/' + os.path.relpath(os.path.join(MODEL_DIR, MODEL_PICK[mid] + '.jpg'), ROOT))
-            g_im = load_image((p.get('images') or [None])[0])
-            g_im.thumbnail((1200, 1500))
-            before = budget.spent
-            res, y = gemini_logged(budget, sku, f'着せる試し {mid}', PRO_IMAGE_MODEL,
-                                   [img_part(model_im), img_part(g_im), {'text': tryon_prompt(p)}], MODEL_GEN, images=1)
-            if y > TRYON_PER_IMAGE_YEN:
-                Budget.stop(f'着せる試し {sku} の1枚が {y:.1f}円（上限 {TRYON_PER_IMAGE_YEN:.0f}円）')
-            image_from_response(res).save(os.path.join(od, f'{sku}_{mid}.jpg'), quality=90, optimize=True)
-            g_im.save(os.path.join(od, f'{sku}_src.jpg'), quality=85)
-            lines.append(f'{sku}_{mid}.jpg：{budget.spent - before:.2f}円')
-        except Exception as e:
-            lines.append(f'{sku} {mid}：失敗 {e!r}'[:300])
-        log(lines[-1])
+        for pose in poses.get(sku, ['front']):
+            name = f'{sku}_{mid}.jpg' if pose == 'front' else f'{sku}_{mid}_{pose}.jpg'
+            src_url = back_image(p) if pose == 'back' else (p.get('images') or [None])[0]
+            if not src_url:
+                lines.append(f'{name}：背面の写真（v2_back）が無いので作らず'); log(lines[-1]); continue
+            if os.path.exists(STOP_FILE) or not budget.can_spend(TRYON_PER_IMAGE_YEN):
+                lines.append(f'{name}：お金の上限で作らず'); log(lines[-1]); continue
+            try:
+                model_im = load_image('/' + os.path.relpath(os.path.join(MODEL_DIR, MODEL_PICK[mid] + '.jpg'), ROOT))
+                g_im = load_image(src_url)
+                g_im.thumbnail((1200, 1500))
+                before = budget.spent
+                res, y = gemini_logged(budget, sku, f'着せる試し {mid} {pose}', PRO_IMAGE_MODEL,
+                                       [img_part(model_im), img_part(g_im), {'text': tryon_pose_text(pose) + (tryon_prompt(p) if pose == 'front' else tryon_prompt(p).replace('same face, hair, body shape, pose, background, lighting and camera', 'same face, hair, body shape, background and lighting'))}],
+                                       MODEL_GEN, images=1)
+                if y > TRYON_PER_IMAGE_YEN:
+                    Budget.stop(f'着せる試し {sku} の1枚が {y:.1f}円（上限 {TRYON_PER_IMAGE_YEN:.0f}円）')
+                image_from_response(res).save(os.path.join(od, name), quality=90, optimize=True)
+                g_im.save(os.path.join(od, f'{sku}_src.jpg' if pose != 'back' else f'{sku}_src_back.jpg'), quality=85)
+                lines.append(f'{name}：{budget.spent - before:.2f}円')
+            except Exception as e:
+                lines.append(f'{name}：失敗 {e!r}'[:300])
+            log(lines[-1])
     with open(os.path.join(od, 'README.txt'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(lines) + '\n')
     for name in sorted(os.listdir(od)):
