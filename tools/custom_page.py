@@ -55,7 +55,6 @@ def _js(endpoint, cfg):
         'bodyEx': cfg.get('body_price_ex', 3000),
         'placeEx': cfg.get('place_price_ex', 2000),
         'tax': cfg.get('tax_rate', 0.1),
-        'printWidthCm': cfg.get('print_width_cm', 12),
         'sizes': cfg.get('sizes', []),
         'places': cfg.get('places', []),
         'designs': cfg.get('designs', []),
@@ -64,7 +63,7 @@ def _js(endpoint, cfg):
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function yen(n){return Number(n).toLocaleString("ja-JP")+"円"}
-var st={size:(CFG.sizes[0]||""),pick:{},busy:false};   // pick: {placeId: designId}／busy: 注文を送って返事を待っている間 true（柄・サイズを変えても注文ボタンを押せるようにしない）
+var st={size:(CFG.sizes[0]||""),pick:{},busy:false,key:"",keySig:""};   // key: 同じ選び方で送り直したときは同じ合言葉（サーバーが同じ支払いリンクを返す＝二度押しで二重にならない）   // pick: {placeId: designId}／busy: 注文を送って返事を待っている間 true（柄・サイズを変えても注文ボタンを押せるようにしない）
 CFG.places.forEach(function(p){st.pick[p.id]=""});
 function placesChosen(){var n=0;CFG.places.forEach(function(p){if(st.pick[p.id])n++});return n}
 /* 合計（税込）。サーバー（63c）と同じ式：(ボディ + 1柄 × 場所数) × (1+税)。場所0なら0 */
@@ -72,22 +71,24 @@ function totalTax(){var n=placesChosen();if(!n)return 0;var ex=CFG.bodyEx+CFG.pl
 function designById(id){return CFG.designs.filter(function(d){return d.id===id})[0]||null}
 
 /* スウェットの線画（前/後ろ）。body=灰・線=濃いめ。place の中央に柄を重ねる */
-function garmentSVG(placeId,backNeck){
+function garmentSVG(side){var backNeck=side==="back";
   var neck=backNeck?"M80,44 Q100,52 120,44":"M78,44 Q100,60 122,44";
   var body="M70,40 Q100,31 130,40 L152,54 L182,72 L171,112 L152,102 L152,212 L48,212 L48,102 L29,112 L18,72 L48,54 Z";
   return '<svg viewBox="0 0 200 230" role="img" aria-label="スウェットの見本">'
     +'<path d="'+body+'" fill="#c3c3c3" stroke="#7a7a7a" stroke-width="2" stroke-linejoin="round"/>'
     +'<path d="'+neck+'" fill="none" stroke="#7a7a7a" stroke-width="2"/>'
     +'<line x1="48" y1="204" x2="152" y2="204" stroke="#7a7a7a" stroke-width="1.5"/>'   /* 裾リブ */
-    +'<g id="cp-slot-'+placeId+'"></g></svg>';
+    +'<line x1="100" y1="50" x2="100" y2="204" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="3 3"/>'   /* 十字の目安（4つに分ける） */
+    +'<line x1="48" y1="126" x2="152" y2="126" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="3 3"/>'
+    +CFG.places.filter(function(p){return p.side===side}).map(function(p){return '<g id="cp-slot-'+p.id+'"></g>'}).join('')+'</svg>';
 }
 /* 柄を場所に重ねる（約12cm＝ボディ幅の約1/4で表示。白地の線画をそのまま patch 風に置く） */
-function placeCenter(placeId){return placeId==="back"?{x:100,y:104}:{x:100,y:120}}
+function placeCenter(placeId){var p=CFG.places.filter(function(x){return x.id===placeId})[0]||{};return {x:Number(p.x)||100,y:Number(p.y)||110}}
 function drawSlot(placeId){
   var g=$("cp-slot-"+placeId);if(!g)return;var id=st.pick[placeId],d=id&&designById(id);
   if(!d){g.innerHTML="";return}
-  var w=30,c=placeCenter(placeId);   // 30 ≈ ボディ幅104pxの約29%（約12cm相当）
-  g.innerHTML='<image href="'+esc(d.file)+'" x="'+(c.x-w/2)+'" y="'+(c.y-w/2)+'" width="'+w+'" height="'+w+'" preserveAspectRatio="xMidYMid meet"/>';
+  var w=(Number(d.w_cm)||10)*2,h=(Number(d.h_cm)||10)*2,c=placeCenter(placeId);   // 見本の絵はボディ幅104px≒Sサイズの身幅約52cm＝1cm約2px。柄ごとの横×縦（data/custom.json）
+  g.innerHTML='<image href="'+esc(d.file)+'" x="'+(c.x-w/2)+'" y="'+(c.y-h/2)+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid meet"/>';
 }
 function renderSum(){
   var n=placesChosen();
@@ -104,7 +105,7 @@ function renderDesigns(){
     none.innerHTML='<small>なし</small>';none.onclick=function(){if(st.busy)return;st.pick[p.id]="";refresh()};wrap.appendChild(none);
     CFG.designs.forEach(function(d){
       var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",String(st.pick[p.id]===d.id));b.dataset.id=d.id;
-      b.innerHTML='<img src="'+esc(d.file)+'" alt="'+esc(d.name)+'" loading="lazy"><small>'+esc(d.name)+'</small>';
+      b.innerHTML='<img src="'+esc(d.file)+'" alt="'+esc(d.name)+'" loading="lazy"><small>'+esc(d.name)+(d.w_cm?'<br>'+esc(d.w_cm)+'×'+esc(d.h_cm)+'cm':'')+'</small>';
       b.onclick=function(){if(st.busy)return;st.pick[p.id]=d.id;refresh()};wrap.appendChild(b);
     });
   });
@@ -124,6 +125,7 @@ function order(){
   st.busy=true;cpLockControls(true);var btn=$("cp-order");btn.disabled=true;var t0=btn.textContent;btn.textContent="準備中…";
   /* 送るのは サイズ・場所ごとの柄ID だけ（金額は送らない＝サーバーが計算し直す） */
   var body={action:"custom",size:st.size};CFG.places.forEach(function(p){body[p.id]=st.pick[p.id]||""});
+  var sig=JSON.stringify(body);if(!st.key||st.keySig!==sig){st.key="k"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);st.keySig=sig}body.key=st.key;
   fetch(EP,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
     if(j&&j.ok&&j.url){btn.textContent="お支払いの画面へ移ります…";location.href=j.url;return}
     st.busy=false;cpLockControls(false);btn.textContent=t0;renderSum();
@@ -140,8 +142,10 @@ document.addEventListener("DOMContentLoaded",function(){
   });
   /* 場所ごとの見本＋柄えらび */
   var pv=$("cp-preview"),pl=$("cp-places");
+  [["front","前（正面から見た向き）"],["back","後ろ（背中側から見た向き）"]].forEach(function(sd){
+    var fig=document.createElement("figure");fig.className="cp-garment";fig.innerHTML=garmentSVG(sd[0])+'<figcaption>'+esc(sd[1])+'</figcaption>';pv.appendChild(fig);
+  });
   CFG.places.forEach(function(p){
-    var fig=document.createElement("figure");fig.className="cp-garment";fig.innerHTML=garmentSVG(p.id,p.id==="back")+'<figcaption>'+esc(p.label)+'</figcaption>';pv.appendChild(fig);
     var box=document.createElement("div");box.className="cp-place";box.innerHTML='<b>'+esc(p.label)+'</b><div class="cp-designs" id="cp-designs-'+p.id+'"></div>';pl.appendChild(box);
   });
   refresh();
@@ -161,6 +165,8 @@ def build(write, head, foot, endpoint, shop_name, cfg):
     tax = cfg.get('tax_rate', 0.1)
     one = round((body_ex + place_ex) * (1 + tax))
     two = round((body_ex + place_ex * 2) * (1 + tax))
+    nmax = len(cfg.get('places', []))
+    allp = round((body_ex + place_ex * nmax) * (1 + tax))
 
     order_block = (
         '<button type="button" class="btn kin cp-order" id="cp-order" disabled>お支払いへ進む</button>'
@@ -175,7 +181,7 @@ def build(write, head, foot, endpoint, shop_name, cfg):
     main = _css() + f'''
 <main class="wrap page cp">
   <h1>カスタムプリント 古着スウェット</h1>
-  <p class="cp-lead">古着のスウェット1枚に、小判鮫オリジナルの柄を刷ってお送りします（オンライン限定・受注生産）。サイズと、プリントする場所ごとの柄をえらんでください。スウェットの色はランダム、インクは油性の黒か白の1色を小判鮫がえらびます。プリントの大きさは幅約{_esc(cfg.get("print_width_cm", 12))}cmです。</p>
+  <p class="cp-lead">古着のスウェット1枚に、小判鮫オリジナルの柄を刷ってお送りします（オンライン限定・受注生産）。サイズと、プリントする場所ごとの柄をえらんでください。刷る場所は、前と後ろをそれぞれ十字で4つに分けた「左上・右上・左下・右下」（全部で{nmax}か所）から、いくつでもえらべます。スウェットの色はランダム、インクは油性の黒か白の1色を小判鮫がえらびます。プリントの大きさは柄ごとに決まっています（どれも10cm前後）。</p>
 
   <h2>仕上がりの見本</h2>
   <div class="cp-preview" id="cp-preview"></div>
@@ -191,7 +197,7 @@ def build(write, head, foot, endpoint, shop_name, cfg):
   <div class="cp-sum">
     <div id="cp-sumlines"></div>
     <div id="cp-total">場所を1つ以上えらんでください</div>
-    <p class="cp-note-ink">1か所 {yen(one)}／2か所 {yen(two)}（いずれも税込・送料込み）。金額はご注文時にサーバーで計算し直します。</p>
+    <p class="cp-note-ink">1か所 {yen(one)}／2か所 {yen(two)}／全部の{nmax}か所 {yen(allp)}（いずれも税込・送料込み。1か所ふえるごとに {yen(round(place_ex * (1 + tax)))}）。金額はご注文時にサーバーで計算し直します。</p>
   </div>
   {order_block}
 
@@ -201,6 +207,13 @@ def build(write, head, foot, endpoint, shop_name, cfg):
   </ul>
 </main>
 ''' + _js(endpoint, cfg)
+
+    if cfg.get('test_page'):   # オーナーの試し用（隠しページ・検索に出さない・サイトマップに入れない）。受付の可否はサーバー（66番の CP_ENABLE）が決める
+        tcfg = dict(cfg, enabled=True)
+        tmain = main.replace('<h1>カスタムプリント 古着スウェット</h1>', '<p class="cp-prep">【テスト用のページ】公開前の試しです。お支払いの画面まで進めます（払わずに戻れば何も起きません）。</p><h1>カスタムプリント 古着スウェット</h1>', 1)
+        if not enabled:
+            tmain = tmain.replace(order_block, '<button type="button" class="btn kin cp-order" id="cp-order" disabled>お支払いへ進む</button><p class="cp-msg" id="cp-msg" hidden></p>', 1).replace(_js(endpoint, cfg), _js(endpoint, tcfg), 1)
+        write('/custom/test/index.html', head('ja', 'カスタムプリント（テスト）｜' + shop_name, 'テスト用', '/custom/test/', noindex=True) + tmain + foot('ja'))
 
     desc = 'あなたの好きな柄をえらぶ、小判鮫のカスタムプリント古着スウェット。オンライン限定・受注生産。サイズと場所ごとの柄をえらぶと、仕上がりの見本がその場で見られます。'
     write(path + 'index.html', head('ja', 'カスタムプリント古着スウェット｜' + shop_name, desc, path, noindex=(not enabled)) + main + foot('ja'))

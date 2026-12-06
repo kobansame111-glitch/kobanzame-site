@@ -63,24 +63,24 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
     check('はじめ：合計は「場所を1つ以上えらんでください」', (await totalText(p)).indexOf('場所を1つ以上') >= 0, true);
 
     // 前だけ＝柄01 → 5,500円・注文できる・前の見本に柄が出る
-    await pick(p, 'front', 1); await p.waitForTimeout(40);
+    await pick(p, 'f_tl', 1); await p.waitForTimeout(40);
     check('前だけ：合計 5,500円（税込）', (await totalText(p)).indexOf('5,500円') >= 0, true);
     check('前だけ：注文ボタンが押せる', await orderDisabled(p), false);
-    check('前だけ：前の見本に柄が出る', await slotHas(p, 'front'), true);
-    check('前だけ：後ろの見本には柄が出ない', await slotHas(p, 'back'), false);
+    check('前だけ：前の見本に柄が出る', await slotHas(p, 'f_tl'), true);
+    check('前だけ：後ろの見本には柄が出ない', await slotHas(p, 'b_br'), false);
 
     // 両方＝後ろにも柄02 → 7,700円
-    await pick(p, 'back', 2); await p.waitForTimeout(40);
+    await pick(p, 'b_br', 2); await p.waitForTimeout(40);
     check('両方：合計 7,700円（税込）', (await totalText(p)).indexOf('7,700円') >= 0, true);
-    check('両方：後ろの見本にも柄が出る', await slotHas(p, 'back'), true);
+    check('両方：後ろの見本にも柄が出る', await slotHas(p, 'b_br'), true);
 
     // 前を「なし」に戻す → 後ろだけ＝5,500円
-    await pick(p, 'front', 0); await p.waitForTimeout(40);
+    await pick(p, 'f_tl', 0); await p.waitForTimeout(40);
     check('後ろだけ：合計 5,500円（税込）', (await totalText(p)).indexOf('5,500円') >= 0, true);
-    check('後ろだけ：前の見本の柄は消える', await slotHas(p, 'front'), false);
+    check('後ろだけ：前の見本の柄は消える', await slotHas(p, 'f_tl'), false);
 
     // 両方「なし」→ 注文できない
-    await pick(p, 'back', 0); await p.waitForTimeout(40);
+    await pick(p, 'b_br', 0); await p.waitForTimeout(40);
     check('両方なし：注文できない（ボタン無効）', await orderDisabled(p), true);
 
     await p.close();
@@ -88,29 +88,29 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
   {
     // 注文の送信：size・場所ごとの柄IDだけ送る（金額は送らない）。前=01・後ろ=なし
     const { p, posts } = await open();
-    await pick(p, 'front', 1); await p.waitForTimeout(40);
+    await pick(p, 'f_tl', 1); await p.waitForTimeout(40);
     await p.evaluate(() => document.getElementById('cp-order').click());
     await p.waitForTimeout(120);
     check('注文：63c に1回 POST する', posts.length, 1);
     const body = posts[0] || {};
     check('注文：action は custom', body.action, 'custom');
     check('注文：size が入る', typeof body.size === 'string' && body.size.length > 0, true);
-    check('注文：前=01・後ろ=空', [body.front, body.back], ['01', '']);
+    check('注文：前=01・後ろ=空', [body.f_tl, body.b_br], ['01', '']);
     check('注文：金額（amount/total/price）は送らない', ['amount', 'total', 'price'].some((k) => k in body), false);
     await p.close();
   }
   {
     // Codex P1：注文を送って返事を待つ間は、柄・サイズを変えても注文ボタンを再び押せるようにしない（2回目の POST を出さない）
     const { p, posts } = await open({ hold: true });
-    await pick(p, 'front', 1); await p.waitForTimeout(40);
+    await pick(p, 'f_tl', 1); await p.waitForTimeout(40);
     await p.evaluate(() => document.getElementById('cp-order').click());
     await p.waitForTimeout(80);
     check('送信中：注文ボタンは無効・文字は「準備中…」', [await orderDisabled(p), await p.evaluate(() => document.getElementById('cp-order').textContent)], [true, '準備中…']);
     // Codex P1：送信中は、サイズ・柄の選択ボタンもすべて無効にする（送った内容と画面がずれない）
     check('送信中：サイズの選択ボタンも無効', await p.evaluate(() => Array.prototype.every.call(document.querySelectorAll('#cp-sizes button'), (b) => b.disabled)), true);
     check('送信中：柄の選択ボタンも無効', await p.evaluate(() => Array.prototype.every.call(document.querySelectorAll('[id^="cp-designs-"] button'), (b) => b.disabled)), true);
-    await pick(p, 'back', 2); await p.waitForTimeout(40);
-    check('送信中に柄を押しても選択は変わらない（後ろの見本は出ない）', await slotHas(p, 'back'), false);
+    await pick(p, 'b_br', 2); await p.waitForTimeout(40);
+    check('送信中に柄を押しても選択は変わらない（後ろの見本は出ない）', await slotHas(p, 'b_br'), false);
     check('送信中に柄を変えても、注文ボタンは再び押せない', await orderDisabled(p), true);
     await p.evaluate(() => { document.getElementById('cp-order').disabled = false; document.getElementById('cp-order').click(); });   // 無理に押された時も、入口で止める
     await p.waitForTimeout(120);
@@ -120,7 +120,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
   {
     // 失敗の返事が来たら、選択ボタンも注文ボタンも元に戻る（もう一度選び直して注文できる）
     const { p } = await open({ failPost: true });
-    await pick(p, 'front', 1); await p.waitForTimeout(40);
+    await pick(p, 'f_tl', 1); await p.waitForTimeout(40);
     await p.evaluate(() => document.getElementById('cp-order').click());
     await p.waitForTimeout(150);
     check('失敗後：サイズの選択ボタンが再び有効', await p.evaluate(() => Array.prototype.some.call(document.querySelectorAll('#cp-sizes button'), (b) => !b.disabled)), true);
@@ -132,7 +132,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
     // 失敗の返事が来たら、注文ボタンが元に戻る（もう一度押せる）
     const { p } = await open();
     await p.route('https://example.invalid/**', (r) => r.request().method() === 'POST' ? r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: false, code: 'error' }) }) : r.fulfill({ status: 200, body: '' }));
-    await pick(p, 'front', 1); await p.waitForTimeout(40);
+    await pick(p, 'f_tl', 1); await p.waitForTimeout(40);
     await p.evaluate(() => document.getElementById('cp-order').click());
     await p.waitForTimeout(150);
     check('失敗の返事：注文ボタンが元に戻り（有効・元の文字）、もう一度押せる', [await orderDisabled(p), await p.evaluate(() => document.getElementById('cp-order').textContent)], [false, 'お支払いへ進む']);
@@ -141,7 +141,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
   {
     // Codex P2：サイズを変えたら、合計欄の「サイズ ◯」も更新する（送る内容と一致）
     const { p, posts } = await open();
-    await pick(p, 'front', 1); await p.waitForTimeout(40);
+    await pick(p, 'f_tl', 1); await p.waitForTimeout(40);
     await p.evaluate(() => { var s = document.querySelectorAll('#cp-sizes button'); s[s.length - 1].click(); }); await p.waitForTimeout(40);
     const sizeAfter = await p.evaluate(() => document.getElementById('cp-sumlines').innerHTML.split('<br>')[0]);
     const lastSize = await p.evaluate(() => { var s = document.querySelectorAll('#cp-sizes button'); return s[s.length - 1].textContent; });
