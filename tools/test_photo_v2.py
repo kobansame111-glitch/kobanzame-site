@@ -229,6 +229,38 @@ check('着せる試し：向きを書いても組は今までどおり', pv.tryo
 check('着せる試し：背面は v2_back だけ（無ければ作らない）', (pv.back_image({'images': ['/a/v2_front.jpg', '/a/v2_back.jpg']}), pv.back_image({'images': ['/a/01.jpg', '/a/02.jpg']})), ('/a/v2_back.jpg', None))
 check('着せる試し：後ろ姿・胸から上の頼み文', ('behind' in pv.tryon_pose_text('back'), 'mid-chest' in pv.tryon_pose_text('bust'), pv.tryon_pose_text('front')), (True, True, ''))
 
+# ---- 部品方式：12/6 の4人に1着だけ着せる（2026-12-06） ----
+check('部品方式：12/6 の4人の絵がある', all(os.path.exists(os.path.join(pv.MODEL_DIR, pv.MODEL_PICK[m] + '.jpg')) for m in pv.MODEL_V2), True)
+check('部品方式：服の種類', [pv.garment_kind({'category': c}) for c in ('メンズ／アウター／ジャケット', 'トップス／ニット', 'メンズ／トップス／シャツ',
+      'レディース／アウター／デニムジャケット', 'メンズ／パンツ／デニム', 'レディース／パンツ／パンツ', 'レディース／スカート／スカート',
+      'メンズ／靴／ブーツ', 'アクセサリー／ベルト', 'レディース／ワンピース／ロングワンピース')],
+      ['top', 'top', 'top', 'top', 'bottom', 'bottom', None, None, None, None])
+check('部品方式：分類に無ければ genre で（無ければ None）', [pv.garment_kind({'genre': g}) for g in ('outer', 'bottoms', 'acc', None)], ['top', 'bottom', None, None])
+old_tq = pv.tryon_prompt(tp)
+check('部品方式：前の8人の頼み文は1文字も変えない', [pv.tryon_prompt(tp, m) for m in ('M01', 'M02', 'M03', 'M04', 'F01', 'F02', 'F03', 'F04')], [old_tq] * 8)
+check('部品方式：前の8人の頼み文（灰色のTを置き換える）', ('replacing the plain gray T-shirt' in old_tq, 'Keep the gray trousers and white sneakers' in old_tq), (True, True))
+_top = {'category': 'メンズ／アウター／ジャケット', 'genre': 'outer', 'spec': [['サイズ', '実寸 身幅58cm・着丈58cm・肩幅58cm']]}
+_tv = pv.tryon_prompt(_top, 'M06')
+check('部品方式：トップスは白Tの上に重ね、アウターは前を閉じる・黒ズボンと黒い靴は残す',
+      all(w in _tv for w in ('OVER the plain white T-shirt', 'closed at the front', 'Keep the plain black trousers and plain black shoes', 'chest width (flat) 58 cm')), True)
+check('部品方式：同じ姿勢・立ち位置・カメラ・画角・背景・輪郭を動かさない',
+      all(w in _tv for w in ('SAME pose', 'SAME standing position', 'SAME camera position', 'SAME framing', 'SAME background', 'head, hands and feet', 'Change ONLY')), True)
+check('部品方式：アウターでないトップスは「前を閉じる」を書かない', 'closed at the front' in pv.tryon_prompt({'category': 'トップス／ニット', 'genre': 'tops'}, 'F05'), False)
+_bt = {'category': 'メンズ／パンツ／デニム', 'genre': 'bottoms', 'spec': [['サイズ', '実寸 ウエスト74cm・股上31.5cm・股下78.5cm・わたり幅32.5cm・裾幅19.5cm']]}
+_bv = pv.tryon_prompt(_bt, 'M05')
+check('部品方式：パンツは黒ズボンと入れ替え・白Tは外に出す・黒い靴は残す・寸法4つ',
+      all(w in _bv for w in ('Replace the plain black trousers', 'untucked', 'plain black shoes exactly', 'waist 74 cm around', 'inseam 78.5 cm', 'thigh width (flat) 32.5 cm', 'hem width (flat) 19.5 cm')), True)
+check('部品方式：パンツの頼み文に灰色・重ね着の文は無い', ('gray' in _bv, 'OVER the plain white' in _bv, 'chest width' in _bv), (False, False, False))
+check('部品方式：後ろ姿・胸から上では「同じ姿勢・画角」を求めない', ('SAME pose' in pv.tryon_prompt(_top, 'M06', 'back'), 'SAME person' in pv.tryon_prompt(_top, 'M06', 'bust')), (False, True))
+check('部品方式：ウエストは 60cm 未満なら平置き（×2）', (pv.waist_round_cm(36), pv.waist_round_cm(74), pv.waist_round_cm(None)), (72, 74, None))
+check('部品方式：体に近いモデル（身幅×2と胸囲・肩幅）', (pv.nearest_model(_top, ['M05', 'M06']),
+      pv.nearest_model({'spec': [['サイズ', '実寸 身幅45cm・着丈84.5cm・肩幅48cm']]}, ['M05', 'M06']), pv.nearest_model({'spec': []}, ['M05', 'M06'])), ('M06', 'M05', None))
+check('部品方式：パンツが合うか（ウエスト −4〜+8・股下 −3〜+6）', [pv.pants_fit(_bt, m) for m in ('M05', 'M06', 'F05', 'F06')], [True, False, False, True])
+check('部品方式：股下が無いパンツは選ばない（推測しない）', pv.pants_fit({'spec': [['サイズ', '平置き：ウエスト36／股上33／わたり25／総丈78cm']]}, 'M05'), False)
+check('部品方式：正面の写真（v2_front → v2_ でない最初 → 1枚目）', (pv.front_image({'images': ['/a/v2_back.jpg', '/a/v2_front.jpg']}),
+      pv.front_image({'images': ['/a/v2_back.jpg', '/a/v2_mannequin.jpg', '/a/01.jpg']}), pv.front_image({'images': ['/a/v2_back.jpg']}), pv.front_image({})), ('/a/v2_front.jpg', '/a/01.jpg', '/a/v2_back.jpg', None))
+check('部品方式：新しい4人も頼みで読める', pv.tryon_requests('K10562 M06 front\nK10614 F06 front'), [('K10562', 'M06'), ('K10614', 'F06')])
+
 # ---- 着せた写真の検品（2026-11-28） ----
 allsame = {'items': {k: 'same' for k in pv.CHECK_ITEMS}, 'problem': ''}
 check('検品：全部 same なら載せる', pv.tryon_verdict(allsame), (True, ''))
@@ -338,7 +370,7 @@ check('載せる：背景をそろえる前の商品には入れない', pv.publ
 from PIL import Image as _I
 _c = pv.ai_wear_caption(_I.new('RGB', (928, 1152), 'white')) if os.path.exists(pv.FONT) else None
 check('載せる：帯を足しても画像は切らない', (_c.size[0], _c.size[1] > 1152) if _c else (928, True), (928, True))
-check('検品：選んだモデル8人', sorted(pv.MODEL_PICK), ['F01', 'F02', 'F03', 'F04', 'M01', 'M02', 'M03', 'M04'])
+check('検品：選んだモデル12人（12/6 の4人を足した）', sorted(pv.MODEL_PICK), ['F01', 'F02', 'F03', 'F04', 'F05', 'F06', 'M01', 'M02', 'M03', 'M04', 'M05', 'M06'])
 
 # ---- 写真の向きを直す（2026-11-29・v2：4つ並べて選ぶ） ----
 check('向き：最初は止めてある（試験で確かめてから入れる）', pv.ORIENT_ON, False)
