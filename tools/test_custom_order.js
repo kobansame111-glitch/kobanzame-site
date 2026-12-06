@@ -141,6 +141,17 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
     await p.close();
   }
   {
+    // Codex #222 P2：受付を止めている本番の /custom/（enabled=false・下の欄なし）でも、型をえらぶと見本が変わる（スクリプトが止まらない）
+    const H2 = execFileSync('python3', ['-c', PYGEN.replace('cfg["enabled"]=True', 'cfg["enabled"]=False')], { cwd: root, encoding: 'utf8', maxBuffer: 8 << 20 });
+    const p = await b.newPage({ viewport: { width: 390, height: 780 } });
+    const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
+    await p.route('**/assets/custom/**', (r) => r.fulfill({ status: 200, contentType: 'image/png', body: PNG }));
+    await p.setContent(H2, { waitUntil: 'load' }); await p.waitForTimeout(80);
+    await p.evaluate(() => document.querySelector('#cp-presets button[data-id="signature"]').click()); await p.waitForTimeout(40);
+    check('受付停止中：下の欄が無くてもエラーなし・型で見本が変わる', [errs.length, await slotHas(p, 'f_big'), await p.evaluate(() => !document.getElementById('cp-bar'))], [0, true, true]);
+    await p.close();
+  }
+  {
     // Codex P2：サイズを変えたら、注文の中身の「サイズ ◯」も更新する（送る内容と一致）
     const { p, posts } = await open();
     await p.evaluate(() => { var s = document.querySelectorAll('#cp-sizes button'); s[s.length - 1].click(); }); await p.waitForTimeout(40);

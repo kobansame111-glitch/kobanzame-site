@@ -194,16 +194,16 @@ function renderSizes(){
 function renderSum(){
   var ts=$("cp-tag-size");if(ts)ts.textContent=st.size||"";   /* プリントタグのサイズの欄＝えらんだサイズ */
   var pr=presetById(st.mode),n=placesChosen();
-  var tot=$("cp-total");
-  if(!pr||!n){tot.textContent="型をえらんでください"}else{tot.textContent=yen(totalTax())}
+  var tot=$("cp-total");   /* 受付を止めている間（enabled=false）は下の欄が無い。無くても止まらないように（Codex #222 P2） */
+  if(tot){if(!pr||!n){tot.textContent="型をえらんでください"}else{tot.textContent=yen(totalTax())}}
   var what=[];if(pr)what.push(pr.name);
   if(pr&&pr.choose){var d=designById(st.pick[pr.choose.place]);if(d)what.push(d.short||d.name)}
   what.push(st.size?("サイズ "+st.size):"サイズをえらんでください");
-  $("cp-what").textContent=what.join(" ／ ")+(pr&&n?"（税込・送料込み）":"");
+  var wt=$("cp-what");if(wt)wt.textContent=what.join(" ／ ")+(pr&&n?"（税込・送料込み）":"");
   /* 注文の中身（くわしく）：場所と柄と大きさ */
   var lines=[];CFG.places.forEach(function(p){var d=designById(st.pick[p.id]);if(d)lines.push(esc(p.label)+"："+esc(d.name)+"（"+sizeText(d,p)+"）")});
   var t=CFG.tag||{};if(t.file&&n)lines.push(esc(t.label||"")+"（横"+esc(t.w_cm)+"×縦"+esc(t.h_cm)+"cm）");
-  $("cp-sumlines").innerHTML=(st.size?"サイズ "+esc(st.size):"サイズ：まだ")+"<br>"+(pr?"型："+esc(pr.name)+"<br>":"")+lines.join("<br>");
+  var sl=$("cp-sumlines");if(sl)sl.innerHTML=(st.size?"サイズ "+esc(st.size):"サイズ：まだ")+"<br>"+(pr?"型："+esc(pr.name)+"<br>":"")+lines.join("<br>");
   var ok=CFG.enabled&&!!EP&&n>0&&!!pr&&!!st.size&&!st.busy;var btn=$("cp-order");if(btn){btn.disabled=!ok}
 }
 function choosePreset(pr){
