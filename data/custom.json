@@ -121,7 +121,8 @@
       "file": "/assets/custom/01.png",
       "kind": "L",
       "ratio_w": 10.5,
-      "ratio_h": 10.0
+      "ratio_h": 10.0,
+      "short": "サメ"
     },
     {
       "id": "02",
@@ -129,7 +130,8 @@
       "file": "/assets/custom/02.png",
       "kind": "S",
       "ratio_w": 9.5,
-      "ratio_h": 11.0
+      "ratio_h": 11.0,
+      "short": "HAND PICKED"
     },
     {
       "id": "03",
@@ -137,7 +139,8 @@
       "file": "/assets/custom/03.png",
       "kind": "S",
       "ratio_w": 10.5,
-      "ratio_h": 10.5
+      "ratio_h": 10.5,
+      "short": "時の鐘"
     },
     {
       "id": "04",
@@ -145,7 +148,8 @@
       "file": "/assets/custom/04.png",
       "kind": "L",
       "ratio_w": 10.0,
-      "ratio_h": 11.5
+      "ratio_h": 11.5,
+      "short": "招き猫"
     },
     {
       "id": "05",
@@ -153,7 +157,8 @@
       "file": "/assets/custom/05.png",
       "kind": "S",
       "ratio_w": 8.5,
-      "ratio_h": 12.5
+      "ratio_h": 12.5,
+      "short": "錨"
     }
   ],
   "notices": [
