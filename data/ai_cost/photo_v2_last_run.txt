@@ -1,18 +1,11 @@
-2026-12-06 10:01
-K10562_M02.jpg：21.24円
-K10562_M02_back.jpg：21.08円
-K10562_M02_bust.jpg：21.30円
-K11449_M02.jpg：21.03円
-K11449_M02_back.jpg：21.14円
-K11449_M02_bust.jpg：21.21円
-K11309_M01.jpg：21.11円
-K11309_M01_back.jpg：21.14円
-K11309_M01_bust.jpg：21.18円
-K11450_F02.jpg：21.09円
-K11450_F02_back.jpg：21.21円
-K11450_F02_bust.jpg：21.17円
-K11494_F02.jpg：21.22円
-K11494_F02_back.jpg：背面の写真（v2_back）が無いので作らず
-K11494_F02_bust.jpg：21.12円
-着せる試しを /home/runner/work/kobanzame-site/kobanzame-site/data/ai_cost/tryon/20261206 に作りました（TRYON_REQUEST は消しました）
-今月のこの処理のAI代（概算）：296.2円／上限 1000円
+2026-12-06 10:27
+M05_1.jpg：21.16円
+M05_2.jpg：20.97円
+M06_1.jpg：20.98円
+M06_2.jpg：20.98円
+F05_1.jpg：21.10円
+F05_2.jpg：21.11円
+F06_1.jpg：21.01円
+F06_2.jpg：21.13円
+固定モデルの候補を /home/runner/work/kobanzame-site/kobanzame-site/data/ai_cost/models/20261206 に作りました（MODEL_REQUEST は消しました）
+今月のこの処理のAI代（概算）：464.7円／上限 1000円
