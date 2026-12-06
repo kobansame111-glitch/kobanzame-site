@@ -31,6 +31,13 @@ def _css():
 .cp-designs button{display:flex;flex-direction:column;align-items:center;gap:4px;width:92px;padding:8px 6px;line-height:1.3}
 .cp-designs button[aria-pressed=true]{border:2px solid var(--kin);padding:7px 5px}
 .cp-designs button img{width:68px;height:68px;object-fit:contain;background:#fff}
+.cp-chosen{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0 0}
+.cp-chosen figure{margin:0;border:1px solid var(--line,#ddd);padding:8px;text-align:center;background:#c8c8c8}
+.cp-chosen img{width:100%;height:130px;object-fit:contain;display:block}
+.cp-chosen figcaption{font-size:12px;line-height:1.5;margin-top:6px;color:#222}
+.cp-steps{margin:0 0 22px;padding-left:1.4em;font-size:14px;line-height:1.9}
+.cp-steps li{margin:2px 0}
+.cp-steps b{color:var(--kinari)}
 .cp-designs button small{font-size:11px;color:var(--usu);text-align:center}
 .cp-place{border:1px solid var(--line,#ddd);padding:12px 14px;margin:10px 0}
 .cp-place>b{font-size:14px}
@@ -58,6 +65,7 @@ def _js(endpoint, cfg):
         'sizes': cfg.get('sizes', []),
         'places': cfg.get('places', []),
         'designs': cfg.get('designs', []),
+        'pxPerCm': cfg.get('px_per_cm', 3),
     }
     return ('<script>(function(){var EP=' + json.dumps(endpoint) + ',CFG=' + json.dumps(data, ensure_ascii=False) + r''';
 var $=function(id){return document.getElementById(id)};
@@ -71,23 +79,27 @@ function totalTax(){var n=placesChosen();if(!n)return 0;var ex=CFG.bodyEx+CFG.pl
 function designById(id){return CFG.designs.filter(function(d){return d.id===id})[0]||null}
 
 /* スウェットの線画（前/後ろ）。body=灰・線=濃いめ。place の中央に柄を重ねる */
-function garmentSVG(side){var backNeck=side==="back";
-  var neck=backNeck?"M80,44 Q100,52 120,44":"M78,44 Q100,60 122,44";
-  var body="M70,40 Q100,31 130,40 L152,54 L182,72 L171,112 L152,102 L152,212 L48,212 L48,102 L29,112 L18,72 L48,54 Z";
-  return '<svg viewBox="0 0 200 230" role="img" aria-label="スウェットの見本">'
-    +'<path d="'+body+'" fill="#c3c3c3" stroke="#7a7a7a" stroke-width="2" stroke-linejoin="round"/>'
+function garmentSVG(side){var back=side==="back";
+  /* スウェット（長そで・そで口と裾にリブ）。身幅150px≒Sサイズの身幅約50cm＝1cm 3px */
+  var body="M92,34 L148,34 L196,48 L230,180 L212,188 L194,98 L194,214 L46,214 L46,98 L28,188 L10,180 L44,48 Z";
+  var neck=back?"M92,34 Q120,46 148,34":"M92,34 Q120,58 148,34";
+  return '<svg viewBox="0 0 240 222" role="img" aria-label="スウェットの見本">'
+    +'<path d="'+body+'" fill="#c8c8c8" stroke="#7a7a7a" stroke-width="2" stroke-linejoin="round"/>'
     +'<path d="'+neck+'" fill="none" stroke="#7a7a7a" stroke-width="2"/>'
-    +'<line x1="48" y1="204" x2="152" y2="204" stroke="#7a7a7a" stroke-width="1.5"/>'   /* 裾リブ */
-    +'<line x1="100" y1="50" x2="100" y2="204" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="3 3"/>'   /* 十字の目安（4つに分ける） */
-    +'<line x1="48" y1="126" x2="152" y2="126" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="3 3"/>'
+    +(back?'':'<path d="M98,36 Q120,52 142,36" fill="none" stroke="#9a9a9a" stroke-width="1.2"/>')   /* 前の首リブ */
+    +'<line x1="46" y1="200" x2="194" y2="200" stroke="#7a7a7a" stroke-width="1.5"/>'   /* 裾リブ */
+    +'<line x1="14" y1="168" x2="31" y2="174" stroke="#7a7a7a" stroke-width="1.5"/><line x1="226" y1="168" x2="209" y2="174" stroke="#7a7a7a" stroke-width="1.5"/>'   /* そで口リブ */
+    +'<line x1="120" y1="'+(back?40:50)+'" x2="120" y2="200" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>'   /* 十字の目安（4つに分ける） */
+    +'<line x1="46" y1="123" x2="194" y2="123" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>'
     +CFG.places.filter(function(p){return p.side===side}).map(function(p){return '<g id="cp-slot-'+p.id+'"></g>'}).join('')+'</svg>';
 }
+
 /* 柄を場所に重ねる（約12cm＝ボディ幅の約1/4で表示。白地の線画をそのまま patch 風に置く） */
 function placeCenter(placeId){var p=CFG.places.filter(function(x){return x.id===placeId})[0]||{};return {x:Number(p.x)||100,y:Number(p.y)||110}}
 function drawSlot(placeId){
   var g=$("cp-slot-"+placeId);if(!g)return;var id=st.pick[placeId],d=id&&designById(id);
   if(!d){g.innerHTML="";return}
-  var w=(Number(d.w_cm)||10)*2,h=(Number(d.h_cm)||10)*2,c=placeCenter(placeId);   // 見本の絵はボディ幅104px≒Sサイズの身幅約52cm＝1cm約2px。柄ごとの横×縦（data/custom.json）
+  var k=CFG.pxPerCm||3,w=(Number(d.w_cm)||10)*k,h=(Number(d.h_cm)||10)*k,c=placeCenter(placeId);   // 見本の絵は1cm＝3px（Sサイズの身幅約50cm＝150px）。柄ごとの横×縦（data/custom.json）
   g.innerHTML='<image href="'+esc(d.file)+'" x="'+(c.x-w/2)+'" y="'+(c.y-h/2)+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid meet"/>';
 }
 function renderSum(){
@@ -110,8 +122,14 @@ function renderDesigns(){
     });
   });
 }
+function renderChosen(){
+  var box=$("cp-chosen");if(!box)return;var html="";
+  CFG.places.forEach(function(p){var d=designById(st.pick[p.id]);if(!d)return;
+    html+='<figure><img src="'+esc(d.file)+'" alt="'+esc(d.name)+'"><figcaption>'+esc(p.label)+'<br>'+esc(d.name)+(d.w_cm?'（'+esc(d.w_cm)+'×'+esc(d.h_cm)+'cm）':'')+'</figcaption></figure>'});
+  box.innerHTML=html;$("cp-chosen-h").hidden=!html;
+}
 function refresh(){
-  renderDesigns();CFG.places.forEach(function(p){drawSlot(p.id)});renderSum();
+  renderDesigns();CFG.places.forEach(function(p){drawSlot(p.id)});renderChosen();renderSum();
 }
 function msg(t,bad){var m=$("cp-msg");if(!m)return;m.textContent=t||"";m.hidden=!t;m.className="cp-msg"+(bad?" bad":"")}
 /* 送信中は、注文ボタンだけでなくサイズ・柄・刷る位置の操作もすべて止める（送った内容と画面がずれないように・Codex #192 P1） */
@@ -181,10 +199,19 @@ def build(write, head, foot, endpoint, shop_name, cfg):
     main = _css() + f'''
 <main class="wrap page cp">
   <h1>カスタムプリント 古着スウェット</h1>
-  <p class="cp-lead">古着のスウェット1枚に、小判鮫オリジナルの柄を刷ってお送りします（オンライン限定・受注生産）。サイズと、プリントする場所ごとの柄をえらんでください。刷る場所は、前と後ろをそれぞれ十字で4つに分けた「左上・右上・左下・右下」（全部で{nmax}か所）から、いくつでもえらべます。スウェットの色はランダム、インクは油性の黒か白の1色を小判鮫がえらびます。プリントの大きさは柄ごとに決まっています（どれも10cm前後）。</p>
+  <p class="cp-lead">古着のスウェット1枚に、小判鮫オリジナルのタトゥー柄を刷ってお届けします（オンライン限定・受注生産）。</p>
+  <ol class="cp-steps">
+    <li><b>サイズ</b>をえらぶ（S・M・L・XL）</li>
+    <li><b>刷る場所</b>をえらぶ：前と後ろを、それぞれ十字で4つ（左上・右上・左下・右下）に分けた全部で{nmax}か所。いくつでもOK</li>
+    <li>場所ごとに<b>柄</b>をえらぶ：大きさは柄ごとに決まっています（どれも10cm前後）</li>
+    <li><b>見本と合計</b>を確かめて、お支払いへ</li>
+  </ol>
+  <p class="cp-note-ink">スウェットの色はランダム、インクは油性の黒か白の1色を小判鮫がえらびます。</p>
 
   <h2>仕上がりの見本</h2>
   <div class="cp-preview" id="cp-preview"></div>
+  <p class="cp-note-ink" id="cp-chosen-h" hidden>えらんだ柄を大きく表示しています（実際の大きさは上の見本のとおり）。</p>
+  <div class="cp-chosen" id="cp-chosen"></div>
   <p class="cp-note-ink">※ 見本はイメージです（ボディは灰色・インクは黒で表示）。実際のボディの色はランダム、インクは黒か白を小判鮫がえらびます。</p>
 
   <h2>1. サイズ</h2>
