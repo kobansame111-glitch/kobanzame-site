@@ -44,10 +44,11 @@ SAMPLE_FILE = os.path.join(COST_DIR, 'SAMPLE_REQUEST')   # 見本を作る頼み
 SAMPLE_DIR = os.path.join(COST_DIR, 'samples')
 MODEL_FILE = os.path.join(COST_DIR, 'MODEL_REQUEST')     # 2026-11-27：AIの固定モデル（着用画像の人）を作る頼み。中身は M01〜M04・F01〜F04 のどれか（1行に1つ）か all
 MODEL_DIR = os.path.join(COST_DIR, 'models')
-TRYON_FILE = os.path.join(COST_DIR, 'TRYON_REQUEST')     # 2026-11-27：固定モデルに商品を着せる試し。1行に「品番 モデル」（例 K10153 M02）
+TRYON_FILE = os.path.join(COST_DIR, 'TRYON_REQUEST')     # 2026-11-27：固定モデルに商品を着せる試し。1行に「品番 モデル」（例 K10153 M02）。12/6 の4人は1着だけ着せる（部品方式）
 TRYON_DIR = os.path.join(COST_DIR, 'tryon')
 MODEL_PICK = {'M01': '20261127/M01_1', 'M02': '20261127/M02_2', 'F01': '20261127/F01_1', 'F02': '20261127/F02_2',
-              'M03': '20261128/M03_1', 'M04': '20261128/M04_1', 'F03': '20261128/F03_2', 'F04': '20261128/F04_1'}   # 受付デスクが候補から選んだ1枚
+              'M03': '20261128/M03_1', 'M04': '20261128/M04_1', 'F03': '20261128/F03_2', 'F04': '20261128/F04_1',
+              'M05': '20261206/M05_1', 'M06': '20261206/M06_1', 'F05': '20261206/F05_2', 'F06': '20261206/F06_2'}   # 受付デスクが候補から選んだ1枚（12/6 の4人を足した）
 TRYCHECK_FILE = os.path.join(COST_DIR, 'TRYCHECK_REQUEST')   # 2026-11-28：着せた写真の検品だけをする頼み。中身は tryon の日付のフォルダ名（例 20261127）
 CHECK_ITEMS = ('text_logo', 'print_pattern', 'color', 'sleeve_length', 'neckline_collar', 'buttons_pockets', 'garment_type', 'no_added_details')
 TRYON_PER_IMAGE_YEN = 40.0
@@ -910,6 +911,18 @@ def back_image(p):
     return None
 
 
+def front_image(p):
+    """正面の写真：v2_front → v2_ で始まらない最初の写真 → 1枚目（12/6 の4人だけで使う。1枚目が背面の商品があるため・純粋関数・テスト対象）"""
+    imgs = [str(u) for u in (p.get('images') or [])]
+    for u in imgs:
+        if 'v2_front' in u:
+            return u
+    for u in imgs:
+        if 'v2_' not in u.rsplit('/', 1)[-1]:
+            return u
+    return imgs[0] if imgs else None
+
+
 def tryon_pose_text(pose):
     """向きごとの頼み文の頭（純粋関数）"""
     if pose == 'back':
@@ -931,8 +944,100 @@ def spec_cm(p, word):
     return float(m.group(1)) if m else None
 
 
-def tryon_prompt(p):
-    """着せる頼み文（純粋関数・テスト対象）"""
+# 2026-12-06 龍さん「部品方式（レゴ方式）」：12/6 の4人（MODEL_V2）には商品を1着だけ着せ、あとで服の部分を切り出して重ねる。
+# そのため、元の絵（画像1）と同じ姿勢・立ち位置・カメラ・画角・背景のまま、指定した服だけを変えてもらう。
+TOP_WORDS = ('トップス', 'アウター', 'ジャケット', 'コート', 'ブルゾン', 'ベスト', 'ニット', 'スウェット', 'シャツ', 'パーカー', 'カーディガン')
+BOTTOM_WORDS = ('パンツ', 'デニム', 'スラックス', 'ショーツ', 'ジーンズ', 'トラウザー')
+NOT_WEAR_WORDS = ('スカート', 'ワンピース', '靴', 'アクセサリー', '小物', '帽子', 'ベルト', 'テスト')
+OUTER_WORDS = ('アウター', 'ジャケット', 'コート', 'ブルゾン')
+
+
+def garment_kind(p):
+    """商品の種類 → 'top'（白Tの上に重ねる）／'bottom'（黒ズボンと入れ替える）／None（作らない）。純粋関数・テスト対象"""
+    c = str(p.get('category') or '')
+    if any(w in c for w in NOT_WEAR_WORDS):
+        return None
+    if any(w in c for w in TOP_WORDS):        # 「デニムジャケット」は上に重ねる物（先に見る）
+        return 'top'
+    if any(w in c for w in BOTTOM_WORDS):
+        return 'bottom'
+    return {'tops': 'top', 'outer': 'top', 'bottoms': 'bottom'}.get(p.get('genre'))
+
+
+def is_outer(p):
+    """アウターか（前を閉じて着せる・純粋関数）"""
+    return p.get('genre') == 'outer' or any(w in str(p.get('category') or '') for w in OUTER_WORDS)
+
+
+def waist_round_cm(v):
+    """ウエストの実寸を1周の長さにする（60cm 未満は平置きとみなして2倍・純粋関数・テスト対象）"""
+    return None if v is None else (v * 2 if v < 60 else v)
+
+
+def nearest_model(p, mids):
+    """トップスの実寸（身幅×2 と 胸囲・肩幅）が体に近いモデル（数字が無ければ None・純粋関数・テスト対象）"""
+    chest, sh = spec_cm(p, '身幅'), spec_cm(p, '肩幅')
+    if chest is None or sh is None:
+        return None
+    return min(mids, key=lambda m: (abs(chest * 2 - MODEL_BODY[m]['胸囲']) + abs(sh - MODEL_BODY[m]['肩幅']), mids.index(m)))
+
+
+def pants_fit(p, mid):
+    """パンツがモデルに合うか：ウエスト −4〜+8cm・股下 −3〜+6cm（数字が無ければ False・純粋関数・テスト対象）"""
+    w, ins = waist_round_cm(spec_cm(p, 'ウエスト')), spec_cm(p, '股下')
+    if w is None or ins is None:
+        return False
+    b = MODEL_BODY[mid]
+    return -4 <= w - b['ウエスト'] <= 8 and -3 <= ins - b['股下'] <= 6
+
+
+def tryon_prompt_v2(p, mid, pose='front'):
+    """12/6 の4人（MODEL_V2）向けの着せる頼み文（純粋関数・テスト対象）。kind が None の商品には使わない"""
+    kind = garment_kind(p)
+    size = []
+    if kind == 'bottom':
+        w = spec_cm(p, 'ウエスト')
+        if w:
+            size.append(f'waist {waist_round_cm(w):g} cm around')
+        for word, en in (('股下', 'inseam'), ('わたり幅?', 'thigh width (flat)'), ('裾幅', 'hem width (flat)')):
+            v = spec_cm(p, word)
+            if v:
+                size.append(f'{en} {v:g} cm')
+    else:
+        for w, en in (('身幅', 'chest width (flat)'), ('着丈', 'body length'), ('肩幅', 'shoulder width'), ('袖丈', 'sleeve length')):
+            v = spec_cm(p, w)
+            if v:
+                size.append(f'{en} {v:g} cm')
+    size_txt = ('Real garment measurements: ' + ', '.join(size) + '. Make the fit on the body consistent with these. ') if size else ''
+    if pose == 'front':
+        keep = ('IMPORTANT: this picture will later be layered exactly on top of image 1, so it must line up with image 1. '
+                'Keep the SAME person (same face, hair and body shape), the SAME pose, the SAME standing position in the frame, '
+                'the SAME camera position, the SAME framing and crop, and the SAME background and lighting as image 1. '
+                'Do not move the outline of the person: the head, hands and feet must stay in exactly the same positions as in image 1. '
+                'Change ONLY the clothing named below; everything else stays exactly as in image 1. ')
+    else:
+        keep = 'Keep the SAME person (same face, hair and body shape) and the SAME background and lighting as image 1. '
+    if kind == 'bottom':
+        wear = ('Replace the plain black trousers with the trousers from image 2. '
+                'Keep the plain white T-shirt exactly as in image 1, worn untucked (hanging outside over the waistband), '
+                'and keep the plain black shoes exactly as in image 1. ')
+    else:
+        wear = ('Dress the person in the garment from image 2 worn OVER the plain white T-shirt (layered on top of it). '
+                + ('Wear it closed at the front (buttoned or zipped up). ' if is_outer(p) else '') +
+                'Keep the plain black trousers and plain black shoes exactly as in image 1. ')
+    return ('Image 1 is a fashion model. Image 2 is a real one-of-a-kind second-hand garment photographed on its own. '
+            + keep + wear +
+            'Reproduce the garment EXACTLY: same colors, prints, text and logos (letter for letter), stripes and pattern spacing, '
+            'collar, buttons, pockets, cuffs, hem, fading and visible wear. Do not add, remove, redraw or invent any print, text, logo or detail. '
+            'If a part of the garment is not visible in image 2, keep it plain and consistent rather than inventing details. '
+            + size_txt +
+            'Natural realistic drape and fit. Photorealistic, vertical 4:5.')
+
+
+def tryon_prompt(p, mid=None, pose='front'):
+    """着せる頼み文（純粋関数・テスト対象）。12/6 の4人（MODEL_V2）は tryon_prompt_v2、それ以外は今までの文のまま"""
+    if mid in MODEL_V2:
+        return tryon_prompt_v2(p, mid, pose)
     size = []
     for w, en in (('身幅', 'chest width (flat)'), ('着丈', 'body length'), ('肩幅', 'shoulder width'), ('袖丈', 'sleeve length')):
         v = spec_cm(p, w)
@@ -961,9 +1066,16 @@ def make_tryon(products, budget):
         p = by.get(sku)
         if not p:
             lines.append(f'{sku} {mid}：商品データに無い'); log(lines[-1]); continue
-        for pose in poses.get(sku, ['front']):
+        kind = garment_kind(p) if mid in MODEL_V2 else 'top'
+        if kind is None:
+            lines.append(f'{sku} {mid}：作らず（服の種類が トップス・アウター・パンツ のどれでもない：{p.get("category")}）'); log(lines[-1]); continue
+        sku_poses = poses.get(sku, ['front'])
+        if kind == 'bottom' and sku_poses != ['front']:
+            lines.append(f'{sku} {mid}：パンツは front だけ作る（{"・".join(x for x in sku_poses if x != "front")} は作らず）'); log(lines[-1])
+            sku_poses = ['front']
+        for pose in sku_poses:
             name = f'{sku}_{mid}.jpg' if pose == 'front' else f'{sku}_{mid}_{pose}.jpg'
-            src_url = back_image(p) if pose == 'back' else (p.get('images') or [None])[0]
+            src_url = back_image(p) if pose == 'back' else front_image(p) if mid in MODEL_V2 else (p.get('images') or [None])[0]
             if not src_url:
                 lines.append(f'{name}：背面の写真（v2_back）が無いので作らず'); log(lines[-1]); continue
             if os.path.exists(STOP_FILE) or not budget.can_spend(TRYON_PER_IMAGE_YEN):
@@ -974,7 +1086,7 @@ def make_tryon(products, budget):
                 g_im.thumbnail((1200, 1500))
                 before = budget.spent
                 res, y = gemini_logged(budget, sku, f'着せる試し {mid} {pose}', PRO_IMAGE_MODEL,
-                                       [img_part(model_im), img_part(g_im), {'text': tryon_pose_text(pose) + (tryon_prompt(p) if pose == 'front' else tryon_prompt(p).replace('same face, hair, body shape, pose, background, lighting and camera', 'same face, hair, body shape, background and lighting'))}],
+                                       [img_part(model_im), img_part(g_im), {'text': tryon_pose_text(pose) + (tryon_prompt(p, mid, pose) if mid in MODEL_V2 else tryon_prompt(p) if pose == 'front' else tryon_prompt(p).replace('same face, hair, body shape, pose, background, lighting and camera', 'same face, hair, body shape, background and lighting'))}],
                                        MODEL_GEN, images=1)
                 if y > TRYON_PER_IMAGE_YEN:
                     Budget.stop(f'着せる試し {sku} の1枚が {y:.1f}円（上限 {TRYON_PER_IMAGE_YEN:.0f}円）')
