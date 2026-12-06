@@ -84,6 +84,7 @@ def _js(endpoint, cfg):
         'places': cfg.get('places', []),
         'designs': cfg.get('designs', []),
         'presets': cfg.get('presets', []),
+        'tag': {k: v for k, v in (cfg.get('print_tag') or {}).items() if not k.startswith('_')},
         'pxPerCm': cfg.get('px_per_cm', 3),
         'bodies': {k: v for k, v in (cfg.get('bodies') or {}).items() if not k.startswith('_')},
     }
@@ -112,7 +113,14 @@ function garmentSVG(side){var b=(CFG.bodies||{})[side]||{};
   var W=Number(b.w)||744,H=Number(b.h)||715;
   return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="スウェットの見本（'+(side==="back"?"後ろ":"前")+'）">'
     +'<image href="'+esc(b.file||"")+'" x="0" y="0" width="'+W+'" height="'+H+'"/>'
+    +tagSVG(side)
     +CFG.places.filter(function(p){return p.side===side}).map(function(p){return '<g id="cp-slot-'+p.id+'"></g>'}).join('')+'</svg>';
+}
+/* 首の内側のプリントタグ（全部の型に付く）。外からは見えないので、点線の枠と薄い色で表す */
+function tagSVG(side){var t=CFG.tag||{};if(!t.file||t.side!==side)return "";
+  var k=CFG.pxPerCm||3,w=(Number(t.w_cm)||6)*k,h=(Number(t.h_cm)||6)*k,x=Number(t.x)-w/2,y=Number(t.top);
+  return '<g id="cp-tag"><image href="'+esc(t.file)+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" opacity=".55"/>'
+    +'<rect x="'+(x-4)+'" y="'+(y-4)+'" width="'+(w+8)+'" height="'+(h+8)+'" fill="none" stroke="#333" stroke-width="2.5" stroke-dasharray="7 5"/></g>';
 }
 /* 柄を場所に重ねる（見本の画像は1cm＝px_per_cm。x＝柄の中心・top＝柄の上の端） */
 function drawSlot(placeId){
@@ -156,6 +164,7 @@ function renderChosen(){
   var box=$("cp-chosen");if(!box)return;var html="";
   CFG.places.forEach(function(p){var d=designById(st.pick[p.id]);if(!d)return;
     html+='<figure><img src="'+esc(d.file)+'" alt="'+esc(d.name)+'"><figcaption>'+esc(p.label)+'<br>'+esc(d.name)+'（'+sizeText(d,p)+'）</figcaption></figure>'});
+  var t=CFG.tag||{};if(html&&t.file)html+='<figure><img src="'+esc(t.file)+'" alt="プリントタグ"><figcaption>'+esc(t.label||"")+'<br>（横'+esc(t.w_cm)+'×縦'+esc(t.h_cm)+'cm）</figcaption></figure>';
   box.innerHTML=html;$("cp-chosen-h").hidden=!html;
 }
 function refresh(){
@@ -234,6 +243,7 @@ def build(write, head, foot, endpoint, shop_name, cfg):
   <p class="cp-note-ink" id="cp-chosen-h" hidden>えらんだ柄を大きく表示しています（実際の大きさは上の見本のとおり）。</p>
   <div class="cp-chosen" id="cp-chosen"></div>
   <p class="cp-note-ink">※ 見本はイメージです（ボディは灰色・インクは黒で表示）。届くボディの色とインクの色（白か黒）は、1着ずつ違います。</p>
+  <p class="cp-note-ink">※ 後ろの首の下の点線の枠は、首の内側（タグを付ける所）に刷る小判鮫のプリントタグです（全部の型に付きます・外からは見えません）。</p>
 
   <h2>1. サイズ</h2>
   <div class="cp-sizes" id="cp-sizes" role="group" aria-label="サイズ"></div>
