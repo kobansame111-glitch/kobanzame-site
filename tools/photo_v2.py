@@ -794,6 +794,18 @@ MODEL_SPECS = {   # 実在しない大人。顔・髪・体型・姿勢・照明
     'M04': ('men', 'an East Asian man in his early 30s with a solid build, about 180 cm tall, short black hair, calm neutral expression'),
     'F03': ('women', 'a petite white European woman in her late 20s, about 155 cm tall, shoulder-length brown hair tied back, calm neutral expression'),
     'F04': ('women', 'an East Asian woman in her early 30s with an average build, about 165 cm tall, long black hair tied back, calm neutral expression'),
+    # 2026-12-06 龍さん「おじさんおばさんすぎる。もう少しクールに」：20代・古着屋のルックブックの空気感。体の寸法は MODEL_BODY（コーデの寸法合わせ用）
+    'M05': ('men', 'a slim Japanese man aged 23, about 172 cm tall, medium-length black hair with a loose center part, sharp features, cool composed expression (not smiling), the look of a model in a Tokyo vintage clothing shop lookbook'),
+    'M06': ('men', 'a lean Japanese man aged 26, about 180 cm tall, very short cropped black hair, defined jawline, cool composed expression (not smiling), the look of a model in a Tokyo vintage clothing shop lookbook'),
+    'F05': ('women', 'a petite Japanese woman aged 23, about 158 cm tall, chin-length black bob with straight bangs, cool composed expression (not smiling), the look of a model in a Tokyo vintage clothing shop lookbook'),
+    'F06': ('women', 'a slender Japanese woman aged 26, about 166 cm tall, long black hair tied in a low sleek ponytail, cool composed expression (not smiling), the look of a model in a Tokyo vintage clothing shop lookbook'),
+}
+MODEL_V2 = ('M05', 'M06', 'F05', 'F06')   # 元の服＝白T・黒い細身のズボン・黒い靴（コーデの商品が無い所に残っても地味に見えない）
+MODEL_BODY = {   # cm。コーデの寸法合わせに使う（仕様書 v1.1 §3-1）
+    'M05': {'身長': 172, '肩幅': 44, '胸囲': 88, 'ウエスト': 76, '股下': 78},
+    'M06': {'身長': 180, '肩幅': 47, '胸囲': 96, 'ウエスト': 84, '股下': 82},
+    'F05': {'身長': 158, '肩幅': 37, '胸囲': 80, 'ウエスト': 62, '股下': 72},
+    'F06': {'身長': 166, '肩幅': 39, '胸囲': 84, 'ウエスト': 66, '股下': 76},
 }
 MODEL_TRIES = 2                 # 1人につき候補を2枚
 MODEL_PER_IMAGE_YEN = 40.0      # 固定モデルは1回きりなので、1枚の上限を見本より高くする（ふだんの15円は変えない）
@@ -801,12 +813,12 @@ MODEL_GEN = {'responseModalities': ['IMAGE', 'TEXT'], 'imageConfig': {'aspectRat
 
 
 def model_ids(text):
-    """MODEL_REQUEST の中身から作る人を決める（all なら8人・重なりなし。純粋関数・テスト対象）"""
+    """MODEL_REQUEST の中身から作る人を決める（all なら全員・重なりなし。純粋関数・テスト対象）"""
     t = text.upper()
     if re.search(r'\bALL\b', t):
         return list(MODEL_SPECS)
     out = []
-    for m in re.findall(r'\b[MF]0[1-4]\b', t):
+    for m in re.findall(r'\b[MF]0[1-8]\b', t):
         if m not in out:
             out.append(m)
     return out
@@ -816,10 +828,12 @@ def model_prompt(mid):
     """固定モデルの頼み文（純粋関数・テスト対象）"""
     _, who = MODEL_SPECS[mid]
     r, g, b = BG
+    wear = ('Wearing a plain white crew-neck T-shirt, slim plain black trousers and plain black leather shoes. ' if mid in MODEL_V2
+            else 'Wearing a plain fitted light-gray crew-neck T-shirt and slim plain light-gray trousers, plain white sneakers. ')
     return (f'Full-body studio photograph of {who}. This is a fictional person; do not resemble any real or famous person. '
             'Head to toe fully in frame with some space above the head and below the feet. Standing straight, facing the camera, '
             'feet shoulder-width apart, arms relaxed and held slightly away from the body so the torso outline is fully visible. '
-            'Wearing a plain fitted light-gray crew-neck T-shirt and slim plain light-gray trousers, plain white sneakers. '
+            + wear +
             'No logos, no text, no jewelry, no tattoos, no bag, no hat. '
             f'Seamless plain off-white background (RGB {r},{g},{b}), soft even front lighting, no strong shadows, '
             'camera at chest height, 50mm lens look, sharp focus, natural skin, photorealistic. '
@@ -864,7 +878,7 @@ def tryon_requests(text):
     """TRYON_REQUEST の中身 →［(品番, モデル)］（重なりなし・上限 TRYON_MAX・純粋関数・テスト対象）"""
     out = []
     for line in text.splitlines():
-        m = re.match(r'\s*(K\d{5})\s+([MF]0[1-4])\b', line.strip(), re.I)
+        m = re.match(r'\s*(K\d{5})\s+([MF]0[1-8])\b', line.strip(), re.I)
         if m:
             pair = (m.group(1).upper(), m.group(2).upper())
             if pair not in out:
@@ -881,7 +895,7 @@ def tryon_poses(text):
     """TRYON_REQUEST の中身 → {品番: [向き…]}（書かなければ ['front']・純粋関数・テスト対象）"""
     out = {}
     for line in text.splitlines():
-        m = re.match(r'\s*(K\d{5})\s+[MF]0[1-4]\b(.*)', line.strip(), re.I)
+        m = re.match(r'\s*(K\d{5})\s+[MF]0[1-8]\b(.*)', line.strip(), re.I)
         if m:
             poses = [w for w in re.findall(r'[a-z]+', m.group(2).lower()) if w in TRYON_POSES]
             out.setdefault(m.group(1).upper(), list(dict.fromkeys(poses)) or ['front'])
@@ -1401,7 +1415,7 @@ def check_tryon_folder(budget):
             log(f'検品：{od} が無い'); continue
         rows, details, count = [], {}, {k: 0 for k in V4_STATUS}
         for name in sorted(os.listdir(od)):
-            m = re.match(r'(K\d{5})_([MF]0[1-4])\.jpg$', name)
+            m = re.match(r'(K\d{5})_([MF]0[1-8])\.jpg$', name)
             if not m:
                 continue
             src = os.path.join(od, f'{m.group(1)}_src.jpg')
@@ -1443,7 +1457,7 @@ def publish_plan(products, details, folder):
     by = {str(p.get('sku', '')).upper(): p for p in products}
     out = []
     for name, d in sorted((details or {}).items()):
-        m = re.match(r'(K\d{5})_([MF]0[1-4])\.jpg$', name)
+        m = re.match(r'(K\d{5})_([MF]0[1-8])\.jpg$', name)
         if not m or (d or {}).get('状態') != '合格':
             continue
         p = by.get(m.group(1))

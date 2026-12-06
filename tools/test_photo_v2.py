@@ -205,7 +205,8 @@ os.environ.pop('PHOTO_V2_NO_MANNEQUIN')
 check('OFF：スイッチを戻す（ファイルを消す・環境変数を外す）と ON（作る）に戻る', pv.mannequin_off(), False)
 
 # ---- 固定モデル（2026-11-27） ----
-check('固定モデル：all で8人', pv.model_ids('all'), ['M01', 'M02', 'F01', 'F02', 'M03', 'M04', 'F03', 'F04'])
+check('固定モデル：all で全員', pv.model_ids('all'), ['M01', 'M02', 'F01', 'F02', 'M03', 'M04', 'F03', 'F04', 'M05', 'M06', 'F05', 'F06'])
+check('固定モデル：12/6 の4人は白T・黒ズボン、前の人は灰色のまま', ('white crew-neck' in pv.model_prompt('M05'), 'light-gray' in pv.model_prompt('M01'), sorted(pv.MODEL_BODY) == sorted(pv.MODEL_V2)), (True, True, True))
 check('固定モデル：足した4人だけ', pv.model_ids('M03 M04\nF03 F04'), ['M03', 'M04', 'F03', 'F04'])
 check('固定モデル：名前を拾う・重なりなし・小文字も', pv.model_ids('m01\nF02 M01\nX99'), ['M01', 'F02'])
 check('固定モデル：何も無ければ0人', pv.model_ids('hello'), [])
