@@ -14,3 +14,5 @@ K11528_M06_pro.jpg：不一致（gemini-3-pro-image）　袖の長さが違う�
 K11527_M06_cheap.jpg：不一致（gemini-3.1-flash-lite-image）　sleeve_length=different・silhouette_width=different・length=different AI画像ではジャケットの丈が長く、身幅も広く描かれており、実際の寸法やシルエットと異なります。
 K11527_M06.jpg：合格（gemini-3-pro-image）
 K11450_F06_cheap.jpg：不一致（gemini-3.1-flash-lite-image）　襟の形が違う（元=shirt_collar・着用=hood）
+検品し直し v5（2026-12-07 夕方・えりはえりの写真で決める形にしたあと・K11450_F06_cheap_ref3.jpg と同じ絵を K11450_F06.jpg として）
+K11450_F06.jpg：合格（載せてよい）

@@ -6474,6 +6474,7 @@
   },
   "images": [
    "/assets/products/k11450/v2_front.jpg",
+   "/assets/products/k11450/ai_wear_F06.jpg",
    "/assets/products/k11450/v2_back.jpg",
    "/assets/products/k11450/01.jpg",
    "/assets/products/k11450/04.jpg",
@@ -6589,6 +6590,12 @@
     "date": "2026-11-09",
     "note": "③本物のフードのひもは平らな布のひもだけだが、AIは両側に黒いコードストッパーを足している（04.jpg と拡大して比較）。①グレー・ネイビーのパイル裏フード・前ボタン6つ・斜めポケット2つ・肩のヨーク・④着丈110cmで裾がすね中ほどは一致"
    }
+  },
+  "ai_wear": {
+   "url": "/assets/products/k11450/ai_wear_F06.jpg",
+   "model": "F06",
+   "checked": "20261207",
+   "check": "v5"
   }
  },
  {
@@ -9720,6 +9727,7 @@
   "links": {},
   "images": [
    "/assets/products/k11527/01.jpg",
+   "/assets/products/k11527/ai_wear_M06.jpg",
    "/assets/products/k11527/02.jpg",
    "/assets/products/k11527/03.jpg",
    "/assets/products/k11527/04.jpg",
@@ -9798,7 +9806,13 @@
     "ジャンルはキーワードで自動判定（outer）→ 違えばClaudeへ"
    ]
   },
-  "gender_by": "手がかりが食い違う：表記にメンズ・表記にレディース・写真の見立て：レディース（ジッパーが着る人から見て左側に引き手＝レディース仕様、かつシルエットがウエストシェイプされており女性向けデザイン）・実寸が大きめ（肩幅49.5・身幅51）"
+  "gender_by": "手がかりが食い違う：表記にメンズ・表記にレディース・写真の見立て：レディース（ジッパーが着る人から見て左側に引き手＝レディース仕様、かつシルエットがウエストシェイプされており女性向けデザイン）・実寸が大きめ（肩幅49.5・身幅51）",
+  "ai_wear": {
+   "url": "/assets/products/k11527/ai_wear_M06.jpg",
+   "model": "M06",
+   "checked": "20261207",
+   "check": "v5"
+  }
  },
  {
   "sku": "K11560",
