@@ -45,6 +45,8 @@ check('訳す・日本語と英語はそのまま', [t.t('th', 'Cart'), t.t('en'
 check('連絡先は札（{email}）にして引き、出す時に戻す', t.t('th', 'Mail us at shop@example.com.'), 'อีเมล shop@example.com')
 check('訳が無い文は英語のまま返して覚える', [t.t('th', 'Unknown text'), list(t.missing['th'])], ['Unknown text', ['Unknown text']])
 t.missing['th'].clear()
+check('サイトの中の住所だけの文（/en/#list など）は「訳が無い」に数えない（2026-12-07 点検）', [t.t('th', '/en/#list'), t.t('th', '/blog/'), list(t.missing['th'])], ['/en/#list', '/blog/', []])
+t.missing['th'].clear()
 check('英字の無い文・連絡先だけ・英語のままと決めた文は「訳が無い」に数えない',
       [t.t('th', '13:00–20:00'), t.t('th', 'shop@example.com'), t.t('th', 'SOLD OUT'), t.t('th', ''), list(t.missing['th'])], ['13:00–20:00', 'shop@example.com', 'SOLD OUT', '', []])
 src = {'nav': [('/en/#list', 'Cart'), ('/en/legal/', 'X1')], 'dl': [('Cart', None)], 'n': 3, 'cats': {'Cart': 'Cart'}}
