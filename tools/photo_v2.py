@@ -1140,12 +1140,18 @@ def tryon_prompt(p, mid=None, pose='front'):
 # 12/6 の4人（MODEL_V2）の正面だけで使う。TRYON_REQUEST の行の後ろに noref と書くと、今までどおり参照なしで作る。
 PHOTO_KINDS = ('front_full', 'back_full', 'sleeves_spread', 'detail', 'other')
 PHOTO_DETAILS = ('pockets', 'buttons', 'collar', 'cuff', 'tag', 'fabric', 'damage', 'none')
+PHOTO_PARTS = ('pockets', 'buttons', 'collar', 'cuff', 'tag', 'fabric', 'damage')
+# 12/7 1回目の試しで分かったこと：細部を1つの名前だけで答えさせると、ペンキ汚れのあるポケットの写真を damage、ポケットとボタンの写真を buttons と呼び、
+# ポケットの写真が参照に入らなかった。平置きで袖まで写った正面（K11450 の 03）も front_full と呼んだ。
+# そこで「写っている部品を全部（parts）」と「袖が肩から袖口までまっすぐ全部見えるか（sleeve_full）」も答えさせる（v2）。
 REF_MAX = 4                                         # 参照に足す写真の上限（モデルと正面の2枚は別）
 REF_DETAIL_ORDER = ('pockets', 'buttons', 'collar', 'cuff')   # 細部の写真を選ぶ順。タグ・生地・傷のアップは着せる絵に渡さない（タグを描き足させない）
 PHOTO_KIND_MAX = 16                                 # 1商品で仕分ける写真の上限
 KIND_SCHEMA = {'type': 'OBJECT', 'properties': {
     'kind': {'type': 'STRING', 'enum': list(PHOTO_KINDS)},
-    'detail': {'type': 'STRING', 'enum': list(PHOTO_DETAILS)}}, 'required': ['kind', 'detail']}
+    'detail': {'type': 'STRING', 'enum': list(PHOTO_DETAILS)},
+    'parts': {'type': 'ARRAY', 'items': {'type': 'STRING', 'enum': list(PHOTO_PARTS)}},
+    'sleeve_full': {'type': 'BOOLEAN'}}, 'required': ['kind', 'detail', 'parts', 'sleeve_full']}
 SLEEVE_REF_TOL = 0.12       # 袖を確かめる元（実寸・袖を広げた写真）がある時：袖の割合（袖÷身頃）の差がこれより大きければ「袖の長さが違う」
 TRYON_EST_YEN = {'cheap': 7.0, 'pro': 25.0}   # 1回分（作る＋参照＋検品）の見込み。頼みの「上限 ◯円」で止める判断にだけ使う（台帳は実際の料金）
 
@@ -1163,7 +1169,10 @@ def kind_prompt():
             'detail = a close-up of one part of the garment; other = anything else. '
             'detail (only for kind=detail, otherwise none): pockets, buttons (buttons, snaps or zips), collar (collar, hood or neckline), '
             'cuff, tag (labels and tags), fabric (texture or lining), damage (stains, holes or wear). '
-            'Return JSON only: {"kind": "...", "detail": "..."}')
+            'parts = EVERY one of these parts that is clearly visible in the photo (pockets, buttons, collar, cuff, tag, fabric, damage); '
+            'for example a close-up of a pocket with a paint stain is ["pockets", "damage"]. '
+            'sleeve_full = true only if at least one sleeve is visible in full, straight, from the shoulder seam to the cuff (not folded, not cut off). '
+            'Return JSON only: {"kind": "...", "detail": "...", "parts": [...], "sleeve_full": true|false}')
 
 
 def orig_photos(p):
@@ -1206,7 +1215,7 @@ def classify_photos(p, budget, kinds=None, only_cache=False):
     got = kinds.setdefault(sku, {})
     new = 0
     for u in orig_photos(p):
-        if u in got or only_cache:
+        if (u in got and 'parts' in got[u] and not got[u].get('error')) or only_cache:   # 仕分け v1（parts が無い）・読めなかった行は仕分け直す
             continue
         if os.path.exists(STOP_FILE) or not budget.can_spend(1.0):
             log(f'  {sku} 写真の仕分け：お金の上限・STOP で止めた（{u} は仕分けず）'); break
@@ -1218,12 +1227,13 @@ def classify_photos(p, budget, kinds=None, only_cache=False):
             j = json_of(res)
             j = j[0] if isinstance(j, list) and j else j
             k, d = str(j.get('kind', 'other')), str(j.get('detail', 'none'))
-            got[u] = {'kind': k if k in PHOTO_KINDS else 'other', 'detail': d if d in PHOTO_DETAILS else 'none'}
+            got[u] = {'kind': k if k in PHOTO_KINDS else 'other', 'detail': d if d in PHOTO_DETAILS else 'none',
+                      'parts': [x for x in (j.get('parts') or []) if x in PHOTO_PARTS], 'sleeve_full': j.get('sleeve_full') is True}
         except ApiStop:
             raise
         except Exception as e:
             log(f'  {sku} 写真の仕分けが読めない（{u}）：{str(e)[:120]}')
-            got[u] = {'kind': 'other', 'detail': 'none', 'error': str(e)[:80]}
+            got[u] = {'kind': 'other', 'detail': 'none', 'parts': [], 'sleeve_full': False, 'error': str(e)[:80]}
         new += 1
     if new:
         save_kinds(kinds)
@@ -1237,8 +1247,18 @@ def pick_refs(p, kinds, n=REF_MAX):
     fo, bo = origin_photos(p)
     skip = {fo, bo, front_image(p)}
     cand = [(u, k) for u, k in (kinds or {}).items() if u not in skip and not k.get('error')]
-    out = [(u, 'sleeve') for u, k in cand if k.get('kind') == 'sleeves_spread'][:1]
-    details = [(u, k.get('detail')) for u, k in cand if k.get('kind') == 'detail' and k.get('detail') in REF_DETAIL_ORDER]
+    # 袖：袖を広げた物 → 全体の正面・背面で袖が肩から袖口まで全部見える物（v2）
+    out = ([(u, 'sleeve') for u, k in cand if k.get('kind') == 'sleeves_spread']
+           + [(u, 'sleeve') for u, k in cand if k.get('kind') in ('front_full', 'back_full') and k.get('sleeve_full')])[:1]
+    # 細部：写っている部品（parts）のうち、REF_DETAIL_ORDER の一番先の物を役割にする（ペンキ汚れのあるポケット＝pockets）。parts が無い古い行は detail
+    details = []
+    for u, k in cand:
+        if k.get('kind') != 'detail':
+            continue
+        parts = k.get('parts') if 'parts' in k else [k.get('detail')]
+        role = next((d for d in REF_DETAIL_ORDER if d in (parts or [])), None)
+        if role:
+            details.append((u, role))
     firsts = [next(x for x in details if x[1] == d) for d in REF_DETAIL_ORDER if any(x[1] == d for x in details)]
     rest = [x for d in REF_DETAIL_ORDER for x in details if x[1] == d and x not in firsts]
     return (out + firsts + rest)[:n]
@@ -1247,7 +1267,8 @@ def pick_refs(p, kinds, n=REF_MAX):
 def front_is_spread(p, kinds):
     """正面の写真（v2_front の元）が「袖を広げた物」と仕分けられたか（純粋関数・テスト対象）"""
     fo, _ = origin_photos(p)
-    return bool(fo and (kinds or {}).get(fo, {}).get('kind') == 'sleeves_spread')
+    k = (kinds or {}).get(fo, {}) if fo else {}
+    return bool(k.get('kind') == 'sleeves_spread' or (k.get('kind') == 'front_full' and k.get('sleeve_full')))
 
 
 REF_ROLE_GEN = {
@@ -1463,8 +1484,8 @@ def make_tryon(products, budget):
                 except Exception as e:
                     say(f'{final}：参照の写真を用意できず、参照なしで作る：{str(e)[:120]}')
                 k = (refs or {}).get('kinds') or {}
-                say(f'{sku} 写真の仕分け：' + '・'.join(f'{u.rsplit("/", 1)[-1]}={v.get("kind")}' + (f'/{v.get("detail")}' if v.get('kind') == 'detail' else '')
-                                                    for u, v in k.items())
+                say(f'{sku} 写真の仕分け：' + '・'.join(f'{u.rsplit("/", 1)[-1]}={v.get("kind")}' + (f'/{"+".join(v.get("parts") or [v.get("detail")])}' if v.get('kind') == 'detail' else '')
+                                                    + ('（袖が全部見える）' if v.get('sleeve_full') else '') for u, v in k.items())
                     if k else f'{sku} 写真の仕分け：仕分ける写真なし')
                 say(f'{sku} 参照：' + ('・'.join(refs_summary(refs)) or 'なし（実寸の袖丈÷着丈だけ）') if refs else f'{sku} 参照：なし（今までどおり正面1枚）')
             passed, notes = None, []

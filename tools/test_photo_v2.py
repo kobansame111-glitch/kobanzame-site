@@ -659,6 +659,16 @@ _kd = {f'/assets/products/k30001/{i:02d}.jpg': v for i, v in (
     (7, {'kind': 'detail', 'detail': 'pockets'}), (8, {'kind': 'detail', 'detail': 'pockets'}))}
 check('参照：正面の元（03）が袖を広げた物なら参照に重ねて入れない・タグは入れない・ポケット→ボタン→えりの順・2枚目のポケットは余りに',
       [(u.rsplit('/', 1)[-1], r) for u, r in pv.pick_refs(_rp_, _kd)], [('07.jpg', 'pockets'), ('05.jpg', 'buttons'), ('04.jpg', 'collar'), ('08.jpg', 'pockets')])
+check('参照v2：細部は写っている部品（parts）の一番先の役割（汚れのあるポケット＝pockets・タグと生地だけ＝入れない）',
+      [(u.rsplit('/', 1)[-1], r) for u, r in pv.pick_refs(_rp_, {'/assets/products/k30001/04.jpg': {'kind': 'detail', 'detail': 'damage', 'parts': ['damage', 'pockets']},
+                                                                  '/assets/products/k30001/05.jpg': {'kind': 'detail', 'detail': 'tag', 'parts': ['tag', 'fabric']},
+                                                                  '/assets/products/k30001/06.jpg': {'kind': 'detail', 'detail': 'buttons', 'parts': ['buttons', 'pockets']}})],
+      [('04.jpg', 'pockets'), ('06.jpg', 'pockets')])
+check('参照v2：袖を広げた物が無ければ、袖が全部見える全体の写真を袖の参照に',
+      [(u.rsplit('/', 1)[-1], r) for u, r in pv.pick_refs(_rp_, {'/assets/products/k30001/01.jpg': {'kind': 'front_full', 'parts': [], 'sleeve_full': True}})],
+      [('01.jpg', 'sleeve')])
+check('参照v2：正面の元が「全体の正面で袖が全部見える」なら袖を広げた物と同じに扱う',
+      pv.front_is_spread(_rp_, {'/assets/products/k30001/03.jpg': {'kind': 'front_full', 'parts': [], 'sleeve_full': True}}), True)
 check('参照：正面の元が袖を広げた物か', (pv.front_is_spread(_rp_, _kd), pv.front_is_spread(_rp_, dict(_kd, **{'/assets/products/k30001/03.jpg': {'kind': 'front_full'}}))), (True, False))
 _kd2 = dict(_kd, **{'/assets/products/k30001/01.jpg': {'kind': 'sleeves_spread', 'detail': 'none'}})
 check('参照：袖を広げた写真が別にあれば1枚目に・最大4枚', [(u.rsplit('/', 1)[-1], r) for u, r in pv.pick_refs(_rp_, _kd2)],
@@ -699,7 +709,8 @@ check('袖：両方「袖なし」（ベスト）なら袖を測らない・片�
 # 模擬：仕分け（キャッシュ）→ 着せる（参照つき）→ 検品（参照つき）を Gemini なしで通す
 _kinds_seq, _calls3 = [], []
 _kmap = {0: ('front_full', 'none'), 1: ('back_full', 'none'), 2: ('sleeves_spread', 'none'), 3: ('detail', 'collar'),
-         4: ('detail', 'buttons'), 5: ('detail', 'tag'), 6: ('detail', 'pockets'), 7: ('sleeves_spread', 'none')}
+         4: ('detail', 'buttons'), 5: ('detail', 'tag'), 6: ('detail', 'damage'), 7: ('sleeves_spread', 'none')}
+_pmap = {6: ['pockets', 'damage']}   # 12/7 1回目：ペンキ汚れのあるポケットを damage と呼んだ → parts で pockets を拾う
 
 
 def _ref_http(path, body=None, timeout=180):
@@ -711,8 +722,9 @@ def _ref_http(path, body=None, timeout=180):
         return {'candidates': [{'content': {'parts': [{'inlineData': {'mimeType': 'image/png', 'data': PNG64}}]}}],
                 'usageMetadata': {'promptTokenCount': 6000, 'candidatesTokenCount': 1120,
                                   'candidatesTokensDetails': [{'modality': 'IMAGE', 'tokenCount': 1120}]}}
-    k, d = _kmap[len(_kinds_seq)]; _kinds_seq.append(k)
-    return {'candidates': [{'content': {'parts': [{'text': json.dumps({'kind': k, 'detail': d})}]}}],
+    i = len(_kinds_seq); k, d = _kmap[i]; _kinds_seq.append(k)
+    j = {'kind': k, 'detail': d, 'parts': _pmap.get(i, [d] if d != 'none' else []), 'sleeve_full': k == 'sleeves_spread'}
+    return {'candidates': [{'content': {'parts': [{'text': json.dumps(j)}]}}],
             'usageMetadata': {'promptTokenCount': 300, 'candidatesTokenCount': 10}}
 
 
@@ -738,7 +750,8 @@ check('模擬・参照：写真の仕分けは8枚を1回ずつ（文字の型�
 check('模擬・参照：着せる絵は画像6枚（モデル＋正面＋袖を広げた物＋細部3）', [c[1] for c in _gen], [6])
 check('模擬・参照：頼み文に役割', ('Image 3 shows the sleeves laid out flat' in _gen[0][2], 'Image 4 is a close-up of the pockets' in _gen[0][2]), (True, True))
 check('模擬・参照：検品にも同じ参照を渡す', _seen_refs, [['sleeve', 'pockets', 'buttons', 'collar']])
-check('模擬・参照：キャッシュに8枚', len(json.load(open(_kf, encoding='utf-8'))['K30001']), 8)
+check('模擬・参照：キャッシュに8枚（部品 parts と袖が全部見えるか sleeve_full も）', (len(json.load(open(_kf, encoding='utf-8'))['K30001']),
+      json.load(open(_kf, encoding='utf-8'))['K30001']['/assets/products/k30001/07.jpg']), (8, {'kind': 'detail', 'detail': 'damage', 'parts': ['pockets', 'damage'], 'sleeve_full': False}))
 _r3 = list(csv.DictReader(open(pv.COST_CSV, encoding='utf-8')))[_n3:]
 check('模擬・参照：台帳に仕分け8行と「参照4枚」の着せる行（参照の分の入力トークンも残る）',
       (sum(1 for r in _r3 if r['処理'] == '写真の仕分け（着せる参照）'), [(r['処理'], r['入力トークン']) for r in _r3 if '着せる試し' in r['処理']]),
