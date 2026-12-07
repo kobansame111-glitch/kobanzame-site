@@ -47,6 +47,9 @@ check('訳が無い文は英語のまま返して覚える', [t.t('th', 'Unknown
 t.missing['th'].clear()
 check('サイトの中の住所だけの文（/en/#list など）は「訳が無い」に数えない（2026-12-07 点検）', [t.t('th', '/en/#list'), t.t('th', '/blog/'), list(t.missing['th'])], ['/en/#list', '/blog/', []])
 t.missing['th'].clear()
+_sels = [s.strip() for m in re.findall(r'([^{}]+)\{[^{}]*\}', re.sub(r'@media\([^)]*\)\{', '', I.EXTRA_CSS)) for s in m.split(',')]
+check('足した言語の CSS は th・zh-TW のページだけに効く（日本語・英語の見た目を変えない・2026-12-07）',
+      [s for s in _sels if not s.startswith(('html:lang(th)', 'html:lang(zh-TW)'))], [])
 check('英字の無い文・連絡先だけ・英語のままと決めた文は「訳が無い」に数えない',
       [t.t('th', '13:00–20:00'), t.t('th', 'shop@example.com'), t.t('th', 'SOLD OUT'), t.t('th', ''), list(t.missing['th'])], ['13:00–20:00', 'shop@example.com', 'SOLD OUT', '', []])
 src = {'nav': [('/en/#list', 'Cart'), ('/en/legal/', 'X1')], 'dl': [('Cart', None)], 'n': 3, 'cats': {'Cart': 'Cart'}}
