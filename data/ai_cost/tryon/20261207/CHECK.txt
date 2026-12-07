@@ -8,3 +8,11 @@ K11265_M06_pro_ref1.jpg：不一致（gemini-3-pro-image）　襟の形が違う
 その場の検品 v5（2026-12-07 14:02・型 gemini-2.5-flash）
 K11450_F06_cheap_ref2.jpg：不一致（gemini-3.1-flash-lite-image）　襟の形が違う（元=shirt_collar・着用=hood）
 K11265_M06.jpg：合格（gemini-3.1-flash-lite-image）
+その場の検品 v5（2026-12-07 14:24・型 gemini-2.5-flash）
+K11528_M06_cheap.jpg：不一致（gemini-3.1-flash-lite-image）　主な色が違う（元=brown・着用=beige_tan）・袖の長さが違う（元=0.95・着用=0.64・許す差 0.12）・ポケットの数が違う（元=3・着用=2）
+K11528_M06_pro.jpg：不一致（gemini-3-pro-image）　袖の長さが違う（元=0.71・着用=0.84・許す差 0.12）・ポケットが数えられない（元=exact・着用=hidden）
+K11527_M06_cheap.jpg：不一致（gemini-3.1-flash-lite-image）　sleeve_length=different・silhouette_width=different・length=different AI画像ではジャケットの丈が長く、身幅も広く描かれており、実際の寸法やシルエットと異なります。
+K11527_M06.jpg：合格（gemini-3-pro-image）
+K11450_F06_cheap.jpg：不一致（gemini-3.1-flash-lite-image）　襟の形が違う（元=shirt_collar・着用=hood）
+検品し直し v5（2026-12-07 夕方・えりはえりの写真で決める形にしたあと・K11450_F06_cheap_ref3.jpg と同じ絵を K11450_F06.jpg として）
+K11450_F06.jpg：合格（載せてよい）
