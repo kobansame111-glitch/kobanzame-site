@@ -943,6 +943,22 @@ def tryon_modes(text):
     return out
 
 
+def tryon_noref(text):
+    """TRYON_REQUEST の中身 → 参照の写真を使わない（品番, モデル）の集まり（行の後ろに noref・純粋関数・テスト対象）"""
+    out = set()
+    for line in text.splitlines():
+        m = re.match(r'\s*(K\d{5})\s+([MF]0[1-8])\b(.*)', line.strip(), re.I)
+        if m and 'noref' in re.findall(r'[a-z]+', m.group(3).lower()):
+            out.add((m.group(1).upper(), m.group(2).upper()))
+    return out
+
+
+def tryon_run_cap(text):
+    """TRYON_REQUEST の「上限 80」「cap 80」→ この回に使ってよい円（無ければ None・純粋関数・テスト対象）。月の上限とは別にこの回だけを止める"""
+    m = re.search(r'(?:上限|cap)\s*[:：=]?\s*([0-9]+(?:\.[0-9]+)?)', text, re.I)
+    return float(m.group(1)) if m else None
+
+
 def tryon_try_name(sku, mid, tier):
     """正面の1回の試しのファイル名（純粋関数・テスト対象）：安い型 <品番>_<モデル>_cheap.jpg／上の型 <品番>_<モデル>_pro.jpg。
     検品に合格した絵だけを <品番>_<モデル>.jpg に名前を変える（掲載はこの名前で合格の物だけ）"""
@@ -1113,6 +1129,227 @@ def tryon_prompt(p, mid=None, pose='front'):
             'Natural realistic drape and fit. Keep the gray trousers and white sneakers. Photorealistic, vertical 4:5.')
 
 
+# ===== 着せる時の参照写真（2026-12-07 13:46 龍さん「袖を広げた写真・細部の写真も組み合わせて1個を作る」） ==========
+# 今までは「モデルの絵＋v2_front（背景を抜いた正面）1枚」だけで着せ、検品も v2_front とだけ比べていた。
+# 12/7 K11450（ロングコート）は v2_front の袖の割合が半袖寄りに測れて2回とも「袖の長さが違う」、K11265（革ベスト）は「ポケットの数が違う」で落ちた。
+# そこで ①その商品の実物の写真を安い文字の型で1枚ずつ仕分け（全体の正面／全体の背面／袖を広げた物／細部／その他・商品ごとにキャッシュ）
+# ②着せる時に「袖を広げた物」「細部」から最大4枚を参照として足し、頼み文で役割を書く
+# ③検品でも、袖は「実寸（袖丈÷着丈）→袖を広げた写真の点」で、ポケットは細部の写真で数えて比べる。見比べの検品にも参照の写真を渡す。
+# 1回に渡せる画像の数（Google の公式の文書・2026-12-07 に確かめた）：gemini-3.1-flash-lite-image・gemini-3-pro-image とも 1回の頼みに最大14枚
+# （URL で渡す時は10枚まで。ここは画像を本文に入れて渡す）。ここで使うのは最大6枚（モデル＋正面＋参照4枚）。
+# 12/6 の4人（MODEL_V2）の正面だけで使う。TRYON_REQUEST の行の後ろに noref と書くと、今までどおり参照なしで作る。
+PHOTO_KINDS = ('front_full', 'back_full', 'sleeves_spread', 'detail', 'other')
+PHOTO_DETAILS = ('pockets', 'buttons', 'collar', 'cuff', 'tag', 'fabric', 'damage', 'none')
+PHOTO_PARTS = ('pockets', 'buttons', 'collar', 'cuff', 'tag', 'fabric', 'damage')
+# 12/7 1回目の試しで分かったこと：細部を1つの名前だけで答えさせると、ペンキ汚れのあるポケットの写真を damage、ポケットとボタンの写真を buttons と呼び、
+# ポケットの写真が参照に入らなかった。平置きで袖まで写った正面（K11450 の 03）も front_full と呼んだ。
+# そこで「写っている部品を全部（parts）」と「袖が肩から袖口までまっすぐ全部見えるか（sleeve_full）」も答えさせる（v2）。
+REF_MAX = 4                                         # 参照に足す写真の上限（モデルと正面の2枚は別）
+REF_DETAIL_ORDER = ('pockets', 'buttons', 'collar', 'cuff')   # 細部の写真を選ぶ順。タグ・生地・傷のアップは着せる絵に渡さない（タグを描き足させない）
+PHOTO_KIND_MAX = 16                                 # 1商品で仕分ける写真の上限
+KIND_SCHEMA = {'type': 'OBJECT', 'properties': {
+    'kind': {'type': 'STRING', 'enum': list(PHOTO_KINDS)},
+    'detail': {'type': 'STRING', 'enum': list(PHOTO_DETAILS)},
+    'parts': {'type': 'ARRAY', 'items': {'type': 'STRING', 'enum': list(PHOTO_PARTS)}},
+    'sleeve_full': {'type': 'BOOLEAN'}}, 'required': ['kind', 'detail', 'parts', 'sleeve_full']}
+SLEEVE_REF_TOL = 0.12       # 袖を確かめる元（実寸・袖を広げた写真）がある時：袖の割合（袖÷身頃）の差がこれより大きければ「袖の長さが違う」
+TRYON_EST_YEN = {'cheap': 7.0, 'pro': 25.0}   # 1回分（作る＋参照＋検品）の見込み。頼みの「上限 ◯円」で止める判断にだけ使う（台帳は実際の料金）
+
+
+def kinds_file():
+    return os.path.join(COST_DIR, 'photo_kinds.json')
+
+
+def kind_prompt():
+    return ('This is one photo from a second-hand clothing shop listing. Classify it. kind: '
+            'front_full = the WHOLE garment seen from the front (hanging or laid flat); '
+            'back_full = the WHOLE garment seen from the back; '
+            'sleeves_spread = a sleeve is laid out straight so that its full length from the shoulder seam to the cuff is visible '
+            '(answer this even if the whole garment is also visible, as long as at least one sleeve is fully visible and not folded); '
+            'detail = a close-up of one part of the garment; other = anything else. '
+            'detail (only for kind=detail, otherwise none): pockets, buttons (buttons, snaps or zips), collar (collar, hood or neckline), '
+            'cuff, tag (labels and tags), fabric (texture or lining), damage (stains, holes or wear). '
+            'parts = EVERY one of these parts that is clearly visible in the photo (pockets, buttons, collar, cuff, tag, fabric, damage); '
+            'for example a close-up of a pocket with a paint stain is ["pockets", "damage"]. '
+            'sleeve_full = true only if at least one sleeve is visible in full, straight, from the shoulder seam to the cuff (not folded, not cut off). '
+            'Return JSON only: {"kind": "...", "detail": "...", "parts": [...], "sleeve_full": true|false}')
+
+
+def orig_photos(p):
+    """仕分ける実物の写真（背景をそろえた v2_・着用画像 ai_wear_ は除く・純粋関数・テスト対象）"""
+    src = p.get('images_orig') or p.get('images') or []
+    out = []
+    for u in src:
+        n = str(u).rsplit('/', 1)[-1]
+        if n.startswith('v2_') or n.startswith('ai_wear_') or u in out:
+            continue
+        out.append(str(u))
+    return out[:PHOTO_KIND_MAX]
+
+
+def origin_photos(p):
+    """v2_front・v2_back の元になった実物の写真（参照から外す・純粋関数・テスト対象）→ (正面の元, 背面の元)"""
+    v = p.get('photo_v2') or {}
+    orig = p.get('images_orig') or []
+    pick = lambda i: orig[i] if isinstance(i, int) and 0 <= i < len(orig) else None
+    return pick(v.get('front_i')), pick(v.get('back_i'))
+
+
+def load_kinds():
+    try:
+        return json.load(open(kinds_file(), encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+def save_kinds(kinds):
+    with open(kinds_file(), 'w', encoding='utf-8') as f:
+        json.dump(kinds, f, ensure_ascii=False, indent=1, sort_keys=True)
+
+
+def classify_photos(p, budget, kinds=None, only_cache=False):
+    """その商品の実物の写真を1枚ずつ仕分ける → {写真: {'kind', 'detail'}}。キャッシュ（data/ai_cost/photo_kinds.json）にある写真は呼ばない。
+    only_cache=True なら AI を呼ばず、キャッシュにある分だけを返す（検品だけの頼み TRYCHECK で使う）"""
+    sku = str(p.get('sku', '')).upper()
+    kinds = load_kinds() if kinds is None else kinds
+    got = kinds.setdefault(sku, {})
+    new = 0
+    for u in orig_photos(p):
+        if (u in got and 'parts' in got[u] and not got[u].get('error')) or only_cache:   # 仕分け v1（parts が無い）・読めなかった行は仕分け直す
+            continue
+        if os.path.exists(STOP_FILE) or not budget.can_spend(1.0):
+            log(f'  {sku} 写真の仕分け：お金の上限・STOP で止めた（{u} は仕分けず）'); break
+        try:
+            im = load_image(u); im.thumbnail((768, 768))
+            res, _ = _api(gemini_logged, budget, sku, '写真の仕分け（着せる参照）', TEXT_MODEL, [img_part(im, 82), {'text': kind_prompt()}],
+                          {'temperature': 0, 'responseMimeType': 'application/json', 'responseSchema': KIND_SCHEMA,
+                           'maxOutputTokens': 200, 'thinkingConfig': {'thinkingBudget': 0}})
+            j = json_of(res)
+            j = j[0] if isinstance(j, list) and j else j
+            k, d = str(j.get('kind', 'other')), str(j.get('detail', 'none'))
+            got[u] = {'kind': k if k in PHOTO_KINDS else 'other', 'detail': d if d in PHOTO_DETAILS else 'none',
+                      'parts': [x for x in (j.get('parts') or []) if x in PHOTO_PARTS], 'sleeve_full': j.get('sleeve_full') is True}
+        except ApiStop:
+            raise
+        except Exception as e:
+            log(f'  {sku} 写真の仕分けが読めない（{u}）：{str(e)[:120]}')
+            got[u] = {'kind': 'other', 'detail': 'none', 'parts': [], 'sleeve_full': False, 'error': str(e)[:80]}
+        new += 1
+    if new:
+        save_kinds(kinds)
+    return {u: got[u] for u in orig_photos(p) if u in got}
+
+
+def pick_refs(p, kinds, n=REF_MAX):
+    """仕分けの結果 → 参照に足す［(写真, 役割)］（役割＝sleeve か REF_DETAIL_ORDER のどれか・純粋関数・テスト対象）。
+    袖を広げた写真を1枚（あれば）→ 細部をポケット・ボタン・えり・袖口の順に1枚ずつ → 余りがあれば同じ順で2枚目。
+    v2_front・v2_back の元の写真は外す（正面はもう画像2で渡している）"""
+    fo, bo = origin_photos(p)
+    skip = {fo, bo, front_image(p)}
+    cand = [(u, k) for u, k in (kinds or {}).items() if u not in skip and not k.get('error')]
+    # 袖：袖を広げた物 → 全体の正面・背面で袖が肩から袖口まで全部見える物（v2）
+    out = ([(u, 'sleeve') for u, k in cand if k.get('kind') == 'sleeves_spread']
+           + [(u, 'sleeve') for u, k in cand if k.get('kind') in ('front_full', 'back_full') and k.get('sleeve_full')])[:1]
+    # 細部：写っている部品（parts）のうち、REF_DETAIL_ORDER の一番先の物を役割にする（ペンキ汚れのあるポケット＝pockets）。parts が無い古い行は detail
+    details = []
+    for u, k in cand:
+        if k.get('kind') != 'detail':
+            continue
+        parts = k.get('parts') if 'parts' in k else [k.get('detail')]
+        role = next((d for d in REF_DETAIL_ORDER if d in (parts or [])), None)
+        if role:
+            details.append((u, role))
+    firsts = [next(x for x in details if x[1] == d) for d in REF_DETAIL_ORDER if any(x[1] == d for x in details)]
+    rest = [x for d in REF_DETAIL_ORDER for x in details if x[1] == d and x not in firsts]
+    return (out + firsts + rest)[:n]
+
+
+def front_is_spread(p, kinds):
+    """正面の写真（v2_front の元）が「袖を広げた物」と仕分けられたか（純粋関数・テスト対象）"""
+    fo, _ = origin_photos(p)
+    k = (kinds or {}).get(fo, {}) if fo else {}
+    return bool(k.get('kind') == 'sleeves_spread' or (k.get('kind') == 'front_full' and k.get('sleeve_full')))
+
+
+REF_ROLE_GEN = {
+    'sleeve': 'shows the sleeves laid out flat: this is the TRUE sleeve length. Make the sleeves end exactly where they end in this image '
+              '(do not shorten them and do not roll them up)',
+    'pockets': 'is a close-up of the pockets: copy the exact number, position and shape of the pockets (flaps, zips, stitching)',
+    'buttons': 'is a close-up of the buttons / closures: copy their exact number, spacing, color and type',
+    'collar': 'is a close-up of the collar / neckline / hood: copy its exact shape',
+    'cuff': 'is a close-up of the cuffs: copy their exact shape (no added tabs or buttons)',
+}
+REF_ROLE_CHECK = {
+    'sleeve': 'shows the sleeves of the ORIGINAL garment laid out flat: use it (and the real measurements) to judge sleeve_length',
+    'pockets': 'is a close-up of the ORIGINAL pockets: use it to judge buttons_pockets (number, position and shape of pockets)',
+    'buttons': 'is a close-up of the ORIGINAL buttons / closures: use it to judge buttons_pockets',
+    'collar': 'is a close-up of the ORIGINAL collar: use it to judge neckline_collar',
+    'cuff': 'is a close-up of the ORIGINAL cuffs: use it to judge sleeve_length and no_added_details',
+}
+
+
+def ref_gen_text(roles, start=3, front_spread=False, p=None):
+    """着せる頼み文に足す参照の説明（純粋関数・テスト対象）。roles は役割の並び（画像3から）"""
+    t = ''
+    if roles:
+        t = (f'Images {start} to {start + len(roles) - 1} are extra real photos of the SAME garment as image 2 (not other garments). '
+             if len(roles) > 1 else f'Image {start} is an extra real photo of the SAME garment as image 2 (not another garment). ')
+        t += ' '.join(f'Image {start + i} {REF_ROLE_GEN[r]}.' for i, r in enumerate(roles)) + ' '
+        t += 'Use these extra photos only to get the details right; the person must wear ONE garment (image 2). '
+    if front_spread and 'sleeve' not in roles:
+        t += 'In image 2 the sleeves are laid out flat: that is the TRUE sleeve length; do not shorten the sleeves. '
+    sl, bl = spec_cm(p or {}, '袖丈'), spec_cm(p or {}, '着丈')
+    if sl and bl:
+        t += f'The real sleeve length is {sl:g} cm and the body length is {bl:g} cm. '
+    return t
+
+
+def ref_check_text(roles, start=3, p=None):
+    """見比べの検品の頼み文に足す参照の説明（純粋関数・テスト対象）"""
+    if not roles:
+        return ''
+    t = ' '.join(f'Image {start + i} {REF_ROLE_CHECK[r]}.' for i, r in enumerate(roles)) + ' '
+    sl = spec_cm(p or {}, '袖丈')
+    if sl:
+        t += f'Real sleeve length: {sl:g} cm. '
+    return ('Images 3 and later are extra real photos of the SAME original garment as image 1 (close-ups or other angles), '
+            'not other garments. ' + t + 'An item is "different" only if image 2 disagrees with image 1 AND these extra photos. ')
+
+
+def spec_sleeve_ratio(p):
+    """実寸の袖丈÷着丈（両方あれば・純粋関数・テスト対象）。検品で「元の袖の割合」に使う（写真より確か）"""
+    sl, bl = spec_cm(p or {}, '袖丈'), spec_cm(p or {}, '着丈')
+    return round(sl / bl, 2) if sl and bl else None
+
+
+def sleeve_class(r):
+    return 'short' if r <= SLEEVE_SHORT_MAX else 'long' if r >= SLEEVE_LONG_MIN else 'mid'
+
+
+def tryon_refs(p, budget, kinds=None, only_cache=False):
+    """着せる時と検品に使う参照の一式（写真の仕分けはキャッシュを使う）→ dict。参照が1枚も無く、正面が袖を広げた物でもなく、実寸の袖丈も無ければ None"""
+    k = classify_photos(p, budget, kinds, only_cache)
+    picks = pick_refs(p, k)
+    spread = front_is_spread(p, k)
+    if not picks and not spread and spec_sleeve_ratio(p) is None:
+        return None
+    ims = []
+    for u, role in picks:
+        try:
+            im = load_image(u); im.thumbnail((1024, 1024))
+            ims.append((u, role, im))
+        except Exception as e:
+            log(f'  {p.get("sku")} 参照の写真が読めず外す（{u}）：{str(e)[:100]}')
+    return {'images': ims, 'front_spread': spread, 'kinds': k}
+
+
+def refs_summary(refs):
+    """README・CHECK_detail に残す参照の中身（純粋関数）"""
+    if not refs:
+        return []
+    return [f'{r}:{u.rsplit("/", 1)[-1]}' for u, r, _ in refs.get('images') or []] + (['front=sleeves_spread'] if refs.get('front_spread') else [])
+
+
 TRYON_CHECK_YEN = 3.0     # 検品1回の前に、月の上限にこれだけ余裕があるかを見る（実績は1枚 約0.8〜1.2円）
 
 
@@ -1120,17 +1357,22 @@ class TryonStop(Exception):
     """この回はもう AI を呼ばない（残高切れ 402・回数の上限 429）"""
 
 
-def _tryon_generate(p, mid, pose, tier, src_url, od, name, budget):
-    """1枚だけ作って od/name に置く → この1枚の円。お金の上限・STOP は呼ぶ前に見る（呼び出し側）"""
+def _tryon_generate(p, mid, pose, tier, src_url, od, name, budget, refs=None):
+    """1枚だけ作って od/name に置く → この1枚の円。お金の上限・STOP は呼ぶ前に見る（呼び出し側）。
+    refs（tryon_refs の結果）があれば、袖を広げた写真・細部の写真を画像3から足し、頼み文に役割を書く（2026-12-07）"""
     model, gen = (TRYON_CHEAP_MODEL, TRYON_CHEAP_GEN) if tier == 'cheap' else (PRO_IMAGE_MODEL, MODEL_GEN)
     sku = p.get('sku')
     model_im = load_image('/' + os.path.relpath(os.path.join(MODEL_DIR, MODEL_PICK[mid] + '.jpg'), ROOT))
     g_im = load_image(src_url)
     g_im.thumbnail((1200, 1500))
     text = tryon_pose_text(pose) + (tryon_prompt(p, mid, pose) if mid in MODEL_V2 else tryon_prompt(p) if pose == 'front' else tryon_prompt(p).replace('same face, hair, body shape, pose, background, lighting and camera', 'same face, hair, body shape, background and lighting'))
+    ref_ims = [(r, im) for _u, r, im in (refs or {}).get('images') or []]
+    if refs:
+        text += ' ' + ref_gen_text([r for r, _ in ref_ims], 3, refs.get('front_spread'), p)
+    kind = f'着せる試し {mid} {pose}' + (' cheap（安い型）' if tier == 'cheap' else '') + (f' 参照{len(ref_ims)}枚' if refs else '')
     try:
-        res, y = gemini_logged(budget, sku, f'着せる試し {mid} {pose}' + (' cheap（安い型）' if tier == 'cheap' else ''), model,
-                               [img_part(model_im), img_part(g_im), {'text': text}], gen, images=1)
+        res, y = gemini_logged(budget, sku, kind, model,
+                               [img_part(model_im), img_part(g_im)] + [img_part(im, 85) for _, im in ref_ims] + [{'text': text}], gen, images=1)
     except RuntimeError as e:
         if 'HTTP 402' in str(e) or 'HTTP 429' in str(e):
             raise TryonStop(str(e)[:160])
@@ -1142,8 +1384,8 @@ def _tryon_generate(p, mid, pose, tier, src_url, od, name, budget):
     return y
 
 
-def _tryon_check_file(p, pose, od, name, budget):
-    """作った絵をその場で検品 →（状態, 理由, 中身, 円）。検品できない時は「システム障害」（載せない）"""
+def _tryon_check_file(p, pose, od, name, budget, refs=None):
+    """作った絵をその場で検品 →（状態, 理由, 中身, 円）。検品できない時は「システム障害」（載せない）。refs があれば検品にも渡す"""
     from PIL import Image
     src = os.path.join(od, f'{p.get("sku")}_src_back.jpg' if pose == 'back' else f'{p.get("sku")}_src.jpg')
     if os.path.exists(STOP_FILE) or not budget.can_spend(TRYON_CHECK_YEN):
@@ -1152,7 +1394,8 @@ def _tryon_check_file(p, pose, od, name, budget):
         return 'システム障害', '元の写真が無い', {}, 0.0
     before = budget.spent
     try:
-        st, why, det = tryon_check_one(Image.open(src).convert('RGB'), Image.open(os.path.join(od, name)).convert('RGB'), p.get('sku'), budget, p, pose)
+        st, why, det = tryon_check_one(Image.open(src).convert('RGB'), Image.open(os.path.join(od, name)).convert('RGB'), p.get('sku'), budget, p, pose,
+                                       **({'refs': refs} if refs else {}))
     except ApiStop as e:
         raise TryonStop(str(e))
     except Exception as e:
@@ -1187,9 +1430,18 @@ def make_tryon(products, budget):
     pairs = tryon_requests(text)
     poses = tryon_poses(text)
     modes = tryon_modes(text)
+    noref = tryon_noref(text)
+    run_cap = tryon_run_cap(text)
+    run_start = budget.spent
+    try:
+        csv_start = sum(1 for _ in open(COST_CSV, encoding='utf-8'))
+    except Exception:
+        csv_start = 0
+    kinds = load_kinds()
     by = {p.get('sku'): p for p in products}
     od = os.path.join(TRYON_DIR, now_jst().strftime('%Y%m%d')); os.makedirs(od, exist_ok=True)
-    lines = [f'===== 着せる試し（{now_jst():%Y-%m-%d %H:%M}・安い型 {TRYON_CHEAP_MODEL}→落ちたら上の型 {PRO_IMAGE_MODEL}・行の後ろの pro／cheap で変える・検品 v5） =====']
+    lines = [f'===== 着せる試し（{now_jst():%Y-%m-%d %H:%M}・安い型 {TRYON_CHEAP_MODEL}→落ちたら上の型 {PRO_IMAGE_MODEL}・行の後ろの pro／cheap で変える・検品 v5'
+             + '・正面は袖を広げた写真・細部の写真も参照（noref で外す）' + (f'・この回の上限 {run_cap:g}円' if run_cap else '') + '） =====']
     results = []
     stopped = ''
 
@@ -1223,20 +1475,36 @@ def make_tryon(products, budget):
             if not src_url:
                 say(f'{final}：背面の写真（v2_back）が無いので作らず'); continue
             tiers = TRYON_TIERS[mode] if pose == 'front' else ('pro',)
+            refs = None
+            if pose == 'front' and mid in MODEL_V2 and (sku, mid) not in noref:
+                try:
+                    refs = tryon_refs(p, budget, kinds)
+                except ApiStop as e:
+                    stopped = str(e)[:120]; say(f'{final}：止めた（写真の仕分けで残高切れ・回数の上限）：{stopped}'); break
+                except Exception as e:
+                    say(f'{final}：参照の写真を用意できず、参照なしで作る：{str(e)[:120]}')
+                k = (refs or {}).get('kinds') or {}
+                say(f'{sku} 写真の仕分け：' + '・'.join(f'{u.rsplit("/", 1)[-1]}={v.get("kind")}' + (f'/{"+".join(v.get("parts") or [v.get("detail")])}' if v.get('kind') == 'detail' else '')
+                                                    + ('（袖が全部見える）' if v.get('sleeve_full') else '') for u, v in k.items())
+                    if k else f'{sku} 写真の仕分け：仕分ける写真なし')
+                say(f'{sku} 参照：' + ('・'.join(refs_summary(refs)) or 'なし（実寸の袖丈÷着丈だけ）') if refs else f'{sku} 参照：なし（今までどおり正面1枚）')
             passed, notes = None, []
             for n, tier in enumerate(tiers):
                 name = tryon_try_name(sku, mid, tier) if pose == 'front' else final
                 model = TRYON_CHEAP_MODEL if tier == 'cheap' else PRO_IMAGE_MODEL
                 if os.path.exists(STOP_FILE) or not budget.can_spend(TRYON_PER_IMAGE_YEN):
                     say(f'{name}：お金の上限（1枚 {TRYON_PER_IMAGE_YEN:.0f}円・月 {MONTH_CAP_YEN:.0f}円）か STOP で作らず'); notes.append(f'{tier} 上限で作らず'); break
+                if run_cap is not None and budget.spent - run_start + TRYON_EST_YEN[tier] > run_cap:
+                    say(f'{name}：この回の上限 {run_cap:g}円を超えそうなので作らず（使った {budget.spent - run_start:.2f}円＋見込み {TRYON_EST_YEN[tier]:g}円）')
+                    notes.append(f'{tier} この回の上限で作らず'); break
                 try:
-                    y = _tryon_generate(p, mid, pose, tier, src_url, od, name, budget)
+                    y = _tryon_generate(p, mid, pose, tier, src_url, od, name, budget, refs)
                 except TryonStop as e:
                     stopped = str(e)[:120]; say(f'{name}：止めた（残高切れ・回数の上限。この回の残りは呼ばない）：{stopped}'); break
                 except Exception as e:
                     say(f'{name}：失敗 {e!r}'[:300]); notes.append(f'{tier} 作れず'); continue
                 try:
-                    st, why, det, cy = _tryon_check_file(p, pose, od, name, budget)
+                    st, why, det, cy = _tryon_check_file(p, pose, od, name, budget, refs)
                 except TryonStop as e:
                     stopped = str(e)[:120]
                     st, why, det, cy = 'システム障害', f'検品の途中で止めた：{stopped}', {}, 0.0
@@ -1244,6 +1512,8 @@ def make_tryon(products, budget):
                 notes.append(f'{tier} {st}')
                 budget.note(sku, f'着用画像の結果 {mid} {pose} {tier}：{st}', model, 1 if st == '合格' else 0)
                 d = dict(det or {}, 状態=st, 理由=why, 型=model)
+                if refs:
+                    d['参照'] = refs_summary(refs)
                 if st == '合格':
                     passed = (name, d)
                     break
@@ -1272,8 +1542,17 @@ def make_tryon(products, budget):
     with open(rp, 'a', encoding='utf-8') as f:
         f.write(('\n' if os.path.exists(rp) and os.path.getsize(rp) else '') + '\n'.join(lines) + '\n')
     for name in sorted(os.listdir(od)):
-        if name.endswith('.jpg') and '_src' not in name:
+        if name.endswith('.jpg') and '_src' not in name or name in ('README.txt', 'CHECK.txt', 'CHECK_detail.json'):
             dump_b64(os.path.join(od, name))
+    if os.path.exists(kinds_file()):
+        dump_b64(kinds_file())
+    # 2026-12-07：ワークフローの最後の push が弾かれても台帳の行を取り出せるように、この回に足した行をログに出す
+    try:
+        for row in open(COST_CSV, encoding='utf-8').read().splitlines()[csv_start:]:
+            print(f'COST_ROW {row}', flush=True)
+    except Exception:
+        pass
+    log(f'この回の AI 代：{budget.spent - run_start:.2f}円' + (f'（この回の上限 {run_cap:g}円）' if run_cap else ''))
     os.remove(TRYON_FILE)
     log(f'着せる試しを {od} に作りました（TRYON_REQUEST は消しました）')
 
@@ -1356,13 +1635,18 @@ def tryon_check(src, out, sku, budget, p=None, pose='front'):
     return st == '合格', why
 
 
-def tryon_fit_check(src, out, sku, budget, p=None, pose='front'):
-    """2枚を見比べる検品（CHECK_ITEMS・実寸つき）→（状態, 理由, 返事）。2026-12-07 から v4 のあとに足す（太さ・丈・ボタンの並び）"""
+def tryon_fit_check(src, out, sku, budget, p=None, pose='front', refs=None):
+    """2枚を見比べる検品（CHECK_ITEMS・実寸つき）→（状態, 理由, 返事）。2026-12-07 から v4 のあとに足す（太さ・丈・ボタンの並び）。
+    refs があれば、袖を広げた写真・細部の写真を画像3から足し、どの項目をどの写真で見るかを頼み文に書く"""
     items = check_items_for(pose)
     a, b = src.copy(), out.copy()
     a.thumbnail((1024, 1024)); b.thumbnail((1024, 1024))
-    res, _ = _api(gemini_logged, budget, sku, '着せた写真の検品（太さ・丈ほか）', TEXT_MODEL,
-                  [img_part(a), img_part(b), {'text': tryon_check_prompt(fit_measures(p), items, pose)}],
+    ref_ims = [(r, im) for _u, r, im in (refs or {}).get('images') or []]
+    extra = []
+    for _r, im in ref_ims:
+        x = im.copy(); x.thumbnail((768, 768)); extra.append(img_part(x, 85))
+    res, _ = _api(gemini_logged, budget, sku, '着せた写真の検品（太さ・丈ほか）' + (f' 参照{len(ref_ims)}枚' if refs else ''), TEXT_MODEL,
+                  [img_part(a), img_part(b)] + extra + [{'text': tryon_check_prompt(fit_measures(p) + ref_check_text([r for r, _ in ref_ims], 3, p), items, pose)}],
                   {'temperature': 0, 'responseMimeType': 'application/json', 'maxOutputTokens': 1200,
                    'thinkingConfig': {'thinkingBudget': 512}})
     try:
@@ -1610,9 +1894,11 @@ def sleeve_from_points(pts, w, h):
     return cls, round(r, 2), ''
 
 
-def compare_v4(src, out, src_text, out_text, s_sleeve, o_sleeve):
+def compare_v4(src, out, src_text, out_text, s_sleeve, o_sleeve, sleeve_tol=None):
     """→（状態, 理由のリスト）。状態は 合格／不一致／判定不能。純粋関数・テスト対象。
-    はっきりした違いが1つでもあれば「不一致」、違いは無いが分からない所があれば「判定不能」"""
+    はっきりした違いが1つでもあれば「不一致」、違いは無いが分からない所があれば「判定不能」。
+    sleeve_tol（2026-12-07）：元の袖の割合が確かな元（実寸の袖丈÷着丈・袖を広げた写真）から取れた時は、組（short/mid/long）でなく
+    割合の差で比べる（差が sleeve_tol より大きいか、半袖と長袖に分かれたら不一致）。"""
     diff, unsure = [], []
     src, out, src_text, out_text = src or {}, out or {}, src_text or {}, out_text or {}
     for k in V4_KEYS:
@@ -1638,7 +1924,12 @@ def compare_v4(src, out, src_text, out_text, s_sleeve, o_sleeve):
             diff.append(f'{JA[k]}が違う（元={a}・着用={b}）')
     # 袖：点の位置から Python で測った組で比べる
     (sc, sr, sw), (oc, orr, ow) = s_sleeve or (None, None, '無い'), o_sleeve or (None, None, '無い')
-    if sc and oc:
+    if str(src.get('sleeve_length', '')).lower() == 'sleeveless' and str(out.get('sleeve_length', '')).lower() == 'sleeveless':
+        pass   # 2026-12-07：ベストなど袖の無い服は、両方とも「袖なし」なら袖を測らない（袖口の点が無いので、今までは必ず判定不能だった）
+    elif sleeve_tol is not None and sc and oc and sr is not None and orr is not None:
+        if abs(sr - orr) > sleeve_tol or {sc, oc} == {'short', 'long'}:
+            diff.append(f'袖の長さが違う（元={sr}・着用={orr}・許す差 {sleeve_tol}）')
+    elif sc and oc:
         if sc != oc:
             diff.append(f'袖の長さが違う（元={sc} {sr}・着用={oc} {orr}）')
         elif sc == 'mid':
@@ -1727,8 +2018,37 @@ def _api(fn, *a):
         raise
 
 
-def tryon_check_v4(src, out, sku, budget):
-    """→（状態, 理由, 書き出しの中身）"""
+POCKET_SCHEMA = {'type': 'OBJECT', 'properties': {
+    'pocket_count': {'type': 'INTEGER'}, 'pocket_status': {'type': 'STRING', 'enum': ['exact', 'unclear']}},
+    'required': ['pocket_count', 'pocket_status']}
+
+
+def pocket_count_prompt(n):
+    return (f'Image 1 shows a whole second-hand garment. Images 2 to {n} are close-ups of the SAME garment (not other garments). '
+            'Count the pockets on the OUTSIDE of the garment that would be visible from the front when it is worn '
+            '(patch, flap, welt and zip pockets; not inside pockets). Count each pocket only once even if it appears in several images. '
+            'If you cannot be sure, set pocket_status to "unclear". Return JSON only: {"pocket_count": number, "pocket_status": "exact|unclear"}')
+
+
+def count_pockets_refs(front, details, sku, budget):
+    """正面＋細部（ポケット）の写真でポケットを数える →（数, 'exact'|'unclear'）。2026-12-07：v2_front だけで数えると隠れたポケットを数え違えたため"""
+    parts = []
+    for im in [front] + list(details):
+        x = im.copy(); x.thumbnail((1024, 1024)); parts.append(img_part(x, 88))
+    res, _ = gemini_logged(budget, sku, '検品 ポケットを細部の写真で数える', TEXT_MODEL, parts + [{'text': pocket_count_prompt(len(parts))}],
+                           {'temperature': 0, 'responseMimeType': 'application/json', 'responseSchema': POCKET_SCHEMA,
+                            'maxOutputTokens': 600, 'thinkingConfig': {'thinkingBudget': 512}})
+    try:
+        j = json_of(res)
+        j = j[0] if isinstance(j, list) and j else j
+        return int(j.get('pocket_count')), str(j.get('pocket_status'))
+    except Exception:
+        return None, 'unclear'
+
+
+def tryon_check_v4(src, out, sku, budget, refs=None, p=None):
+    """→（状態, 理由, 書き出しの中身）。refs（2026-12-07）があれば、元の袖の割合を 実寸（袖丈÷着丈）→袖を広げた写真→正面（袖を広げた物）の順で決めて
+    割合の差で比べ、ポケットは正面＋細部の写真で数え直す"""
     src_c = _api(crop_to_garment, src, sku, budget, 'the single garment for sale in this photo (the clothing item only, not hangers or background)')
     s_attr, s_text = _api(extract_garment, src_c, sku, budget, 'a second-hand garment laid flat for sale', '元', True)
     gtype = s_attr.get('garment_type', 'garment')
@@ -1739,8 +2059,28 @@ def tryon_check_v4(src, out, sku, budget):
     # v4.1：袖の点は特徴と同じ呼び出しで取る（別の呼び出しは 10点で約5円かかっていた）
     s_pts, o_pts = s_attr.pop('points', {}) or {}, o_attr.pop('points', {}) or {}
     s_sl, o_sl = sleeve_from_points(s_pts, *src_c.size), sleeve_from_points(o_pts, *out_c.size)
-    status, why = compare_v4(s_attr, o_attr, s_text, o_text, s_sl, o_sl)
-    detail = {'元': {'特徴': s_attr, '文字': s_text, '文字のメモ': s_note, '袖の点': s_pts, '袖': s_sl},
+    tol, sl_from, pk_note = None, '正面（v2_front）', ''
+    if refs:
+        r = spec_sleeve_ratio(p)
+        sl_im = next((im for _u, role, im in refs.get('images') or [] if role == 'sleeve'), None)
+        if r is not None:
+            s_sl, tol, sl_from = (sleeve_class(r), r, ''), SLEEVE_REF_TOL, '実寸（袖丈÷着丈）'
+        else:
+            got = None
+            if sl_im is not None:
+                _pts, got = _api(garment_points, sl_im, sku, budget, 'a second-hand garment laid flat for sale', '元（袖を広げた写真）')
+            if got and got[0]:
+                s_sl, tol, sl_from = got, SLEEVE_REF_TOL, '袖を広げた写真'
+            elif refs.get('front_spread') and s_sl and s_sl[0]:
+                tol, sl_from = SLEEVE_REF_TOL, '正面（袖を広げた物）'
+        pk = [im for _u, role, im in refs.get('images') or [] if role == 'pockets']
+        if pk:
+            n, st = _api(count_pockets_refs, src_c, pk, sku, budget)
+            pk_note = f'細部の写真で数えた：{n}（{st}）・v2_front だけ：{s_attr.get("pocket_count")}（{s_attr.get("pocket_status")}）'
+            if st == 'exact' and n is not None:
+                s_attr['pocket_count'], s_attr['pocket_status'] = n, 'exact'
+    status, why = compare_v4(s_attr, o_attr, s_text, o_text, s_sl, o_sl, tol)
+    detail = {'元': {'特徴': s_attr, '文字': s_text, '文字のメモ': s_note, '袖の点': s_pts, '袖': s_sl, '袖の元': sl_from, 'ポケットのメモ': pk_note},
               '着用': {'特徴': o_attr, '文字': o_text, '文字のメモ': o_note, '袖の点': o_pts, '袖': o_sl}}
     return status, '・'.join(why)[:400], detail
 
@@ -1756,18 +2096,18 @@ def combine_status(*sts):
     return 'システム障害'
 
 
-def tryon_check_one(src, out, sku, budget, p=None, pose='front'):
+def tryon_check_one(src, out, sku, budget, p=None, pose='front', refs=None):
     """検品 v5（2026-12-07）→（状態, 理由, 中身）。v4.2（1枚ずつ書き出して Python で比べる）に合格した物だけ、
     2枚を見比べる検品（CHECK_ITEMS：太さ・丈・ボタンとポケットの数と並び ほか・実寸つき）を足す。両方とも合格で「合格」。
     胸から上（bust）は袖・裾が写らず v4.2 が測れないので、見比べの検品（丈・袖を除く）だけ。"""
     if pose == 'bust':
         st, why, j = tryon_fit_check(src, out, sku, budget, p, pose)
         return st, why, {'見比べ': j, '検品': 'v5（見比べだけ）'}
-    st4, why4, det = tryon_check_v4(src, out, sku, budget)
-    det = dict(det or {}, 検品='v5')
+    st4, why4, det = tryon_check_v4(src, out, sku, budget, refs, p) if refs else tryon_check_v4(src, out, sku, budget)
+    det = dict(det or {}, 検品='v5' + ('（参照つき）' if refs else ''))
     if st4 != '合格':
         return st4, why4, det
-    st, why, j = tryon_fit_check(src, out, sku, budget, p, pose)
+    st, why, j = tryon_fit_check(src, out, sku, budget, p, pose, refs) if refs else tryon_fit_check(src, out, sku, budget, p, pose)
     det['見比べ'] = j
     return combine_status(st4, st), why, det
 
@@ -1806,8 +2146,10 @@ def check_tryon_folder(budget, products=None):
                 status, why, detail = 'システム障害', f'元の写真（{src_name}）が無い・お金の上限', {}
             else:
                 try:
+                    # 2026-12-07：正面（12/6 の4人）は、写真の仕分けのキャッシュがあれば参照の写真も使う（ここでは仕分けの AI は呼ばない）
+                    refs = tryon_refs(by[sku], budget, None, True) if pose == 'front' and _mid in MODEL_V2 and sku in by else None
                     status, why, detail = tryon_check_one(Image.open(src).convert('RGB'), Image.open(os.path.join(od, name)).convert('RGB'),
-                                                          sku, budget, by.get(sku), pose)
+                                                          sku, budget, by.get(sku), pose, **({'refs': refs} if refs else {}))
                 except ApiStop as e:
                     stopped = str(e)[:120]
                     status, why, detail = 'システム障害', f'残高切れ・回数の上限（この回の残りは呼ばない）：{stopped}', {}

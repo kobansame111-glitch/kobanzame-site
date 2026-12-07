@@ -1,0 +1,239 @@
+{
+ "K11265": {
+  "/assets/products/k11265/01.jpg": {
+   "detail": "none",
+   "kind": "front_full",
+   "parts": [
+    "pockets",
+    "buttons",
+    "collar",
+    "tag",
+    "fabric",
+    "damage"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11265/02.jpg": {
+   "detail": "none",
+   "kind": "front_full",
+   "parts": [
+    "pockets",
+    "buttons",
+    "fabric",
+    "damage"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11265/03.jpg": {
+   "detail": "damage",
+   "kind": "detail",
+   "parts": [
+    "pockets",
+    "buttons",
+    "fabric",
+    "damage"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11265/04.jpg": {
+   "detail": "damage",
+   "kind": "detail",
+   "parts": [
+    "pockets",
+    "buttons",
+    "fabric",
+    "damage"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11265/05.jpg": {
+   "detail": "none",
+   "kind": "front_full",
+   "parts": [
+    "pockets",
+    "buttons",
+    "tag",
+    "fabric",
+    "damage"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11265/06.jpg": {
+   "detail": "none",
+   "kind": "back_full",
+   "parts": [
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11265/07.jpg": {
+   "detail": "none",
+   "kind": "back_full",
+   "parts": [],
+   "sleeve_full": false
+  },
+  "/assets/products/k11265/08.jpg": {
+   "detail": "none",
+   "kind": "back_full",
+   "parts": [
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11265/09.jpg": {
+   "detail": "fabric",
+   "kind": "detail",
+   "parts": [
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11265/10.jpg": {
+   "detail": "none",
+   "kind": "other",
+   "parts": [
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11265/11.jpg": {
+   "detail": "damage",
+   "kind": "detail",
+   "parts": [
+    "fabric",
+    "damage"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11265/12.jpg": {
+   "detail": "damage",
+   "kind": "detail",
+   "parts": [
+    "damage",
+    "fabric"
+   ],
+   "sleeve_full": false
+  }
+ },
+ "K11450": {
+  "/assets/products/k11450/01.jpg": {
+   "detail": "none",
+   "kind": "front_full",
+   "parts": [
+    "pockets",
+    "buttons",
+    "collar",
+    "cuff",
+    "fabric"
+   ],
+   "sleeve_full": true
+  },
+  "/assets/products/k11450/02.jpg": {
+   "detail": "none",
+   "kind": "back_full",
+   "parts": [
+    "collar"
+   ],
+   "sleeve_full": true
+  },
+  "/assets/products/k11450/03.jpg": {
+   "detail": "none",
+   "kind": "front_full",
+   "parts": [
+    "pockets",
+    "buttons",
+    "collar",
+    "cuff"
+   ],
+   "sleeve_full": true
+  },
+  "/assets/products/k11450/04.jpg": {
+   "detail": "collar",
+   "kind": "detail",
+   "parts": [
+    "buttons",
+    "collar",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11450/05.jpg": {
+   "detail": "collar",
+   "kind": "detail",
+   "parts": [
+    "collar",
+    "buttons",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11450/06.jpg": {
+   "detail": "tag",
+   "kind": "detail",
+   "parts": [
+    "buttons",
+    "collar",
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11450/07.jpg": {
+   "detail": "tag",
+   "kind": "detail",
+   "parts": [
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11450/08.jpg": {
+   "detail": "fabric",
+   "kind": "detail",
+   "parts": [
+    "buttons",
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11450/09.jpg": {
+   "detail": "none",
+   "kind": "front_full",
+   "parts": [
+    "collar",
+    "buttons",
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11450/10.jpg": {
+   "detail": "tag",
+   "kind": "detail",
+   "parts": [
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11450/11.jpg": {
+   "detail": "tag",
+   "kind": "detail",
+   "parts": [
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11450/12.jpg": {
+   "detail": "tag",
+   "kind": "detail",
+   "parts": [
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  }
+ }
+}
