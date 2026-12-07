@@ -249,6 +249,14 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
       check('終了の後：無理に押しても送らない（知らせが出る）', [posts.length, (await p.evaluate(() => document.getElementById('cp-msg').textContent)).indexOf('終了しました') >= 0], [0, true]);
       await ctx.close();
     }
+    {
+      // 終了の後に開いた人：開始の演出（NOW OPEN・紙吹雪）を出さない（Codex #241 P2）。開始前に作ったページ（待合室あり）でも同じ
+      const ctx = await b.newContext(ctxOpt);
+      const html = execFileSync('python3', ['-c', PYGEN.replace('cfg.pop("open_at",None)', 'cfg["open_at"]=' + JSON.stringify(iso(Date.now() - 120e3)) + ';cfg["confetti"]=True;cfg["close_at"]=' + JSON.stringify(iso(Date.now() - 60e3))).replace('custom_page.build(w,h,f,"https://example.invalid/exec","テスト",cfg)', 'import datetime;custom_page.build(w,h,f,"https://example.invalid/exec","テスト",cfg,now=datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(seconds=600))')], { cwd: root, encoding: 'utf8', maxBuffer: 8 << 20 });
+      const { p } = await openAt(ctx, html); await p.waitForTimeout(2000);
+      check('終了の後に開く（開始前に作ったページ）：紙吹雪なし・NOW OPEN なし・押せない', [await hasConfetti(p), await p.evaluate(() => { const c = document.getElementById('cp-cd'); return !!c && c.classList.contains('is-open'); }), await orderDisabled(p)], [false, false, true]);
+      await ctx.close();
+    }
   }
   {
     // Codex：設定の変更で作り直す（build-site.yml の paths）／公開ファイルに個人名を書かない

@@ -385,7 +385,7 @@ function tick(){
     setNum("時間",pad(h));setNum("分",pad(m));setNum("秒",pad(sec));
     if(cd)cd.setAttribute("aria-label","OPEN まで あと "+h+"時間"+m+"分"+sec+"秒")}
   if(lastOpen!==open){var was=lastOpen;lastOpen=open;renderSum();
-    if(open&&was===false){confetti();nowOpen()}   /* カウントダウン中に開いていて 0 になった瞬間：NOW OPEN → たたむ */
+    if(open&&was===false&&!isEnded()){confetti();nowOpen()}   /* カウントダウン中に開いていて 0 になった瞬間：NOW OPEN → たたむ */
   }
   if(open&&cd&&!cd.classList.contains("is-open"))cd.hidden=true;   /* 開始の後に開いた人には待合室を出さない */
   clearTimeout(cdTimer);cdTimer=null;
@@ -417,9 +417,9 @@ function watchClose(){if(!CFG.closeAt)return;var r=CFG.closeAt-nowMs();if(r<=0){
 function startOpenAt(){
   if(!CFG.openAt)return;
   var bar=$("cp-bar"),cd0=$("cp-cd");if(bar&&cd0)cd0.style.setProperty("--cpbar",bar.offsetHeight+"px");   /* 下に止めた注文の欄に、待合室の下（スクロールの合図）が隠れないように */
-  lastOpen=isOpen();tick();
+  lastOpen=!CFG.openAt||nowMs()>=CFG.openAt;tick();   /* 「開始したか」だけで比べる（終了の後に開いた人に、開始の演出を出さない・Codex #241 P2） */
   syncClock(function(){tick();
-    if(lastOpen&&!seenConfetti())confetti()});   /* 開始後に初めて開いた人には1回だけ */
+    if(lastOpen&&!isEnded()&&!seenConfetti())confetti()});   /* 開始後に初めて開いた人には1回だけ */
 }
 function choosePreset(pr){
   CFG.places.forEach(function(p){st.pick[p.id]=""});
