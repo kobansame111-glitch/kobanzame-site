@@ -7,6 +7,7 @@
  *   - 注文で 63c に送るのは「size・型のID・（ONE POINT なら）柄のID」だけ（場所・金額は送らない＝サーバーが決める）
  *   - 選ぶと見本（SVG に柄）が変わる
  *   - 受付の開始（open_at・2026-12-07）：開始前はカウントダウン・注文ボタンは押せない／0 になったら押せる・紙吹雪／開始後の初回だけ紙吹雪
+ *   - 受付の終了（close_at・2026-12-08）：終了時刻を過ぎたら開いたままでも押せなくなる・無理に押しても送らない
  * 使い方：node tools/test_custom_order.js（NG が1つでもあれば終了コード1）
  */
 const { execFileSync } = require('child_process');
@@ -27,6 +28,7 @@ const PYGEN = [
   'import custom_page',
   'cfg=json.load(open("data/custom.json"))',
   'cfg["enabled"]=True',
+  'cfg.pop("close_at",None)  # 終了時刻の止めも下の別の節で見る（12/20 を過ぎてもこのテストが通るように）',
   'cfg.pop("open_at",None)  # 開始時刻の止めは下の別の節で見る（ここでは止めない）',
   'out={}',
   'def w(p,h): out[p]=h',
@@ -232,6 +234,27 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
       const ctx = await b.newContext(ctxOpt);
       const { p } = await openAt(ctx, genAt(iso(Date.now() - 60e3), ';cfg["confetti"]=False')); await p.waitForTimeout(1500);
       check('confetti が false なら紙吹雪を出さない', await hasConfetti(p), false);
+      await ctx.close();
+    }
+    {
+      // 受付の終了（close_at・2026-12-08）：開いたまま終了時刻を過ぎたら、押せなくなり「受付は終了しました」になる。無理に押しても送らない
+      const genClose = (closeIso) => genAt(iso(Date.now() - 60e3), ';cfg["confetti"]=False;cfg["close_at"]=' + JSON.stringify(closeIso));
+      const ctx = await b.newContext(ctxOpt);
+      const { p, posts } = await openAt(ctx, genClose(iso(Math.ceil((Date.now() + 3500) / 1000) * 1000)));
+      await sizeClick(p, 1); await p.waitForTimeout(60);
+      check('終了前：押せる・「期間限定｜受付は ◯ まで」の1行がある', [await orderDisabled(p), (await p.evaluate(() => document.getElementById('cp-close').textContent)).indexOf('期間限定｜受付は') === 0], [false, true]);
+      await p.waitForFunction(() => document.getElementById('cp-order').disabled, null, { timeout: 8000 });
+      check('終了の瞬間：開き直さなくても押せなくなる・文字は「受付は終了しました」・1行も「終了しました」に', [await orderDisabled(p), (await p.evaluate(() => document.getElementById('cp-order').textContent)).replace(/\s/g, ''), (await p.evaluate(() => document.getElementById('cp-close').textContent)).indexOf('で終了しました') >= 0], [true, '受付は終了しました', true]);
+      await p.evaluate(() => { const x = document.getElementById('cp-order'); x.disabled = false; x.click(); }); await p.waitForTimeout(120);
+      check('終了の後：無理に押しても送らない（知らせが出る）', [posts.length, (await p.evaluate(() => document.getElementById('cp-msg').textContent)).indexOf('終了しました') >= 0], [0, true]);
+      await ctx.close();
+    }
+    {
+      // 終了の後に開いた人：開始の演出（NOW OPEN・紙吹雪）を出さない（Codex #241 P2）。開始前に作ったページ（待合室あり）でも同じ
+      const ctx = await b.newContext(ctxOpt);
+      const html = execFileSync('python3', ['-c', PYGEN.replace('cfg.pop("open_at",None)', 'cfg["open_at"]=' + JSON.stringify(iso(Date.now() - 120e3)) + ';cfg["confetti"]=True;cfg["close_at"]=' + JSON.stringify(iso(Date.now() - 60e3))).replace('custom_page.build(w,h,f,"https://example.invalid/exec","テスト",cfg)', 'import datetime;custom_page.build(w,h,f,"https://example.invalid/exec","テスト",cfg,now=datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(seconds=600))')], { cwd: root, encoding: 'utf8', maxBuffer: 8 << 20 });
+      const { p } = await openAt(ctx, html); await p.waitForTimeout(2000);
+      check('終了の後に開く（開始前に作ったページ）：紙吹雪なし・NOW OPEN なし・押せない', [await hasConfetti(p), await p.evaluate(() => { const c = document.getElementById('cp-cd'); return !!c && c.classList.contains('is-open'); }), await orderDisabled(p)], [false, false, true]);
       await ctx.close();
     }
   }
