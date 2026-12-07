@@ -67,6 +67,8 @@ tag, text = order_btn(h)
 check('開始前に作る：カウントダウンの箱がある（OPENS IN・OPEN まで あと・日時）',
       ['id="cp-cd"' in h, 'OPENS IN' in h, 'OPEN まで あと' in h, '2026.12.08 TUE 20:00 JST' in h], [True, True, True, True])
 check('開始前に作る：注文ボタンは disabled・文字は「12/8 20:00 から注文できます」', ['disabled' in tag, text], [True, '12/8 20:00 から\n注文できます'])
+check('開始前に作る：待合室（白抜きのサメ・ONLINE RELEASE・スクロールの合図・NOW OPEN の用意）が本文の前にある',
+      ['/assets/custom/01.png' in h[:h.find('<main')], 'ONLINE RELEASE' in h, '型・柄・見本は今から見られます' in h, 'NOW OPEN' in h, h.find('id="cp-cd"') < h.find('<main')], [True, True, True, True, True])
 c = cfg_js(h)
 check('開始前に作る：画面の設定に openAt（UTC ミリ秒）と confetti', [c['openAt'], c['openShort'], c['confetti']], [oi['ms'], '12/8 20:00', True])
 check('開始前に作る：型・サイズ・見本の場所はそのまま（見られる）', ['id="cp-presets"' in h, 'id="cp-sizes"' in h, 'id="cp-preview"' in h], [True, True, True])

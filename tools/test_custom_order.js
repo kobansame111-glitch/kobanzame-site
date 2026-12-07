@@ -200,7 +200,9 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
       const { p } = await openAt(ctx, genAt(iso(Math.ceil((Date.now() + 3500) / 1000) * 1000)));
       await sizeClick(p, 1); await p.waitForTimeout(40);
       check('0 になる前：押せない', await orderDisabled(p), true);
-      await p.waitForFunction(() => document.getElementById('cp-cd').hidden, null, { timeout: 8000 });
+      await p.waitForFunction(() => document.getElementById('cp-cd').classList.contains('is-open'), null, { timeout: 8000 });
+      check('0 になった瞬間：待合室が NOW OPEN に切り替わる（「注文する ↓」が出る）', await p.evaluate(() => [getComputedStyle(document.querySelector('.cp-cd-now')).display !== 'none', getComputedStyle(document.getElementById('cp-cd-go')).display !== 'none', getComputedStyle(document.getElementById('cp-cd-time')).display]), [true, true, 'none']);
+      await p.waitForFunction(() => document.getElementById('cp-cd').hidden, null, { timeout: 4000 });
       await p.waitForTimeout(300);
       check('0 になった瞬間：箱が消え、注文ボタンが押せる・文字はお支払いへ進む・紙吹雪が出る', [await orderDisabled(p), await p.evaluate(() => document.getElementById('cp-order').textContent), await hasConfetti(p)], [false, 'お支払いへ進む', true]);
       await p.waitForTimeout(3000);
