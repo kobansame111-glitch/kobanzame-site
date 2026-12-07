@@ -142,6 +142,14 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 .cp-zoom svg{width:100%;height:auto;display:block}
 .cp-zoom button{display:block;width:100%;min-height:48px;margin-top:8px;font:inherit}
 @media(max-width:520px){.cp-concept{grid-template-columns:1fr}}
+/* STYLE SAMPLE（2026-12-07）：着たときのイメージ画像。スマホは2列・PCは4列 */
+.cp-style{margin:28px 0 0;border-top:1px solid var(--line,#ddd);padding-top:6px}
+.cp-style h2{font-family:var(--mincho,serif);letter-spacing:.12em}
+.cp-style-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:4px 0}
+.cp-style-grid figure{margin:0}
+.cp-style-grid img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border:1px solid var(--line,#ddd)}
+.cp-style-grid figcaption{font-size:11px;color:var(--usu);line-height:1.5;margin-top:4px}
+@media(min-width:700px){.cp-style-grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 <main class="wrap page cp">
   <h1>カスタムプリント 古着スウェット</h1>
@@ -177,6 +185,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
       <li>特定商取引法に<wbr>基づく<wbr>表記は<wbr> <a href="/tokushoho/">こちら</a> を<wbr>ご覧ください。</li>
     </ul>
   </details>
+  <section class="cp-style" aria-label="スタイルサンプル"><h2>STYLE SAMPLE</h2><p class="cp-note-ink">※イメージ画像です。<wbr>今回は<wbr>ボディに<wbr>グレーを<wbr>使用しています<wbr>（実際の<wbr>ボディの<wbr>色・ブランドは<wbr>おまかせです）</p><div class="cp-style-grid"><figure><img src="/assets/custom/style/style_03_back_setup.jpg?v=7a65e8ff" alt="グレーのスウェットの後ろ姿。背中に大きいサメとコバンザメの柄（イメージ画像）" width="1080" height="1350" loading="lazy" decoding="async"><figcaption>後ろ｜GOOD CATCH の<wbr>背中<wbr>（<wbr>大きい<wbr>サメと<wbr>コバンザメ）</figcaption></figure><figure><img src="/assets/custom/style/style_04_front_setup.jpg?v=c41145d8" alt="グレーのスウェットの正面。左胸に小さい HAND PICKED の柄（イメージ画像）" width="1080" height="1350" loading="lazy" decoding="async"><figcaption>前｜GOOD CATCH の<wbr>前<wbr>（左胸に<wbr> HAND PICKED）</figcaption></figure><figure><img src="/assets/custom/style/style_02_street_layered.jpg?v=4a65ea14" alt="街でコートとシャツを重ねて着たグレーのスウェット。左胸に HAND PICKED の柄（イメージ画像）" width="1080" height="1350" loading="lazy" decoding="async"><figcaption>前｜左胸に<wbr> HAND PICKED<wbr>（重ね着の<wbr>例）</figcaption></figure><figure><img src="/assets/custom/style/style_01_front_hood.jpg?v=59f861b5" alt="フーディーの上に重ねたグレーのスウェット。前に大きいサメとコバンザメの柄（イメージ画像）" width="1080" height="1350" loading="lazy" decoding="async"><figcaption>前｜SIGNATURE に<wbr>近い<wbr>（前に<wbr>大きい<wbr>サメと<wbr>コバンザメ）</figcaption></figure></div></section>
 </main>
 <div class="cp-zoom" id="cp-zoom" hidden><div class="cp-zoom-in"><div id="cp-zoom-svg"></div><button type="button" class="btn" id="cp-zoom-close">閉じる</button></div></div>
 <div class="cp-bar" id="cp-bar"><div class="cp-sum"><div class="cp-total" id="cp-total">型を<wbr>えらんでください</div><div class="cp-what" id="cp-what"></div></div><button type="button" class="btn kin cp-order" id="cp-order" disabled>お支払いへ進む</button></div>
