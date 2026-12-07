@@ -12469,14 +12469,14 @@
    "back_i": 1,
    "front_url": "/assets/products/k11580/v2_front.jpg",
    "front_check": {
-    "brighten": 0.0,
+    "brighten": 0,
     "garment_l": 68.1,
     "bg": "normal"
    },
    "back_url": "/assets/products/k11580/v2_back.jpg",
    "back_check": {
-    "brighten": 0.0,
-    "garment_l": 63.0,
+    "brighten": 0,
+    "garment_l": 63,
     "bg": "normal"
    }
   }
@@ -12691,14 +12691,14 @@
    "back_i": 8,
    "front_url": "/assets/products/k11616/v2_front.jpg",
    "front_check": {
-    "brighten": 0.0,
+    "brighten": 0,
     "garment_l": 52.3,
     "bg": "normal"
    },
    "back_url": "/assets/products/k11616/v2_back.jpg",
    "back_check": {
     "brighten": 0.1,
-    "garment_l": 50.0,
+    "garment_l": 50,
     "bg": "normal"
    }
   }
@@ -12794,5 +12794,116 @@
    ]
   },
   "gender_by": "手がかりなし"
+ },
+ {
+  "sku": "K11567",
+  "slug": "k11567-climate-zone",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "1990年代頃 CLIMATE ZONE フーデッドジャケット メンズ",
+  "product_name": "1990年代頃 CLIMATE ZONE フーデッドジャケット メンズ",
+  "brand": "CLIMATE ZONE",
+  "category": "メンズ／アウター／ジャケット",
+  "material": "SHELL: [読み取り不可] LINING: [読み取り不可] HOOD/BODY-100%COTTON SLEEVE-100% NYLON",
+  "published_date": "2026-12-07",
+  "prices": {
+   "store": 6800,
+   "site": 6800,
+   "mercari": 7480
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-07",
+  "links": {},
+  "images": [
+   "/assets/products/k11567/01.jpg",
+   "/assets/products/k11567/02.jpg",
+   "/assets/products/k11567/03.jpg",
+   "/assets/products/k11567/04.jpg",
+   "/assets/products/k11567/05.jpg",
+   "/assets/products/k11567/06.jpg",
+   "/assets/products/k11567/07.jpg",
+   "/assets/products/k11567/08.jpg",
+   "/assets/products/k11567/09.jpg",
+   "/assets/products/k11567/10.jpg",
+   "/assets/products/k11567/11.jpg",
+   "/assets/products/k11567/12.jpg",
+   "/assets/products/k11567/13.jpg",
+   "/assets/products/k11567/14.jpg",
+   "/assets/products/k11567/15.jpg",
+   "/assets/products/k11567/16.jpg",
+   "/assets/products/k11567/17.jpg"
+  ],
+  "thumb": "/assets/products/k11567/thumb.jpg",
+  "summary_text": "CLIMATE ZONEのパッチワークフーデッドジャケット。バーガンディ、ネイビー、フォレストグリーン、カーキ、タンの5色が切り替わるトグル留めの一着です。",
+  "summary_points": [
+   "マルチカラーパッチワーク（バーガンディ／ネイビー／フォレストグリーン／カーキ／タン）のフーデッドジャケット（トグル留め・ジップ前立て）（ブランド：CLIMATE ZONE）",
+   "素材：SHELL: [読み取り不可] LINING: [読み取り不可] HOOD/BODY-100%COTTON SLEEVE-100% NYLON"
+  ],
+  "lead": "",
+  "body_html": "<p>- 1990年代頃 CLIMATE ZONE フーデッドジャケット<br>- Quality：SHELL: [読み取り不可] LINING: [読み取り不可] HOOD/BODY-100%COTTON SLEEVE-100% NYLON<br>- Color：マルチカラーパッチワーク（バーガンディ／ネイビー／フォレストグリーン／カーキ／タン）</p><p>CLIMATE ZONEのフーデッドジャケットです。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "CLIMATE ZONE"
+   ],
+   [
+    "店頭での名前",
+    "KOBANZAME Climate Zone Patchwork Fireman Jacket"
+   ],
+   [
+    "素材",
+    "SHELL: [読み取り不可] LINING: [読み取り不可] HOOD/BODY-100%COTTON SLEEVE-100% NYLON"
+   ],
+   [
+    "色",
+    "マルチカラーパッチワーク（バーガンディ／ネイビー／フォレストグリーン／カーキ／タン）"
+   ],
+   [
+    "原産国",
+    "MADE IN MACAU"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "outer",
+  "genre_by": "auto-keyword-2026-12-07",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-07",
+   "needs": [
+    "性別は自動判定：メンズ（写真の見立て：メンズ（トグル・ジップが着る人から見て右側に開く構造））→ 違えばClaudeへ",
+    "実寸が無い（採寸の紙が読めていない）→ 仕様表のサイズ欄なし",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（outer）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "写真の見立て：メンズ（トグル・ジップが着る人から見て右側に開く構造）",
+  "photo_rotate": {
+   "01.jpg": 90,
+   "thumb.jpg": 90,
+   "02.jpg": 270,
+   "03.jpg": 270,
+   "04.jpg": 90,
+   "05.jpg": 90,
+   "06.jpg": 90,
+   "08.jpg": 270,
+   "09.jpg": 270,
+   "10.jpg": 270,
+   "11.jpg": 270,
+   "12.jpg": 270,
+   "13.jpg": 270,
+   "14.jpg": 270,
+   "15.jpg": 270,
+   "16.jpg": 270,
+   "17.jpg": 90
+  }
  }
 ]
