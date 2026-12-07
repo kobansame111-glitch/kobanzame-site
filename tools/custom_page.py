@@ -26,18 +26,30 @@ _JST = timezone(timedelta(hours=9))
 _WD = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN']
 
 
+_WDJ = ['月', '火', '水', '木', '金', '土', '日']
+
+
+def close_info(cfg):
+    """受付の終了日時（data/custom.json の close_at・2026-12-08 オーナー「リミテッド感を出したい」）。無い・読めないときは None（＝終わらない）。
+    書き方・返すものは open_info と同じ。short は "12/20（日）23:59"（曜日つき・ページの「◯まで」に使う）。"""
+    return _time_info(cfg.get('close_at'), 'close_at', jp_week=True)
+
+
 def open_info(cfg):
     """受付の開始日時（data/custom.json の open_at・2026-12-07）。無い・読めないときは None（＝止めない）。
     open_at は時差つきで書く（例 "2026-12-08T20:00:00+09:00"）。時差が無いときは日本時間として読む。
     返すもの：ms＝UTC の絶対時刻（1970年からのミリ秒。ブラウザは端末の時計の地域に関係なくこれと比べる）・
     utc＝"2026-12-08T11:00:00Z"・label＝"2026.12.08 TUE 20:00 JST"・short＝"12/8 20:00"。"""
-    s = cfg.get('open_at')
+    return _time_info(cfg.get('open_at'), 'open_at')
+
+
+def _time_info(s, key, jp_week=False):
     if not s:
         return None
     try:
         dt = datetime.fromisoformat(str(s).strip().replace('Z', '+00:00'))
     except ValueError:
-        print('[custom] open_at を読めませんでした（カウントダウンは出しません）: ' + str(s)[:60])
+        print('[custom] ' + key + ' を読めませんでした（' + ('カウントダウンは出しません' if key == 'open_at' else '終了日時は使いません') + '）: ' + str(s)[:60])
         return None
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=_JST)
@@ -48,7 +60,8 @@ def open_info(cfg):
         'ms': int(u.timestamp() * 1000),
         'utc': u.strftime('%Y-%m-%dT%H:%M:%SZ'),
         'label': j.strftime('%Y.%m.%d ') + _WD[j.weekday()] + j.strftime(' %H:%M JST'),
-        'short': '{}/{} {}'.format(j.month, j.day, j.strftime('%H:%M')),
+        'short': ('{}/{}（{}）{}'.format(j.month, j.day, _WDJ[j.weekday()], j.strftime('%H:%M')) if jp_week
+                  else '{}/{} {}'.format(j.month, j.day, j.strftime('%H:%M'))),
     }
 
 
@@ -116,6 +129,9 @@ def _css():
 .cp-note-ink{font-size:12px;color:var(--usu);line-height:1.7;margin:6px 0 0}
 .cp-msg{padding:10px 12px;border:1px solid var(--kin);margin:10px 0;font-size:13px;line-height:1.7}
 .cp-msg.bad{border-color:#d9534f;color:#e8786f}
+.cp-close{display:inline-block;margin:0 0 14px;padding:6px 12px;border:1px solid var(--ink,#111);font-size:13px;letter-spacing:.04em}
+.cp-close b{font-weight:700}
+.cp-close.is-ended{border-style:dashed;color:var(--usu)}
 .cp-prep{padding:12px 14px;border:1px dashed var(--line,#ccc);color:var(--usu);font-size:14px;line-height:1.8;margin:10px 0}
 .cp-rules{color:var(--usu);font-size:13px;line-height:1.8;margin:6px 0 0;padding-left:1.1em}
 .cp-rules li{margin:4px 0}
@@ -222,11 +238,15 @@ def _style_html(cfg):
 def _js(endpoint, cfg):
     # 画面に渡す設定（表示用）。金額の計算もここに持つが、注文時は金額を送らずサーバー（66番）が計算し直す。
     oi = open_info(cfg)
+    ci = close_info(cfg)
     data = {
         'enabled': bool(cfg.get('enabled')),
         # 受付の開始（UTC の絶対時刻・ミリ秒）。null なら止めない。ブラウザは Date.now()（地域に関係ない絶対時刻）と比べる
         'openAt': oi['ms'] if oi else None,
         'openShort': oi['short'] if oi else '',
+        # 受付の終了（UTC の絶対時刻・ミリ秒）。null なら終わらない。過ぎたら注文ボタンを止めて「受付は終了しました」
+        'closeAt': ci['ms'] if ci else None,
+        'closeShort': ci['short'] if ci else '',
         'confetti': bool(cfg.get('confetti')) and bool(oi),
         'bodyEx': cfg.get('body_price_ex', 3000),
         'placeEx': cfg.get('place_price_ex', 2000),
@@ -322,14 +342,16 @@ function renderSum(){
   var t=CFG.tag||{};if(t.file&&n)lines.push(esc(t.label||"")+"（横"+esc(t.w_cm)+"×縦"+esc(t.h_cm)+"cm）");
   var sl=$("cp-sumlines");if(sl)sl.innerHTML=(st.size?"サイズ "+esc(st.size):"サイズ：まだ")+"<br>"+(pr?"型："+esc(pr.name)+"<br>":"")+lines.join("<br>");
   var open=isOpen();
-  var ok=CFG.enabled&&!!EP&&open&&n>0&&!!pr&&!!st.size&&!st.busy;var btn=$("cp-order");if(btn){btn.disabled=!ok;if(!st.busy){btn.textContent=open?ORDER_LABEL:(CFG.openShort+" から\n注文できます");btn.classList.toggle("cp-wait",!open)}}
+  var ok=CFG.enabled&&!!EP&&open&&n>0&&!!pr&&!!st.size&&!st.busy;var btn=$("cp-order");if(btn){btn.disabled=!ok;if(!st.busy){var end=isEnded();btn.textContent=open?ORDER_LABEL:(end?"受付は\n終了しました":(CFG.openShort+" から\n注文できます"));btn.classList.toggle("cp-wait",!open)}}
+  var cl=$("cp-close");if(cl&&isEnded()&&!cl.classList.contains("is-ended")){cl.textContent="カスタムプリントの受付は "+CFG.closeShort+" で終了しました。ありがとうございました。";cl.classList.add("is-ended")}
 }
 /* ---- 受付の開始（open_at）：カウントダウン・開始前は注文を止める・開始後に紙吹雪（2026-12-07） ----
    時刻は端末の地域（タイムゾーン）に関係ない絶対時刻（Date.now()）で比べる。端末の時計が大きくずれているときは、
    このページを配ったサーバーの時刻（Date ヘッダー）で直す（取れなければ端末の時計のまま）。本当の受付の可否はサーバー（66番）が決める。 */
 var ORDER_LABEL="お支払いへ進む",OFF=0,cdTimer=null,lastOpen=null;
 function nowMs(){return Date.now()+OFF}
-function isOpen(){return !CFG.openAt||nowMs()>=CFG.openAt}
+function isEnded(){return !!CFG.closeAt&&nowMs()>=CFG.closeAt}
+function isOpen(){return (!CFG.openAt||nowMs()>=CFG.openAt)&&!isEnded()}
 function pad(n){return (n<10?"0":"")+n}
 var CKEY="kbz-custom-confetti-"+CFG.openAt;
 function seenConfetti(){try{return window.localStorage.getItem(CKEY)==="1"}catch(e){return false}}   /* 読めないときは「まだ見ていない」＝出すだけ */
@@ -389,6 +411,9 @@ function syncClock(done){var fin=false,end=function(){if(!fin){fin=true;done()}}
   try{var t1=Date.now();fetch(location.href,{method:"HEAD",cache:"no-store"}).then(function(r){var d=Date.parse(r.headers.get("date")||"");
     if(!isNaN(d)){var off=d+(Date.now()-t1)/2-Date.now();if(Math.abs(off)>30000)OFF=off}end()}).catch(end)}catch(e){end();return}
   setTimeout(end,1200)}
+/* 受付の終了（close_at・2026-12-08）：ページを開いたまま終了時刻を過ぎたら、ボタンを止めて「終了しました」に変える */
+function watchClose(){if(!CFG.closeAt)return;var r=CFG.closeAt-nowMs();if(r<=0){renderSum();return}
+  setTimeout(watchClose,Math.min(r+50,6*3600*1000))}
 function startOpenAt(){
   if(!CFG.openAt)return;
   var bar=$("cp-bar"),cd0=$("cp-cd");if(bar&&cd0)cd0.style.setProperty("--cpbar",bar.offsetHeight+"px");   /* 下に止めた注文の欄に、待合室の下（スクロールの合図）が隠れないように */
@@ -410,6 +435,7 @@ function cpLockControls(on){
 function order(){
   if(st.busy)return;   /* 送信中は2回目を受け付けない（返事を待つ間に柄を変えても、ボタンは再び押せない） */
   if(!CFG.enabled||!EP){msg("ただいま受付の準備中です。",true);return}
+  if(isEnded()){msg("カスタムプリントの受付は終了しました。",true);renderSum();return}   /* 終了の後は送らない */
   if(!isOpen()){msg(CFG.openShort+" から注文できます。",true);return}   /* 開始前は送らない（無理に押されても） */
   var pr=presetById(st.mode);if(!pr||!placesChosen()){msg("型をえらんでください。",true);return}
   if(!st.size){msg("サイズをえらんでください。",true);return}
@@ -422,6 +448,7 @@ function order(){
     st.busy=false;cpLockControls(false);btn.textContent=t0;renderSum();
     if(j&&j.code==="full")msg("ただいま受付が混み合っています（同時にお作りできる数に達しました）。少し時間をおいてお試しください。",true);
     else if(j&&j.code==="closed")msg("ただいまカスタムプリントの受付を止めています。",true);
+    else if(j&&j.code==="ended")msg("カスタムプリントの受付は終了しました。",true);   /* サーバー（66番）が終了の後を断ったとき */
     else if(j&&j.code==="notyet")msg((CFG.openShort||"開始の時刻")+" から注文できます。",true);   /* サーバー（66番）が開始前を断るようになったとき用 */
     else msg("うまく受け付けられませんでした。少し時間をおいて、もう一度お試しください。",true);
   }).catch(function(){st.busy=false;cpLockControls(false);btn.textContent=t0;renderSum();msg("通信がうまくいきませんでした。電波の良い所で、もう一度お試しください。",true)});
@@ -436,6 +463,7 @@ document.addEventListener("DOMContentLoaded",function(){
   if(CFG.presets.length)choosePreset(CFG.presets[0]);else refresh();   /* はじめは先頭の型をえらんだ状態で見せる */
   var btn=$("cp-order");if(btn)btn.onclick=order;
   startOpenAt();
+  if(CFG.closeAt){if(CFG.openAt)setTimeout(watchClose,1500);else syncClock(function(){renderSum();watchClose()})}   /* 時計合わせ（syncClock）のあとに見張りを始める */
 });
 })();</script>''')
 
@@ -449,9 +477,21 @@ def build(write, head, foot, endpoint, shop_name, cfg, now=None):
     enabled = bool(cfg.get('enabled'))
     oi = open_info(cfg)
     now = now or datetime.now(timezone.utc)
-    before_open = bool(oi) and now < oi['dt']
+    ci = close_info(cfg)
+    ended = bool(ci) and now >= ci['dt']
+    before_open = bool(oi) and now < oi['dt'] and not ended
     countdown = _countdown_html(oi) if before_open else ''
     btn_text = (oi['short'] + ' から\n注文できます') if before_open else 'お支払いへ進む'
+    if ended:
+        btn_text = '受付は\n終了しました'
+    # 「◯まで」の1行（期間限定）。終了の後は「終了しました」。ブラウザ側でも終了時刻を過ぎたら書き換える
+    if ci:
+        close_html = ('<p class="cp-close' + (' is-ended' if ended else '') + '" id="cp-close">'
+                      + (_esc('カスタムプリントの受付は ' + ci['short'] + ' で終了しました。ありがとうございました。') if ended
+                         else '期間限定｜受付は <b>' + _esc(ci['short']) + '</b> まで')
+                      + '</p>')
+    else:
+        close_html = ''
 
     def bar(text):
         return (
@@ -469,6 +509,7 @@ def build(write, head, foot, endpoint, shop_name, cfg, now=None):
 {cd}<main class="wrap page cp" id="cp-top">
   {{TESTNOTE}}<h1>カスタムプリント 古着スウェット</h1>
   <p class="cp-lead">古着のスウェット1枚に、小判鮫オリジナルのタトゥー柄を刷ってお届けします（オンライン限定・受注生産）。</p>
+  {{CLOSE}}
   <div class="cp-concept">{concept_html}</div>
 
   <div class="cp-stick">
@@ -506,11 +547,11 @@ def build(write, head, foot, endpoint, shop_name, cfg, now=None):
 {bar(btn) if ordering else ''}
 '''
 
-    main = page(enabled, countdown, btn_text).replace('{TESTNOTE}', '') + _js(endpoint, cfg)
+    main = page(enabled, countdown, btn_text).replace('{TESTNOTE}', '').replace('{CLOSE}', close_html) + _js(endpoint, cfg)
 
     if cfg.get('test_page'):   # オーナーの試し用（隠しページ・検索に出さない・サイトマップに入れない）。受付の可否はサーバー（66番の CP_ENABLE）が決める
-        tcfg = dict(cfg, enabled=True, open_at=None)   # 試し用は開始時刻で止めない（カウントダウン・紙吹雪も出さない）
-        tmain = page(True).replace('{TESTNOTE}', '<p class="cp-prep">【テスト用のページ】公開前の試しです。お支払いの画面まで進めます（払わずに戻れば何も起きません）。</p>') + _js(endpoint, tcfg)
+        tcfg = dict(cfg, enabled=True, open_at=None, close_at=None)   # 試し用は開始時刻で止めない（カウントダウン・紙吹雪も出さない）
+        tmain = page(True).replace('{CLOSE}', '').replace('{TESTNOTE}', '<p class="cp-prep">【テスト用のページ】公開前の試しです。お支払いの画面まで進めます（払わずに戻れば何も起きません）。</p>') + _js(endpoint, tcfg)
         write('/custom/test/index.html', head('ja', 'カスタムプリント（テスト）｜' + shop_name, 'テスト用', '/custom/test/', noindex=True) + tmain + foot('ja'))
 
     desc = '小判鮫が買い付けた古着のスウェットに、オリジナルのタトゥー柄を刷ってお届けします。柄の組み合わせ（型）をえらぶだけ。オンライン限定・受注生産。'

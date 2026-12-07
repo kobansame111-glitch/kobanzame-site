@@ -86,5 +86,30 @@ check('open_at なし：箱なし・openAt は null・紙吹雪なし・ボタ�
 ht = gen({'open_at': OPEN, 'confetti': True}, before).get('/custom/test/index.html', '')
 check('テスト用ページ（/custom/test/）は開始時刻で止めない', [bool(ht), 'id="cp-cd"' in ht, cfg_js(ht)['openAt'] if ht else 'x'], [True, False, None])
 
+print('[カスタムプリント 受付の終了（close_at・2026-12-08）]')
+CLOSE = '2026-12-20T23:59:59+09:00'
+ci = custom_page.close_info({'close_at': CLOSE})
+check('close_info：UTC は 2026-12-20T14:59:59Z・表示は 12/20（日）23:59', [ci['utc'], ci['short']], ['2026-12-20T14:59:59Z', '12/20（日）23:59'])
+check('close_info：無い・読めないときは None（終わらない）', [custom_page.close_info({}), custom_page.close_info({'close_at': 'そのうち'})], [None, None])
+check('data/custom.json の close_at は 2026-12-20 23:59:59 JST',
+      custom_page.close_info(json.load(open(os.path.join(ROOT, 'data/custom.json'), encoding='utf-8')))['utc'], '2026-12-20T14:59:59Z')
+endb = datetime(2026, 12, 20, 14, 59, 58, tzinfo=timezone.utc)
+enda = datetime(2026, 12, 20, 14, 59, 59, tzinfo=timezone.utc)
+h4 = gen({'open_at': OPEN, 'close_at': CLOSE}, after)['/custom/index.html']
+check('受付中に作る：「期間限定｜受付は 12/20（日）23:59 まで」の1行・ボタンは「お支払いへ進む」',
+      ['期間限定｜受付は <b>12/20（日）23:59</b> まで' in h4, order_btn(h4)[1]], [True, 'お支払いへ進む'])
+check('受付中に作る：画面の設定に closeAt（UTC ミリ秒）と closeShort', [cfg_js(h4)['closeAt'], cfg_js(h4)['closeShort']], [ci['ms'], '12/20（日）23:59'])
+check('終了の1秒前に作る：まだ受付中', order_btn(gen({'open_at': OPEN, 'close_at': CLOSE}, endb)['/custom/index.html'])[1], 'お支払いへ進む')
+h5 = gen({'open_at': OPEN, 'close_at': CLOSE}, enda)['/custom/index.html']
+tag5, text5 = order_btn(h5)
+check('終了の後に作る：ボタンは disabled・「受付は終了しました」・「で終了しました」の1行・待合室なし',
+      ['disabled' in tag5, text5, '12/20（日）23:59 で終了しました' in h5, 'id="cp-cd"' in h5], [True, '受付は\n終了しました', True, False])
+h6 = gen({'open_at': OPEN, 'close_at': CLOSE}, before)['/custom/index.html']
+check('開始前に作る：待合室はそのまま・「まで」の1行もある', ['id="cp-cd"' in h6, '受付は <b>12/20（日）23:59</b> まで' in h6], [True, True])
+h7 = gen({'open_at': OPEN, 'close_at': None}, after)['/custom/index.html']
+check('close_at なし：「まで」の1行なし・closeAt は null', ['id="cp-close"' in h7, cfg_js(h7)['closeAt']], [False, None])
+ht2 = gen({'open_at': OPEN, 'close_at': CLOSE}, enda).get('/custom/test/index.html', '')
+check('テスト用ページは終了時刻でも止めない', [order_btn(ht2)[1], 'id="cp-close"' in ht2, cfg_js(ht2)['closeAt']], ['お支払いへ進む', False, None])
+
 print('\nNG ' + str(ng) + '件／' + str(ok + ng) if ng else '\n受付の開始：全部 OK（' + str(ok) + '件）')
 sys.exit(1 if ng else 0)
