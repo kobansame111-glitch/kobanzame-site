@@ -137,6 +137,7 @@ def load_products(root, lang):
 
 _TOKEN = re.compile(r'\{\w+\}')
 _LATIN = re.compile(r'[A-Za-z]')
+_PATH = re.compile(r'/[^\s<>]*')   # '/en/#list' などサイトの中の住所だけの文は訳す物が無い（repath が付け替える）
 
 
 class Tr:
@@ -162,7 +163,7 @@ class Tr:
         key = self.key_of(s)
         v = self.ui[lang].get(key)
         if v is None:
-            if key not in self.keep[lang] and _LATIN.search(_TOKEN.sub('', re.sub(r'<[^>]+>|&#?\w+;|https?://\S+', '', key))):
+            if key not in self.keep[lang] and not _PATH.fullmatch(key) and _LATIN.search(_TOKEN.sub('', re.sub(r'<[^>]+>|&#?\w+;|https?://\S+', '', key))):
                 self.missing[lang][key] = 1   # 英字のある文だけ数える（時刻・記号・連絡先だけの文は訳す物が無い）
             return s
         for token, value in self.ph.items():
