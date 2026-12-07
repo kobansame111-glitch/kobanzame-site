@@ -4085,6 +4085,7 @@
   },
   "images": [
    "/assets/products/k11309/v2_front.jpg",
+   "/assets/products/k11309/ai_wear_M05.jpg",
    "/assets/products/k11309/v2_mannequin.jpg",
    "/assets/products/k11309/v2_back.jpg",
    "/assets/products/k11309/02.jpg",
@@ -4194,6 +4195,12 @@
     "date": "2026-10-23",
     "note": "4点一致"
    }
+  },
+  "ai_wear": {
+   "url": "/assets/products/k11309/ai_wear_M05.jpg",
+   "model": "M05",
+   "checked": "20261207",
+   "check": "v5"
   }
  },
  {
