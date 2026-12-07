@@ -1353,7 +1353,7 @@ header.site.sc{box-shadow:0 6px 20px -14px rgba(18,10,7,.35)}
 PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'
 
 # 英語版が無い日本語だけのページ。EN ボタンは英語のトップへ、hreflang は出さない（2026-11-14 点検）
-JA_ONLY_PREFIXES = ('/blog/', '/automation/', '/reserve/', '/custom/')   # 2026-12-01 S-1201-01 Codex：カスタム注文ページは日本語だけ（EN ボタンが存在しない /en/custom/ に飛ばず、hreflang も出さない）
+JA_ONLY_PREFIXES = ('/blog/', '/automation/', '/reserve/', '/custom/', '/seisan/')   # 2026-12-01 S-1201-01 Codex：カスタム注文ページは日本語だけ（EN ボタンが存在しない /en/custom/ に飛ばず、hreflang も出さない）
 
 def has_en_pair(path, lang):
     return not (lang == 'ja' and path.startswith(JA_ONLY_PREFIXES))
@@ -2864,6 +2864,100 @@ write(_a['path'] + 'index.html', head('ja', _a['title'], _a['desc'], _a['path'],
 </main>
 """ + foot('ja'))
 
+# ---------- 委託・共同売場の月末精算（/seisan/）：2026-12-07 龍さん「委託精算を1番に売る」（チャッピー P-1207-01・計画書 v4）----------
+# 値段・文言はこの SEISAN だけで変える（HTML は手で直さない）。金額は税抜。言い切り・他店の名前・効果の約束は書かない。
+SEISAN = {
+  'path': '/seisan/',
+  'title': '委託・共同売場の月末精算を、自動に。｜小判鮫サポート',
+  'desc': '川越の古着屋「小判鮫」が、友人との共同の売場で実際に使っている精算の仕組み。レジの記録から、持ち主ごとの売上と精算表が毎月できあがります。委託販売のお店・シェア型の棚・共同店舗に。初期49,800円＋月4,980円（税抜）。',
+  'h1': '委託・共同売場の月末精算を、自動に。',
+  'sub': 'レジの記録から、持ち主ごとの精算表が毎月できあがります。',
+  'video': '/assets/support/seisan_mihon.mp4',
+  'poster': '/assets/support/seisan_mihon_poster.jpg',
+  'video_note': '見本の動画です（実際の売上・名前ではありません）。',
+  'cta_line': '自分の店で試せるか相談する（LINE・無料）',
+  'cando': [
+    ('🏷️', '持ち主を品番で分ける', '品番の頭の文字や印で、どの作家さん・どの持ち主の物かを分けます。レジは1台のままで大丈夫です。'),
+    ('🧾', '締め日に精算表', '月の締め日に、持ち主ごとの売上・点数・明細の表ができます。そのまま作家さんに渡せる形です。'),
+    ('🔔', '止まったら知らせる', '仕組みが止まったときは LINE でお知らせします。月末に「表が無い」ことに気づく、を防ぎます。'),
+  ],
+  'price_h': '料金',
+  'price_cards': [
+    ('はじめる', '初期 49,800円', '＋月 4,980円', 'あなたのお店の精算のきまり（締め日・持ち主の分け方・手数料の計算）に合わせて作り、毎月動かします。'),
+  ],
+  'free_h': 'まず無料で',
+  'free_p': '15分ほど、今の精算のやり方を聞かせてください。お店のレジの書き出し（1か月分・お客さまの名前は消したもの）があれば、あなたのお店の精算表の見本を作ってお見せします。',
+  'fit': '今つなげられるレジ：Square。ほかのレジは、売上を書き出したファイル（CSV）から始めます（ご相談ください）。',
+  'honest': '小判鮫では、友人と共同でやっている売場の精算にこの仕組みを実際に使っています。売上を増やすことを約束するサービスではありません。税金の計算・申告はしません（売上の集計と精算表まで）。',
+  'faq': [
+    ('作家さんが何十人いても使えますか？', '使えます。持ち主ごとに品番の頭の文字や印を決めておけば、人数が増えても同じ形で分けられます。'),
+    ('手数料や棚代の計算もできますか？', 'お店のきまり（売上の◯%・月の棚代など）に合わせて計算します。きまりは最初にお聞きして、表に入れます。'),
+    ('お客さまの情報は送りますか？', '送りません。使うのは、売れた日・品番・金額だけです。お客さまの名前・連絡先は扱いません。'),
+    ('やめたいときは？', '毎月いつでもやめられます。やめても、それまでの精算表はお店に残ります。'),
+  ],
+}
+_s = SEISAN
+_s_ld = {'@context': 'https://schema.org', '@graph': [org_node(),
+    {'@type': 'FAQPage', '@id': BASE + _s['path'] + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in _s['faq']]},
+    {'@type': 'WebPage', '@id': BASE + _s['path'] + '#page', 'url': BASE + _s['path'], 'name': _s['title'], 'inLanguage': 'ja', 'dateModified': TODAY}]}
+_s_cando = ''.join(f'<div class="sp-do"><span class="sp-em">{esc(em)}</span><b>{esc(t)}</b><p>{esc(d)}</p></div>' for em, t, d in _s['cando'])
+_s_price = ''.join(f'<div class="sp-card"><span class="sp-nm">{esc(nm)}</span><span class="sp-pr">{esc(pr)}</span><span class="sp-cond">{esc(cond)}</span><p class="sp-ds">{esc(ds)}</p></div>' for nm, pr, cond, ds in _s['price_cards'])
+_s_faq = ''.join(f'    <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>\n' for q, a in _s['faq'])
+write(_s['path'] + 'index.html', head('ja', _s['title'], _s['desc'], _s['path'], extra_ld=_s_ld) + f"""
+<style>
+.sp{{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;color:#1d1d1f;letter-spacing:.02em}}
+.sp-sec{{margin:56px 0}}
+.sp-h{{font-size:22px;font-weight:800;text-align:center;margin:0 0 18px;line-height:1.4}}
+.sp-hero{{background:linear-gradient(160deg,#fff7e8 0%,#eaf5ff 100%);border-radius:22px;padding:36px 20px 30px;margin:14px 0 48px;text-align:center}}
+.sp-hero h1{{font-size:clamp(26px,7.2vw,38px);line-height:1.4;font-weight:800;margin:0 0 12px}}
+.sp-hero .sp-sub{{font-size:15px;color:#333;font-weight:700;margin:0 0 20px;line-height:1.8}}
+.sp-video{{width:100%;max-width:420px;border-radius:14px;display:block;margin:0 auto 8px;box-shadow:0 1px 8px rgba(0,0,0,.1)}}
+.sp-vnote{{font-size:11px;color:#777;margin:0 0 20px}}
+.sp-cta-sub{{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:999px;background:#06c755;color:#fff;font-size:15px;font-weight:800;text-decoration:none;max-width:100%}}
+.sp-cando{{display:grid;gap:16px}}
+.sp-do{{background:#fff;border:1px solid #ececec;border-radius:16px;padding:20px}}
+.sp-do .sp-em{{font-size:28px;display:block;margin-bottom:8px;line-height:1}}
+.sp-do b{{font-size:18px;font-weight:800;display:block;margin-bottom:6px}}
+.sp-do p,.sp-ds,.sp-free{{margin:0;font-size:14px;color:#444;line-height:1.9}}
+.sp-card{{background:#fff;border:2px solid #06c755;border-radius:16px;padding:20px}}
+.sp-nm{{font-size:17px;font-weight:800;display:block}}
+.sp-pr{{font-size:clamp(24px,6.4vw,30px);font-weight:800;display:block;margin:8px 0 0}}
+.sp-cond{{display:block;font-size:16px;font-weight:700;margin:0 0 10px}}
+.sp-note{{font-size:12px;color:#555;margin:16px 0 0;line-height:1.9}}
+.sp .faq details{{border-bottom:1px solid #e5e5e5;padding:12px 2px}}
+.sp .faq summary{{font-weight:700;font-size:15px}}
+.sp .faq p{{margin:8px 0 0;font-size:14px;color:#444;line-height:1.9}}
+.util .nb{{display:none}}
+.sp-contact{{text-align:center;font-size:13px;color:#555;margin:44px 0 8px;line-height:1.95}}
+</style>
+<main class="wrap page sp">
+  <section class="sp-hero">
+    <h1>{esc(_s['h1'])}</h1>
+    <p class="sp-sub">{esc(_s['sub'])}</p>
+    <video class="sp-video" src="{_s['video']}" poster="{_s['poster']}" controls muted playsinline preload="metadata"></video>
+    <p class="sp-vnote">{esc(_s['video_note'])}</p>
+    <a class="sp-cta-sub" href="{SUPPORT_LINE}" rel="noopener">{esc(_s['cta_line'])}</a>
+  </section>
+  <section class="sp-sec sp-cando">{_s_cando}</section>
+  <section class="sp-sec">
+    <h2 class="sp-h">{esc(_s['free_h'])}</h2>
+    <p class="sp-free">{esc(_s['free_p'])}</p>
+  </section>
+  <section class="sp-sec">
+    <h2 class="sp-h">{esc(_s['price_h'])}</h2>
+    {_s_price}
+    <p class="sp-note">{esc(_s['fit'])}<br>{esc(SUPPORT_TAX_NOTE)}</p>
+    <p class="sp-note">{esc(_s['honest'])}</p>
+  </section>
+  <section class="sp-sec">
+    <h2 class="sp-h">よくあるご質問</h2>
+    <div class="faq" id="faq">
+{_s_faq}    </div>
+  </section>
+  <p class="sp-contact">LINEが使えないときは：<a href="{_a_mailto}">{esc(AUTO_MAIL)}</a><br>株式会社プラグ 小判鮫サポート ・ <a href="/tokushoho/">会社の情報（特定商取引法に基づく表記）</a></p>
+</main>
+""" + foot('ja'))
+
 # ---------- お知らせ一覧（/news/・/en/news/）----------
 # お知らせが0件でもページは作る（古いページが残って期限切れの文が出続けないように、毎回上書きする）
 for lang in ('ja', 'en'):
@@ -2900,7 +2994,7 @@ pages = []
 for lang in ('ja', 'en'):
     P = pre(lang)
     pages += [P + '/', P + '/journal/'] + [P + f"/journal/{p['slug']}/" for p in live]
-pages += ['/tokushoho/', '/privacy/', '/en/legal/', '/guide/', '/en/guide/', '/automation/'] + (['/workshop/', '/en/workshop/'] if WS_OPEN else [])
+pages += ['/tokushoho/', '/privacy/', '/en/legal/', '/guide/', '/en/guide/', '/automation/', '/seisan/'] + (['/workshop/', '/en/workshop/'] if WS_OPEN else [])
 pages += ['/news/', '/en/news/']
 if old_sold:   # S-1201-03：売れて30日を過ぎた商品の一覧
     pages += ['/sold/']
