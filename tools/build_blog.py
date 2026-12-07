@@ -658,6 +658,11 @@ def build_blog():
     cat_urls = []
     for k, _n in CATEGORIES:
         if k not in _ACTIVE_CATS:
+            # 公開中の記事が無い項目は一覧を出さない。前に作った一覧が残っていれば消す（古い一覧が公開され続けないように・Codex P2）
+            _old = os.path.join(ROOT, 'blog', 'category', k, 'index.html')
+            if _old and os.path.isfile(_old):
+                os.remove(_old)
+                print(f'[blog] 記事の無い項目「{k}」の古い一覧を消しました')
             continue
         build_index(posts, k)
         cat_urls.append(f'/blog/category/{k}/')
