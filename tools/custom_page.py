@@ -12,13 +12,44 @@
 - 合計（税込）も同じ画面ですぐ変わる。場所を1つも選ばないと注文できない。
 - 注文は今の購入の仕組み（63c・CART_ENDPOINT）に「action: custom」を足して送る。送るのは「サイズ・場所ごとの柄ID」だけ（金額は送らない＝サーバーが計算し直す）。{ok,url} が返ったら Square のお支払い画面へ。
 - enabled が true でないとき（63c のカスタム受付がまだ本番に出ていない間）は「準備中」を出し、注文ボタンは出さない。見本と値段は見せる。
+- 受付の開始（data/custom.json の open_at・confetti・2026-12-07）：開始前はページの上にカウントダウン（UTC の絶対時刻と比べる）を出し、注文ボタンを止める。
+  開始時刻になると開き直さなくても押せる。開始後に初めて開いた人に1回だけ紙吹雪（localStorage に印・動きを減らす設定の人には出さない）。
 - ページの下に「STYLE SAMPLE」（data/custom.json の style_samples・着たときのイメージ画像4枚・2026-12-07）。AI 画像なので本文だけに出す（構造化データ・og:image には入れない）。
 """
 import json
 import hashlib
 import os
+from datetime import datetime, timedelta, timezone
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_JST = timezone(timedelta(hours=9))
+_WD = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN']
+
+
+def open_info(cfg):
+    """受付の開始日時（data/custom.json の open_at・2026-12-07）。無い・読めないときは None（＝止めない）。
+    open_at は時差つきで書く（例 "2026-12-08T20:00:00+09:00"）。時差が無いときは日本時間として読む。
+    返すもの：ms＝UTC の絶対時刻（1970年からのミリ秒。ブラウザは端末の時計の地域に関係なくこれと比べる）・
+    utc＝"2026-12-08T11:00:00Z"・label＝"2026.12.08 TUE 20:00 JST"・short＝"12/8 20:00"。"""
+    s = cfg.get('open_at')
+    if not s:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(s).strip().replace('Z', '+00:00'))
+    except ValueError:
+        print('[custom] open_at を読めませんでした（カウントダウンは出しません）: ' + str(s)[:60])
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=_JST)
+    u = dt.astimezone(timezone.utc)
+    j = dt.astimezone(_JST)
+    return {
+        'dt': u,
+        'ms': int(u.timestamp() * 1000),
+        'utc': u.strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'label': j.strftime('%Y.%m.%d ') + _WD[j.weekday()] + j.strftime(' %H:%M JST'),
+        'short': '{}/{} {}'.format(j.month, j.day, j.strftime('%H:%M')),
+    }
 
 
 def _v(url):
@@ -97,6 +128,7 @@ def _css():
 .cp-bar .cp-what{font-size:11px;color:var(--usu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cp-bar .cp-order{flex:0 0 auto;width:auto;margin:0;min-height:52px;padding:0 18px;font-size:15px}
 .cp-order:disabled{opacity:.5;cursor:not-allowed}
+.cp-bar .cp-order.cp-wait{white-space:pre-line;font-size:13px;line-height:1.35;letter-spacing:.02em;padding:0 12px;max-width:52%}
 @media(min-width:861px){.cp-bar{left:50%;right:auto;width:860px;transform:translateX(-50%)}}
 /* 見本の拡大（タップで開く） */
 .cp-zoom{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -113,7 +145,28 @@ def _css():
 .cp-style-grid img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border:1px solid var(--line,#ddd)}
 .cp-style-grid figcaption{font-size:11px;color:var(--usu);line-height:1.5;margin-top:4px}
 @media(min-width:700px){.cp-style-grid{grid-template-columns:repeat(4,1fr)}}
+/* 受付開始までのカウントダウン（2026-12-07・open_at の前だけ） */
+.cp-cd{margin:0 0 16px;padding:16px 12px 14px;border:2px solid var(--kinari);text-align:center;background:var(--sumi)}
+.cp-cd[hidden]{display:none}
+.cp-cd .cp-cd-en{font-family:var(--mincho,serif);font-size:12px;letter-spacing:.32em;color:var(--usu)}
+.cp-cd .cp-cd-ja{font-size:15px;letter-spacing:.08em;margin-top:6px}
+.cp-cd .cp-cd-time{display:block;font-family:var(--mincho,serif);font-size:clamp(30px,9vw,52px);line-height:1.15;letter-spacing:.02em;color:var(--kinari);font-variant-numeric:tabular-nums;margin:4px 0}
+.cp-cd .cp-cd-time small{font-size:.42em;margin:0 .15em 0 .05em}
+.cp-cd .cp-cd-date{font-size:13px;letter-spacing:.12em;color:var(--kin)}
+.cp-cd .cp-cd-note{font-size:12px;color:var(--usu);margin:6px 0 0;line-height:1.6}
+.cp-confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2000}
 </style>"""
+
+
+def _countdown_html(oi):
+    """開始前に出すカウントダウンの箱。数字はブラウザで1秒ごとに書き換える（最初の文字は作った時点の残り）。"""
+    return ('<section class="cp-cd" id="cp-cd" aria-live="off" data-open-at="' + _esc(oi['utc']) + '">'
+            '<div class="cp-cd-en">OPENS IN</div>'
+            '<div class="cp-cd-ja">OPEN まで あと</div>'
+            '<span class="cp-cd-time" id="cp-cd-time">--<small>時間</small>--<small>分</small>--<small>秒</small></span>'
+            '<div class="cp-cd-date">' + _esc(oi['label']) + '</div>'
+            '<p class="cp-cd-note">' + _esc(oi['short']) + ' から注文できます。型・柄・見本は今から見られます。</p>'
+            '</section>')
 
 
 def _style_html(cfg):
@@ -136,8 +189,13 @@ def _style_html(cfg):
 
 def _js(endpoint, cfg):
     # 画面に渡す設定（表示用）。金額の計算もここに持つが、注文時は金額を送らずサーバー（66番）が計算し直す。
+    oi = open_info(cfg)
     data = {
         'enabled': bool(cfg.get('enabled')),
+        # 受付の開始（UTC の絶対時刻・ミリ秒）。null なら止めない。ブラウザは Date.now()（地域に関係ない絶対時刻）と比べる
+        'openAt': oi['ms'] if oi else None,
+        'openShort': oi['short'] if oi else '',
+        'confetti': bool(cfg.get('confetti')) and bool(oi),
         'bodyEx': cfg.get('body_price_ex', 3000),
         'placeEx': cfg.get('place_price_ex', 2000),
         'placeExL': cfg.get('place_price_ex_l', 3000),
@@ -231,7 +289,63 @@ function renderSum(){
   var lines=[];CFG.places.forEach(function(p){var d=designById(st.pick[p.id]);if(d)lines.push(esc(p.label)+"："+esc(d.name)+"（"+sizeText(d,p)+"）")});
   var t=CFG.tag||{};if(t.file&&n)lines.push(esc(t.label||"")+"（横"+esc(t.w_cm)+"×縦"+esc(t.h_cm)+"cm）");
   var sl=$("cp-sumlines");if(sl)sl.innerHTML=(st.size?"サイズ "+esc(st.size):"サイズ：まだ")+"<br>"+(pr?"型："+esc(pr.name)+"<br>":"")+lines.join("<br>");
-  var ok=CFG.enabled&&!!EP&&n>0&&!!pr&&!!st.size&&!st.busy;var btn=$("cp-order");if(btn){btn.disabled=!ok}
+  var open=isOpen();
+  var ok=CFG.enabled&&!!EP&&open&&n>0&&!!pr&&!!st.size&&!st.busy;var btn=$("cp-order");if(btn){btn.disabled=!ok;if(!st.busy){btn.textContent=open?ORDER_LABEL:(CFG.openShort+" から\n注文できます");btn.classList.toggle("cp-wait",!open)}}
+}
+/* ---- 受付の開始（open_at）：カウントダウン・開始前は注文を止める・開始後に紙吹雪（2026-12-07） ----
+   時刻は端末の地域（タイムゾーン）に関係ない絶対時刻（Date.now()）で比べる。端末の時計が大きくずれているときは、
+   このページを配ったサーバーの時刻（Date ヘッダー）で直す（取れなければ端末の時計のまま）。本当の受付の可否はサーバー（66番）が決める。 */
+var ORDER_LABEL="お支払いへ進む",OFF=0,cdTimer=null,lastOpen=null;
+function nowMs(){return Date.now()+OFF}
+function isOpen(){return !CFG.openAt||nowMs()>=CFG.openAt}
+function pad(n){return (n<10?"0":"")+n}
+var CKEY="kbz-custom-confetti-"+CFG.openAt;
+function seenConfetti(){try{return window.localStorage.getItem(CKEY)==="1"}catch(e){return false}}   /* 読めないときは「まだ見ていない」＝出すだけ */
+function markConfetti(){try{window.localStorage.setItem(CKEY,"1")}catch(e){}}
+function confetti(){
+  if(!CFG.confetti)return;markConfetti();
+  try{if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){}   /* 動きを減らす設定の人には出さない */
+  var c=document.createElement("canvas"),x=c.getContext&&c.getContext("2d");if(!x)return;
+  var W=window.innerWidth,H=window.innerHeight,dpr=Math.min(window.devicePixelRatio||1,2);
+  c.className="cp-confetti";c.id="cp-confetti";c.setAttribute("aria-hidden","true");c.width=W*dpr;c.height=H*dpr;x.scale(dpr,dpr);document.body.appendChild(c);
+  var COL=["#ffffff","#ffffff","#111111","#111111","#8a8a8a","#c8c8c8","#b3262d"],P=[],N=Math.min(260,90+Math.round(W*H/2600));
+  /* 左下・右下から斜め上に打ち上げ＋真ん中から全方向にバーン */
+  for(var i=0;i<N;i++){var k=i%3,a,v,ox,oy;
+    if(k===0){ox=0;oy=H;a=-Math.PI/2+0.2+Math.random()*0.7;v=15+Math.random()*14}
+    else if(k===1){ox=W;oy=H;a=-Math.PI/2-0.2-Math.random()*0.7;v=15+Math.random()*14}
+    else{ox=W/2;oy=H*0.35;a=Math.random()*Math.PI*2;v=5+Math.random()*12}
+    P.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:5+Math.random()*6,h:8+Math.random()*8,r:Math.random()*6.28,vr:(Math.random()-.5)*0.4,t:Math.random()*6.28,col:COL[i%COL.length]})}
+  var T=3000,t0=null;   /* 3秒で消える（最後の0.7秒で薄く） */
+  function step(ts){if(t0===null)t0=ts;var e=ts-t0;x.clearRect(0,0,W,H);x.globalAlpha=e>T-700?Math.max(0,(T-e)/700):1;
+    P.forEach(function(p){p.vx*=0.96;p.vy=Math.min(p.vy*0.96+0.22,3.2);p.x+=p.vx+Math.sin(p.t)*0.9;p.y+=p.vy;p.r+=p.vr;p.t+=0.1;
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,Math.cos(p.t));x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      if(p.col==="#ffffff"){x.strokeStyle="rgba(0,0,0,.25)";x.lineWidth=1;x.strokeRect(-p.w/2,-p.h/2,p.w,p.h)}x.restore()});
+    if(e<T)window.requestAnimationFrame(step);else if(c.parentNode)c.parentNode.removeChild(c)}
+  window.requestAnimationFrame(step);
+}
+function tick(){
+  if(!CFG.openAt)return;
+  var cd=$("cp-cd"),r=CFG.openAt-nowMs(),open=r<=0;
+  if(cd)cd.hidden=open;
+  if(!open){var s=Math.ceil(r/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60,tm=$("cp-cd-time");
+    if(tm)tm.innerHTML=h+'<small>時間</small>'+pad(m)+'<small>分</small>'+pad(sec)+'<small>秒</small>';
+    if(cd)cd.setAttribute("aria-label","OPEN まで あと "+h+"時間"+m+"分"+sec+"秒")}
+  if(lastOpen!==open){var was=lastOpen;lastOpen=open;renderSum();
+    if(open&&was===false)confetti();   /* カウントダウン中に開いていて 0 になった瞬間 */
+  }
+  if(open&&cdTimer){clearInterval(cdTimer);cdTimer=null}
+}
+/* サーバーの時刻（Date ヘッダー）を1回だけ見る。1.2秒で返らなければ端末の時計のまま進める */
+function syncClock(done){var fin=false,end=function(){if(!fin){fin=true;done()}};
+  try{var t1=Date.now();fetch(location.href,{method:"HEAD",cache:"no-store"}).then(function(r){var d=Date.parse(r.headers.get("date")||"");
+    if(!isNaN(d)){var off=d+(Date.now()-t1)/2-Date.now();if(Math.abs(off)>30000)OFF=off}end()}).catch(end)}catch(e){end();return}
+  setTimeout(end,1200)}
+function startOpenAt(){
+  if(!CFG.openAt)return;
+  lastOpen=isOpen();tick();
+  if(!lastOpen)cdTimer=setInterval(tick,1000);
+  syncClock(function(){tick();if(!lastOpen&&!cdTimer)cdTimer=setInterval(tick,1000);
+    if(lastOpen&&!seenConfetti())confetti()});   /* 開始後に初めて開いた人には1回だけ */
 }
 function choosePreset(pr){
   CFG.places.forEach(function(p){st.pick[p.id]=""});
@@ -247,6 +361,7 @@ function cpLockControls(on){
 function order(){
   if(st.busy)return;   /* 送信中は2回目を受け付けない（返事を待つ間に柄を変えても、ボタンは再び押せない） */
   if(!CFG.enabled||!EP){msg("ただいま受付の準備中です。",true);return}
+  if(!isOpen()){msg(CFG.openShort+" から注文できます。",true);return}   /* 開始前は送らない（無理に押されても） */
   var pr=presetById(st.mode);if(!pr||!placesChosen()){msg("型をえらんでください。",true);return}
   if(!st.size){msg("サイズをえらんでください。",true);return}
   st.busy=true;cpLockControls(true);var btn=$("cp-order");btn.disabled=true;var t0=btn.textContent;btn.textContent="準備中…";
@@ -258,6 +373,7 @@ function order(){
     st.busy=false;cpLockControls(false);btn.textContent=t0;renderSum();
     if(j&&j.code==="full")msg("ただいま受付が混み合っています（同時にお作りできる数に達しました）。少し時間をおいてお試しください。",true);
     else if(j&&j.code==="closed")msg("ただいまカスタムプリントの受付を止めています。",true);
+    else if(j&&j.code==="notyet")msg((CFG.openShort||"開始の時刻")+" から注文できます。",true);   /* サーバー（66番）が開始前を断るようになったとき用 */
     else msg("うまく受け付けられませんでした。少し時間をおいて、もう一度お試しください。",true);
   }).catch(function(){st.busy=false;cpLockControls(false);btn.textContent=t0;renderSum();msg("通信がうまくいきませんでした。電波の良い所で、もう一度お試しください。",true)});
 }
@@ -270,30 +386,39 @@ document.addEventListener("DOMContentLoaded",function(){
   var z=$("cp-zoom");if(z){z.onclick=function(e){if(e.target===z||e.target.id==="cp-zoom-close")z.hidden=true}}
   if(CFG.presets.length)choosePreset(CFG.presets[0]);else refresh();   /* はじめは先頭の型をえらんだ状態で見せる */
   var btn=$("cp-order");if(btn)btn.onclick=order;
+  startOpenAt();
 });
 })();</script>''')
 
 
-def build(write, head, foot, endpoint, shop_name, cfg):
-    """カスタムプリント注文ページ /custom/ を書き出す。enabled のとき True を返す（サイトマップに入れる）。"""
+def build(write, head, foot, endpoint, shop_name, cfg, now=None):
+    """カスタムプリント注文ページ /custom/ を書き出す。enabled のとき True を返す（サイトマップに入れる）。
+    now：作る時刻（テスト用。ふだんは今）。open_at より前に作ったときは、カウントダウンの箱と「◯/◯ ◯:◯ から注文できます」のボタンで作る。
+    開始の後に作り直したときは箱を出さない（ブラウザ側でも、開始時刻を過ぎたら箱を隠してボタンを押せるようにする）。"""
     path = '/custom/'
     notices = cfg.get('notices', [])
     enabled = bool(cfg.get('enabled'))
+    oi = open_info(cfg)
+    now = now or datetime.now(timezone.utc)
+    before_open = bool(oi) and now < oi['dt']
+    countdown = _countdown_html(oi) if before_open else ''
+    btn_text = (oi['short'] + ' から\n注文できます') if before_open else 'お支払いへ進む'
 
-    bar = (
-        '<div class="cp-bar" id="cp-bar"><div class="cp-sum"><div class="cp-total" id="cp-total">型をえらんでください</div><div class="cp-what" id="cp-what"></div></div>'
-        '<button type="button" class="btn kin cp-order" id="cp-order" disabled>お支払いへ進む</button></div>'
-    )
+    def bar(text):
+        return (
+            '<div class="cp-bar" id="cp-bar"><div class="cp-sum"><div class="cp-total" id="cp-total">型をえらんでください</div><div class="cp-what" id="cp-what"></div></div>'
+            '<button type="button" class="btn kin cp-order' + (' cp-wait' if '\n' in text else '') + '" id="cp-order" disabled>' + _esc(text) + '</button></div>'
+        )
     prep = '<p class="cp-prep">カスタムプリントの受付は、ただいま準備中です。はじまりましたら、このページと Instagram でお知らせします。</p>'
 
     notices_html = ''.join('<li>' + _esc(n) + '</li>' for n in notices)
     concept_html = ''.join('<div><b>' + _esc(c[0]) + '</b><p>' + _esc(c[1]) + '</p></div>' for c in cfg.get('concept', []))
     style_html = _style_html(cfg)
 
-    def page(ordering):
+    def page(ordering, cd='', btn='お支払いへ進む'):
         return _css() + f'''
 <main class="wrap page cp">
-  {{TESTNOTE}}<h1>カスタムプリント 古着スウェット</h1>
+  {{TESTNOTE}}{cd}<h1>カスタムプリント 古着スウェット</h1>
   <p class="cp-lead">古着のスウェット1枚に、小判鮫オリジナルのタトゥー柄を刷ってお届けします（オンライン限定・受注生産）。</p>
   <div class="cp-concept">{concept_html}</div>
 
@@ -329,13 +454,13 @@ def build(write, head, foot, endpoint, shop_name, cfg):
   {style_html}
 </main>
 <div class="cp-zoom" id="cp-zoom" hidden><div class="cp-zoom-in"><div id="cp-zoom-svg"></div><button type="button" class="btn" id="cp-zoom-close">閉じる</button></div></div>
-{bar if ordering else ''}
+{bar(btn) if ordering else ''}
 '''
 
-    main = page(enabled).replace('{TESTNOTE}', '') + _js(endpoint, cfg)
+    main = page(enabled, countdown, btn_text).replace('{TESTNOTE}', '') + _js(endpoint, cfg)
 
     if cfg.get('test_page'):   # オーナーの試し用（隠しページ・検索に出さない・サイトマップに入れない）。受付の可否はサーバー（66番の CP_ENABLE）が決める
-        tcfg = dict(cfg, enabled=True)
+        tcfg = dict(cfg, enabled=True, open_at=None)   # 試し用は開始時刻で止めない（カウントダウン・紙吹雪も出さない）
         tmain = page(True).replace('{TESTNOTE}', '<p class="cp-prep">【テスト用のページ】公開前の試しです。お支払いの画面まで進めます（払わずに戻れば何も起きません）。</p>') + _js(endpoint, tcfg)
         write('/custom/test/index.html', head('ja', 'カスタムプリント（テスト）｜' + shop_name, 'テスト用', '/custom/test/', noindex=True) + tmain + foot('ja'))
 

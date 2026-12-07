@@ -6,6 +6,7 @@
  *   - スマホ：見本は上に止める（sticky）・合計とボタンは下に止める（fixed）
  *   - 注文で 63c に送るのは「size・型のID・（ONE POINT なら）柄のID」だけ（場所・金額は送らない＝サーバーが決める）
  *   - 選ぶと見本（SVG に柄）が変わる
+ *   - 受付の開始（open_at・2026-12-07）：開始前はカウントダウン・注文ボタンは押せない／0 になったら押せる・紙吹雪／開始後の初回だけ紙吹雪
  * 使い方：node tools/test_custom_order.js（NG が1つでもあれば終了コード1）
  */
 const { execFileSync } = require('child_process');
@@ -26,6 +27,7 @@ const PYGEN = [
   'import custom_page',
   'cfg=json.load(open("data/custom.json"))',
   'cfg["enabled"]=True',
+  'cfg.pop("open_at",None)  # 開始時刻の止めは下の別の節で見る（ここでは止めない）',
   'out={}',
   'def w(p,h): out[p]=h',
   'h=lambda lang,t,d,pth,**k:"<!doctype html><meta charset=utf-8><meta name=viewport content=\\"width=device-width,initial-scale=1\\"><body>"',
@@ -161,6 +163,75 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
     await p.evaluate(() => document.getElementById('cp-order').click()); await p.waitForTimeout(120);
     check('表示しているサイズと、注文で送るサイズが同じ', (posts[0] || {}).size, lastSize);
     await p.close();
+  }
+  {
+    // 受付の開始（open_at・2026-12-07）。本物に近い住所（https://kobanzame.test/custom/）で開く（localStorage を使えるように）
+    const genAt = (iso, extra = '') => execFileSync('python3', ['-c', PYGEN.replace('cfg.pop("open_at",None)', 'cfg["open_at"]=' + JSON.stringify(iso) + ';cfg["confetti"]=True' + extra)], { cwd: root, encoding: 'utf8', maxBuffer: 8 << 20 });
+    const iso = (ms) => new Date(ms).toISOString().replace(/\.\d+Z$/, 'Z');
+    const openAt = async (ctx, html) => {
+      const p = await ctx.newPage();
+      const posts = [];
+      await p.route('**/assets/custom/**', (r) => r.fulfill({ status: 200, contentType: 'image/png', body: PNG }));
+      await p.route('https://kobanzame.test/custom/', (r) => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html }));
+      await p.route('https://example.invalid/**', (r) => { if (r.request().method() === 'POST') posts.push(1); return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, url: 'https://example.invalid/pay' }) }); });
+      await p.goto('https://kobanzame.test/custom/', { waitUntil: 'load' });
+      return { p, posts };
+    };
+    const hasConfetti = (p) => p.evaluate(() => !!document.getElementById('cp-confetti'));
+    const ctxOpt = { viewport: { width: 390, height: 780 } };
+    {
+      // 開始前（あと1日）：ロサンゼルスの時計の端末でも止まる（地域に左右されない）
+      const ctx = await b.newContext({ ...ctxOpt, timezoneId: 'America/Los_Angeles' });
+      const { p, posts } = await openAt(ctx, genAt(iso(Date.now() + 86400e3)));
+      await p.waitForTimeout(300);
+      check('開始前：カウントダウンの箱が出て、OPENS IN と時間が入る', await p.evaluate(() => [!document.getElementById('cp-cd').hidden, document.getElementById('cp-cd').textContent.indexOf('OPENS IN') >= 0, /\d+時間\d\d分\d\d秒/.test(document.getElementById('cp-cd-time').textContent)]), [true, true, true]);
+      await sizeClick(p, 1); await p.waitForTimeout(40);
+      check('開始前：サイズまでえらんでも注文ボタンは押せない・文字は「◯ から注文できます」', [await orderDisabled(p), (await p.evaluate(() => document.getElementById('cp-order').textContent)).replace(/\s/g, '').indexOf('から注文できます') >= 0], [true, true]);
+      await presetClick(p, 'signature'); await p.waitForTimeout(40);
+      check('開始前：型をえらぶと見本は変わる（見られるまま）', await slotHas(p, 'f_big'), true);
+      await p.evaluate(() => { const x = document.getElementById('cp-order'); x.disabled = false; x.click(); }); await p.waitForTimeout(120);
+      check('開始前：無理に押しても送らない（知らせが出る）', [posts.length, (await p.evaluate(() => document.getElementById('cp-msg').textContent)).indexOf('から注文できます') >= 0], [0, true]);
+      check('開始前：紙吹雪は出ない', await hasConfetti(p), false);
+      await ctx.close();
+    }
+    {
+      // カウントダウン中に 0 になる：開き直さなくても押せるようになり、紙吹雪が1回出る
+      const ctx = await b.newContext(ctxOpt);
+      const { p } = await openAt(ctx, genAt(iso(Math.ceil((Date.now() + 3500) / 1000) * 1000)));
+      await sizeClick(p, 1); await p.waitForTimeout(40);
+      check('0 になる前：押せない', await orderDisabled(p), true);
+      await p.waitForFunction(() => document.getElementById('cp-cd').hidden, null, { timeout: 8000 });
+      await p.waitForTimeout(300);
+      check('0 になった瞬間：箱が消え、注文ボタンが押せる・文字はお支払いへ進む・紙吹雪が出る', [await orderDisabled(p), await p.evaluate(() => document.getElementById('cp-order').textContent), await hasConfetti(p)], [false, 'お支払いへ進む', true]);
+      await p.waitForTimeout(3000);
+      check('紙吹雪は3秒ほどで消える', await hasConfetti(p), false);
+      await ctx.close();
+    }
+    {
+      // 開始後に初めて開いた人：1回だけ紙吹雪。2回目は出ない
+      const ctx = await b.newContext(ctxOpt);
+      const html = genAt(iso(Date.now() - 60e3));
+      const r1 = await openAt(ctx, html); await r1.p.waitForTimeout(400);
+      check('開始後の初回：箱は出ない・紙吹雪が出る', [await r1.p.evaluate(() => !document.getElementById('cp-cd')), await hasConfetti(r1.p)], [true, true]);
+      await sizeClick(r1.p, 1); await r1.p.waitForTimeout(40);
+      check('開始後：注文ボタンが押せる', await orderDisabled(r1.p), false);
+      await r1.p.close();
+      const r2 = await openAt(ctx, html); await r2.p.waitForTimeout(1500);
+      check('開始後の2回目：紙吹雪は出ない', await hasConfetti(r2.p), false);
+      await ctx.close();
+    }
+    {
+      const ctx = await b.newContext({ ...ctxOpt, reducedMotion: 'reduce' });
+      const { p } = await openAt(ctx, genAt(iso(Date.now() - 60e3))); await p.waitForTimeout(1500);
+      check('動きを減らす設定の人には紙吹雪を出さない', await hasConfetti(p), false);
+      await ctx.close();
+    }
+    {
+      const ctx = await b.newContext(ctxOpt);
+      const { p } = await openAt(ctx, genAt(iso(Date.now() - 60e3), ';cfg["confetti"]=False')); await p.waitForTimeout(1500);
+      check('confetti が false なら紙吹雪を出さない', await hasConfetti(p), false);
+      await ctx.close();
+    }
   }
   {
     // Codex：設定の変更で作り直す（build-site.yml の paths）／公開ファイルに個人名を書かない
