@@ -1864,16 +1864,24 @@ COMMON_FAQ = {
 
 # ---------- Old Pawn Notes の解説記事へのリンク（2026-12-07 チャッピー P-1207-08）----------
 # OPN（同じ運営者の英語の解説サイト）で、その品番の実物を使って書いた記事がある商品だけに出す。表は data/opn_links.json。
+_OPN_FILE = os.path.join(ROOT, 'data', 'opn_links.json')
 try:
-    OPN_LINKS = json.load(open(os.path.join(ROOT, 'data', 'opn_links.json'), encoding='utf-8')).get('links', {})
-except Exception:
+    OPN_LINKS = json.load(open(_OPN_FILE, encoding='utf-8')).get('links', {})
+except FileNotFoundError:
     OPN_LINKS = {}
+except Exception as _e:
+    # 読めないときもサイトは作るが、解説記事のリンクが全部消えるので必ず知らせる（Codex P1）
+    print(f'[opn] 注意：{_OPN_FILE} が読めないため、商品ページの解説記事リンクを出しません：{_e!r}')
+    OPN_LINKS = {}
+def _opn_title(t):
+    # 記事名の中の「1981」のような1年単位の年は、このサイトの決まり（10年単位）に合わせて「1980s」と出す（Codex P1）
+    return re.sub(r'\b(19|20)(\d)\d\b', lambda m: m.group(1) + m.group(2) + '0s', str(t))
 def opn_html(p, lang):
     arts = OPN_LINKS.get(str(p.get('sku', '')).upper(), [])[:2]
     if not arts:
         return ''
     head_t = 'この品を使った解説記事（英語・同じ運営者の Old Pawn Notes）' if lang == 'ja' else 'Read more about this piece (Old Pawn Notes — same owner)'
-    lis = ''.join(f'<li><a href="https://oldpawnnotes.com/{esc(a["slug"])}/" rel="noopener">{esc(a["title"])}</a></li>' for a in arts)
+    lis = ''.join(f'<li><a href="https://oldpawnnotes.com/{esc(a["slug"])}/" rel="noopener">{esc(_opn_title(a["title"]))}</a></li>' for a in arts)
     return f'<details><summary>{head_t}</summary><ul class="opn">{lis}</ul></details>'
 
 def pfaq_html(p, lang):
