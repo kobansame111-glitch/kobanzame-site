@@ -2986,6 +2986,7 @@
   },
   "images": [
    "/assets/products/k11265/v2_front.jpg",
+   "/assets/products/k11265/ai_wear_M06.jpg",
    "/assets/products/k11265/06.jpg",
    "/assets/products/k11265/02.jpg",
    "/assets/products/k11265/03.jpg",
@@ -3092,6 +3093,12 @@
    "from": 22800,
    "to": 20600,
    "by": "pl_76"
+  },
+  "ai_wear": {
+   "url": "/assets/products/k11265/ai_wear_M06.jpg",
+   "model": "M06",
+   "checked": "20261207",
+   "check": "v4.2"
   }
  },
  {

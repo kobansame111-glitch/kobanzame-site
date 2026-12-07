@@ -1,0 +1,10 @@
+（確認用ブランチ feat/tryon-multi-ref の1回目・ファイル名に _ref1 を付けて写した）
+その場の検品 v5（2026-12-07 13:57・型 gemini-2.5-flash）
+K11450_F06_cheap_ref1.jpg：不一致（gemini-3.1-flash-lite-image）　袖の長さが違う（元=short 0.46・着用=mid 0.53）
+K11450_F06_pro_ref1.jpg：不一致（gemini-3-pro-image）　袖の長さが違う（元=short 0.45・着用=mid 0.54）
+K11265_M06_cheap_ref1.jpg：不一致（gemini-3.1-flash-lite-image）　ポケットの数が違う（元=3・着用=4）
+K11265_M06_pro_ref1.jpg：不一致（gemini-3-pro-image）　襟の形が違う（元=v_neck・着用=not_applicable）・ポケットの数が違う（元=4・着用=3）
+（同じブランチの2回目・不合格の絵は _ref2 を付けて写した）
+その場の検品 v5（2026-12-07 14:02・型 gemini-2.5-flash）
+K11450_F06_cheap_ref2.jpg：不一致（gemini-3.1-flash-lite-image）　襟の形が違う（元=shirt_collar・着用=hood）
+K11265_M06.jpg：合格（gemini-3.1-flash-lite-image）
