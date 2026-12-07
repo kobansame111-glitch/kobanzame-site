@@ -119,11 +119,15 @@
   "/assets/products/k11450/01.jpg": {
    "detail": "none",
    "kind": "front_full",
+   "main": "none",
+   "main_size": 0,
    "parts": [
     "pockets",
     "buttons",
     "collar",
+    "hood",
     "cuff",
+    "hem",
     "fabric"
    ],
    "sleeve_full": true
@@ -131,28 +135,38 @@
   "/assets/products/k11450/02.jpg": {
    "detail": "none",
    "kind": "back_full",
+   "main": "none",
+   "main_size": 0,
    "parts": [
-    "collar"
+    "hood"
    ],
-   "sleeve_full": true
+   "sleeve_full": false
   },
   "/assets/products/k11450/03.jpg": {
    "detail": "none",
    "kind": "front_full",
+   "main": "none",
+   "main_size": 0,
    "parts": [
     "pockets",
     "buttons",
     "collar",
-    "cuff"
+    "hood",
+    "cuff",
+    "hem",
+    "fabric"
    ],
    "sleeve_full": true
   },
   "/assets/products/k11450/04.jpg": {
-   "detail": "collar",
+   "detail": "hood",
    "kind": "detail",
+   "main": "hood",
+   "main_size": 65,
    "parts": [
     "buttons",
     "collar",
+    "hood",
     "fabric"
    ],
    "sleeve_full": false
@@ -160,6 +174,8 @@
   "/assets/products/k11450/05.jpg": {
    "detail": "collar",
    "kind": "detail",
+   "main": "collar",
+   "main_size": 40,
    "parts": [
     "collar",
     "buttons",
@@ -170,9 +186,11 @@
   "/assets/products/k11450/06.jpg": {
    "detail": "tag",
    "kind": "detail",
+   "main": "tag",
+   "main_size": 25,
    "parts": [
-    "buttons",
     "collar",
+    "buttons",
     "tag",
     "fabric"
    ],
@@ -181,6 +199,8 @@
   "/assets/products/k11450/07.jpg": {
    "detail": "tag",
    "kind": "detail",
+   "main": "tag",
+   "main_size": 75,
    "parts": [
     "tag",
     "fabric"
@@ -190,27 +210,32 @@
   "/assets/products/k11450/08.jpg": {
    "detail": "fabric",
    "kind": "detail",
+   "main": "fabric",
+   "main_size": 90,
    "parts": [
-    "buttons",
-    "tag",
-    "fabric"
+    "fabric",
+    "tag"
    ],
    "sleeve_full": false
   },
   "/assets/products/k11450/09.jpg": {
    "detail": "none",
    "kind": "front_full",
+   "main": "none",
+   "main_size": 0,
    "parts": [
     "collar",
+    "fabric",
     "buttons",
-    "tag",
-    "fabric"
+    "tag"
    ],
    "sleeve_full": false
   },
   "/assets/products/k11450/10.jpg": {
    "detail": "tag",
    "kind": "detail",
+   "main": "tag",
+   "main_size": 25,
    "parts": [
     "tag",
     "fabric"
@@ -220,6 +245,8 @@
   "/assets/products/k11450/11.jpg": {
    "detail": "tag",
    "kind": "detail",
+   "main": "tag",
+   "main_size": 25,
    "parts": [
     "tag",
     "fabric"
@@ -229,7 +256,518 @@
   "/assets/products/k11450/12.jpg": {
    "detail": "tag",
    "kind": "detail",
+   "main": "tag",
+   "main_size": 25,
    "parts": [
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  }
+ },
+ "K11527": {
+  "/assets/products/k11527/01.jpg": {
+   "detail": "none",
+   "kind": "front_full",
+   "main": "none",
+   "main_size": 0,
+   "parts": [
+    "pockets",
+    "buttons",
+    "collar",
+    "hem",
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11527/02.jpg": {
+   "detail": "none",
+   "kind": "front_full",
+   "main": "none",
+   "main_size": 0,
+   "parts": [
+    "pockets",
+    "buttons",
+    "collar",
+    "hem",
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": true
+  },
+  "/assets/products/k11527/03.jpg": {
+   "detail": "none",
+   "kind": "back_full",
+   "main": "none",
+   "main_size": 0,
+   "parts": [
+    "collar",
+    "cuff",
+    "hem",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11527/04.jpg": {
+   "detail": "none",
+   "kind": "back_full",
+   "main": "none",
+   "main_size": 0,
+   "parts": [
+    "collar",
+    "cuff",
+    "hem",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11527/05.jpg": {
+   "detail": "none",
+   "kind": "back_full",
+   "main": "none",
+   "main_size": 0,
+   "parts": [
+    "collar",
+    "cuff",
+    "hem",
+    "fabric"
+   ],
+   "sleeve_full": true
+  },
+  "/assets/products/k11527/06.jpg": {
+   "detail": "pockets",
+   "kind": "detail",
+   "main": "pockets",
+   "main_size": 35,
+   "parts": [
+    "pockets",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11527/07.jpg": {
+   "detail": "buttons",
+   "kind": "detail",
+   "main": "buttons",
+   "main_size": 40,
+   "parts": [
+    "buttons",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11527/08.jpg": {
+   "detail": "tag",
+   "kind": "detail",
+   "main": "tag",
+   "main_size": 25,
+   "parts": [
+    "tag",
+    "collar",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11527/09.jpg": {
+   "detail": "tag",
+   "kind": "detail",
+   "main": "tag",
+   "main_size": 75,
+   "parts": [
+    "tag"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11527/10.jpg": {
+   "detail": "tag",
+   "kind": "detail",
+   "main": "tag",
+   "main_size": 40,
+   "parts": [
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11527/11.jpg": {
+   "detail": "tag",
+   "kind": "detail",
+   "main": "tag",
+   "main_size": 40,
+   "parts": [
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11527/12.jpg": {
+   "detail": "none",
+   "kind": "front_full",
+   "main": "none",
+   "main_size": 0,
+   "parts": [
+    "pockets",
+    "buttons",
+    "collar",
+    "cuff",
+    "hem",
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": true
+  },
+  "/assets/products/k11527/13.jpg": {
+   "detail": "collar",
+   "kind": "detail",
+   "main": "collar",
+   "main_size": 40,
+   "parts": [
+    "collar",
+    "buttons",
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11527/14.jpg": {
+   "detail": "collar",
+   "kind": "detail",
+   "main": "collar",
+   "main_size": 40,
+   "parts": [
+    "buttons",
+    "collar",
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11527/15.jpg": {
+   "detail": "none",
+   "kind": "other",
+   "main": "none",
+   "main_size": 0,
+   "parts": [
+    "pockets",
+    "buttons",
+    "cuff",
+    "hem",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11527/16.jpg": {
+   "detail": "collar",
+   "kind": "detail",
+   "main": "collar",
+   "main_size": 45,
+   "parts": [
+    "collar",
+    "buttons",
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11527/17.jpg": {
+   "detail": "none",
+   "kind": "front_full",
+   "main": "none",
+   "main_size": 0,
+   "parts": [
+    "buttons",
+    "pockets",
+    "cuff",
+    "hem",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11527/18.jpg": {
+   "detail": "damage",
+   "kind": "detail",
+   "main": "damage",
+   "main_size": 75,
+   "parts": [
+    "buttons",
+    "fabric",
+    "damage"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11527/19.jpg": {
+   "detail": "none",
+   "kind": "sleeves_spread",
+   "main": "none",
+   "main_size": 0,
+   "parts": [
+    "cuff",
+    "pockets",
+    "fabric"
+   ],
+   "sleeve_full": true
+  },
+  "/assets/products/k11527/20.jpg": {
+   "detail": "none",
+   "kind": "front_full",
+   "main": "none",
+   "main_size": 0,
+   "parts": [
+    "pockets",
+    "buttons",
+    "collar",
+    "cuff",
+    "hem",
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": true
+  }
+ },
+ "K11528": {
+  "/assets/products/k11528/01.jpg": {
+   "detail": "none",
+   "kind": "back_full",
+   "main": "none",
+   "main_size": 0,
+   "parts": [
+    "collar",
+    "cuff",
+    "hem",
+    "fabric"
+   ],
+   "sleeve_full": true
+  },
+  "/assets/products/k11528/02.jpg": {
+   "detail": "none",
+   "kind": "back_full",
+   "main": "none",
+   "main_size": 0,
+   "parts": [
+    "collar",
+    "cuff",
+    "hem",
+    "fabric"
+   ],
+   "sleeve_full": true
+  },
+  "/assets/products/k11528/03.jpg": {
+   "detail": "tag",
+   "kind": "detail",
+   "main": "tag",
+   "main_size": 25,
+   "parts": [
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11528/04.jpg": {
+   "detail": "fabric",
+   "kind": "detail",
+   "main": "fabric",
+   "main_size": 80,
+   "parts": [
+    "fabric",
+    "pockets"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11528/05.jpg": {
+   "detail": "buttons",
+   "kind": "detail",
+   "main": "buttons",
+   "main_size": 40,
+   "parts": [
+    "buttons",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11528/06.jpg": {
+   "detail": "collar",
+   "kind": "detail",
+   "main": "collar",
+   "main_size": 25,
+   "parts": [
+    "collar",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11528/07.jpg": {
+   "detail": "none",
+   "kind": "sleeves_spread",
+   "main": "none",
+   "main_size": 0,
+   "parts": [
+    "collar",
+    "cuff",
+    "fabric"
+   ],
+   "sleeve_full": true
+  },
+  "/assets/products/k11528/08.jpg": {
+   "detail": "none",
+   "kind": "front_full",
+   "main": "none",
+   "main_size": 0,
+   "parts": [
+    "buttons",
+    "cuff",
+    "collar",
+    "pockets"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11528/09.jpg": {
+   "detail": "tag",
+   "kind": "detail",
+   "main": "tag",
+   "main_size": 25,
+   "parts": [
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11528/10.jpg": {
+   "detail": "tag",
+   "kind": "detail",
+   "main": "tag",
+   "main_size": 25,
+   "parts": [
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11528/11.jpg": {
+   "detail": "tag",
+   "kind": "detail",
+   "main": "tag",
+   "main_size": 25,
+   "parts": [
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11528/12.jpg": {
+   "detail": "tag",
+   "kind": "detail",
+   "main": "tag",
+   "main_size": 35,
+   "parts": [
+    "tag",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11528/13.jpg": {
+   "detail": "none",
+   "kind": "front_full",
+   "main": "none",
+   "main_size": 0,
+   "parts": [
+    "pockets",
+    "buttons",
+    "collar",
+    "cuff",
+    "hem",
+    "fabric"
+   ],
+   "sleeve_full": true
+  },
+  "/assets/products/k11528/14.jpg": {
+   "detail": "collar",
+   "kind": "detail",
+   "main": "collar",
+   "main_size": 40,
+   "parts": [
+    "collar",
+    "buttons",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11528/15.jpg": {
+   "detail": "collar",
+   "kind": "detail",
+   "main": "collar",
+   "main_size": 40,
+   "parts": [
+    "buttons",
+    "collar",
+    "fabric",
+    "tag"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11528/16.jpg": {
+   "detail": "none",
+   "kind": "other",
+   "main": "none",
+   "main_size": 0,
+   "parts": [
+    "buttons",
+    "cuff",
+    "fabric",
+    "hem",
+    "pockets"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11528/17.jpg": {
+   "detail": "buttons",
+   "kind": "detail",
+   "main": "buttons",
+   "main_size": 25,
+   "parts": [
+    "buttons",
+    "collar",
+    "pockets",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11528/18.jpg": {
+   "detail": "buttons",
+   "kind": "detail",
+   "main": "buttons",
+   "main_size": 40,
+   "parts": [
+    "buttons",
+    "pockets",
+    "cuff",
+    "fabric"
+   ],
+   "sleeve_full": false
+  },
+  "/assets/products/k11528/19.jpg": {
+   "detail": "none",
+   "kind": "front_full",
+   "main": "none",
+   "main_size": 0,
+   "parts": [
+    "pockets",
+    "buttons",
+    "collar",
+    "cuff",
+    "hem",
+    "fabric"
+   ],
+   "sleeve_full": true
+  },
+  "/assets/products/k11528/20.jpg": {
+   "detail": "collar",
+   "kind": "detail",
+   "main": "collar",
+   "main_size": 75,
+   "parts": [
+    "buttons",
+    "collar",
     "tag",
     "fabric"
    ],

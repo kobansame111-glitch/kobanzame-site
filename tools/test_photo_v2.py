@@ -720,9 +720,13 @@ _kdr = {_u(1): {'kind': 'back_full', 'parts': [], 'sleeve_full': True, 'main': '
         _u(20): {'kind': 'detail', 'parts': ['collar', 'hood'], 'main': 'hood', 'main_size': 70}}
 check('ルール：下書き（v2_front が無い）の正面は、1枚目（背面）でなく仕分けの「全体の正面で袖が全部見える」物', pv.front_source(_dr, _kdr), _u(13))
 _pl, _ms = pv.pick_refs_plan(_dr, _kdr)
-check('ルール（コート）：えり（一番大きい20）→袖（07）→ボタン（05）→ポケット（一番大きい18）→背面（01）→袖口（08）・裾は写真なしで残す',
+check('ルール（コート）：えり（えりが一番大きい中で一番大きい17）→袖（07）→ボタン（05）→ポケット（一番大きい18）→背面（01）→袖口（08）・裾は写真なしで残す',
       ([(u.rsplit('/', 1)[-1], r) for u, r in _pl], _ms),
-      ([('20.jpg', 'collar'), ('07.jpg', 'sleeve'), ('05.jpg', 'buttons'), ('18.jpg', 'pockets'), ('01.jpg', 'back'), ('08.jpg', 'cuff')], ['hem']))
+      ([('17.jpg', 'collar'), ('07.jpg', 'sleeve'), ('05.jpg', 'buttons'), ('18.jpg', 'pockets'), ('01.jpg', 'back'), ('08.jpg', 'cuff')], ['hem']))
+check('ルール：えりは「えりが一番大きい写真」を「フードが一番大きい写真」より先に（K11450：05 を 04 より先）',
+      pv.pick_refs({'sku': 'K30004', 'category': 'ロングコート', 'images': ['/a/04.jpg', '/a/05.jpg']},
+                   {'/a/04.jpg': {'kind': 'detail', 'parts': ['collar', 'hood'], 'main': 'hood', 'main_size': 65},
+                    '/a/05.jpg': {'kind': 'detail', 'parts': ['collar', 'buttons'], 'main': 'collar', 'main_size': 40}})[0], ('/a/05.jpg', 'collar'))
 check('ルール：タグが一番大きく写っている写真（03）は、えりが写っていても入れない・正面（13）は重ねて入れない',
       (_u(3) in [u for u, _ in _pl], _u(13) in [u for u, _ in _pl]), (False, False))
 check('ルール：v2_・ai_wear_ は仕分けにも参照にも入らない', pv.orig_photos({'images': ['/a/v2_front.jpg', '/a/ai_wear_M06.jpg', '/a/01.jpg']}), ['/a/01.jpg'])
@@ -911,6 +915,13 @@ _st1 = pv.tryon_check_v4(_im, _im, 'K30001', pv.Budget(), _refs, _rp_)
 check('検品v4・参照あり：袖は袖を広げた写真（0.55）と比べて許す・ポケットは細部で数えて 3＝3 → 合格', (_st1[0], _st1[2]['元']['袖の元'], _st1[2]['元']['特徴']['pocket_count']),
       ('合格', '袖を広げた写真', 3))
 check('検品v4・参照あり：ポケットは正面＋細部の2枚で数える', [n for t, n in _v4calls if 'Image 1 shows a whole' in t], [2])
+_hood_http = lambda path, body=None, timeout=180: (lambda r: (r['candidates'][0]['content']['parts'][0].__setitem__('text', r['candidates'][0]['content']['parts'][0]['text'].replace('"shirt_collar"', '"hood"')) if 'worn by a model' in ''.join(x.get('text', '') for x in body['contents'][0]['parts']) else None, r)[1])(_v4_http(path, body, timeout))
+pv.gemini_http = _hood_http
+_sth = pv.tryon_check_v4(_im, _im, 'K30001', pv.Budget(), {'images': [('/a/04.jpg', 'collar', _im), ('/a/07.jpg', 'pockets', _im)], 'front_spread': True}, {'spec': [['サイズ', '袖丈56cm・着丈100cm']]})
+_sth0 = pv.tryon_check_v4(_im, _im, 'K30001', pv.Budget())
+check('検品v4：えりの写真がある時は、えりの名前の違い（shirt_collar と hood）で落とさず部品ごとの検品に任せる・無い時は今までどおり不一致',
+      ('襟の形が違う' in _sth[1], 'hood' in _sth[2]['元']['えりのメモ'], '襟の形が違う' in _sth0[1]), (False, True, True))
+pv.gemini_http = _v4_http
 _st2 = pv.tryon_check_v4(_im, _im, 'K30001', pv.Budget(), {'images': [], 'front_spread': False}, {'spec': [['サイズ', '袖丈30cm・着丈100cm']]})
 check('検品v4・参照あり：実寸の袖丈÷着丈（0.3）が一番の元 → 着用 0.58 とは不一致', (_st2[0], _st2[2]['元']['袖の元']), ('不一致', '実寸（袖丈÷着丈）'))
 _st3 = pv.tryon_check_v4(_im, _im, 'K30001', pv.Budget(), {'images': [], 'front_spread': True}, {})

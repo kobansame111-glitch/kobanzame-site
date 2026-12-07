@@ -1254,8 +1254,10 @@ def front_source(p, kinds):
 
 
 def _role_score(k, role):
-    """同じ部品の写真が何枚もある時の順位（小さいほど先）：その部品が一番大きく写っている→写真の何％か→細部の写真"""
-    return (0 if k.get('main') in ROLE_PARTS.get(role, (role,)) else 1, -int(k.get('main_size') or 0), 0 if k.get('kind') == 'detail' else 1)
+    """同じ部品の写真が何枚もある時の順位（小さいほど先）：その部品が一番大きく写っている→写真の何％か→細部の写真。
+    えりは「えりが一番大きい写真」を「フードが一番大きい写真」より先にする（12/7 K11450：フードの写真を渡すとフードを描きやすい）"""
+    ps = ROLE_PARTS.get(role, (role,))
+    return (ps.index(k.get('main')) if k.get('main') in ps else len(ps), -int(k.get('main_size') or 0), 0 if k.get('kind') == 'detail' else 1)
 
 
 def pick_refs_plan(p, kinds, n=REF_MAX):
@@ -2157,7 +2159,7 @@ def tryon_check_v4(src, out, sku, budget, refs=None, p=None):
     # v4.1：袖の点は特徴と同じ呼び出しで取る（別の呼び出しは 10点で約5円かかっていた）
     s_pts, o_pts = s_attr.pop('points', {}) or {}, o_attr.pop('points', {}) or {}
     s_sl, o_sl = sleeve_from_points(s_pts, *src_c.size), sleeve_from_points(o_pts, *out_c.size)
-    tol, sl_from, pk_note = None, '正面（v2_front）', ''
+    tol, sl_from, pk_note, collar_note = None, '正面（v2_front）', '', ''
     if refs:
         r = spec_sleeve_ratio(p)
         sl_im = next((im for _u, role, im in refs.get('images') or [] if role == 'sleeve'), None)
@@ -2171,6 +2173,13 @@ def tryon_check_v4(src, out, sku, budget, refs=None, p=None):
                 s_sl, tol, sl_from = got, SLEEVE_REF_TOL, '袖を広げた写真'
             elif refs.get('front_spread') and s_sl and s_sl[0]:
                 tol, sl_from = SLEEVE_REF_TOL, '正面（袖を広げた物）'
+        # 2026-12-07 夕方：えりの写真が参照にある時は、えりの形を名前（shirt_collar／hood）で比べず、部品ごとの検品（えり＝えりの写真）で決める。
+        # K11450 は実物どおり「グレーのシャツのえり＋後ろに垂れたネイビーのフード」に描けたが、着用の絵の書き出しが hood と呼んで落ちた
+        if any(role == 'collar' for _u, role, _im in refs.get('images') or []):
+            a, b = str(s_attr.get('collar_type', '')).lower(), str(o_attr.get('collar_type', '')).lower()
+            if COLLAR_GROUP.get(a, a) != COLLAR_GROUP.get(b, b) and a not in UNSURE and b not in UNSURE:
+                collar_note = f'えりの名前は元={a}・着用={b}（えりの写真との部品ごとの検品で決める）'
+                o_attr['collar_type'] = s_attr.get('collar_type')
         pk = [im for _u, role, im in refs.get('images') or [] if role == 'pockets']
         if pk:
             n, st = _api(count_pockets_refs, src_c, pk, sku, budget)
@@ -2178,7 +2187,7 @@ def tryon_check_v4(src, out, sku, budget, refs=None, p=None):
             if st == 'exact' and n is not None:
                 s_attr['pocket_count'], s_attr['pocket_status'] = n, 'exact'
     status, why = compare_v4(s_attr, o_attr, s_text, o_text, s_sl, o_sl, tol)
-    detail = {'元': {'特徴': s_attr, '文字': s_text, '文字のメモ': s_note, '袖の点': s_pts, '袖': s_sl, '袖の元': sl_from, 'ポケットのメモ': pk_note},
+    detail = {'元': {'特徴': s_attr, '文字': s_text, '文字のメモ': s_note, '袖の点': s_pts, '袖': s_sl, '袖の元': sl_from, 'ポケットのメモ': pk_note, 'えりのメモ': collar_note},
               '着用': {'特徴': o_attr, '文字': o_text, '文字のメモ': o_note, '袖の点': o_pts, '袖': o_sl}}
     return status, '・'.join(why)[:400], detail
 
@@ -2189,7 +2198,8 @@ def tryon_check_v4(src, out, sku, budget, refs=None, p=None):
 PART_CHECK_ROLES = ('collar', 'buttons', 'pockets', 'cuff', 'hem')
 PART_MUST_SAME = ('collar',)
 PART_ANSWERS = ('same', 'different', 'hidden', 'unsure')
-PART_DESC = {'collar': 'the collar / neckline (a collar drawn as a hood, or a hood worn up on the head, is "different")',
+PART_DESC = {'collar': 'the collar / neckline: shape, size and material (a collar replaced by a hood, or a hood worn up on the head, is "different"; '
+                       'a hood hanging down behind the collar is fine only if the close-up also shows that hood)',
              'buttons': 'the buttons / snaps / zip: type, color, number and spacing',
              'pockets': 'the pockets: number, position and shape (flaps, zips)',
              'cuff': 'the cuffs: shape and material', 'hem': 'the hem: shape and finish'}

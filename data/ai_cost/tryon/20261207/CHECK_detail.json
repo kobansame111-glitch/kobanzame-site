@@ -810,5 +810,742 @@
    "pockets:03.jpg",
    "pockets:04.jpg"
   ]
+ },
+ "K11528_M06_cheap.jpg": {
+  "元": {
+   "特徴": {
+    "garment_type": "coat",
+    "sleeve_length": "long",
+    "collar_type": "lapel",
+    "front_closure": "buttons",
+    "button_count_status": "exact",
+    "pocket_status": "exact",
+    "pattern_type": "solid",
+    "primary_color": "brown",
+    "graphic_presence": "absent",
+    "text_presence": "absent",
+    "button_count": 4,
+    "pocket_count": 3
+   },
+   "文字": {
+    "text_presence": "absent",
+    "text_transcription": "",
+    "letters_legible": "not_applicable",
+    "text_fully_visible": "not_applicable"
+   },
+   "文字のメモ": "",
+   "袖の点": {
+    "neck_center": {
+     "x": 468,
+     "y": 140,
+     "visible": true
+    },
+    "left_shoulder": {
+     "x": 223,
+     "y": 218,
+     "visible": true
+    },
+    "right_shoulder": {
+     "x": 724,
+     "y": 182,
+     "visible": true
+    },
+    "left_cuff": {
+     "x": 139,
+     "y": 757,
+     "visible": true
+    },
+    "right_cuff": {
+     "x": 863,
+     "y": 743,
+     "visible": true
+    },
+    "hem_center": {
+     "x": 515,
+     "y": 956,
+     "visible": true
+    }
+   },
+   "袖": [
+    "long",
+    0.95,
+    ""
+   ],
+   "袖の元": "袖を広げた写真",
+   "ポケットのメモ": "細部の写真で数えた：3（exact）・v2_front だけ：2（exact）"
+  },
+  "着用": {
+   "特徴": {
+    "garment_type": "coat",
+    "sleeve_length": "long",
+    "collar_type": "lapel",
+    "front_closure": "buttons",
+    "button_count_status": "exact",
+    "pocket_status": "exact",
+    "pattern_type": "solid",
+    "primary_color": "beige_tan",
+    "graphic_presence": "absent",
+    "text_presence": "absent",
+    "button_count": 2,
+    "pocket_count": 2
+   },
+   "文字": {
+    "text_presence": "absent",
+    "text_transcription": "",
+    "letters_legible": "not_applicable",
+    "text_fully_visible": "not_applicable"
+   },
+   "文字のメモ": "",
+   "袖の点": {
+    "neck_center": {
+     "x": 498,
+     "y": 90,
+     "visible": true
+    },
+    "left_shoulder": {
+     "x": 625,
+     "y": 140,
+     "visible": true
+    },
+    "right_shoulder": {
+     "x": 372,
+     "y": 140,
+     "visible": true
+    },
+    "left_cuff": {
+     "x": 839,
+     "y": 648,
+     "visible": true
+    },
+    "right_cuff": {
+     "x": 160,
+     "y": 651,
+     "visible": true
+    },
+    "hem_center": {
+     "x": 497,
+     "y": 918,
+     "visible": true
+    }
+   },
+   "袖": [
+    "long",
+    0.64,
+    ""
+   ]
+  },
+  "検品": "v5（参照つき・部品ごと）",
+  "状態": "不一致",
+  "理由": "主な色が違う（元=brown・着用=beige_tan）・袖の長さが違う（元=0.95・着用=0.64・許す差 0.12）・ポケットの数が違う（元=3・着用=2）",
+  "型": "gemini-3.1-flash-lite-image",
+  "参照": [
+   "collar:20.jpg",
+   "sleeve:07.jpg",
+   "buttons:05.jpg",
+   "pockets:18.jpg",
+   "back:01.jpg",
+   "front=sleeves_spread",
+   "写真なし:hem",
+   "写真なし:cuff"
+  ]
+ },
+ "K11528_M06_pro.jpg": {
+  "元": {
+   "特徴": {
+    "garment_type": "coat",
+    "sleeve_length": "long",
+    "collar_type": "lapel",
+    "front_closure": "buttons",
+    "button_count_status": "exact",
+    "pocket_status": "exact",
+    "pattern_type": "solid",
+    "primary_color": "brown",
+    "graphic_presence": "absent",
+    "text_presence": "absent",
+    "button_count": 4,
+    "pocket_count": 3
+   },
+   "文字": {
+    "text_presence": "absent",
+    "text_transcription": "",
+    "letters_legible": "not_applicable",
+    "text_fully_visible": "not_applicable"
+   },
+   "文字のメモ": "",
+   "袖の点": {
+    "neck_center": {
+     "x": 465,
+     "y": 149,
+     "visible": true
+    },
+    "left_shoulder": {
+     "x": 268,
+     "y": 194,
+     "visible": true
+    },
+    "right_shoulder": {
+     "x": 688,
+     "y": 192,
+     "visible": true
+    },
+    "left_cuff": {
+     "x": 138,
+     "y": 757,
+     "visible": true
+    },
+    "right_cuff": {
+     "x": 863,
+     "y": 741,
+     "visible": true
+    },
+    "hem_center": {
+     "x": 510,
+     "y": 948,
+     "visible": true
+    }
+   },
+   "袖": [
+    "long",
+    0.71,
+    ""
+   ],
+   "袖の元": "正面（袖を広げた物）",
+   "ポケットのメモ": "細部の写真で数えた：3（exact）・v2_front だけ：2（exact）"
+  },
+  "着用": {
+   "特徴": {
+    "garment_type": "coat",
+    "sleeve_length": "long",
+    "collar_type": "lapel",
+    "front_closure": "buttons",
+    "button_count_status": "exact",
+    "pocket_status": "hidden",
+    "pattern_type": "solid",
+    "primary_color": "brown",
+    "graphic_presence": "absent",
+    "text_presence": "absent",
+    "button_count": 4,
+    "pocket_count": 0
+   },
+   "文字": {
+    "text_presence": "absent",
+    "text_transcription": "",
+    "letters_legible": "not_applicable",
+    "text_fully_visible": "not_applicable"
+   },
+   "文字のメモ": "",
+   "袖の点": {
+    "neck_center": {
+     "x": 483,
+     "y": 141,
+     "visible": true
+    },
+    "left_shoulder": {
+     "x": 625,
+     "y": 123,
+     "visible": true
+    },
+    "right_shoulder": {
+     "x": 348,
+     "y": 128,
+     "visible": true
+    },
+    "left_cuff": {
+     "x": 880,
+     "y": 745,
+     "visible": true
+    },
+    "right_cuff": {
+     "x": 115,
+     "y": 756,
+     "visible": true
+    },
+    "hem_center": {
+     "x": 489,
+     "y": 912,
+     "visible": true
+    }
+   },
+   "袖": [
+    "long",
+    0.84,
+    ""
+   ]
+  },
+  "検品": "v5（参照つき・部品ごと）",
+  "状態": "不一致",
+  "理由": "袖の長さが違う（元=0.71・着用=0.84・許す差 0.12）・ポケットが数えられない（元=exact・着用=hidden）",
+  "型": "gemini-3-pro-image",
+  "参照": [
+   "collar:20.jpg",
+   "sleeve:07.jpg",
+   "buttons:05.jpg",
+   "pockets:18.jpg",
+   "back:01.jpg",
+   "front=sleeves_spread",
+   "写真なし:hem",
+   "写真なし:cuff"
+  ]
+ },
+ "K11527_M06_cheap.jpg": {
+  "元": {
+   "特徴": {
+    "garment_type": "jacket",
+    "sleeve_length": "long",
+    "collar_type": "shirt_collar",
+    "front_closure": "zipper",
+    "button_count_status": "not_applicable",
+    "pocket_status": "exact",
+    "pattern_type": "solid",
+    "primary_color": "black",
+    "graphic_presence": "absent",
+    "text_presence": "absent",
+    "button_count": 0,
+    "pocket_count": 2
+   },
+   "文字": {
+    "text_presence": "absent",
+    "text_transcription": "",
+    "letters_legible": "not_applicable",
+    "text_fully_visible": "not_applicable"
+   },
+   "文字のメモ": "",
+   "袖の点": {
+    "neck_center": {
+     "x": 863,
+     "y": 505,
+     "visible": true
+    },
+    "left_shoulder": {
+     "x": 841,
+     "y": 204,
+     "visible": true
+    },
+    "right_shoulder": {
+     "x": 108,
+     "y": 113,
+     "visible": true
+    },
+    "left_cuff": {
+     "x": 393,
+     "y": 990,
+     "visible": true
+    },
+    "right_cuff": {
+     "x": 223,
+     "y": -1,
+     "visible": true
+    },
+    "hem_center": {
+     "x": 672,
+     "y": 883,
+     "visible": true
+    }
+   },
+   "袖": [
+    "long",
+    1.0,
+    ""
+   ],
+   "袖の元": "実寸（袖丈÷着丈）",
+   "ポケットのメモ": "細部の写真で数えた：2（exact）・v2_front だけ：2（exact）"
+  },
+  "着用": {
+   "特徴": {
+    "garment_type": "jacket",
+    "sleeve_length": "long",
+    "collar_type": "shirt_collar",
+    "front_closure": "zipper",
+    "button_count_status": "not_applicable",
+    "pocket_status": "exact",
+    "pattern_type": "solid",
+    "primary_color": "black",
+    "graphic_presence": "absent",
+    "text_presence": "absent",
+    "button_count": 0,
+    "pocket_count": 2
+   },
+   "文字": {
+    "text_presence": "absent",
+    "text_transcription": "",
+    "letters_legible": "not_applicable",
+    "text_fully_visible": "not_applicable"
+   },
+   "文字のメモ": "",
+   "袖の点": {
+    "neck_center": {
+     "x": 489,
+     "y": 145,
+     "visible": true
+    },
+    "left_shoulder": {
+     "x": 622,
+     "y": 67,
+     "visible": true
+    },
+    "right_shoulder": {
+     "x": 353,
+     "y": 70,
+     "visible": true
+    },
+    "left_cuff": {
+     "x": 839,
+     "y": 792,
+     "visible": true
+    },
+    "right_cuff": {
+     "x": 196,
+     "y": 690,
+     "visible": true
+    },
+    "hem_center": {
+     "x": 510,
+     "y": 918,
+     "visible": true
+    }
+   },
+   "袖": [
+    "long",
+    0.89,
+    ""
+   ]
+  },
+  "検品": "v5（参照つき・部品ごと）",
+  "部品ごと": {
+   "parts": {
+    "collar": "same",
+    "buttons": "same",
+    "pockets": "same"
+   },
+   "problem": ""
+  },
+  "見比べ": {
+   "items": {
+    "text_logo": "same",
+    "print_pattern": "same",
+    "color": "same",
+    "sleeve_length": "different",
+    "neckline_collar": "same",
+    "buttons_pockets": "same",
+    "garment_type": "same",
+    "no_added_details": "same",
+    "silhouette_width": "different",
+    "length": "different"
+   },
+   "problem": "AI画像ではジャケットの丈が長く、身幅も広く描かれており、実際の寸法やシルエットと異なります。"
+  },
+  "状態": "不一致",
+  "理由": "sleeve_length=different・silhouette_width=different・length=different AI画像ではジャケットの丈が長く、身幅も広く描かれており、実際の寸法やシルエットと異なります。",
+  "型": "gemini-3.1-flash-lite-image",
+  "参照": [
+   "collar:16.jpg",
+   "sleeve:19.jpg",
+   "buttons:07.jpg",
+   "pockets:06.jpg",
+   "back:05.jpg",
+   "front=sleeves_spread",
+   "写真なし:cuff",
+   "写真なし:hem"
+  ]
+ },
+ "K11527_M06.jpg": {
+  "元": {
+   "特徴": {
+    "garment_type": "jacket",
+    "sleeve_length": "long",
+    "collar_type": "lapel",
+    "front_closure": "zipper",
+    "button_count_status": "not_applicable",
+    "pocket_status": "exact",
+    "pattern_type": "solid",
+    "primary_color": "black",
+    "graphic_presence": "absent",
+    "text_presence": "absent",
+    "button_count": 0,
+    "pocket_count": 2
+   },
+   "文字": {
+    "text_presence": "absent",
+    "text_transcription": "",
+    "letters_legible": "not_applicable",
+    "text_fully_visible": "not_applicable"
+   },
+   "文字のメモ": "",
+   "袖の点": {
+    "neck_center": {
+     "x": 863,
+     "y": 551,
+     "visible": true
+    },
+    "left_shoulder": {
+     "x": 841,
+     "y": 196,
+     "visible": true
+    },
+    "right_shoulder": {
+     "x": 108,
+     "y": 113,
+     "visible": true
+    },
+    "left_cuff": {
+     "x": 393,
+     "y": -2,
+     "visible": false
+    },
+    "right_cuff": {
+     "x": 371,
+     "y": 997,
+     "visible": true
+    },
+    "hem_center": {
+     "x": 23,
+     "y": 662,
+     "visible": true
+    }
+   },
+   "袖": [
+    "long",
+    1.0,
+    ""
+   ],
+   "袖の元": "実寸（袖丈÷着丈）",
+   "ポケットのメモ": "細部の写真で数えた：2（exact）・v2_front だけ：2（exact）"
+  },
+  "着用": {
+   "特徴": {
+    "garment_type": "jacket",
+    "sleeve_length": "long",
+    "collar_type": "shirt_collar",
+    "front_closure": "zipper",
+    "button_count_status": "not_applicable",
+    "pocket_status": "exact",
+    "pattern_type": "solid",
+    "primary_color": "black",
+    "graphic_presence": "absent",
+    "text_presence": "absent",
+    "button_count": 0,
+    "pocket_count": 2
+   },
+   "文字": {
+    "text_presence": "absent",
+    "text_transcription": "",
+    "letters_legible": "not_applicable",
+    "text_fully_visible": "not_applicable"
+   },
+   "文字のメモ": "",
+   "袖の点": {
+    "neck_center": {
+     "x": 511,
+     "y": 140,
+     "visible": true
+    },
+    "left_shoulder": {
+     "x": 303,
+     "y": 128,
+     "visible": true
+    },
+    "right_shoulder": {
+     "x": 718,
+     "y": 130,
+     "visible": true
+    },
+    "left_cuff": {
+     "x": 141,
+     "y": 892,
+     "visible": true
+    },
+    "right_cuff": {
+     "x": 860,
+     "y": 894,
+     "visible": true
+    },
+    "hem_center": {
+     "x": 501,
+     "y": 857,
+     "visible": true
+    }
+   },
+   "袖": [
+    "long",
+    1.08,
+    ""
+   ]
+  },
+  "検品": "v5（参照つき・部品ごと）",
+  "部品ごと": {
+   "parts": {
+    "collar": "same",
+    "buttons": "same",
+    "pockets": "same"
+   },
+   "problem": ""
+  },
+  "見比べ": {
+   "items": {
+    "text_logo": "same",
+    "print_pattern": "same",
+    "color": "same",
+    "sleeve_length": "same",
+    "neckline_collar": "same",
+    "buttons_pockets": "same",
+    "garment_type": "same",
+    "no_added_details": "same",
+    "silhouette_width": "same",
+    "length": "same"
+   },
+   "problem": ""
+  },
+  "状態": "合格",
+  "理由": "",
+  "型": "gemini-3-pro-image",
+  "参照": [
+   "collar:16.jpg",
+   "sleeve:19.jpg",
+   "buttons:07.jpg",
+   "pockets:06.jpg",
+   "back:05.jpg",
+   "front=sleeves_spread",
+   "写真なし:cuff",
+   "写真なし:hem"
+  ]
+ },
+ "K11450_F06_cheap.jpg": null,
+ "K11450_F06_cheap_ref3.jpg": {
+  "元": {
+   "特徴": {
+    "garment_type": "coat",
+    "sleeve_length": "long",
+    "collar_type": "shirt_collar",
+    "front_closure": "buttons",
+    "button_count_status": "exact",
+    "pocket_status": "exact",
+    "pattern_type": "solid",
+    "primary_color": "gray",
+    "graphic_presence": "absent",
+    "text_presence": "absent",
+    "button_count": 6,
+    "pocket_count": 2
+   },
+   "文字": {
+    "text_presence": "absent",
+    "text_transcription": "",
+    "letters_legible": "not_applicable",
+    "text_fully_visible": "not_applicable"
+   },
+   "文字のメモ": "",
+   "袖の点": {
+    "neck_center": {
+     "x": 510,
+     "y": 178,
+     "visible": true
+    },
+    "left_shoulder": {
+     "x": 371,
+     "y": 178,
+     "visible": true
+    },
+    "right_shoulder": {
+     "x": 625,
+     "y": 178,
+     "visible": true
+    },
+    "left_cuff": {
+     "x": 50,
+     "y": 504,
+     "visible": true
+    },
+    "right_cuff": {
+     "x": 948,
+     "y": 504,
+     "visible": true
+    },
+    "hem_center": {
+     "x": 487,
+     "y": 956,
+     "visible": true
+    }
+   },
+   "袖": [
+    "mid",
+    0.6,
+    ""
+   ],
+   "袖の元": "袖を広げた写真",
+   "ポケットのメモ": ""
+  },
+  "着用": {
+   "特徴": {
+    "garment_type": "coat",
+    "sleeve_length": "long",
+    "collar_type": "hood",
+    "front_closure": "snaps",
+    "button_count_status": "exact",
+    "pocket_status": "exact",
+    "pattern_type": "solid",
+    "primary_color": "gray",
+    "graphic_presence": "absent",
+    "text_presence": "absent",
+    "button_count": 8,
+    "pocket_count": 2
+   },
+   "文字": {
+    "text_presence": "absent",
+    "text_transcription": "",
+    "letters_legible": "not_applicable",
+    "text_fully_visible": "not_applicable"
+   },
+   "文字のメモ": "",
+   "袖の点": {
+    "neck_center": {
+     "x": 489,
+     "y": 80,
+     "visible": true
+    },
+    "left_shoulder": {
+     "x": 234,
+     "y": 90,
+     "visible": true
+    },
+    "right_shoulder": {
+     "x": 732,
+     "y": 90,
+     "visible": true
+    },
+    "left_cuff": {
+     "x": 139,
+     "y": 595,
+     "visible": true
+    },
+    "right_cuff": {
+     "x": 880,
+     "y": 592,
+     "visible": true
+    },
+    "hem_center": {
+     "x": 512,
+     "y": 948,
+     "visible": true
+    }
+   },
+   "袖": [
+    "mid",
+    0.58,
+    ""
+   ]
+  },
+  "検品": "v5（参照つき・部品ごと）",
+  "状態": "不一致",
+  "理由": "襟の形が違う（元=shirt_collar・着用=hood）",
+  "型": "gemini-3.1-flash-lite-image",
+  "参照": [
+   "collar:04.jpg",
+   "sleeve:01.jpg",
+   "buttons:05.jpg",
+   "back:02.jpg",
+   "front=sleeves_spread",
+   "写真なし:pockets",
+   "写真なし:hem",
+   "写真なし:cuff"
+  ]
  }
 }
