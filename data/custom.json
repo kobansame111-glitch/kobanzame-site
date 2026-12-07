@@ -269,5 +269,32 @@
     "size_y": 0.79,
     "size_font": 0.19,
     "label": "首の内側のプリントタグ（全部の型に付きます・サイズ入り）"
+  },
+  "style_samples": {
+    "_説明": "2026-12-07 オーナー：ページの下に出す「STYLE SAMPLE」。AI で作ったイメージ画像（4:5・1080×1350）。並びはここに書いた順。AI 画像なので、Google の商品フィード・構造化データ・og:image には使わない。",
+    "title": "STYLE SAMPLE",
+    "note": "※イメージ画像です。今回はボディにグレーを使用しています（実際のボディの色・ブランドはおまかせです）",
+    "items": [
+      {
+        "file": "/assets/custom/style/style_03_back_setup.jpg",
+        "alt": "グレーのスウェットの後ろ姿。背中に大きいサメとコバンザメの柄（イメージ画像）",
+        "caption": "後ろ｜GOOD CATCH の背中（大きいサメとコバンザメ）"
+      },
+      {
+        "file": "/assets/custom/style/style_04_front_setup.jpg",
+        "alt": "グレーのスウェットの正面。左胸に小さい HAND PICKED の柄（イメージ画像）",
+        "caption": "前｜GOOD CATCH の前（左胸に HAND PICKED）"
+      },
+      {
+        "file": "/assets/custom/style/style_02_street_layered.jpg",
+        "alt": "街でコートとシャツを重ねて着たグレーのスウェット。左胸に HAND PICKED の柄（イメージ画像）",
+        "caption": "前｜左胸に HAND PICKED（重ね着の例）"
+      },
+      {
+        "file": "/assets/custom/style/style_01_front_hood.jpg",
+        "alt": "フーディーの上に重ねたグレーのスウェット。前に大きいサメとコバンザメの柄（イメージ画像）",
+        "caption": "前｜SIGNATURE に近い（前に大きいサメとコバンザメ）"
+      }
+    ]
   }
 }

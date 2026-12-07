@@ -12,6 +12,7 @@
 - 合計（税込）も同じ画面ですぐ変わる。場所を1つも選ばないと注文できない。
 - 注文は今の購入の仕組み（63c・CART_ENDPOINT）に「action: custom」を足して送る。送るのは「サイズ・場所ごとの柄ID」だけ（金額は送らない＝サーバーが計算し直す）。{ok,url} が返ったら Square のお支払い画面へ。
 - enabled が true でないとき（63c のカスタム受付がまだ本番に出ていない間）は「準備中」を出し、注文ボタンは出さない。見本と値段は見せる。
+- ページの下に「STYLE SAMPLE」（data/custom.json の style_samples・着たときのイメージ画像4枚・2026-12-07）。AI 画像なので本文だけに出す（構造化データ・og:image には入れない）。
 """
 import json
 import hashlib
@@ -104,7 +105,33 @@ def _css():
 .cp-zoom svg{width:100%;height:auto;display:block}
 .cp-zoom button{display:block;width:100%;min-height:48px;margin-top:8px;font:inherit}
 @media(max-width:520px){.cp-concept{grid-template-columns:1fr}}
+/* STYLE SAMPLE（2026-12-07）：着たときのイメージ画像。スマホは2列・PCは4列 */
+.cp-style{margin:28px 0 0;border-top:1px solid var(--line,#ddd);padding-top:6px}
+.cp-style h2{font-family:var(--mincho,serif);letter-spacing:.12em}
+.cp-style-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:4px 0}
+.cp-style-grid figure{margin:0}
+.cp-style-grid img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border:1px solid var(--line,#ddd)}
+.cp-style-grid figcaption{font-size:11px;color:var(--usu);line-height:1.5;margin-top:4px}
+@media(min-width:700px){.cp-style-grid{grid-template-columns:repeat(4,1fr)}}
 </style>"""
+
+
+def _style_html(cfg):
+    """STYLE SAMPLE の節（data/custom.json の style_samples）。無い・空なら何も出さない。
+    AI で作ったイメージ画像なので、ここ（ページの本文）だけに出す。構造化データ・og:image・商品フィードには入れない。"""
+    ss = cfg.get('style_samples') or {}
+    items = [it for it in (ss.get('items') or []) if it.get('file')]
+    if not items:
+        return ''
+    figs = ''.join(
+        '<figure><img src="' + _esc(_v(it['file'])) + '" alt="' + _esc(it.get('alt', '')) + '" width="1080" height="1350" loading="lazy" decoding="async">'
+        + ('<figcaption>' + _esc(it['caption']) + '</figcaption>' if it.get('caption') else '') + '</figure>'
+        for it in items)
+    note = ss.get('note', '')
+    return ('<section class="cp-style" aria-label="スタイルサンプル">'
+            '<h2>' + _esc(ss.get('title') or 'STYLE SAMPLE') + '</h2>'
+            + ('<p class="cp-note-ink">' + _esc(note) + '</p>' if note else '')
+            + '<div class="cp-style-grid">' + figs + '</div></section>')
 
 
 def _js(endpoint, cfg):
@@ -261,6 +288,7 @@ def build(write, head, foot, endpoint, shop_name, cfg):
 
     notices_html = ''.join('<li>' + _esc(n) + '</li>' for n in notices)
     concept_html = ''.join('<div><b>' + _esc(c[0]) + '</b><p>' + _esc(c[1]) + '</p></div>' for c in cfg.get('concept', []))
+    style_html = _style_html(cfg)
 
     def page(ordering):
         return _css() + f'''
@@ -298,6 +326,7 @@ def build(write, head, foot, endpoint, shop_name, cfg):
       <li>特定商取引法に基づく表記は <a href="/tokushoho/">こちら</a> をご覧ください。</li>
     </ul>
   </details>
+  {style_html}
 </main>
 <div class="cp-zoom" id="cp-zoom" hidden><div class="cp-zoom-in"><div id="cp-zoom-svg"></div><button type="button" class="btn" id="cp-zoom-close">閉じる</button></div></div>
 {bar if ordering else ''}
