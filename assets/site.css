@@ -66,8 +66,10 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .maplink{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.9);border:1px solid var(--kin);color:var(--kinari);font-size:12px;letter-spacing:.06em;padding:8px 12px;text-decoration:none}
 .maplink svg{width:14px;height:14px;flex:none}
 .hero-copy{padding:32px 0 40px}
-.hero h1{font-family:var(--roman);font-weight:500;font-style:italic;font-size:clamp(56px,11vw,120px);line-height:.92;letter-spacing:.01em}
-.hero h1 em{font-style:italic;color:var(--kin)}
+.hero .hero-big{font-family:var(--roman);font-weight:500;font-style:italic;font-size:clamp(56px,11vw,120px);line-height:.92;letter-spacing:.01em}
+.hero .hero-big em{font-style:italic;color:var(--kin)}
+.hero .hero-guide{margin:14px 0 0;font-size:13px}.hero .hero-guide a{text-decoration:underline;text-underline-offset:3px}
+.hero .hero-h1{font-size:15px;font-weight:700;letter-spacing:.08em;line-height:1.6;margin:14px 0 0}
 .hero p{font-family:var(--mincho);font-size:16px;margin-top:18px;max-width:28em;color:var(--kinari)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;letter-spacing:.12em;text-decoration:none;border:1px solid var(--kin);color:var(--kinari);font-size:14px;text-align:center}
 .btn:hover{background:rgba(0,0,0,.05)}
@@ -260,8 +262,8 @@ header.site .hnav{justify-self:end}
 .tile .tt i{font-style:normal;font-family:var(--gothic);font-size:12px;letter-spacing:.12em;background:var(--sumi);color:var(--kinari);padding:8px 18px}
 @media(max-width:639px){.tile .tt{bottom:12px;gap:8px}.tile .tt b{font-size:14px}.tile .tt i{font-size:10px;padding:6px 10px}.menubtn{font-size:0;gap:0}}
 .hero{border-bottom:0;margin-top:56px}
-.hero h1{font-family:var(--roman);font-style:normal;font-weight:400;font-size:clamp(44px,8vw,92px);letter-spacing:0}
-.hero h1 em{font-style:normal;color:var(--kinari)}
+.hero .hero-big{font-family:var(--roman);font-style:normal;font-weight:400;font-size:clamp(44px,8vw,92px);letter-spacing:0}
+.hero .hero-big em{font-style:normal;color:var(--kinari)}
 .hero p{font-family:var(--mincho)}
 .days,.maplink{border-color:var(--line);color:var(--kinari)}
 .days b{color:var(--kinari);font-weight:600}
