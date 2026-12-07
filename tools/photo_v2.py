@@ -1139,21 +1139,57 @@ def tryon_prompt(p, mid=None, pose='front'):
 # （URL で渡す時は10枚まで。ここは画像を本文に入れて渡す）。ここで使うのは最大6枚（モデル＋正面＋参照4枚）。
 # 12/6 の4人（MODEL_V2）の正面だけで使う。TRYON_REQUEST の行の後ろに noref と書くと、今までどおり参照なしで作る。
 PHOTO_KINDS = ('front_full', 'back_full', 'sleeves_spread', 'detail', 'other')
-PHOTO_DETAILS = ('pockets', 'buttons', 'collar', 'cuff', 'tag', 'fabric', 'damage', 'none')
-PHOTO_PARTS = ('pockets', 'buttons', 'collar', 'cuff', 'tag', 'fabric', 'damage')
+# 2026-12-07 14:13 龍さん「写真を選ぶ仕組みのルールを整える」：えり・フード（hood）・裾（hem）を部品に足す（K11450 の「えりがフードになった」）
+PHOTO_DETAILS = ('pockets', 'buttons', 'collar', 'hood', 'cuff', 'hem', 'tag', 'fabric', 'damage', 'none')
+PHOTO_PARTS = ('pockets', 'buttons', 'collar', 'hood', 'cuff', 'hem', 'tag', 'fabric', 'damage')
 # 12/7 1回目の試しで分かったこと：細部を1つの名前だけで答えさせると、ペンキ汚れのあるポケットの写真を damage、ポケットとボタンの写真を buttons と呼び、
 # ポケットの写真が参照に入らなかった。平置きで袖まで写った正面（K11450 の 03）も front_full と呼んだ。
 # そこで「写っている部品を全部（parts）」と「袖が肩から袖口までまっすぐ全部見えるか（sleeve_full）」も答えさせる（v2）。
-REF_MAX = 4                                         # 参照に足す写真の上限（モデルと正面の2枚は別）
-REF_DETAIL_ORDER = ('pockets', 'buttons', 'collar', 'cuff')   # 細部の写真を選ぶ順。タグ・生地・傷のアップは着せる絵に渡さない（タグを描き足させない）
-PHOTO_KIND_MAX = 16                                 # 1商品で仕分ける写真の上限
+# v3（12/7 夕方）：「一番大きく写っている部品（main）」と「それが写真の何％を占めるか（main_size）」も答えさせ、同じ部品の写真が何枚もある時は一番大きい物を1枚選ぶ。
+
+# ---- 写真の選び方のルール（v1・2026-12-07）----------------------------------------------------------
+# 1回の頼みに渡せる画像は最大14枚（Google の公式の文書・安い型も上の型も）。枠の使い方：モデル1＋正面1＋参照 最大12枚。
+# 参照は服の種類ごとに「どの部品をどの順で1枚ずつ」入れるかを決める（REF_RULES）。同じ部品の写真が何枚もあれば一番大きく写っている物を1枚。
+# えり（えり・フード）は、えりのある服では必ず1枚入れる（12/7 K11450 の失敗：参照にえりの写真が無く、えりがフードに描き替わった）。
+# タグ・生地・傷のアップ、背景をそろえた v2_・着用画像 ai_wear_（AI の加工）は参照に入れない（実物の写真だけ）。
+IMAGE_SLOTS = 14                                     # 1回の頼みに渡せる画像の上限（公式）
+REF_MAX = IMAGE_SLOTS - 2                            # 参照の上限（モデルの絵と正面の2枚は別）
+REF_RULES = {   # 服の種類 → 参照に入れる部品（役割）の順。この順で1枚ずつ。写真が無い部品は飛ばす
+    'coat':   ('collar', 'sleeve', 'buttons', 'pockets', 'hem', 'back', 'cuff'),
+    'jacket': ('collar', 'sleeve', 'buttons', 'pockets', 'cuff', 'hem', 'back'),
+    'vest':   ('collar', 'buttons', 'pockets', 'hem', 'back'),
+    'pants':  ('buttons', 'pockets', 'hem', 'back'),
+    'top':    ('collar', 'sleeve', 'cuff', 'buttons', 'pockets', 'hem', 'back'),
+}
+REF_TYPE_JA = {'coat': 'コート', 'jacket': 'アウター・ジャケット', 'vest': 'ベスト', 'pants': 'パンツ', 'top': 'シャツ・ニット・トップス'}
+REF_MUST = ('collar',)                               # 服の種類の表にあれば必ず入れたい部品（無ければ README に「えりの写真なし」と残す）
+ROLE_PARTS = {'collar': ('collar', 'hood'), 'buttons': ('buttons',), 'pockets': ('pockets',), 'cuff': ('cuff',), 'hem': ('hem',)}
+REF_DETAIL_ORDER = ('pockets', 'buttons', 'collar', 'cuff')   # 服の種類が分からない時（今までの順）
+NO_REF_MAIN = ('tag', 'fabric', 'damage')            # これが一番大きく写っている写真は参照に入れない（タグを描き足させない）
+PHOTO_KIND_MAX = 20                                 # 1商品で仕分ける写真の上限（12/7：16→20。下書きの商品は20枚あり、正面が13枚目以降のことがある）
 KIND_SCHEMA = {'type': 'OBJECT', 'properties': {
     'kind': {'type': 'STRING', 'enum': list(PHOTO_KINDS)},
     'detail': {'type': 'STRING', 'enum': list(PHOTO_DETAILS)},
     'parts': {'type': 'ARRAY', 'items': {'type': 'STRING', 'enum': list(PHOTO_PARTS)}},
-    'sleeve_full': {'type': 'BOOLEAN'}}, 'required': ['kind', 'detail', 'parts', 'sleeve_full']}
+    'sleeve_full': {'type': 'BOOLEAN'},
+    'main': {'type': 'STRING', 'enum': list(PHOTO_PARTS) + ['none']},
+    'main_size': {'type': 'INTEGER'}}, 'required': ['kind', 'detail', 'parts', 'sleeve_full', 'main', 'main_size']}
 SLEEVE_REF_TOL = 0.12       # 袖を確かめる元（実寸・袖を広げた写真）がある時：袖の割合（袖÷身頃）の差がこれより大きければ「袖の長さが違う」
-TRYON_EST_YEN = {'cheap': 7.0, 'pro': 25.0}   # 1回分（作る＋参照＋検品）の見込み。頼みの「上限 ◯円」で止める判断にだけ使う（台帳は実際の料金）
+TRYON_EST_YEN = {'cheap': 8.0, 'pro': 25.0}   # 1回分（作る＋参照＋検品）の見込み。頼みの「上限 ◯円」で止める判断にだけ使う（台帳は実際の料金）。12/7：参照が増えたので安い型 7→8
+
+
+def ref_type(p):
+    """商品 → 参照の選び方の種類（coat／jacket／vest／pants／top・純粋関数・テスト対象）"""
+    c = str((p or {}).get('category') or '')
+    if 'ベスト' in c:
+        return 'vest'
+    if garment_kind(p or {}) == 'bottom':
+        return 'pants'
+    if 'コート' in c:
+        return 'coat'
+    if is_outer(p or {}):
+        return 'jacket'
+    return 'top'
 
 
 def kinds_file():
@@ -1167,12 +1203,15 @@ def kind_prompt():
             'sleeves_spread = a sleeve is laid out straight so that its full length from the shoulder seam to the cuff is visible '
             '(answer this even if the whole garment is also visible, as long as at least one sleeve is fully visible and not folded); '
             'detail = a close-up of one part of the garment; other = anything else. '
-            'detail (only for kind=detail, otherwise none): pockets, buttons (buttons, snaps or zips), collar (collar, hood or neckline), '
-            'cuff, tag (labels and tags), fabric (texture or lining), damage (stains, holes or wear). '
-            'parts = EVERY one of these parts that is clearly visible in the photo (pockets, buttons, collar, cuff, tag, fabric, damage); '
+            'detail (only for kind=detail, otherwise none): pockets, buttons (buttons, snaps or zips), collar (collar, lapel or neckline), '
+            'hood, cuff (end of a sleeve), hem (bottom edge of the garment or of trouser legs), tag (labels and tags), '
+            'fabric (texture or lining), damage (stains, holes or wear). '
+            'parts = EVERY one of these parts that is clearly visible in the photo (pockets, buttons, collar, hood, cuff, hem, tag, fabric, damage); '
             'for example a close-up of a pocket with a paint stain is ["pockets", "damage"]. '
             'sleeve_full = true only if at least one sleeve is visible in full, straight, from the shoulder seam to the cuff (not folded, not cut off). '
-            'Return JSON only: {"kind": "...", "detail": "...", "parts": [...], "sleeve_full": true|false}')
+            'main = the ONE part that is shown the largest / is the subject of the photo (none for a whole-garment photo). '
+            'main_size = how much of the photo that main part fills, in percent (0-100; 0 if main is none). '
+            'Return JSON only: {"kind": "...", "detail": "...", "parts": [...], "sleeve_full": true|false, "main": "...", "main_size": 0}')
 
 
 def orig_photos(p):
@@ -1195,6 +1234,78 @@ def origin_photos(p):
     return pick(v.get('front_i')), pick(v.get('back_i'))
 
 
+def has_v2_front(p):
+    return any('v2_front' in str(u) for u in (p or {}).get('images') or [])
+
+
+def front_source(p, kinds):
+    """着せる時の正面（画像2）：v2_front があればそれ。無ければ（水曜の下書きなど背景をそろえる前の商品）仕分けの
+    「全体の正面」で袖が全部見える物 → 全体の正面 → 今までの front_image（純粋関数・テスト対象）。
+    12/7：K11528 は1枚目が背面で、front_image だと背面を正面として渡してしまうため"""
+    if has_v2_front(p):
+        return front_image(p)
+    own = set(orig_photos(p))
+    ok = [(u, k) for u, k in (kinds or {}).items() if not k.get('error') and (not own or u in own)]
+    for want_full in (True, False):
+        for u, k in ok:
+            if k.get('kind') == 'front_full' and (k.get('sleeve_full') or not want_full):
+                return u
+    return front_image(p)
+
+
+def _role_score(k, role):
+    """同じ部品の写真が何枚もある時の順位（小さいほど先）：その部品が一番大きく写っている→写真の何％か→細部の写真"""
+    return (0 if k.get('main') in ROLE_PARTS.get(role, (role,)) else 1, -int(k.get('main_size') or 0), 0 if k.get('kind') == 'detail' else 1)
+
+
+def pick_refs_plan(p, kinds, n=REF_MAX):
+    """仕分けの結果 →（［(写真, 役割)］, 入れたかったが写真が無い役割）。純粋関数・テスト対象。
+    服の種類ごとの表（REF_RULES）の順に、役割ごと1枚ずつ。同じ部品の写真が何枚もあれば一番大きく写っている物。1枚の写真は1つの役割だけ。
+    正面（画像2）と v2_front の元は外す。タグ・生地・傷が一番大きく写っている写真は入れない"""
+    fo, _bo = origin_photos(p)
+    front = front_source(p, kinds)
+    skip = {fo, front, front_image(p) if has_v2_front(p) else None}
+    own = set(orig_photos(p))
+    cand = [(u, k) for u, k in (kinds or {}).items() if u not in skip and not k.get('error') and (not own or u in own)]
+    used, out, missing = set(), [], []
+    for role in REF_RULES[ref_type(p)]:
+        if role == 'sleeve':
+            # 袖：袖を広げた物 → 全体の正面・背面で袖が肩から袖口まで全部見える物
+            c = [u for u, k in cand if k.get('kind') == 'sleeves_spread'] + \
+                [u for u, k in cand if k.get('kind') in ('front_full', 'back_full') and k.get('sleeve_full')]
+        elif role == 'back':
+            c = [u for u, k in sorted(cand, key=lambda x: 0 if x[1].get('sleeve_full') else 1) if k.get('kind') == 'back_full']
+        else:
+            parts_of = lambda k: k.get('parts') if 'parts' in k else [k.get('detail')]
+            c = [u for u, k in sorted(cand, key=lambda x: _role_score(x[1], role))
+                 if k.get('kind') in ('detail', 'other', 'front_full', 'back_full', 'sleeves_spread')
+                 and any(x in (parts_of(k) or []) for x in ROLE_PARTS[role])
+                 and k.get('main') not in NO_REF_MAIN   # 仕分け v2 までの行（main が無い）は parts だけで見る
+                 and (k.get('kind') == 'detail' or k.get('main') in ROLE_PARTS[role])]   # 全体の写真は、その部品が一番大きく写っている時だけ
+        c = [u for u in c if u not in used]
+        if c:
+            out.append((c[0], role)); used.add(c[0])
+        else:
+            missing.append(role)
+    if front_is_spread(p, kinds):
+        # 正面が袖を広げた物なら、袖の参照が無くても足りている
+        missing = [r for r in missing if r != 'sleeve']
+    return out[:n], missing
+
+
+def pick_refs(p, kinds, n=REF_MAX):
+    """仕分けの結果 → 参照に足す［(写真, 役割)］（pick_refs_plan の写真の方だけ・純粋関数・テスト対象）"""
+    return pick_refs_plan(p, kinds, n)[0]
+
+
+def front_is_spread(p, kinds):
+    """正面の写真（v2_front の元。無ければ front_source）が「袖を広げた物」と仕分けられたか（純粋関数・テスト対象）"""
+    fo, _ = origin_photos(p)
+    fo = fo or (None if has_v2_front(p) else front_source(p, kinds))
+    k = (kinds or {}).get(fo, {}) if fo else {}
+    return bool(k.get('kind') == 'sleeves_spread' or (k.get('kind') == 'front_full' and k.get('sleeve_full')))
+
+
 def load_kinds():
     try:
         return json.load(open(kinds_file(), encoding='utf-8'))
@@ -1215,7 +1326,7 @@ def classify_photos(p, budget, kinds=None, only_cache=False):
     got = kinds.setdefault(sku, {})
     new = 0
     for u in orig_photos(p):
-        if (u in got and 'parts' in got[u] and not got[u].get('error')) or only_cache:   # 仕分け v1（parts が無い）・読めなかった行は仕分け直す
+        if (u in got and 'main' in got[u] and not got[u].get('error')) or only_cache:   # 仕分け v1・v2（main が無い）・読めなかった行は仕分け直す
             continue
         if os.path.exists(STOP_FILE) or not budget.can_spend(1.0):
             log(f'  {sku} 写真の仕分け：お金の上限・STOP で止めた（{u} は仕分けず）'); break
@@ -1223,52 +1334,27 @@ def classify_photos(p, budget, kinds=None, only_cache=False):
             im = load_image(u); im.thumbnail((768, 768))
             res, _ = _api(gemini_logged, budget, sku, '写真の仕分け（着せる参照）', TEXT_MODEL, [img_part(im, 82), {'text': kind_prompt()}],
                           {'temperature': 0, 'responseMimeType': 'application/json', 'responseSchema': KIND_SCHEMA,
-                           'maxOutputTokens': 200, 'thinkingConfig': {'thinkingBudget': 0}})
+                           'maxOutputTokens': 300, 'thinkingConfig': {'thinkingBudget': 0}})
             j = json_of(res)
             j = j[0] if isinstance(j, list) and j else j
             k, d = str(j.get('kind', 'other')), str(j.get('detail', 'none'))
+            mn = str(j.get('main', 'none'))
+            try:
+                ms = max(0, min(100, int(j.get('main_size') or 0)))
+            except (TypeError, ValueError):
+                ms = 0
             got[u] = {'kind': k if k in PHOTO_KINDS else 'other', 'detail': d if d in PHOTO_DETAILS else 'none',
-                      'parts': [x for x in (j.get('parts') or []) if x in PHOTO_PARTS], 'sleeve_full': j.get('sleeve_full') is True}
+                      'parts': [x for x in (j.get('parts') or []) if x in PHOTO_PARTS], 'sleeve_full': j.get('sleeve_full') is True,
+                      'main': mn if mn in PHOTO_PARTS else 'none', 'main_size': ms}
         except ApiStop:
             raise
         except Exception as e:
             log(f'  {sku} 写真の仕分けが読めない（{u}）：{str(e)[:120]}')
-            got[u] = {'kind': 'other', 'detail': 'none', 'parts': [], 'sleeve_full': False, 'error': str(e)[:80]}
+            got[u] = {'kind': 'other', 'detail': 'none', 'parts': [], 'sleeve_full': False, 'main': 'none', 'main_size': 0, 'error': str(e)[:80]}
         new += 1
     if new:
         save_kinds(kinds)
     return {u: got[u] for u in orig_photos(p) if u in got}
-
-
-def pick_refs(p, kinds, n=REF_MAX):
-    """仕分けの結果 → 参照に足す［(写真, 役割)］（役割＝sleeve か REF_DETAIL_ORDER のどれか・純粋関数・テスト対象）。
-    袖を広げた写真を1枚（あれば）→ 細部をポケット・ボタン・えり・袖口の順に1枚ずつ → 余りがあれば同じ順で2枚目。
-    v2_front・v2_back の元の写真は外す（正面はもう画像2で渡している）"""
-    fo, bo = origin_photos(p)
-    skip = {fo, bo, front_image(p)}
-    cand = [(u, k) for u, k in (kinds or {}).items() if u not in skip and not k.get('error')]
-    # 袖：袖を広げた物 → 全体の正面・背面で袖が肩から袖口まで全部見える物（v2）
-    out = ([(u, 'sleeve') for u, k in cand if k.get('kind') == 'sleeves_spread']
-           + [(u, 'sleeve') for u, k in cand if k.get('kind') in ('front_full', 'back_full') and k.get('sleeve_full')])[:1]
-    # 細部：写っている部品（parts）のうち、REF_DETAIL_ORDER の一番先の物を役割にする（ペンキ汚れのあるポケット＝pockets）。parts が無い古い行は detail
-    details = []
-    for u, k in cand:
-        if k.get('kind') != 'detail':
-            continue
-        parts = k.get('parts') if 'parts' in k else [k.get('detail')]
-        role = next((d for d in REF_DETAIL_ORDER if d in (parts or [])), None)
-        if role:
-            details.append((u, role))
-    firsts = [next(x for x in details if x[1] == d) for d in REF_DETAIL_ORDER if any(x[1] == d for x in details)]
-    rest = [x for d in REF_DETAIL_ORDER for x in details if x[1] == d and x not in firsts]
-    return (out + firsts + rest)[:n]
-
-
-def front_is_spread(p, kinds):
-    """正面の写真（v2_front の元）が「袖を広げた物」と仕分けられたか（純粋関数・テスト対象）"""
-    fo, _ = origin_photos(p)
-    k = (kinds or {}).get(fo, {}) if fo else {}
-    return bool(k.get('kind') == 'sleeves_spread' or (k.get('kind') == 'front_full' and k.get('sleeve_full')))
 
 
 REF_ROLE_GEN = {
@@ -1276,15 +1362,21 @@ REF_ROLE_GEN = {
               '(do not shorten them and do not roll them up)',
     'pockets': 'is a close-up of the pockets: copy the exact number, position and shape of the pockets (flaps, zips, stitching)',
     'buttons': 'is a close-up of the buttons / closures: copy their exact number, spacing, color and type',
-    'collar': 'is a close-up of the collar / neckline / hood: copy its exact shape',
-    'cuff': 'is a close-up of the cuffs: copy their exact shape (no added tabs or buttons)',
+    # 12/7 K11450：えりの写真が無く、シャツのえりがフードに描き替わった → えりはえりのまま・フードはかぶらせない
+    'collar': 'is a close-up of the collar / neckline: copy its exact shape, size and material. The collar must stay exactly this collar: '
+              'do not turn it into a hood and do not put a hood up on the head. If the garment also has a hood, it hangs down behind the collar',
+    'cuff': 'is a close-up of the cuffs: copy their exact shape and material (no added tabs or buttons)',
+    'hem': 'is a close-up of the hem (bottom edge): copy its exact shape and finish (straight, curved, slits, rib or band)',
+    'back': 'shows the BACK of the same garment: use it for the overall shape, length and seams only (the person still faces the camera)',
 }
 REF_ROLE_CHECK = {
     'sleeve': 'shows the sleeves of the ORIGINAL garment laid out flat: use it (and the real measurements) to judge sleeve_length',
     'pockets': 'is a close-up of the ORIGINAL pockets: use it to judge buttons_pockets (number, position and shape of pockets)',
     'buttons': 'is a close-up of the ORIGINAL buttons / closures: use it to judge buttons_pockets',
-    'collar': 'is a close-up of the ORIGINAL collar: use it to judge neckline_collar',
+    'collar': 'is a close-up of the ORIGINAL collar: use it to judge neckline_collar (a collar drawn as a hood is "different")',
     'cuff': 'is a close-up of the ORIGINAL cuffs: use it to judge sleeve_length and no_added_details',
+    'hem': 'is a close-up of the ORIGINAL hem: use it to judge length and no_added_details',
+    'back': 'shows the BACK of the ORIGINAL garment: use it to judge garment_type, silhouette_width and length',
 }
 
 
@@ -1327,9 +1419,10 @@ def sleeve_class(r):
 
 
 def tryon_refs(p, budget, kinds=None, only_cache=False):
-    """着せる時と検品に使う参照の一式（写真の仕分けはキャッシュを使う）→ dict。参照が1枚も無く、正面が袖を広げた物でもなく、実寸の袖丈も無ければ None"""
+    """着せる時と検品に使う参照の一式（写真の仕分けはキャッシュを使う）→ dict。参照が1枚も無く、正面が袖を広げた物でもなく、実寸の袖丈も無ければ None。
+    'front' は着せる時の正面（v2_front が無い商品は仕分けの「全体の正面」）、'missing' は表にあるのに写真が無かった部品"""
     k = classify_photos(p, budget, kinds, only_cache)
-    picks = pick_refs(p, k)
+    picks, missing = pick_refs_plan(p, k)
     spread = front_is_spread(p, k)
     if not picks and not spread and spec_sleeve_ratio(p) is None:
         return None
@@ -1340,14 +1433,15 @@ def tryon_refs(p, budget, kinds=None, only_cache=False):
             ims.append((u, role, im))
         except Exception as e:
             log(f'  {p.get("sku")} 参照の写真が読めず外す（{u}）：{str(e)[:100]}')
-    return {'images': ims, 'front_spread': spread, 'kinds': k}
+    return {'images': ims, 'front_spread': spread, 'kinds': k, 'front': front_source(p, k), 'missing': missing, 'type': ref_type(p)}
 
 
 def refs_summary(refs):
     """README・CHECK_detail に残す参照の中身（純粋関数）"""
     if not refs:
         return []
-    return [f'{r}:{u.rsplit("/", 1)[-1]}' for u, r, _ in refs.get('images') or []] + (['front=sleeves_spread'] if refs.get('front_spread') else [])
+    return ([f'{r}:{u.rsplit("/", 1)[-1]}' for u, r, _ in refs.get('images') or []] + (['front=sleeves_spread'] if refs.get('front_spread') else [])
+            + [f'写真なし:{r}' for r in refs.get('missing') or []])
 
 
 TRYON_CHECK_YEN = 3.0     # 検品1回の前に、月の上限にこれだけ余裕があるかを見る（実績は1枚 約0.8〜1.2円）
@@ -1487,7 +1581,11 @@ def make_tryon(products, budget):
                 say(f'{sku} 写真の仕分け：' + '・'.join(f'{u.rsplit("/", 1)[-1]}={v.get("kind")}' + (f'/{"+".join(v.get("parts") or [v.get("detail")])}' if v.get('kind') == 'detail' else '')
                                                     + ('（袖が全部見える）' if v.get('sleeve_full') else '') for u, v in k.items())
                     if k else f'{sku} 写真の仕分け：仕分ける写真なし')
-                say(f'{sku} 参照：' + ('・'.join(refs_summary(refs)) or 'なし（実寸の袖丈÷着丈だけ）') if refs else f'{sku} 参照：なし（今までどおり正面1枚）')
+                say(f'{sku} 参照（{REF_TYPE_JA.get(ref_type(p))}の表）：' + ('・'.join(refs_summary(refs)) or 'なし（実寸の袖丈÷着丈だけ）') if refs else f'{sku} 参照：なし（今までどおり正面1枚）')
+                if refs and refs.get('front') and not has_v2_front(p) and refs['front'] != src_url:
+                    # 12/7：背景をそろえる前の商品（水曜の下書き）は v2_front が無いので、仕分けの「全体の正面」を画像2にする
+                    say(f'{sku} 正面：v2_front が無いので仕分けの全体の正面 {refs["front"].rsplit("/", 1)[-1]} を使う（今までの選び方なら {src_url.rsplit("/", 1)[-1]}）')
+                    src_url = refs['front']
             passed, notes = None, []
             for n, tier in enumerate(tiers):
                 name = tryon_try_name(sku, mid, tier) if pose == 'front' else final
@@ -2085,6 +2183,74 @@ def tryon_check_v4(src, out, sku, budget, refs=None, p=None):
     return status, '・'.join(why)[:400], detail
 
 
+# ===== 部品ごとの検品（2026-12-07 14:13 龍さん「写真を選ぶ仕組みのルールを整える」） ==========================
+# 着用の絵の部品を、その部品の参照写真と1つずつ比べる（えり＝えりの写真・ポケット＝ポケットの写真…）。
+# 袖は割合で（v4）、背面は正面の絵に写らないので、ここでは見ない。えりは必ず「同じ」が要る（見えない・分からないも通さない）。
+PART_CHECK_ROLES = ('collar', 'buttons', 'pockets', 'cuff', 'hem')
+PART_MUST_SAME = ('collar',)
+PART_ANSWERS = ('same', 'different', 'hidden', 'unsure')
+PART_DESC = {'collar': 'the collar / neckline (a collar drawn as a hood, or a hood worn up on the head, is "different")',
+             'buttons': 'the buttons / snaps / zip: type, color, number and spacing',
+             'pockets': 'the pockets: number, position and shape (flaps, zips)',
+             'cuff': 'the cuffs: shape and material', 'hem': 'the hem: shape and finish'}
+PART_NAME = {'collar': 'collar / neckline', 'buttons': 'buttons / closures', 'pockets': 'pockets', 'cuff': 'cuffs', 'hem': 'hem'}
+
+
+def part_check_roles(refs):
+    """部品ごとの検品で見る［(役割, 画像)］（参照の順・純粋関数・テスト対象）"""
+    return [(r, im) for _u, r, im in (refs or {}).get('images') or [] if r in PART_CHECK_ROLES]
+
+
+def part_check_prompt(roles):
+    n = len(roles)
+    lines = ' '.join(f'Image {i + 2} is a real close-up of the ORIGINAL {PART_NAME[r]}: compare "{r}" = {PART_DESC[r]}.' for i, r in enumerate(roles))
+    keys = ', '.join(f'"{r}": "same|different|hidden|unsure"' for r in roles)
+    return ('Image 1 is an AI-generated photo of a model wearing a real one-of-a-kind second-hand garment. '
+            f'Images 2 to {n + 1} are real close-up photos of parts of that ORIGINAL garment (the same garment, not other garments). '
+            + lines + ' For each part, look ONLY at that part in image 1 and compare it with its close-up. '
+            'Answer "same" if it matches, "different" if it is clearly a different shape/type/number, "hidden" if that part is not visible in image 1, '
+            '"unsure" if you cannot tell. '
+            f'Return JSON only: {{"parts": {{{keys}}}, "problem": "short reason in Japanese, empty if all same"}}')
+
+
+def part_status(j, roles):
+    """部品ごとの検品の返事 →（状態, 理由）。純粋関数・テスト対象。
+    different が1つでもあれば不一致。えり（PART_MUST_SAME）が same 以外なら判定不能。ほかの部品の hidden・unsure は通す（腕で隠れることがある）"""
+    if isinstance(j, list):
+        j = j[0] if j else {}
+    got = (j or {}).get('parts') or {}
+    ans = {r: str(got.get(r, '')).strip().lower() for r in roles}
+    diff = [r for r in roles if ans[r] == 'different']
+    if diff:
+        return '不一致', ('部品が違う：' + '・'.join(f'{r}={ans[r]}' for r in diff) + ' ' + str((j or {}).get('problem', ''))).strip()[:200]
+    must = [r for r in roles if r in PART_MUST_SAME and ans[r] != 'same']
+    if must:
+        return '判定不能', ('えりを確かめられない：' + '・'.join(f'{r}={ans[r] or "無回答"}' for r in must)).strip()[:200]
+    return '合格', ''
+
+
+def tryon_part_check(out, refs, sku, budget):
+    """着用の絵の部品を、対応する参照写真と1つずつ比べる →（状態, 理由, 返事）。見る部品が無ければ（'合格', '', {}）で呼ばない"""
+    pr = part_check_roles(refs)
+    if not pr:
+        return '合格', '', {}
+    roles = [r for r, _ in pr]
+    b = out.copy(); b.thumbnail((1024, 1024))
+    extra = []
+    for _r, im in pr:
+        x = im.copy(); x.thumbnail((768, 768)); extra.append(img_part(x, 85))
+    res, _ = _api(gemini_logged, budget, sku, f'検品 部品ごと（{"・".join(roles)}）', TEXT_MODEL,
+                  [img_part(b)] + extra + [{'text': part_check_prompt(roles)}],
+                  {'temperature': 0, 'responseMimeType': 'application/json', 'maxOutputTokens': 800,
+                   'thinkingConfig': {'thinkingBudget': 512}})
+    try:
+        j = json_of(res)
+    except Exception:
+        return '判定不能', f'部品ごとの検品の返事が読めない：{text_of(res)[:80]}', {}
+    st, why = part_status(j, roles)
+    return st, why, j
+
+
 STATUS_ORDER = ('不一致', 'システム障害', '判定不能', '合格')   # 2つの検品の結果を合わせる時は、左ほど強い
 
 
@@ -2104,9 +2270,15 @@ def tryon_check_one(src, out, sku, budget, p=None, pose='front', refs=None):
         st, why, j = tryon_fit_check(src, out, sku, budget, p, pose)
         return st, why, {'見比べ': j, '検品': 'v5（見比べだけ）'}
     st4, why4, det = tryon_check_v4(src, out, sku, budget, refs, p) if refs else tryon_check_v4(src, out, sku, budget)
-    det = dict(det or {}, 検品='v5' + ('（参照つき）' if refs else ''))
+    det = dict(det or {}, 検品='v5' + ('（参照つき・部品ごと）' if refs else ''))
     if st4 != '合格':
         return st4, why4, det
+    if refs and part_check_roles(refs):
+        # 2026-12-07：部品ごとの検品（えり＝えりの写真・ポケット＝ポケットの写真…）。v4 に合格した物だけ
+        stp, whyp, jp = tryon_part_check(out, refs, sku, budget)
+        det['部品ごと'] = jp
+        if stp != '合格':
+            return stp, whyp, det
     st, why, j = tryon_fit_check(src, out, sku, budget, p, pose, refs) if refs else tryon_fit_check(src, out, sku, budget, p, pose)
     det['見比べ'] = j
     return combine_status(st4, st), why, det
@@ -2186,7 +2358,10 @@ def publish_plan(products, details, folder):
         if not m or (d or {}).get('状態') != '合格':
             continue
         p = by.get(m.group(1))
-        if (not p or p.get('status') != 'available' or p.get('published') is False or p.get('noindex')
+        # 2026-12-07：水曜の下書き（release=draft・published=false）にも入れてよい（ページに出るのは公開と一緒）。
+        # 公開のとき背景をそろえる処理（process）は ai_wear を写真として扱わず、2枚目に残す（keep_ai_wear）
+        hidden = p.get('published') is False and p.get('release') != 'draft' if p else True
+        if (not p or p.get('status') != 'available' or hidden or p.get('noindex')
                 or p.get('ai_wear') or not p.get('images') or is_target(p) or m.group(1) in [o[0] for o in out]):
             continue
         out.append((m.group(1), m.group(2), name))
@@ -2227,7 +2402,7 @@ def publish_tryon(products):
             os.makedirs(os.path.join(ROOT, rel_dir.lstrip('/')), exist_ok=True)
             ai_wear_caption(Image.open(os.path.join(od, name))).save(os.path.join(ROOT, url.lstrip('/')), quality=88, optimize=True)
             p['images'] = p['images'][:1] + [url] + p['images'][1:]
-            p['ai_wear'] = {'url': url, 'model': mid, 'checked': folder, 'check': 'v4.2'}
+            p['ai_wear'] = {'url': url, 'model': mid, 'checked': folder, 'check': 'v5'}
             n += 1
             lines.append(f'{sku}：{url}'); log(lines[-1])
         with open(os.path.join(od, 'PUBLISHED.txt'), 'w', encoding='utf-8') as f:
@@ -2426,10 +2601,28 @@ def orient_test(products, budget):
     os.remove(ORIENT_TEST_FILE)
 
 
+def ai_wear_url(p):
+    """着用画像（AI）の場所。images にあればそれ（純粋関数・テスト対象）"""
+    u = (p.get('ai_wear') or {}).get('url')
+    return u if u and u in (p.get('images') or []) else None
+
+
+def keep_ai_wear(images, url):
+    """並べ直した写真の2枚目に着用画像を戻す（無ければそのまま・純粋関数・テスト対象）"""
+    if not url:
+        return images
+    rest = [u for u in images if u != url]
+    return rest[:1] + [url] + rest[1:]
+
+
 def process(p, budget):
     sku = p['sku']
     rel = f'/assets/products/{sku.lower()}'
     od = os.path.join(ROOT, rel.lstrip('/')); os.makedirs(od, exist_ok=True)
+    # 2026-12-07：水曜の下書きに先に入れた着用画像（ai_wear_）は実物の写真ではないので、正面・背面を選ぶ写真から外し、並べ直したあと2枚目に戻す
+    aw = ai_wear_url(p)
+    if aw:
+        p['images'] = [u for u in p['images'] if u != aw]
     images = [load_image(u) for u in p['images'][:16]]
     orient = fix_orientation(p, images, budget)   # 2026-11-29 横向きの写真を先に直す（背景をそろえた写真も正しい向きになる）
     front_i, back_i = pick_full_shots(images, sku, budget)
@@ -2463,7 +2656,7 @@ def process(p, budget):
             budget.reserved += image_yen_estimate(IMAGE_MODEL, batch=True)
             log(f'{sku}: マネキン画像はまとめて頼みます（受け取りは次の回）実寸 {m}')
     p['images_orig'] = list(p['images'])
-    p['images'] = new_image_list(p['images'], front_i, back_i, urls.get('front'), urls.get('back'))   # *_error は並びに使わない
+    p['images'] = keep_ai_wear(new_image_list(p['images'], front_i, back_i, urls.get('front'), urls.get('back')), aw)   # *_error は並びに使わない
     if urls.get('front') or urls.get('back'):
         if not urls.get('front'):   # 正面が失敗→背面で一覧の小さい画像を作る（1枚目と同じ写真にする）
             from PIL import Image
@@ -2517,7 +2710,7 @@ def redo_cutout(p, budget):
             v.pop(key + '_url', None); v[key + '_error'] = repr(e)[:300]
             log(f'{sku} {key}: 作り直し失敗 → 元の写真のまま：{e!r}')
     mq = v.get('mannequin_url') if v.get('mannequin') == 'ok' else None
-    p['images'] = new_image_list(src, v.get('front_i', -1), v.get('back_i', -1), urls.get('front'), urls.get('back'), mq)
+    p['images'] = keep_ai_wear(new_image_list(src, v.get('front_i', -1), v.get('back_i', -1), urls.get('front'), urls.get('back'), mq), ai_wear_url(p))   # 12/7 着用画像を落とさない
     if not urls.get('front') and urls.get('back'):   # 正面が失敗→背面で一覧の小さい画像（1枚目と同じ写真）
         from PIL import Image
         small = Image.open(os.path.join(od, 'v2_back.jpg')); small.thumbnail((600, 750)); small.save(os.path.join(od, 'v2_thumb.jpg'), quality=82, optimize=True)
