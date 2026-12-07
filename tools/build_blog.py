@@ -51,9 +51,11 @@ BLOG_ASSETS = '/assets/blog'   # URL上のパス
 # 記事JSONの "category" に左のキーを書く。書いていない記事は「商品の紹介」。
 # 一覧は /blog/（すべて）と /blog/category/<キー>/（項目ごと）の両方を作る。
 CATEGORIES = [
+    ('knowledge', '古着の見分け方'),   # 2026-12-07 タグ・言葉・年代の解説（チャッピー P-1207-09）。記事が1本も無いあいだは一覧もタブも作らない
     ('items', '商品の紹介'),
     ('events', 'イベント・お知らせ'),
 ]
+_ACTIVE_CATS = None   # 公開中の記事がある項目だけ（build で決める）
 CATEGORY_NAMES = dict(CATEGORIES)
 
 
@@ -477,7 +479,7 @@ def build_post(p):
 # ---------- 一覧ページ ----------
 def category_nav(cat):
     """一覧の上の項目タブ（すべて／項目ごと）"""
-    items = [('', 'すべて', '/blog/')] + [(k, n, f'/blog/category/{k}/') for k, n in CATEGORIES]
+    items = [('', 'すべて', '/blog/')] + [(k, n, f'/blog/category/{k}/') for k, n in CATEGORIES if _ACTIVE_CATS is None or k in _ACTIVE_CATS]
     links = []
     for k, n, href in items:
         cur = ' aria-current="page" class="on"' if (k or None) == cat else ''
@@ -650,9 +652,18 @@ def build_blog():
             continue
         url = build_post(p)
         urls.append(url)
+    global _ACTIVE_CATS
+    _ACTIVE_CATS = {post_category(p) for p in posts if not p.get('_draft')}
     visible_urls = build_index(posts)
     cat_urls = []
     for k, _n in CATEGORIES:
+        if k not in _ACTIVE_CATS:
+            # 公開中の記事が無い項目は一覧を出さない。前に作った一覧が残っていれば消す（古い一覧が公開され続けないように・Codex P2）
+            _old = os.path.join(ROOT, 'blog', 'category', k, 'index.html')
+            if _old and os.path.isfile(_old):
+                os.remove(_old)
+                print(f'[blog] 記事の無い項目「{k}」の古い一覧を消しました')
+            continue
         build_index(posts, k)
         cat_urls.append(f'/blog/category/{k}/')
     # 一覧ページ自体も返す
