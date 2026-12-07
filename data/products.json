@@ -3849,7 +3849,7 @@
    ],
    [
     "サイズ",
-    "実寸 ウエスト72cm・股上30.5cm・股下85cm（メンズのSくらい）"
+    "実寸 ウエスト72cm・股上30.5cm・股下85cm・わたり幅23cm（メンズのSくらい）"
    ],
    [
     "状態",
@@ -3989,7 +3989,7 @@
    ],
    [
     "サイズ",
-    "実寸 ウエスト64cm・股上35cm・股下82cm（メンズのXSくらい・レディースのMくらい）"
+    "実寸 ウエスト64cm・股上35cm・股下82cm・わたり幅25cm（メンズのXSくらい・レディースのMくらい）"
    ],
    [
     "状態",
@@ -4085,6 +4085,7 @@
   },
   "images": [
    "/assets/products/k11309/v2_front.jpg",
+   "/assets/products/k11309/ai_wear_M05.jpg",
    "/assets/products/k11309/v2_mannequin.jpg",
    "/assets/products/k11309/v2_back.jpg",
    "/assets/products/k11309/02.jpg",
@@ -4194,6 +4195,12 @@
     "date": "2026-10-23",
     "note": "4点一致"
    }
+  },
+  "ai_wear": {
+   "url": "/assets/products/k11309/ai_wear_M05.jpg",
+   "model": "M05",
+   "checked": "20261207",
+   "check": "v5"
   }
  },
  {
@@ -4975,7 +4982,7 @@
    ],
    [
     "サイズ",
-    "実寸 ウエスト78cm・股上29.5cm・わたり幅20cm（タグ表記SMALL REGULAR・実寸はメンズのMくらい）"
+    "実寸 ウエスト78cm・股上29.5cm・股下77.5cm・わたり幅20cm（タグ表記SMALL REGULAR・実寸はメンズのMくらい）"
    ],
    [
     "状態",
@@ -5029,6 +5036,9 @@
    "measures": {
     "ウエスト": 78
    }
+  },
+  "photo_rotate": {
+   "02.jpg": 270
   }
  },
  {
@@ -5252,7 +5262,7 @@
    ],
    [
     "サイズ",
-    "実寸 ウエスト83cm・股上22cm・股下72.5cm（レディースのLより大きめ・メンズならLくらい）"
+    "実寸 ウエスト83cm・股上22cm・股下72.5cm・わたり幅23cm（レディースのLより大きめ・メンズならLくらい）"
    ],
    [
     "状態",
@@ -5391,7 +5401,7 @@
    ],
    [
     "サイズ",
-    "実寸 ウエスト96cm・股上35cm・股下72cm（タグ表記St 56・実寸はメンズのXLくらい）"
+    "実寸 ウエスト96cm・股上35cm・股下72cm・わたり幅33cm（タグ表記St 56・実寸はメンズのXLくらい）"
    ],
    [
     "状態",
@@ -6217,7 +6227,7 @@
    ],
    [
     "サイズ",
-    "実寸 ウエスト82cm・股上28cm・股下88.5cm（タグ表記W32・実寸はメンズのLくらい）"
+    "実寸 ウエスト82cm・股上28cm・股下88.5cm・わたり幅29cm・裾幅22cm（タグ表記W32・実寸はメンズのLくらい）"
    ],
    [
     "状態",
@@ -7372,7 +7382,7 @@
   "slug": "k11290",
   "published": true,
   "release": "live",
-  "status": "available",
+  "status": "sold",
   "title": "GAW カレンシルバーチャームのネックレス",
   "product_name": "GAW カレンシルバーチャームのネックレス",
   "brand": "GAW",
@@ -7563,7 +7573,10 @@
   ],
   "summary_text": "Made in Italy Expressly for Hess'sのクルーネックニットです。ブラウン×オフホワイトのダイヤ格子ジャガードに、ボルドーとブラックのスクエア柄が入っています。アクリル70%・ウール30%、身幅60cm。",
   "thumb": "/assets/products/k10538/thumb.jpg",
-  "title": "Made in Italy Expressly for Hess's クルーネックニットセーター"
+  "title": "Made in Italy Expressly for Hess's クルーネックニットセーター",
+  "photo_rotate": {
+   "06.jpg": 270
+  }
  },
  {
   "sku": "K11541",
@@ -8652,8 +8665,7 @@
    "/assets/products/k11511/04.jpg",
    "/assets/products/k11511/05.jpg",
    "/assets/products/k11511/06.jpg",
-   "/assets/products/k11511/07.jpg",
-   "/assets/products/k11511/08.jpg"
+   "/assets/products/k11511/07.jpg"
   ],
   "thumb": "/assets/products/k11511/v2_thumb.jpg",
   "summary_text": "ガーネットと思われる天然石チップビーズを細かく連ねた、チェーン約48cmのネックレスです。深みのあるダークレッドが、首元にそのまま色を添えます。",
@@ -8769,8 +8781,7 @@
    "/assets/products/k11453/16.jpg",
    "/assets/products/k11453/17.jpg",
    "/assets/products/k11453/18.jpg",
-   "/assets/products/k11453/19.jpg",
-   "/assets/products/k11453/20.jpg"
+   "/assets/products/k11453/19.jpg"
   ],
   "thumb": "/assets/products/k11453/v2_thumb.jpg",
   "summary_text": "amherstのコーデュロイ長袖シャツです。ネイビー地にテラコッタのドットとオリーブグリーンのリーフ柄を混ぜたプリントで、綿100%。身幅57cm・着丈68cm・肩幅49cm。",
@@ -8892,10 +8903,10 @@
   "published_date": "2026-11-25",
   "prices": {
    "store": 0,
-   "site": 78000,
-   "mercari": 85800
+   "site": 18000,
+   "mercari": 19800
   },
-  "price_rule": "Square が0円（未登録）のため値札の価格（税別）をサイトの値段にした（龍さんルール 2026-10-14・AI値付け 2A）。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-19",
+  "price_rule": "Square が0円（未登録）のため値札の価格（税別）をサイトの値段にした（龍さんルール 2026-10-14・AI値付け 2A）。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-19 2026-12-06 値札の読み違い（¥18,000 を 78000 と読んだ）を直した（龍さん指摘）。",
   "links": {
    "mercari": "https://jp.mercari.com/shops/product/2JaTUiQGGXHUHmnjzNGTLC"
   },
@@ -11025,9 +11036,9 @@
   "published": true,
   "release": "live",
   "status": "available",
-  "title": "1970〜80年代頃 インディゴブルー デニムパンツ メンズ 古着",
-  "product_name": "1970〜80年代頃 インディゴブルー デニムパンツ メンズ 古着",
-  "brand": "表記なし",
+  "title": "1970〜80年代頃 Wrangler インディゴブルー デニムパンツ メンズ 古着",
+  "product_name": "1970〜80年代頃 Wrangler インディゴブルー デニムパンツ メンズ 古着",
+  "brand": "Wrangler",
   "category": "メンズ／パンツ／デニム",
   "material": "デニム",
   "published_date": "2026-11-25",
@@ -11057,21 +11068,24 @@
    "/assets/products/k11492/14.jpg",
    "/assets/products/k11492/15.jpg",
    "/assets/products/k11492/16.jpg",
-   "/assets/products/k11492/17.jpg",
-   "/assets/products/k11492/18.jpg"
+   "/assets/products/k11492/17.jpg"
   ],
   "thumb": "/assets/products/k11492/v2_thumb.jpg",
-  "summary_text": "1970〜80年代頃のヴィンテージデニム。ストーンウォッシュのミディアムブルーに、シルバーリベットとゴールドステッチが映える一本です。",
+  "summary_text": "Wrangler のジーンズ。色落ちの少ない濃いインディゴの生地に、銅色のリベットとゴールドステッチ、後ろポケットに Wrangler の革パッチ。",
   "summary_points": [
-   "インディゴブルー・ミディアムウォッシュ、ストーンウォッシュ加工のデニムパンツ（ジーンズ）",
-   "実寸 ウエスト80cm・股上31cm"
+   "濃いインディゴブルー（色落ちの少ない状態）のデニムパンツ（ジーンズ）（ブランド：Wrangler）",
+   "実寸 ウエスト80cm・股上31cm・股下82.5cm・わたり幅27.5cm・裾幅21cm"
   ],
-  "lead": "コットン100%と思われるデニム生地を使った、フロントジッパーフライのジーンズです。",
-  "body_html": "<h2>この一着のこと</h2><p>コットン100%と思われるデニム生地を使った、フロントジッパーフライのジーンズです。白いポケット袋布、シルバーリベット、ゴールドステッチという仕様から、1970年代〜1980年代頃のものと思われます。内側ポケット布に冠状マークと文字のロゴ印字がありますが、現時点では解読が難しい状態です。ストーンウォッシュによるミディアムブルーの色落ちは、製造時からの仕様です。</p><p>今この一本は、川越の古民家の棚に収まっています。目立つ破れや汚れは確認できず、状態は比較的良好です。ゴールドステッチの色はしっかり残っており、リベットにも錆びは見当たりません。年代を経たデニムらしい落ち着いた風合いが、古民家の木の質感とよく合っています。</p><p>着方はシンプルに、このジーンズ一本で決めてください。白や生成りのTシャツを合わせてそのまま穿く。それだけで十分に様になります。ミディアムブルーのストーンウォッシュは主張が強すぎず、どんなトップスとも自然につながります。メンズ寄りのシルエットですが、ウエストやヒップのサイズが合えば、性別を問わず穿けます。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "lead": "コットン100%のデニム生地を使った、フロントジッパーフライの Wrangler のジーンズです。",
+  "body_html": "<h2>この一着のこと</h2><p>コットン100%のデニム生地を使った、フロントジッパーフライの Wrangler のジーンズです。内側のタグは「Wrangler」「0936DNI」「32 X 32」「MADE IN MEXICO OF US FABRIC」「100% COTTON」。後ろの腰に Wrangler の織りネーム、後ろポケットに Wrangler の型押しの革パッチと W 字のステッチが入っています。</p><p>生地は色落ちの少ない濃いインディゴ。リベットは銅色、ステッチはゴールド系の糸、ポケットの袋布は白です。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
   "spec": [
    [
     "ブランド",
-    "表記なし"
+    "Wrangler"
+   ],
+   [
+    "タグの表記",
+    "Wrangler 0936DNI・32 X 32・MADE IN MEXICO OF US FABRIC・100% COTTON"
    ],
    [
     "店頭での名前",
@@ -11079,11 +11093,11 @@
    ],
    [
     "色",
-    "インディゴブルー・ミディアムウォッシュ、ストーンウォッシュ加工"
+    "濃いインディゴブルー（色落ちの少ない状態）"
    ],
    [
     "サイズ",
-    "実寸 ウエスト80cm・股上31cm"
+    "実寸 ウエスト80cm・股上31cm・股下82.5cm・わたり幅27.5cm・裾幅21cm"
    ],
    [
     "状態",
@@ -11198,14 +11212,14 @@
    "/assets/products/k11552/20.jpg"
   ],
   "thumb": "/assets/products/k11552/v2_thumb.jpg",
-  "summary_text": "薄色ウォッシュのコットンデニム、ブーツカットシルエット。右脚から左脚にかけて黄色いペイントが飛び散り、それ自体が個性になっています。",
+  "summary_text": "薄色ウォッシュのコットンデニム、ブーツカットシルエット。右脚から左脚にかけて黄色いペイントの飛び散りがあります。",
   "summary_points": [
    "ライトブルー（薄色ウォッシュ）、無地のデニムパンツ（ブーツカット／フレアカット）（ブランド：WPL 11935）",
    "素材：100% コットン",
-   "実寸 ウエスト76cm・股上25.5cm"
+   "実寸 ウエスト76cm・股上25.5cm・股下77cm・わたり幅26.5cm・裾幅26.5cm"
   ],
-  "lead": "ウエスト32インチ、インシーム32インチのインチ表記タグ、フロントボタンの位置、シルエットから、メンズ向けと思われます。",
-  "body_html": "<h2>この一着のこと</h2><p>ウエスト32インチ、インシーム32インチのインチ表記タグ、フロントボタンの位置、シルエットから、メンズ向けと思われます。ブランドロゴ部分のタグが欠損しており、ブランド名は確認できていません。</p><p>薄色のウォッシュがかかったライトブルーで、全体に退色と使用感があります。右脚前面から左脚前面にかけて、黄色いペンキ（またはペイント）の飛び散りが複数箇所。右脚前面には赤茶色の小さな染みも数点あります。ウエスト帯の前中心上部の縫い目がほつれ気味になっています。これらはすべて現状のままお渡しします。</p><p>ペイントの飛び散りは補修ではなく、そのままの状態が個性です。裾はロールアップせず、ストレートに落として履いてください。</p><h2>状態</h2><p>状態：黄色ペンキ（またはペイント）の飛び散り汚れが着る人から見て右脚前面〜左脚前面に複数箇所あり、赤茶色の小さな染みが右脚前面に数点、ウエスト帯の縫い目がほつれ気味（前中心上部）、全体的に使用感・退色あり。</p>",
+  "lead": "薄色ウォッシュのライトブルー、ブーツカットのコットンデニム。後ろの腰に「1 3628」「WYOMING」と暴れ馬のナンバープレート柄のパッチが付いています。",
+  "body_html": "<h2>この一着のこと</h2><p>タグの表記は「WAIST 32 INSEAM 32」「100% Cotton」「MADE IN SRI LANKA」「WPL 11935」。ブランドロゴ部分のタグが欠損しており、ブランド名は確認できていません。</p><p>薄色のウォッシュがかかったライトブルーで、全体に退色と使用感があります。右脚前面から左脚前面にかけて、黄色いペンキ（またはペイント）の飛び散りが複数箇所。右脚前面には赤茶色の小さな染みも数点あります。ウエスト帯の前中心上部の縫い目がほつれ気味になっています。これらはすべて現状のままお渡しします。</p><h2>状態</h2><p>状態：黄色ペンキ（またはペイント）の飛び散り汚れが着る人から見て右脚前面〜左脚前面に複数箇所あり、赤茶色の小さな染みが右脚前面に数点、ウエスト帯の縫い目がほつれ気味（前中心上部）、全体的に使用感・退色あり。</p>",
   "spec": [
    [
     "ブランド",
@@ -11229,7 +11243,7 @@
    ],
    [
     "サイズ",
-    "実寸 ウエスト76cm・股上25.5cm"
+    "実寸 ウエスト76cm・股上25.5cm・股下77cm・わたり幅26.5cm・裾幅26.5cm"
    ],
    [
     "状態",
@@ -11753,7 +11767,7 @@
   "summary_points": [
    "インディゴブルー（無地・ダークウォッシュ）のデニムパンツ（ジーンズ）（ブランド：GAP 1969 EXTRASLIM FIT STRETCH）",
    "素材：綿98%、ポリウレタン2%（ストレッチデニム）",
-   "実寸 ウエスト80cm・股上26cm"
+   "実寸 ウエスト80cm・股上26cm・股下72cm・わたり幅27cm・裾幅19cm"
   ],
   "lead": "GAPの「1969」ラインに属するストレッチデニムパンツです。",
   "body_html": "<h2>この一着のこと</h2><p>GAPの「1969」ラインに属するストレッチデニムパンツです。素材は綿98%にポリウレタン2%を混ぜたストレッチデニムで、エクストラスリムフィットのシルエットに仕立てられています。フロントタグ・バックのレザーパッチ・ボタンにそれぞれ「GAP JEANS EST.1969」の刻印があります。2000年代後半から2010年代頃のものと思われます。</p><p>ダークウォッシュのインディゴは色が均一で、目立つ破れや汚れもなく、使用感の少ない良好なコンディションです。光の入り方によって、インディゴの深みがはっきり出ます。</p><p>エクストラスリムフィットですが、ストレッチが入っているぶん、穿いたときの窮屈さは抑えられています。GAPの定番ラインらしいクリーンな一本です。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
@@ -11780,7 +11794,7 @@
    ],
    [
     "サイズ",
-    "実寸 ウエスト80cm・股上26cm"
+    "実寸 ウエスト80cm・股上26cm・股下72cm・わたり幅27cm・裾幅19cm"
    ],
    [
     "状態",
@@ -12343,6 +12357,564 @@
     "garment_l": 147.2,
     "bg": "normal"
    }
+  }
+ },
+ {
+  "sku": "K11580",
+  "slug": "k11580-anvil",
+  "published": true,
+  "release": "draft",
+  "status": "available",
+  "title": "2000年代頃 anvil ブラック Tシャツ メンズ",
+  "product_name": "2000年代頃 anvil ブラック Tシャツ メンズ",
+  "brand": "anvil",
+  "category": "メンズ／トップス／Tシャツ",
+  "material": "100% COTTON / COTON",
+  "published_date": "2026-12-06",
+  "prices": {
+   "store": 22800,
+   "site": 22800,
+   "mercari": 25080
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-06",
+  "links": {},
+  "images": [
+   "/assets/products/k11580/v2_front.jpg",
+   "/assets/products/k11580/v2_back.jpg",
+   "/assets/products/k11580/03.jpg",
+   "/assets/products/k11580/04.jpg",
+   "/assets/products/k11580/05.jpg",
+   "/assets/products/k11580/06.jpg",
+   "/assets/products/k11580/07.jpg",
+   "/assets/products/k11580/08.jpg",
+   "/assets/products/k11580/09.jpg",
+   "/assets/products/k11580/10.jpg",
+   "/assets/products/k11580/11.jpg",
+   "/assets/products/k11580/12.jpg"
+  ],
+  "thumb": "/assets/products/k11580/v2_thumb.jpg",
+  "summary_text": "2002年公開のサム・ライミ版スパイダーマン第1作、コロンビア・ピクチャーズとマーベルの版権表記が入った公式ライセンスのムービーTシャツです。フェードの入ったブラックが、いま着てもちょうどいい抜け感を持っています。",
+  "summary_points": [
+   "ブラック（フェード・経年退色あり）/ 胸面：スパイダーマンロゴ小（赤×白）/ 背面：スパイダーマン映画スチールフォトプリント（カラー）のTシャツ（半袖・クルーネック）（ブランド：anvil）",
+   "素材：100% COTTON / COTON",
+   "実寸 身幅61cm・着丈74cm・肩幅56.5cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- 2000年代頃 anvil Tシャツ<br>- Quality：100% COTTON / COTON<br>- Color：ブラック（フェード・経年退色あり）/ 胸面：スパイダーマンロゴ小（赤×白）/ 背面：スパイダーマン映画スチールフォトプリント（カラー）<br>- Size：身幅61cm（XLくらいのサイズ感）</p><p>anvilのTシャツです。</p><p>綿は、肌ざわりがやわらかく、汗をよく吸う素材です。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "anvil"
+   ],
+   [
+    "タグの表記",
+    "anvil（タグ読み取り）／版権表記：©2002 Columbia Pictures Industries Inc. Spider-Man, the character TM & ©2002 Marvel Characters Inc."
+   ],
+   [
+    "店頭での名前",
+    "2002 Spider-Man Movie Tee"
+   ],
+   [
+    "素材",
+    "100% COTTON / COTON"
+   ],
+   [
+    "色",
+    "ブラック（フェード・経年退色あり）/ 胸面：スパイダーマンロゴ小（赤×白）/ 背面：スパイダーマン映画スチールフォトプリント（カラー）"
+   ],
+   [
+    "サイズ",
+    "実寸 身幅61cm・着丈74cm・肩幅56.5cm"
+   ],
+   [
+    "年代・生産",
+    "2002年（版権表記より）サム・ライミ監督版スパイダーマン第1作公開年のムービーTシャツ"
+   ],
+   [
+    "原産国",
+    "ASSEMBLED IN EL SALVADOR OF U.S.A. FABRIC"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "tops",
+  "genre_by": "auto-keyword-2026-12-06",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.1",
+   "made_at": "2026-12-06",
+   "needs": [
+    "性別は自動判定：メンズ（写真の見立て：メンズ（アメリカン規格XL・形状・ムービーTシャツのカット）・実寸が大きめ（肩幅56.5・身幅61））→ 違えばClaudeへ",
+    "値札の価格が読めない → KMS の 22,800 円（税別）で作った",
+    "ブランド欄は短い名前（anvil）にした。タグの表記の全文は仕様表「タグの表記」",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（tops）→ 違えばClaudeへ"
+   ],
+   "approved_at": "2026-12-06"
+  },
+  "gender_by": "写真の見立て：メンズ（アメリカン規格XL・形状・ムービーTシャツのカット）・実寸が大きめ（肩幅56.5・身幅61）",
+  "images_orig": [
+   "/assets/products/k11580/01.jpg",
+   "/assets/products/k11580/02.jpg",
+   "/assets/products/k11580/03.jpg",
+   "/assets/products/k11580/04.jpg",
+   "/assets/products/k11580/05.jpg",
+   "/assets/products/k11580/06.jpg",
+   "/assets/products/k11580/07.jpg",
+   "/assets/products/k11580/08.jpg",
+   "/assets/products/k11580/09.jpg",
+   "/assets/products/k11580/10.jpg",
+   "/assets/products/k11580/11.jpg",
+   "/assets/products/k11580/12.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-06",
+   "front_i": 0,
+   "back_i": 1,
+   "front_url": "/assets/products/k11580/v2_front.jpg",
+   "front_check": {
+    "brighten": 0,
+    "garment_l": 68.1,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k11580/v2_back.jpg",
+   "back_check": {
+    "brighten": 0,
+    "garment_l": 63,
+    "bg": "normal"
+   }
+  }
+ },
+ {
+  "sku": "K11588",
+  "slug": "k11588-el-ltimo-de-la-fila",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "1990年代頃 el último de la fila ロングスリーブTシャツ",
+  "product_name": "1990年代頃 el último de la fila ロングスリーブTシャツ",
+  "brand": "el último de la fila",
+  "category": "トップス／Tシャツ",
+  "material": "100% COTTON",
+  "published_date": "2026-12-06",
+  "prices": {
+   "store": 9800,
+   "site": 9800,
+   "mercari": 10780
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-06",
+  "links": {},
+  "images": [
+   "/assets/products/k11588/01.jpg",
+   "/assets/products/k11588/02.jpg",
+   "/assets/products/k11588/03.jpg",
+   "/assets/products/k11588/04.jpg",
+   "/assets/products/k11588/05.jpg",
+   "/assets/products/k11588/06.jpg",
+   "/assets/products/k11588/07.jpg",
+   "/assets/products/k11588/08.jpg",
+   "/assets/products/k11588/09.jpg",
+   "/assets/products/k11588/10.jpg",
+   "/assets/products/k11588/11.jpg",
+   "/assets/products/k11588/12.jpg",
+   "/assets/products/k11588/13.jpg",
+   "/assets/products/k11588/14.jpg"
+  ],
+  "thumb": "/assets/products/k11588/thumb.jpg",
+  "summary_text": "スペインのデュオバンド「el último de la fila」、1993年ツアーTシャツ。スプレー染めのムラと30年分の経年が重なった、日本の古着市場ではまず出会えない一枚です。",
+  "summary_points": [
+   "ホワイトベース／ブラックスプレー染め（ムラ染め・タイダイ風）／フロント：グレー＆ブラックのグラフィックプリント＋レッドロゴ「el último de la fila」、バック：レッドプリント「el último de la fila / tour 93 / astronomia razonable」＋スペイン地図モチーフのロングスリーブTシャツ（バンドT・ツアーT）（ブランド：el último de la fila）",
+   "素材：100% COTTON"
+  ],
+  "lead": "",
+  "body_html": "<p>- 1990年代頃 el último de la fila ロングスリーブTシャツ<br>- Quality：100% COTTON<br>- Color：ホワイトベース／ブラックスプレー染め（ムラ染め・タイダイ風）／フロント：グレー＆ブラックのグラフィックプリント＋レッドロゴ「el último de la fila」、バック：レッドプリント「el último de la fila / tour 93 / astronomia razonable」＋スペイン地図モチーフ</p><p>el último de la filaのロングスリーブTシャツです。</p><p>綿は、肌ざわりがやわらかく、汗をよく吸う素材です。</p><h2>状態</h2><p>状態：全体的なスプレー染め加工（意図的デザインの可能性あり）／フロント下部に小穴1か所（着る人から見て中央やや右下）／右袖・左袖にブラックスプレーの濃淡ムラ／全体的な経年による薄汚れ・黄ばみあり／ブランドタグが一部剥離・破損。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "el último de la fila"
+   ],
+   [
+    "タグの表記",
+    "el último de la fila（スペインのデュオバンド）"
+   ],
+   [
+    "店頭での名前",
+    "KOBANZAME 1993 El Ultimo de la Fila Tour L/S Tee"
+   ],
+   [
+    "素材",
+    "100% COTTON"
+   ],
+   [
+    "色",
+    "ホワイトベース／ブラックスプレー染め（ムラ染め・タイダイ風）／フロント：グレー＆ブラックのグラフィックプリント＋レッドロゴ「el último de la fila」、バック：レッドプリント「el último de la fila / tour 93 / astronomia razonable」＋スペイン地図モチーフ"
+   ],
+   [
+    "年代・生産",
+    "1993年（バックプリントに「tour 93」の表記あり）"
+   ],
+   [
+    "状態",
+    "全体的なスプレー染め加工（意図的デザインの可能性あり）／フロント下部に小穴1か所（着る人から見て中央やや右下）／右袖・左袖にブラックスプレーの濃淡ムラ／全体的な経年による薄汚れ・黄ばみあり／ブランドタグが一部剥離・破損"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "tops",
+  "genre_by": "auto-keyword-2026-12-06",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.1",
+   "made_at": "2026-12-06",
+   "needs": [
+    "性別を決められなかった（手がかりなし）→ 性別なしの分類にしてある。マネキンはメンズ、メルカリのカテゴリは空欄になる",
+    "ブランド欄は短い名前（el último de la fila）にした。タグの表記の全文は仕様表「タグの表記」",
+    "実寸が無い（採寸の紙が読めていない）→ 仕様表のサイズ欄なし",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（tops）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "手がかりなし"
+ },
+ {
+  "sku": "K11616",
+  "slug": "k11616-linkin-park",
+  "published": true,
+  "release": "draft",
+  "status": "available",
+  "title": "2000年代頃 LINKIN PARK ブラック無 バンドTシャツ メンズ",
+  "product_name": "2000年代頃 LINKIN PARK ブラック無 バンドTシャツ メンズ",
+  "brand": "LINKIN PARK",
+  "category": "メンズ／トップス／Tシャツ",
+  "material": "100 % COTTON",
+  "published_date": "2026-12-06",
+  "prices": {
+   "store": 8800,
+   "site": 8800,
+   "mercari": 9680
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-06",
+  "links": {},
+  "images": [
+   "/assets/products/k11616/v2_front.jpg",
+   "/assets/products/k11616/v2_back.jpg",
+   "/assets/products/k11616/02.jpg",
+   "/assets/products/k11616/03.jpg",
+   "/assets/products/k11616/04.jpg",
+   "/assets/products/k11616/05.jpg",
+   "/assets/products/k11616/06.jpg",
+   "/assets/products/k11616/07.jpg",
+   "/assets/products/k11616/08.jpg",
+   "/assets/products/k11616/10.jpg",
+   "/assets/products/k11616/11.jpg",
+   "/assets/products/k11616/12.jpg",
+   "/assets/products/k11616/13.jpg"
+  ],
+  "thumb": "/assets/products/k11616/v2_thumb.jpg",
+  "summary_text": "コットン100%、XLのボックスシルエットで、20年分の使用感がそのまま残っています。",
+  "summary_points": [
+   "ブラック無地・フロントにLinkin Park Meteoraアルバムアートワーク白黒プリント・バック上部にLP03ロゴプリントのバンドTシャツ（半袖クルーネック）（ブランド：LINKIN PARK）",
+   "素材：100 % COTTON",
+   "実寸 身幅61cm・着丈73.5cm・肩幅55cm・袖丈24cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- 2000年代頃 LINKIN PARK バンドTシャツ<br>- Quality：100 % COTTON<br>- Color：ブラック無地・フロントにLinkin Park Meteoraアルバムアートワーク白黒プリント・バック上部にLP03ロゴプリント<br>- Size：身幅61cm（XLくらいのサイズ感）</p><p>LINKIN PARKのバンドTシャツです。</p><p>綿は、肌ざわりがやわらかく、汗をよく吸う素材です。</p><h2>状態</h2><p>状態：全体的に使用感あり・首元内側に白い粉吹き状の色褪せ・フロントプリントにわずかなひび割れ・目立つ破れや穴なし。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "LINKIN PARK"
+   ],
+   [
+    "店頭での名前",
+    "Linkin Park Meteora Tee"
+   ],
+   [
+    "素材",
+    "100 % COTTON"
+   ],
+   [
+    "色",
+    "ブラック無地・フロントにLinkin Park Meteoraアルバムアートワーク白黒プリント・バック上部にLP03ロゴプリント"
+   ],
+   [
+    "サイズ",
+    "実寸 身幅61cm・着丈73.5cm・肩幅55cm・袖丈24cm"
+   ],
+   [
+    "年代・生産",
+    "2003年（バック[LP]03表記・Meteoraアルバムリリース年と一致）"
+   ],
+   [
+    "原産国",
+    "MADE IN HONDURAS"
+   ],
+   [
+    "状態",
+    "全体的に使用感あり・首元内側に白い粉吹き状の色褪せ・フロントプリントにわずかなひび割れ・目立つ破れや穴なし"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "tops",
+  "genre_by": "auto-keyword-2026-12-06",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.1",
+   "made_at": "2026-12-06",
+   "needs": [
+    "性別は自動判定：メンズ（実寸が大きめ（肩幅55・身幅61））→ 違えばClaudeへ",
+    "値札の価格が読めない → KMS の 8,800 円（税別）で作った",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（tops）→ 違えばClaudeへ"
+   ],
+   "approved_at": "2026-12-06"
+  },
+  "gender_by": "実寸が大きめ（肩幅55・身幅61）",
+  "images_orig": [
+   "/assets/products/k11616/01.jpg",
+   "/assets/products/k11616/02.jpg",
+   "/assets/products/k11616/03.jpg",
+   "/assets/products/k11616/04.jpg",
+   "/assets/products/k11616/05.jpg",
+   "/assets/products/k11616/06.jpg",
+   "/assets/products/k11616/07.jpg",
+   "/assets/products/k11616/08.jpg",
+   "/assets/products/k11616/09.jpg",
+   "/assets/products/k11616/10.jpg",
+   "/assets/products/k11616/11.jpg",
+   "/assets/products/k11616/12.jpg",
+   "/assets/products/k11616/13.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-06",
+   "front_i": 0,
+   "back_i": 8,
+   "front_url": "/assets/products/k11616/v2_front.jpg",
+   "front_check": {
+    "brighten": 0,
+    "garment_l": 52.3,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k11616/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.1,
+    "garment_l": 50,
+    "bg": "normal"
+   }
+  }
+ },
+ {
+  "sku": "K11617",
+  "slug": "k11617-yungblud",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "2010年代頃 yUNgBLud オフホワイト 長袖Tシャツ",
+  "product_name": "2010年代頃 yUNgBLud オフホワイト 長袖Tシャツ",
+  "brand": "yUNgBLud",
+  "category": "トップス／Tシャツ",
+  "material": "100% COTTON MADE IN NICARAGUA",
+  "published_date": "2026-12-06",
+  "prices": {
+   "store": 8800,
+   "site": 8800,
+   "mercari": 9680
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-06",
+  "links": {},
+  "images": [
+   "/assets/products/k11617/01.jpg",
+   "/assets/products/k11617/02.jpg",
+   "/assets/products/k11617/03.jpg",
+   "/assets/products/k11617/04.jpg",
+   "/assets/products/k11617/05.jpg",
+   "/assets/products/k11617/06.jpg",
+   "/assets/products/k11617/07.jpg",
+   "/assets/products/k11617/08.jpg"
+  ],
+  "thumb": "/assets/products/k11617/thumb.jpg",
+  "summary_text": "YUNGBLUDの2019年ツアーマーチャンダイズ。コットン100%のロングスリーブTee、オフホワイト地にグラフィックとヒョウ柄風ハートが刷られた一枚です。",
+  "summary_points": [
+   "オフホワイト地／フロントにYUNGBLUD人物グラフィック＋Tour 2019文字プリント、バックにツアー都市リスト＋ヒョウ柄風ハートプリント、右袖口にピンクのブロークンハートプリントの長袖Tシャツ（ロングスリーブTee）（ブランド：yUNgBLud）",
+   "素材：100% COTTON MADE IN NICARAGUA"
+  ],
+  "lead": "",
+  "body_html": "<p>- 2010年代頃 yUNgBLud 長袖Tシャツ<br>- Quality：100% COTTON MADE IN NICARAGUA<br>- Color：オフホワイト地／フロントにYUNGBLUD人物グラフィック＋Tour 2019文字プリント、バックにツアー都市リスト＋ヒョウ柄風ハートプリント、右袖口にピンクのブロークンハートプリント</p><p>yUNgBLudの長袖Tシャツです。</p><p>綿は、肌ざわりがやわらかく、汗をよく吸う素材です。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "yUNgBLud"
+   ],
+   [
+    "タグの表記",
+    "yUNgBLud（ネックラベル・フロントネックリブ・バックプリント）"
+   ],
+   [
+    "店頭での名前",
+    "2019 YUNGBLUD Tour L/S Tee"
+   ],
+   [
+    "素材",
+    "100% COTTON MADE IN NICARAGUA"
+   ],
+   [
+    "色",
+    "オフホワイト地／フロントにYUNGBLUD人物グラフィック＋Tour 2019文字プリント、バックにツアー都市リスト＋ヒョウ柄風ハートプリント、右袖口にピンクのブロークンハートプリント"
+   ],
+   [
+    "年代・生産",
+    "2019年（©2019 YUNGBLUD タグ表記）"
+   ],
+   [
+    "原産国",
+    "MADE IN NICARAGUA"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "tops",
+  "genre_by": "auto-keyword-2026-12-06",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.1",
+   "made_at": "2026-12-06",
+   "needs": [
+    "性別を決められなかった（手がかりなし）→ 性別なしの分類にしてある。マネキンはメンズ、メルカリのカテゴリは空欄になる",
+    "ブランド欄は短い名前（yUNgBLud）にした。タグの表記の全文は仕様表「タグの表記」",
+    "実寸が無い（採寸の紙が読めていない）→ 仕様表のサイズ欄なし",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（tops）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "手がかりなし"
+ },
+ {
+  "sku": "K11567",
+  "slug": "k11567-climate-zone",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "1990年代頃 CLIMATE ZONE フーデッドジャケット メンズ",
+  "product_name": "1990年代頃 CLIMATE ZONE フーデッドジャケット メンズ",
+  "brand": "CLIMATE ZONE",
+  "category": "メンズ／アウター／ジャケット",
+  "material": "SHELL: [読み取り不可] LINING: [読み取り不可] HOOD/BODY-100%COTTON SLEEVE-100% NYLON",
+  "published_date": "2026-12-07",
+  "prices": {
+   "store": 6800,
+   "site": 6800,
+   "mercari": 7480
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-07",
+  "links": {},
+  "images": [
+   "/assets/products/k11567/01.jpg",
+   "/assets/products/k11567/02.jpg",
+   "/assets/products/k11567/03.jpg",
+   "/assets/products/k11567/04.jpg",
+   "/assets/products/k11567/05.jpg",
+   "/assets/products/k11567/06.jpg",
+   "/assets/products/k11567/07.jpg",
+   "/assets/products/k11567/08.jpg",
+   "/assets/products/k11567/09.jpg",
+   "/assets/products/k11567/10.jpg",
+   "/assets/products/k11567/11.jpg",
+   "/assets/products/k11567/12.jpg",
+   "/assets/products/k11567/13.jpg",
+   "/assets/products/k11567/14.jpg",
+   "/assets/products/k11567/15.jpg",
+   "/assets/products/k11567/16.jpg",
+   "/assets/products/k11567/17.jpg"
+  ],
+  "thumb": "/assets/products/k11567/thumb.jpg",
+  "summary_text": "CLIMATE ZONEのパッチワークフーデッドジャケット。バーガンディ、ネイビー、フォレストグリーン、カーキ、タンの5色が切り替わるトグル留めの一着です。",
+  "summary_points": [
+   "マルチカラーパッチワーク（バーガンディ／ネイビー／フォレストグリーン／カーキ／タン）のフーデッドジャケット（トグル留め・ジップ前立て）（ブランド：CLIMATE ZONE）",
+   "素材：SHELL: [読み取り不可] LINING: [読み取り不可] HOOD/BODY-100%COTTON SLEEVE-100% NYLON"
+  ],
+  "lead": "",
+  "body_html": "<p>- 1990年代頃 CLIMATE ZONE フーデッドジャケット<br>- Quality：SHELL: [読み取り不可] LINING: [読み取り不可] HOOD/BODY-100%COTTON SLEEVE-100% NYLON<br>- Color：マルチカラーパッチワーク（バーガンディ／ネイビー／フォレストグリーン／カーキ／タン）</p><p>CLIMATE ZONEのフーデッドジャケットです。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "CLIMATE ZONE"
+   ],
+   [
+    "店頭での名前",
+    "KOBANZAME Climate Zone Patchwork Fireman Jacket"
+   ],
+   [
+    "素材",
+    "SHELL: [読み取り不可] LINING: [読み取り不可] HOOD/BODY-100%COTTON SLEEVE-100% NYLON"
+   ],
+   [
+    "色",
+    "マルチカラーパッチワーク（バーガンディ／ネイビー／フォレストグリーン／カーキ／タン）"
+   ],
+   [
+    "原産国",
+    "MADE IN MACAU"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "outer",
+  "genre_by": "auto-keyword-2026-12-07",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-07",
+   "needs": [
+    "性別は自動判定：メンズ（写真の見立て：メンズ（トグル・ジップが着る人から見て右側に開く構造））→ 違えばClaudeへ",
+    "実寸が無い（採寸の紙が読めていない）→ 仕様表のサイズ欄なし",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（outer）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "写真の見立て：メンズ（トグル・ジップが着る人から見て右側に開く構造）",
+  "photo_rotate": {
+   "01.jpg": 90,
+   "thumb.jpg": 90,
+   "02.jpg": 270,
+   "03.jpg": 270,
+   "04.jpg": 90,
+   "05.jpg": 90,
+   "06.jpg": 90,
+   "08.jpg": 270,
+   "09.jpg": 270,
+   "10.jpg": 270,
+   "11.jpg": 270,
+   "12.jpg": 270,
+   "13.jpg": 270,
+   "14.jpg": 270,
+   "15.jpg": 270,
+   "16.jpg": 270,
+   "17.jpg": 90
   }
  }
 ]

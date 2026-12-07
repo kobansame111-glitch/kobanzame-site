@@ -3,12 +3,12 @@
  "title": "タイで考えた柄の話（7）今日から受付を始めます",
  "date": "2026-12-08",
  "author": "小判鮫",
- "description": "古着スウェットのカスタムプリントの受付を始めました、サイズと前後の柄を選べて価格は税込5,500円からという案内です。",
+ "description": "古着スウェットのカスタムプリントの受付を始めました、サイズと4つの型から選べて価格は税込6,050円からという案内です。",
  "access": "free",
  "paid_from": "",
  "teaser": "",
  "category": "events",
- "body": "<p>今日から、オンラインストアでカスタムプリントの古着スウェットの受付を始めました。</p>\n<ul><li>古着のスウェットに、オリジナルの柄を1色で刷ります</li><li>選べるのは、サイズと、前と後ろの柄</li><li>スウェットの色は小判鮫が選びます</li><li>1か所 5,500円（税込）、前と後ろの2か所 7,700円（税込）</li><li>お届けまでの目安は、注文ページに書いています</li></ul>\n<p>注文は、オンラインストアのカスタムプリントのページからどうぞ。</p>",
+ "body": "<p>今日から、オンラインストアでカスタムプリントの古着スウェットの受付を始めました。</p>\n<ul><li>古着のスウェットに、オリジナルの柄を1色（白か黒）で刷ります</li><li>選ぶのは、サイズと型（GOOD CATCH・ONE POINT・SIGNATURE・DOUBLE の4つ）</li><li>ONE POINT は、左胸の柄を5つの中から選べます</li><li>スウェットの色・ブランドとインクの色は小判鮫が決めます</li><li>価格は型ごとに決まっていて、税込6,050円（ONE POINT）から税込8,800円まで（送料込み）</li><li>お届けまでの目安は、注文ページに書いています</li></ul>\n<!--photo:custom-style-03-back-setup.jpg,custom-style-04-front-setup.jpg-->\n<p><small>※イメージ画像です。今回はボディにグレーを使用しています（実際のボディの色・ブランドはおまかせです）</small></p>\n<p>注文は、<a href=\"/custom/\">カスタムプリントのページ</a>からどうぞ。</p>",
  "cover": "custom-n3-shark.jpg",
  "photos": [
   {
@@ -20,6 +20,18 @@
    "file": "custom-n6-sweat.jpg",
    "src": "/assets/blog/custom/custom-n6-sweat.jpg",
    "alt": "スウェットのどこに柄を刷るかを描いた位置図（前と後ろ・1色・約12cm）"
+  },
+  {
+   "file": "custom-style-03-back-setup.jpg",
+   "src": "/assets/blog/custom/custom-style-03-back-setup.jpg",
+   "alt": "グレーのスウェットの後ろ姿。背中に大きいサメとコバンザメの柄（イメージ画像）",
+   "caption": "後ろ｜GOOD CATCH の背中（イメージ画像）"
+  },
+  {
+   "file": "custom-style-04-front-setup.jpg",
+   "src": "/assets/blog/custom/custom-style-04-front-setup.jpg",
+   "alt": "グレーのスウェットの正面。左胸に小さい HAND PICKED の柄（イメージ画像）",
+   "caption": "前｜GOOD CATCH の前・左胸に HAND PICKED（イメージ画像）"
   }
  ],
  "tags": [

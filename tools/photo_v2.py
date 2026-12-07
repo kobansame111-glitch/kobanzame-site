@@ -44,12 +44,15 @@ SAMPLE_FILE = os.path.join(COST_DIR, 'SAMPLE_REQUEST')   # 見本を作る頼み
 SAMPLE_DIR = os.path.join(COST_DIR, 'samples')
 MODEL_FILE = os.path.join(COST_DIR, 'MODEL_REQUEST')     # 2026-11-27：AIの固定モデル（着用画像の人）を作る頼み。中身は M01〜M04・F01〜F04 のどれか（1行に1つ）か all
 MODEL_DIR = os.path.join(COST_DIR, 'models')
-TRYON_FILE = os.path.join(COST_DIR, 'TRYON_REQUEST')     # 2026-11-27：固定モデルに商品を着せる試し。1行に「品番 モデル」（例 K10153 M02）
+TRYON_FILE = os.path.join(COST_DIR, 'TRYON_REQUEST')     # 2026-11-27：固定モデルに商品を着せる試し。1行に「品番 モデル」（例 K10153 M02）。12/6 の4人は1着だけ着せる（部品方式）。
+# 2026-12-07：既定は「安い型で作る→その場で検品→落ちたら上の型で1回だけ作り直す」。行の後ろに pro で最初から上の型、cheap で安い型だけ（作り直さない）
 TRYON_DIR = os.path.join(COST_DIR, 'tryon')
 MODEL_PICK = {'M01': '20261127/M01_1', 'M02': '20261127/M02_2', 'F01': '20261127/F01_1', 'F02': '20261127/F02_2',
-              'M03': '20261128/M03_1', 'M04': '20261128/M04_1', 'F03': '20261128/F03_2', 'F04': '20261128/F04_1'}   # 受付デスクが候補から選んだ1枚
+              'M03': '20261128/M03_1', 'M04': '20261128/M04_1', 'F03': '20261128/F03_2', 'F04': '20261128/F04_1',
+              'M05': '20261206/M05_1', 'M06': '20261206/M06_1', 'F05': '20261206/F05_2', 'F06': '20261206/F06_2'}   # 受付デスクが候補から選んだ1枚（12/6 の4人を足した）
 TRYCHECK_FILE = os.path.join(COST_DIR, 'TRYCHECK_REQUEST')   # 2026-11-28：着せた写真の検品だけをする頼み。中身は tryon の日付のフォルダ名（例 20261127）
-CHECK_ITEMS = ('text_logo', 'print_pattern', 'color', 'sleeve_length', 'neckline_collar', 'buttons_pockets', 'garment_type', 'no_added_details')
+CHECK_ITEMS = ('text_logo', 'print_pattern', 'color', 'sleeve_length', 'neckline_collar', 'buttons_pockets', 'garment_type', 'no_added_details',
+               'silhouette_width', 'length')   # 2026-12-07：太さ・丈を足した（12/6 ズボン K11308 が実物より細く描かれたため）
 TRYON_PER_IMAGE_YEN = 40.0
 TRYON_MAX = 12                  # 1回の試しで作る上限
 MANNEQUIN_OFF_FILE = os.path.join(COST_DIR, 'MANNEQUIN_OFF')   # これがあれば、マネキン画像を作らない・Batch で頼まない（2026-11-12 龍さん決定）
@@ -162,6 +165,11 @@ class Budget:
         with open(COST_CSV, 'a', newline='', encoding='utf-8') as f:
             csv.writer(f).writerow([now_jst().strftime('%Y-%m-%d %H:%M'), sku, kind, model, i, o, f'{y:.2f}', images])
         return y
+
+    def note(self, sku, kind, model, images=0):
+        """お金のかからない記録の1行（着用画像の結果：どちらの型で作ったか・検品の結果）。概算円は 0"""
+        with open(COST_CSV, 'a', newline='', encoding='utf-8') as f:
+            csv.writer(f).writerow([now_jst().strftime('%Y-%m-%d %H:%M'), sku, kind, model, 0, 0, '0.00', images])
 
     def can_spend(self, est):
         return self.spent + self.reserved + est <= MONTH_CAP_YEN
@@ -794,6 +802,18 @@ MODEL_SPECS = {   # 実在しない大人。顔・髪・体型・姿勢・照明
     'M04': ('men', 'an East Asian man in his early 30s with a solid build, about 180 cm tall, short black hair, calm neutral expression'),
     'F03': ('women', 'a petite white European woman in her late 20s, about 155 cm tall, shoulder-length brown hair tied back, calm neutral expression'),
     'F04': ('women', 'an East Asian woman in her early 30s with an average build, about 165 cm tall, long black hair tied back, calm neutral expression'),
+    # 2026-12-06 龍さん「おじさんおばさんすぎる。もう少しクールに」：20代・古着屋のルックブックの空気感。体の寸法は MODEL_BODY（コーデの寸法合わせ用）
+    'M05': ('men', 'a slim Japanese man aged 23, about 172 cm tall, medium-length black hair with a loose center part, sharp features, cool composed expression (not smiling), the look of a model in a Tokyo vintage clothing shop lookbook'),
+    'M06': ('men', 'a lean Japanese man aged 26, about 180 cm tall, very short cropped black hair, defined jawline, cool composed expression (not smiling), the look of a model in a Tokyo vintage clothing shop lookbook'),
+    'F05': ('women', 'a petite Japanese woman aged 23, about 158 cm tall, chin-length black bob with straight bangs, cool composed expression (not smiling), the look of a model in a Tokyo vintage clothing shop lookbook'),
+    'F06': ('women', 'a slender Japanese woman aged 26, about 166 cm tall, long black hair tied in a low sleek ponytail, cool composed expression (not smiling), the look of a model in a Tokyo vintage clothing shop lookbook'),
+}
+MODEL_V2 = ('M05', 'M06', 'F05', 'F06')   # 元の服＝白T・黒い細身のズボン・黒い靴（コーデの商品が無い所に残っても地味に見えない）
+MODEL_BODY = {   # cm。コーデの寸法合わせに使う（仕様書 v1.1 §3-1）
+    'M05': {'身長': 172, '肩幅': 44, '胸囲': 88, 'ウエスト': 76, '股下': 78},
+    'M06': {'身長': 180, '肩幅': 47, '胸囲': 96, 'ウエスト': 84, '股下': 82},
+    'F05': {'身長': 158, '肩幅': 37, '胸囲': 80, 'ウエスト': 62, '股下': 72},
+    'F06': {'身長': 166, '肩幅': 39, '胸囲': 84, 'ウエスト': 66, '股下': 76},
 }
 MODEL_TRIES = 2                 # 1人につき候補を2枚
 MODEL_PER_IMAGE_YEN = 40.0      # 固定モデルは1回きりなので、1枚の上限を見本より高くする（ふだんの15円は変えない）
@@ -801,12 +821,12 @@ MODEL_GEN = {'responseModalities': ['IMAGE', 'TEXT'], 'imageConfig': {'aspectRat
 
 
 def model_ids(text):
-    """MODEL_REQUEST の中身から作る人を決める（all なら8人・重なりなし。純粋関数・テスト対象）"""
+    """MODEL_REQUEST の中身から作る人を決める（all なら全員・重なりなし。純粋関数・テスト対象）"""
     t = text.upper()
     if re.search(r'\bALL\b', t):
         return list(MODEL_SPECS)
     out = []
-    for m in re.findall(r'\b[MF]0[1-4]\b', t):
+    for m in re.findall(r'\b[MF]0[1-8]\b', t):
         if m not in out:
             out.append(m)
     return out
@@ -816,10 +836,12 @@ def model_prompt(mid):
     """固定モデルの頼み文（純粋関数・テスト対象）"""
     _, who = MODEL_SPECS[mid]
     r, g, b = BG
+    wear = ('Wearing a plain white crew-neck T-shirt, slim plain black trousers and plain black leather shoes. ' if mid in MODEL_V2
+            else 'Wearing a plain fitted light-gray crew-neck T-shirt and slim plain light-gray trousers, plain white sneakers. ')
     return (f'Full-body studio photograph of {who}. This is a fictional person; do not resemble any real or famous person. '
             'Head to toe fully in frame with some space above the head and below the feet. Standing straight, facing the camera, '
             'feet shoulder-width apart, arms relaxed and held slightly away from the body so the torso outline is fully visible. '
-            'Wearing a plain fitted light-gray crew-neck T-shirt and slim plain light-gray trousers, plain white sneakers. '
+            + wear +
             'No logos, no text, no jewelry, no tattoos, no bag, no hat. '
             f'Seamless plain off-white background (RGB {r},{g},{b}), soft even front lighting, no strong shadows, '
             'camera at chest height, 50mm lens look, sharp focus, natural skin, photorealistic. '
@@ -864,12 +886,112 @@ def tryon_requests(text):
     """TRYON_REQUEST の中身 →［(品番, モデル)］（重なりなし・上限 TRYON_MAX・純粋関数・テスト対象）"""
     out = []
     for line in text.splitlines():
-        m = re.match(r'\s*(K\d{5})\s+([MF]0[1-4])\b', line.strip(), re.I)
+        m = re.match(r'\s*(K\d{5})\s+([MF]0[1-8])\b', line.strip(), re.I)
         if m:
             pair = (m.group(1).upper(), m.group(2).upper())
             if pair not in out:
                 out.append(pair)
     return out[:TRYON_MAX]
+
+
+# 2026-12-06 龍さん：ラルフローレンの商品ページの並び（全身の正面・後ろ姿・胸から上）を参考にする。
+# TRYON_REQUEST の行の後ろに front／back／bust を書くと、その向きを作る（書かなければ今までどおり front だけ）。
+TRYON_POSES = ('front', 'back', 'bust')
+
+
+def tryon_poses(text):
+    """TRYON_REQUEST の中身 → {品番: [向き…]}（書かなければ ['front']・純粋関数・テスト対象）"""
+    out = {}
+    for line in text.splitlines():
+        m = re.match(r'\s*(K\d{5})\s+[MF]0[1-8]\b(.*)', line.strip(), re.I)
+        if m:
+            poses = [w for w in re.findall(r'[a-z]+', m.group(2).lower()) if w in TRYON_POSES]
+            out.setdefault(m.group(1).upper(), list(dict.fromkeys(poses)) or ['front'])
+    return out
+
+
+# 2026-12-06 龍さん：着用画像を1つ下の安い型（IMAGE_MODEL＝マネキン・背景そろえと同じ型）でも作って、上の型と比べる。
+# TRYON_REQUEST の行の後ろに cheap と書くと、その行は安い型で作る（書かなければ今までどおり PRO_IMAGE_MODEL）。
+# 安い型の行は front だけ・ファイル名は <品番>_<モデル>_cheap.jpg（上の型の絵を上書きしない・検品と掲載の正規表現に当たらない＝サイトに出ない）。
+TRYON_CHEAP_MODEL = IMAGE_MODEL
+# 安い型は 1K だけなので大きさ（imageSize）は指定しない（MANNEQUIN_GEN と同じ）。縦 4:5 は上の型（MODEL_GEN）と同じに頼む
+TRYON_CHEAP_GEN = {'responseModalities': ['IMAGE', 'TEXT'], 'imageConfig': {'aspectRatio': '4:5'}}
+
+
+def tryon_cheap(text):
+    """TRYON_REQUEST の中身 → 安い型で作る（品番, モデル）の集まり（行の後ろに cheap・純粋関数・テスト対象）"""
+    out = set()
+    for line in text.splitlines():
+        m = re.match(r'\s*(K\d{5})\s+([MF]0[1-8])\b(.*)', line.strip(), re.I)
+        if m and 'cheap' in re.findall(r'[a-z]+', m.group(3).lower()):
+            out.add((m.group(1).upper(), m.group(2).upper()))
+    return out
+
+
+# 2026-12-07：行ごとの作り方。auto（既定）＝安い型→検品→落ちたら上の型で1回／pro＝上の型だけ／cheap＝安い型だけ（作り直さない）
+TRYON_TIERS = {'auto': ('cheap', 'pro'), 'pro': ('pro',), 'cheap': ('cheap',)}
+
+
+def tryon_modes(text):
+    """TRYON_REQUEST の中身 → {(品番, モデル): 'auto'|'pro'|'cheap'}（純粋関数・テスト対象）。pro と cheap の両方なら pro"""
+    out = {}
+    for line in text.splitlines():
+        m = re.match(r'\s*(K\d{5})\s+([MF]0[1-8])\b(.*)', line.strip(), re.I)
+        if m:
+            words = re.findall(r'[a-z]+', m.group(3).lower())
+            out.setdefault((m.group(1).upper(), m.group(2).upper()), 'pro' if 'pro' in words else 'cheap' if 'cheap' in words else 'auto')
+    return out
+
+
+def tryon_try_name(sku, mid, tier):
+    """正面の1回の試しのファイル名（純粋関数・テスト対象）：安い型 <品番>_<モデル>_cheap.jpg／上の型 <品番>_<モデル>_pro.jpg。
+    検品に合格した絵だけを <品番>_<モデル>.jpg に名前を変える（掲載はこの名前で合格の物だけ）"""
+    return f'{sku}_{mid}_{tier}.jpg'
+
+
+def bottom_width_ok(p):
+    """ズボンの太さを決める実寸（わたり幅か裾幅）があるか（純粋関数・テスト対象）。どちらも無ければ作らない（太さを当てずっぽうで描かせない）"""
+    return spec_cm(p, 'わたり幅?') is not None or spec_cm(p, '裾幅') is not None
+
+
+def tryon_out_name(sku, mid, pose, cheap=False):
+    """着せた絵のファイル名（純粋関数・テスト対象）。安い型は front だけで <品番>_<モデル>_cheap.jpg"""
+    if cheap:
+        return f'{sku}_{mid}_cheap.jpg'
+    return f'{sku}_{mid}.jpg' if pose == 'front' else f'{sku}_{mid}_{pose}.jpg'
+
+
+def back_image(p):
+    """背面の写真（v2_back）の場所。無ければ None（推測で選ばない・純粋関数・テスト対象）"""
+    for u in p.get('images') or []:
+        if 'v2_back' in str(u):
+            return u
+    return None
+
+
+def front_image(p):
+    """正面の写真：v2_front → v2_ で始まらない最初の写真 → 1枚目（12/6 の4人だけで使う。1枚目が背面の商品があるため・純粋関数・テスト対象）"""
+    imgs = [str(u) for u in (p.get('images') or [])]
+    for u in imgs:
+        if 'v2_front' in u:
+            return u
+    for u in imgs:
+        if 'v2_' not in u.rsplit('/', 1)[-1]:
+            return u
+    return imgs[0] if imgs else None
+
+
+def tryon_pose_text(pose):
+    """向きごとの頼み文の頭（純粋関数）"""
+    if pose == 'back':
+        return ('Image 2 shows the BACK of the garment. Create a photo of the SAME person from image 1, seen from directly behind '
+                '(back view, full body, standing naturally, same background, lighting and camera distance), wearing the garment. '
+                'Show the back of the garment exactly as in image 2. ')
+    if pose == 'bust':
+        return ('Create a close-up photo of the SAME person from image 1, framed from the mid-chest up to the top of the head, '
+                'facing the camera, same background and lighting, wearing the garment. Show the collar, neckline, fabric texture '
+                'and upper buttons clearly. ')
+    return ''
 
 
 def spec_cm(p, word):
@@ -880,8 +1002,101 @@ def spec_cm(p, word):
     return float(m.group(1)) if m else None
 
 
-def tryon_prompt(p):
-    """着せる頼み文（純粋関数・テスト対象）"""
+# 2026-12-06 龍さん「部品方式（レゴ方式）」：12/6 の4人（MODEL_V2）には商品を1着だけ着せ、あとで服の部分を切り出して重ねる。
+# そのため、元の絵（画像1）と同じ姿勢・立ち位置・カメラ・画角・背景のまま、指定した服だけを変えてもらう。
+TOP_WORDS = ('トップス', 'アウター', 'ジャケット', 'コート', 'ブルゾン', 'ベスト', 'ニット', 'スウェット', 'シャツ', 'パーカー', 'カーディガン')
+BOTTOM_WORDS = ('パンツ', 'デニム', 'スラックス', 'ショーツ', 'ジーンズ', 'トラウザー')
+NOT_WEAR_WORDS = ('スカート', 'ワンピース', '靴', 'アクセサリー', '小物', '帽子', 'ベルト', 'テスト')
+OUTER_WORDS = ('アウター', 'ジャケット', 'コート', 'ブルゾン')
+
+
+def garment_kind(p):
+    """商品の種類 → 'top'（白Tの上に重ねる）／'bottom'（黒ズボンと入れ替える）／None（作らない）。純粋関数・テスト対象"""
+    c = str(p.get('category') or '')
+    if any(w in c for w in NOT_WEAR_WORDS):
+        return None
+    if any(w in c for w in TOP_WORDS):        # 「デニムジャケット」は上に重ねる物（先に見る）
+        return 'top'
+    if any(w in c for w in BOTTOM_WORDS):
+        return 'bottom'
+    return {'tops': 'top', 'outer': 'top', 'bottoms': 'bottom'}.get(p.get('genre'))
+
+
+def is_outer(p):
+    """アウターか（前を開けて着せる・2026-12-07 に「閉じる」から変えた・純粋関数）"""
+    return p.get('genre') == 'outer' or any(w in str(p.get('category') or '') for w in OUTER_WORDS)
+
+
+def waist_round_cm(v):
+    """ウエストの実寸を1周の長さにする（60cm 未満は平置きとみなして2倍・純粋関数・テスト対象）"""
+    return None if v is None else (v * 2 if v < 60 else v)
+
+
+def nearest_model(p, mids):
+    """トップスの実寸（身幅×2 と 胸囲・肩幅）が体に近いモデル（数字が無ければ None・純粋関数・テスト対象）"""
+    chest, sh = spec_cm(p, '身幅'), spec_cm(p, '肩幅')
+    if chest is None or sh is None:
+        return None
+    return min(mids, key=lambda m: (abs(chest * 2 - MODEL_BODY[m]['胸囲']) + abs(sh - MODEL_BODY[m]['肩幅']), mids.index(m)))
+
+
+def pants_fit(p, mid):
+    """パンツがモデルに合うか：ウエスト −4〜+8cm・股下 −3〜+6cm（数字が無ければ False・純粋関数・テスト対象）"""
+    w, ins = waist_round_cm(spec_cm(p, 'ウエスト')), spec_cm(p, '股下')
+    if w is None or ins is None:
+        return False
+    b = MODEL_BODY[mid]
+    return -4 <= w - b['ウエスト'] <= 8 and -3 <= ins - b['股下'] <= 6
+
+
+def tryon_prompt_v2(p, mid, pose='front'):
+    """12/6 の4人（MODEL_V2）向けの着せる頼み文（純粋関数・テスト対象）。kind が None の商品には使わない"""
+    kind = garment_kind(p)
+    size = []
+    if kind == 'bottom':
+        w = spec_cm(p, 'ウエスト')
+        if w:
+            size.append(f'waist {waist_round_cm(w):g} cm around')
+        for word, en in (('股下', 'inseam'), ('わたり幅?', 'thigh width (flat)'), ('裾幅', 'hem width (flat)')):
+            v = spec_cm(p, word)
+            if v:
+                size.append(f'{en} {v:g} cm')
+    else:
+        for w, en in (('身幅', 'chest width (flat)'), ('着丈', 'body length'), ('肩幅', 'shoulder width'), ('袖丈', 'sleeve length')):
+            v = spec_cm(p, w)
+            if v:
+                size.append(f'{en} {v:g} cm')
+    size_txt = ('Real garment measurements: ' + ', '.join(size) + '. Make the fit on the body consistent with these. ') if size else ''
+    if pose == 'front':
+        keep = ('IMPORTANT: this picture will later be layered exactly on top of image 1, so it must line up with image 1. '
+                'Keep the SAME person (same face, hair and body shape), the SAME pose, the SAME standing position in the frame, '
+                'the SAME camera position, the SAME framing and crop, and the SAME background and lighting as image 1. '
+                'Do not move the outline of the person: the head, hands and feet must stay in exactly the same positions as in image 1. '
+                'Change ONLY the clothing named below; everything else stays exactly as in image 1. ')
+    else:
+        keep = 'Keep the SAME person (same face, hair and body shape) and the SAME background and lighting as image 1. '
+    if kind == 'bottom':
+        wear = ('Replace the plain black trousers with the trousers from image 2. '
+                'Keep the plain white T-shirt exactly as in image 1, worn untucked (hanging outside over the waistband), '
+                'and keep the plain black shoes exactly as in image 1. '
+                'Do not make the legs slimmer or wider than in image 2; keep the exact silhouette (leg width, taper and length) of image 2. ')
+    else:
+        wear = ('Dress the person in the garment from image 2 worn OVER the plain white T-shirt (layered on top of it). '
+                + ('Wear it OPEN at the front (unbuttoned or unzipped), so the white T-shirt underneath shows. ' if is_outer(p) else '') +
+                'Keep the plain black trousers and plain black shoes exactly as in image 1. ')
+    return ('Image 1 is a fashion model. Image 2 is a real one-of-a-kind second-hand garment photographed on its own. '
+            + keep + wear +
+            'Reproduce the garment EXACTLY: same colors, prints, text and logos (letter for letter), stripes and pattern spacing, '
+            'collar, buttons, pockets, cuffs, hem, fading and visible wear. Do not add, remove, redraw or invent any print, text, logo or detail. '
+            'If a part of the garment is not visible in image 2, keep it plain and consistent rather than inventing details. '
+            + size_txt +
+            'Natural realistic drape and fit. Photorealistic, vertical 4:5.')
+
+
+def tryon_prompt(p, mid=None, pose='front'):
+    """着せる頼み文（純粋関数・テスト対象）。12/6 の4人（MODEL_V2）は tryon_prompt_v2、それ以外は今までの文のまま"""
+    if mid in MODEL_V2:
+        return tryon_prompt_v2(p, mid, pose)
     size = []
     for w, en in (('身幅', 'chest width (flat)'), ('着丈', 'body length'), ('肩幅', 'shoulder width'), ('袖丈', 'sleeve length')):
         v = spec_cm(p, w)
@@ -898,35 +1113,164 @@ def tryon_prompt(p):
             'Natural realistic drape and fit. Keep the gray trousers and white sneakers. Photorealistic, vertical 4:5.')
 
 
+TRYON_CHECK_YEN = 3.0     # 検品1回の前に、月の上限にこれだけ余裕があるかを見る（実績は1枚 約0.8〜1.2円）
+
+
+class TryonStop(Exception):
+    """この回はもう AI を呼ばない（残高切れ 402・回数の上限 429）"""
+
+
+def _tryon_generate(p, mid, pose, tier, src_url, od, name, budget):
+    """1枚だけ作って od/name に置く → この1枚の円。お金の上限・STOP は呼ぶ前に見る（呼び出し側）"""
+    model, gen = (TRYON_CHEAP_MODEL, TRYON_CHEAP_GEN) if tier == 'cheap' else (PRO_IMAGE_MODEL, MODEL_GEN)
+    sku = p.get('sku')
+    model_im = load_image('/' + os.path.relpath(os.path.join(MODEL_DIR, MODEL_PICK[mid] + '.jpg'), ROOT))
+    g_im = load_image(src_url)
+    g_im.thumbnail((1200, 1500))
+    text = tryon_pose_text(pose) + (tryon_prompt(p, mid, pose) if mid in MODEL_V2 else tryon_prompt(p) if pose == 'front' else tryon_prompt(p).replace('same face, hair, body shape, pose, background, lighting and camera', 'same face, hair, body shape, background and lighting'))
+    try:
+        res, y = gemini_logged(budget, sku, f'着せる試し {mid} {pose}' + (' cheap（安い型）' if tier == 'cheap' else ''), model,
+                               [img_part(model_im), img_part(g_im), {'text': text}], gen, images=1)
+    except RuntimeError as e:
+        if 'HTTP 402' in str(e) or 'HTTP 429' in str(e):
+            raise TryonStop(str(e)[:160])
+        raise
+    if y > TRYON_PER_IMAGE_YEN:
+        Budget.stop(f'着せる試し {sku} の1枚が {y:.1f}円（上限 {TRYON_PER_IMAGE_YEN:.0f}円）')
+    image_from_response(res).save(os.path.join(od, name), quality=90, optimize=True)
+    g_im.save(os.path.join(od, f'{sku}_src.jpg' if pose != 'back' else f'{sku}_src_back.jpg'), quality=85)
+    return y
+
+
+def _tryon_check_file(p, pose, od, name, budget):
+    """作った絵をその場で検品 →（状態, 理由, 中身, 円）。検品できない時は「システム障害」（載せない）"""
+    from PIL import Image
+    src = os.path.join(od, f'{p.get("sku")}_src_back.jpg' if pose == 'back' else f'{p.get("sku")}_src.jpg')
+    if os.path.exists(STOP_FILE) or not budget.can_spend(TRYON_CHECK_YEN):
+        return 'システム障害', '検品せず（お金の上限・STOP）', {}, 0.0
+    if not os.path.exists(src):
+        return 'システム障害', '元の写真が無い', {}, 0.0
+    before = budget.spent
+    try:
+        st, why, det = tryon_check_one(Image.open(src).convert('RGB'), Image.open(os.path.join(od, name)).convert('RGB'), p.get('sku'), budget, p, pose)
+    except ApiStop as e:
+        raise TryonStop(str(e))
+    except Exception as e:
+        st, why, det = 'システム障害', f'検品が途中で失敗：{str(e)[:120]}', {}
+    return st, why, det, budget.spent - before
+
+
+def _save_check(od, results):
+    """その場の検品の結果を CHECK_detail.json に足し（同じ名前は新しい方）、CHECK.txt に追記する"""
+    if not results:
+        return
+    dp = os.path.join(od, 'CHECK_detail.json')
+    try:
+        details = json.load(open(dp, encoding='utf-8')) if os.path.exists(dp) else {}
+    except Exception:
+        details = {}
+    for name, d in results:
+        details[name] = d
+    with open(dp, 'w', encoding='utf-8') as fh:
+        json.dump(details, fh, ensure_ascii=False, indent=1)
+    with open(os.path.join(od, 'CHECK.txt'), 'a', encoding='utf-8') as fh:
+        fh.write(f'その場の検品 v5（{now_jst():%Y-%m-%d %H:%M}・型 {TEXT_MODEL}）\n'
+                 + '\n'.join(f'{n}：{d.get("状態")}（{d.get("型", "")}）' + (f'　{d.get("理由")}' if d.get('理由') else '') for n, d in results) + '\n')
+
+
 def make_tryon(products, budget):
-    """TRYON_REQUEST の組を作り、tryon/YYYYMMDD/ に置く（商品データ・サイトは変えない）"""
-    pairs = tryon_requests(open(TRYON_FILE, encoding='utf-8').read())
+    """TRYON_REQUEST の組を作り、tryon/YYYYMMDD/ に置く（商品データ・サイトは変えない）。
+    2026-12-07：正面は「安い型で作る→その場で検品→不合格（検品できない時も）なら上の型で1回だけ作り直す→それも検品」。
+    合格した絵だけを <品番>_<モデル>.jpg にする（掲載 TRYPUBLISH はこの名前の合格だけ）。どちらの型で作ったか・検品の結果は README と台帳（csv）に残す。
+    行の後ろに pro で最初から上の型・cheap で安い型だけ。後ろ姿（back）・胸から上（bust）は今までどおり上の型で作り、検品だけその場でする（載せない）。"""
+    text = open(TRYON_FILE, encoding='utf-8').read()
+    pairs = tryon_requests(text)
+    poses = tryon_poses(text)
+    modes = tryon_modes(text)
     by = {p.get('sku'): p for p in products}
     od = os.path.join(TRYON_DIR, now_jst().strftime('%Y%m%d')); os.makedirs(od, exist_ok=True)
-    lines = [f'着せる試し（{now_jst():%Y-%m-%d %H:%M}・型 {PRO_IMAGE_MODEL}）']
+    lines = [f'===== 着せる試し（{now_jst():%Y-%m-%d %H:%M}・安い型 {TRYON_CHEAP_MODEL}→落ちたら上の型 {PRO_IMAGE_MODEL}・行の後ろの pro／cheap で変える・検品 v5） =====']
+    results = []
+    stopped = ''
+
+    def say(t):
+        lines.append(t); log(t)
+
     for sku, mid in pairs:
+        if stopped:
+            say(f'{sku} {mid}：作らず（この回は止めた：{stopped}）'); continue
         p = by.get(sku)
         if not p:
-            lines.append(f'{sku} {mid}：商品データに無い'); log(lines[-1]); continue
-        if os.path.exists(STOP_FILE) or not budget.can_spend(TRYON_PER_IMAGE_YEN):
-            lines.append(f'{sku} {mid}：お金の上限で作らず'); log(lines[-1]); continue
-        try:
-            model_im = load_image('/' + os.path.relpath(os.path.join(MODEL_DIR, MODEL_PICK[mid] + '.jpg'), ROOT))
-            g_im = load_image((p.get('images') or [None])[0])
-            g_im.thumbnail((1200, 1500))
-            before = budget.spent
-            res, y = gemini_logged(budget, sku, f'着せる試し {mid}', PRO_IMAGE_MODEL,
-                                   [img_part(model_im), img_part(g_im), {'text': tryon_prompt(p)}], MODEL_GEN, images=1)
-            if y > TRYON_PER_IMAGE_YEN:
-                Budget.stop(f'着せる試し {sku} の1枚が {y:.1f}円（上限 {TRYON_PER_IMAGE_YEN:.0f}円）')
-            image_from_response(res).save(os.path.join(od, f'{sku}_{mid}.jpg'), quality=90, optimize=True)
-            g_im.save(os.path.join(od, f'{sku}_src.jpg'), quality=85)
-            lines.append(f'{sku}_{mid}.jpg：{budget.spent - before:.2f}円')
-        except Exception as e:
-            lines.append(f'{sku} {mid}：失敗 {e!r}'[:300])
-        log(lines[-1])
-    with open(os.path.join(od, 'README.txt'), 'w', encoding='utf-8') as f:
-        f.write('\n'.join(lines) + '\n')
+            say(f'{sku} {mid}：商品データに無い'); continue
+        kind = garment_kind(p) if mid in MODEL_V2 else 'top'
+        if kind is None:
+            say(f'{sku} {mid}：作らず（服の種類が トップス・アウター・パンツ のどれでもない：{p.get("category")}）'); continue
+        if kind == 'bottom' and not bottom_width_ok(p):
+            say(f'{sku} {mid}：作らず（ズボンの実寸に わたり幅・裾幅 のどちらも無い＝太さを確かめられない。採寸して説明に足してから）'); continue
+        mode = modes.get((sku, mid), 'auto')
+        sku_poses = poses.get(sku, ['front'])
+        if mode == 'cheap' and sku_poses != ['front']:
+            say(f'{sku} {mid}：安い型（cheap）は front だけ作る（{"・".join(x for x in sku_poses if x != "front")} は作らず）')
+            sku_poses = ['front']
+        if kind == 'bottom' and sku_poses != ['front']:
+            say(f'{sku} {mid}：パンツは front だけ作る（{"・".join(x for x in sku_poses if x != "front")} は作らず）')
+            sku_poses = ['front']
+        for pose in sku_poses:
+            if stopped:
+                break
+            src_url = back_image(p) if pose == 'back' else front_image(p) if mid in MODEL_V2 else (p.get('images') or [None])[0]
+            final = tryon_out_name(sku, mid, pose)
+            if not src_url:
+                say(f'{final}：背面の写真（v2_back）が無いので作らず'); continue
+            tiers = TRYON_TIERS[mode] if pose == 'front' else ('pro',)
+            passed, notes = None, []
+            for n, tier in enumerate(tiers):
+                name = tryon_try_name(sku, mid, tier) if pose == 'front' else final
+                model = TRYON_CHEAP_MODEL if tier == 'cheap' else PRO_IMAGE_MODEL
+                if os.path.exists(STOP_FILE) or not budget.can_spend(TRYON_PER_IMAGE_YEN):
+                    say(f'{name}：お金の上限（1枚 {TRYON_PER_IMAGE_YEN:.0f}円・月 {MONTH_CAP_YEN:.0f}円）か STOP で作らず'); notes.append(f'{tier} 上限で作らず'); break
+                try:
+                    y = _tryon_generate(p, mid, pose, tier, src_url, od, name, budget)
+                except TryonStop as e:
+                    stopped = str(e)[:120]; say(f'{name}：止めた（残高切れ・回数の上限。この回の残りは呼ばない）：{stopped}'); break
+                except Exception as e:
+                    say(f'{name}：失敗 {e!r}'[:300]); notes.append(f'{tier} 作れず'); continue
+                try:
+                    st, why, det, cy = _tryon_check_file(p, pose, od, name, budget)
+                except TryonStop as e:
+                    stopped = str(e)[:120]
+                    st, why, det, cy = 'システム障害', f'検品の途中で止めた：{stopped}', {}, 0.0
+                say(f'{name}：{y:.2f}円・検品 {st}（{cy:.2f}円）' + (f'　{why}' if why else ''))
+                notes.append(f'{tier} {st}')
+                budget.note(sku, f'着用画像の結果 {mid} {pose} {tier}：{st}', model, 1 if st == '合格' else 0)
+                d = dict(det or {}, 状態=st, 理由=why, 型=model)
+                if st == '合格':
+                    passed = (name, d)
+                    break
+                results.append((name, d))
+                if stopped:
+                    break
+            if pose != 'front':
+                if passed:
+                    results.append(passed)
+                continue
+            if passed:
+                name, d = passed
+                if os.path.exists(os.path.join(od, final)):
+                    results.append((name, d))
+                    say(f'{final}：前の絵があるので上書きせず（合格の絵は {name} のまま・掲載には使わない）')
+                else:
+                    os.replace(os.path.join(od, name), os.path.join(od, final))
+                    results.append((final, d))
+                    say(f'{final}：合格（{d["型"]} で作った・{"→".join(notes)}）')
+            elif notes:
+                why = '安い型だけの指定なので作り直さない' if mode == 'cheap' else '上の型だけの指定' if mode == 'pro' else '安い型も上の型も合格せず'
+                say(f'{final}：作らず（{why}：{"→".join(notes)}）')
+    _save_check(od, results)
+    # 2026-12-06：上書きでなく追記にする（同じ日に2回動かすと前の回の行が消えていたため）。回ごとに見出し行（=====）を付ける
+    rp = os.path.join(od, 'README.txt')
+    with open(rp, 'a', encoding='utf-8') as f:
+        f.write(('\n' if os.path.exists(rp) and os.path.getsize(rp) else '') + '\n'.join(lines) + '\n')
     for name in sorted(os.listdir(od)):
         if name.endswith('.jpg') and '_src' not in name:
             dump_b64(os.path.join(od, name))
@@ -938,40 +1282,95 @@ def make_tryon(products, budget):
 # 元の写真と着せた写真を別のAIに見比べさせ、1項目でも「違う」「分からない」があれば載せない。
 # 11/27 の10点で、ハーレーのロゴの文字崩れ（K10856）と、半袖のニットが長袖になった（K11488）を止められるかで確かめる。
 
-def tryon_check_prompt():
-    items = ', '.join(f'"{k}"' for k in CHECK_ITEMS)
+CHECK_DESC = {
+    'text_logo': 'every letter of any text, logo or brand name (spelling must match exactly)',
+    'print_pattern': 'graphics, prints, stripes, checks, pattern layout and spacing',
+    'color': 'garment colors and fading',
+    'sleeve_length': 'short vs long sleeves and where the sleeve ends',
+    'neckline_collar': 'neckline, collar, hood shape',
+    # 2026-12-07：数と並びを厳しく（安い型がボタンの並びを崩した）
+    'buttons_pockets': 'the EXACT number of buttons, snaps, zips and pockets you can see, AND their arrangement '
+                       '(spacing, rows, single or double breasted, which side, flap or no flap); answer "same" only if both the count and the layout match',
+    'garment_type': 'same kind of garment',
+    'no_added_details': 'nothing added that is not in image 1 (new text, graphics, pockets, logos)',
+    # 2026-12-07：太さ・丈（12/6 ズボン K11308 が実物より細く描かれた）
+    'silhouette_width': 'body width / leg width and overall silhouette (straight, tapered, flared, boxy, slim): '
+                        'answer "different" if image 2 draws the garment noticeably slimmer or wider than image 1 and the real measurements',
+    'length': 'garment length: where the hem ends on the body (body length of a top, leg length and hem position of trousers) '
+              'must match image 1 and the real measurements',
+}
+
+
+def fit_measures(p):
+    """検品の判断材料にする実寸の文（無ければ空・純粋関数・テスト対象）：身幅・着丈・わたり幅・裾幅・股下"""
+    got = []
+    for word, en in (('身幅', 'chest width (flat)'), ('着丈', 'body length'), ('わたり幅?', 'thigh width (flat)'),
+                     ('裾幅', 'hem width (flat)'), ('股下', 'inseam')):
+        v = spec_cm(p or {}, word)
+        if v:
+            got.append(f'{en} {v:g} cm')
+    return ('Real measurements of this garment: ' + ', '.join(got) + '. Use them to judge silhouette_width and length. ') if got else ''
+
+
+def check_items_for(pose='front'):
+    """向きごとの検品の項目（純粋関数・テスト対象）。胸から上（bust）は丈と袖が写らないので見ない"""
+    return tuple(k for k in CHECK_ITEMS if not (pose == 'bust' and k in ('length', 'sleeve_length')))
+
+
+def tryon_check_prompt(measures='', items=CHECK_ITEMS, pose='front'):
+    keys = ', '.join(f'"{k}"' for k in items)
+    view = {'back': 'Both images show the BACK of the garment. ',
+            'bust': 'Image 2 is a close-up from the chest up: judge only what is visible in both images. '}.get(pose, '')
     return ('Image 1 is the ORIGINAL photo of a real one-of-a-kind second-hand garment. Image 2 is an AI-generated photo of a model wearing it. '
-            'Check strictly whether the garment in image 2 is the SAME as in image 1. Compare: '
-            'text_logo = every letter of any text, logo or brand name (spelling must match exactly); '
-            'print_pattern = graphics, prints, stripes, checks, pattern layout and spacing; color = garment colors and fading; '
-            'sleeve_length = short vs long sleeves and where the sleeve ends; neckline_collar = neckline, collar, hood shape; '
-            'buttons_pockets = number and position of buttons, zips and pockets; garment_type = same kind of garment; '
-            'no_added_details = nothing added that is not in image 1 (new text, graphics, pockets, logos). '
+            + view + 'Check strictly whether the garment in image 2 is the SAME as in image 1. Compare: '
+            + '; '.join(f'{k} = {CHECK_DESC[k]}' for k in items) + '. ' + measures +
             'For each item answer "same", "different" or "unsure" (use "unsure" if you cannot see it clearly in both images). '
-            f'Return JSON only: {{"items": {{{items}: "same|different|unsure"}}, "problem": "short reason in Japanese, empty if all same"}}')
+            f'Return JSON only: {{"items": {{{keys}: "same|different|unsure"}}, "problem": "short reason in Japanese, empty if all same"}}')
 
 
-def tryon_verdict(j):
+def tryon_verdict(j, items=CHECK_ITEMS):
     """検品の返事 →（載せてよいか, 理由）。全部の項目が same のときだけ True（純粋関数・テスト対象）"""
     if isinstance(j, list):
         j = j[0] if j else {}
-    items = (j or {}).get('items') or {}
-    bad = [k for k in CHECK_ITEMS if str(items.get(k, '')).strip().lower() != 'same']
+    got = (j or {}).get('items') or {}
+    bad = [k for k in items if str(got.get(k, '')).strip().lower() != 'same']
     if not bad:
         return True, ''
-    return False, ('・'.join(f'{k}={items.get(k, "無回答")}' for k in bad) + ' ' + str((j or {}).get('problem', ''))).strip()[:200]
+    return False, ('・'.join(f'{k}={got.get(k, "無回答")}' for k in bad) + ' ' + str((j or {}).get('problem', ''))).strip()[:200]
 
 
-def tryon_check(src, out, sku, budget):
+def fit_status(j, items=CHECK_ITEMS):
+    """検品の返事 →（状態, 理由）。different が1つでもあれば不一致・same 以外があれば判定不能・全部 same で合格（純粋関数・テスト対象）"""
+    if isinstance(j, list):
+        j = j[0] if j else {}
+    ok, why = tryon_verdict(j, items)
+    if ok:
+        return '合格', ''
+    got = (j or {}).get('items') or {}
+    return ('不一致' if any(str(got.get(k, '')).strip().lower() == 'different' for k in items) else '判定不能'), why
+
+
+def tryon_check(src, out, sku, budget, p=None, pose='front'):
+    """2枚を見比べる検品（CHECK_ITEMS）→（載せてよいか, 理由）"""
+    st, why, _ = tryon_fit_check(src, out, sku, budget, p, pose)
+    return st == '合格', why
+
+
+def tryon_fit_check(src, out, sku, budget, p=None, pose='front'):
+    """2枚を見比べる検品（CHECK_ITEMS・実寸つき）→（状態, 理由, 返事）。2026-12-07 から v4 のあとに足す（太さ・丈・ボタンの並び）"""
+    items = check_items_for(pose)
     a, b = src.copy(), out.copy()
     a.thumbnail((1024, 1024)); b.thumbnail((1024, 1024))
-    res, _ = gemini_logged(budget, sku, '着せた写真の検品', TEXT_MODEL, [img_part(a), img_part(b), {'text': tryon_check_prompt()}],
-                           {'temperature': 0, 'responseMimeType': 'application/json', 'maxOutputTokens': 1200,
-                            'thinkingConfig': {'thinkingBudget': 512}})
+    res, _ = _api(gemini_logged, budget, sku, '着せた写真の検品（太さ・丈ほか）', TEXT_MODEL,
+                  [img_part(a), img_part(b), {'text': tryon_check_prompt(fit_measures(p), items, pose)}],
+                  {'temperature': 0, 'responseMimeType': 'application/json', 'maxOutputTokens': 1200,
+                   'thinkingConfig': {'thinkingBudget': 512}})
     try:
-        return tryon_verdict(json_of(res))
+        j = json_of(res)
     except Exception:
-        return False, f'検品の返事が読めない：{text_of(res)[:80]}'
+        return '判定不能', f'検品の返事が読めない：{text_of(res)[:80]}', {}
+    st, why = fit_status(j, items)
+    return st, why, j
 
 
 # ===== 検品 v2（2026-11-28：ChatGPT・Manus・Gemini の3つの答えから） ==================================
@@ -1346,9 +1745,49 @@ def tryon_check_v4(src, out, sku, budget):
     return status, '・'.join(why)[:400], detail
 
 
-def check_tryon_folder(budget):
+STATUS_ORDER = ('不一致', 'システム障害', '判定不能', '合格')   # 2つの検品の結果を合わせる時は、左ほど強い
+
+
+def combine_status(*sts):
+    """2つの検品の状態を合わせる（純粋関数・テスト対象）。1つでも不一致なら不一致・全部合格の時だけ合格"""
+    for s in STATUS_ORDER:
+        if s in sts:
+            return s
+    return 'システム障害'
+
+
+def tryon_check_one(src, out, sku, budget, p=None, pose='front'):
+    """検品 v5（2026-12-07）→（状態, 理由, 中身）。v4.2（1枚ずつ書き出して Python で比べる）に合格した物だけ、
+    2枚を見比べる検品（CHECK_ITEMS：太さ・丈・ボタンとポケットの数と並び ほか・実寸つき）を足す。両方とも合格で「合格」。
+    胸から上（bust）は袖・裾が写らず v4.2 が測れないので、見比べの検品（丈・袖を除く）だけ。"""
+    if pose == 'bust':
+        st, why, j = tryon_fit_check(src, out, sku, budget, p, pose)
+        return st, why, {'見比べ': j, '検品': 'v5（見比べだけ）'}
+    st4, why4, det = tryon_check_v4(src, out, sku, budget)
+    det = dict(det or {}, 検品='v5')
+    if st4 != '合格':
+        return st4, why4, det
+    st, why, j = tryon_fit_check(src, out, sku, budget, p, pose)
+    det['見比べ'] = j
+    return combine_status(st4, st), why, det
+
+
+CHECK_NAME_RX = r'(K\d{5})_([MF]0[1-8])(?:_(cheap|pro|back|bust))?\.jpg$'   # 2026-12-07：正面・安い型・上の型・後ろ姿・胸から上を検品する
+
+
+def check_target(name):
+    """ファイル名 →（品番, モデル, 向き, 元の写真の名前）。検品しない名前は None（純粋関数・テスト対象）"""
+    m = re.match(CHECK_NAME_RX, name)
+    if not m:
+        return None
+    pose = m.group(3) if m.group(3) in ('back', 'bust') else 'front'
+    return m.group(1), m.group(2), pose, f'{m.group(1)}_src_back.jpg' if pose == 'back' else f'{m.group(1)}_src.jpg'
+
+
+def check_tryon_folder(budget, products=None):
     from PIL import Image
     folders = re.findall(r'\b(\d{8})\b', open(TRYCHECK_FILE, encoding='utf-8').read())
+    by = {str(p.get('sku', '')).upper(): p for p in (products or [])}
     stopped = ''
     for f in folders:
         od = os.path.join(TRYON_DIR, f)
@@ -1356,29 +1795,32 @@ def check_tryon_folder(budget):
             log(f'検品：{od} が無い'); continue
         rows, details, count = [], {}, {k: 0 for k in V4_STATUS}
         for name in sorted(os.listdir(od)):
-            m = re.match(r'(K\d{5})_([MF]0[1-4])\.jpg$', name)
-            if not m:
+            t = check_target(name)
+            if not t:
                 continue
-            src = os.path.join(od, f'{m.group(1)}_src.jpg')
+            sku, _mid, pose, src_name = t
+            src = os.path.join(od, src_name)
             if stopped:
                 status, why, detail = 'システム障害', f'この回は止めた：{stopped}', {}
-            elif not os.path.exists(src) or not budget.can_spend(3.0):
-                status, why, detail = 'システム障害', '元の写真が無い・お金の上限', {}
+            elif not os.path.exists(src) or not budget.can_spend(TRYON_CHECK_YEN):
+                status, why, detail = 'システム障害', f'元の写真（{src_name}）が無い・お金の上限', {}
             else:
                 try:
-                    status, why, detail = tryon_check_v4(Image.open(src).convert('RGB'), Image.open(os.path.join(od, name)).convert('RGB'), m.group(1), budget)
+                    status, why, detail = tryon_check_one(Image.open(src).convert('RGB'), Image.open(os.path.join(od, name)).convert('RGB'),
+                                                          sku, budget, by.get(sku), pose)
                 except ApiStop as e:
                     stopped = str(e)[:120]
                     status, why, detail = 'システム障害', f'残高切れ・回数の上限（この回の残りは呼ばない）：{stopped}', {}
                 except Exception as e:
                     status, why, detail = 'システム障害', f'検品が途中で失敗：{str(e)[:120]}', {}
             count[status] += 1
-            rows.append(f'{name}：{status}' + ('（載せてよい）' if status == '合格' else '（載せない）') + (f'　{why}' if why else ''))
+            on_site = re.match(r'(K\d{5})_([MF]0[1-8])\.jpg$', name) and status == '合格'
+            rows.append(f'{name}：{status}' + ('（載せてよい）' if on_site else '（載せない）') + (f'　{why}' if why else ''))
             details[name] = dict(detail, 状態=status)
             log(rows[-1])
         with open(os.path.join(od, 'CHECK.txt'), 'w', encoding='utf-8') as fh:
-            fh.write(f'検品 v4.2（{now_jst():%Y-%m-%d %H:%M}・型 {TEXT_MODEL}）　' + '・'.join(f'{k}{v}' for k, v in count.items()) + '\n'
-                     + '\n'.join(rows) + '\n')
+            fh.write(f'検品 v5（{now_jst():%Y-%m-%d %H:%M}・型 {TEXT_MODEL}・v4.2＋見比べ（太さ・丈）・載せるのは <品番>_<モデル>.jpg の合格だけ）　'
+                     + '・'.join(f'{k}{v}' for k, v in count.items()) + '\n' + '\n'.join(rows) + '\n')
         with open(os.path.join(od, 'CHECK_detail.json'), 'w', encoding='utf-8') as fh:
             json.dump(details, fh, ensure_ascii=False, indent=1)
     os.remove(TRYCHECK_FILE)
@@ -1398,7 +1840,7 @@ def publish_plan(products, details, folder):
     by = {str(p.get('sku', '')).upper(): p for p in products}
     out = []
     for name, d in sorted((details or {}).items()):
-        m = re.match(r'(K\d{5})_([MF]0[1-4])\.jpg$', name)
+        m = re.match(r'(K\d{5})_([MF]0[1-8])\.jpg$', name)
         if not m or (d or {}).get('状態') != '合格':
             continue
         p = by.get(m.group(1))
@@ -1815,7 +2257,7 @@ def _main():
         changed = changed or 1
     elif os.path.exists(TRYCHECK_FILE):
         budget = Budget(products)
-        check_tryon_folder(budget)
+        check_tryon_folder(budget, products)
         log(f'今月のこの処理のAI代（概算）：{budget.spent:.1f}円／上限 {MONTH_CAP_YEN:.0f}円')
         changed = changed or 1
     elif os.path.exists(TRYON_FILE):

@@ -14,7 +14,7 @@ v2で変わったこと
 - アクセス解析：CF_BEACON_TOKEN に Cloudflare Web Analytics のトークンを入れると全ページに計測タグが入る
 - トップの写真：HERO_IMAGE（店内の写真）。写真の上にGoogleマップへのリンク
 """
-import json, os, html, re, math, datetime, glob, unicodedata
+import json, os, sys, html, re, math, datetime, glob, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://kobanzame-kawagoe.com'   # 独自ドメイン取得後はここだけ差し替える
@@ -70,6 +70,13 @@ INDEXNOW_KEY = 'b3c3d1957f5e906d6ace2608040a7e04'
 ADDR = {'ja': '〒350-0062 埼玉県川越市元町1-14-5', 'en': '1-14-5 Motomachi, Kawagoe, Saitama 350-0062, Japan'}
 
 products = json.load(open(os.path.join(ROOT, 'data/products.json'), encoding='utf-8'))
+# 2026-12-06 商品写真の向きを正しくする（21番 AI の判定 → 67番が photo_rotate を書く → ここで回す。tools/photo_rotate.py）
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import photo_rotate as _photo_rotate
+    _photo_rotate.apply_rotations(ROOT, products)
+except Exception as _e:   # 失敗してもサイトづくりは止めない
+    print(f'  [向き] 回す処理を飛ばしました: {_e}')
 _en_path = os.path.join(ROOT, 'data/products_en.json')
 EN = json.load(open(_en_path, encoding='utf-8')) if os.path.exists(_en_path) else {}
 # 2026-12-05 龍さん「タイ語と台湾にも対応」：日本語・英語のほかの言語（/th/・/zh-tw/）。中身と止め方は tools/site_i18n.py。

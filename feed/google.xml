@@ -72,7 +72,6 @@
       <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11511/05.jpg</g:additional_image_link>
       <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11511/06.jpg</g:additional_image_link>
       <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11511/07.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11511/08.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
       <g:price>9680 JPY</g:price>
       <g:condition>used</g:condition>
@@ -128,7 +127,7 @@
       <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11525/10.jpg</g:additional_image_link>
       <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11525/11.jpg</g:additional_image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>85800 JPY</g:price>
+      <g:price>19800 JPY</g:price>
       <g:condition>used</g:condition>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>メンズ &gt; アウター &gt; レザージャケット</g:product_type>
@@ -503,8 +502,8 @@
     </item>
     <item>
       <g:id>K11492</g:id>
-      <title>1970〜80年代頃 インディゴブルー デニムパンツ メンズ 古着</title>
-      <description>1970〜80年代頃のヴィンテージデニム。ストーンウォッシュのミディアムブルーに、シルバーリベットとゴールドステッチが映える一本です。</description>
+      <title>1970〜80年代頃 Wrangler インディゴブルー デニムパンツ メンズ 古着</title>
+      <description>Wrangler のジーンズ。色落ちの少ない濃いインディゴの生地に、銅色のリベットとゴールドステッチ、後ろポケットに Wrangler の革パッチ。</description>
       <link>https://kobanzame-kawagoe.com/journal/k11492/</link>
       <g:image_link>https://kobanzame-kawagoe.com/assets/products/k11492/v2_front.jpg</g:image_link>
       <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11492/v2_back.jpg</g:additional_image_link>
@@ -520,18 +519,19 @@
       <g:availability>in_stock</g:availability>
       <g:price>7480 JPY</g:price>
       <g:condition>used</g:condition>
+      <g:brand>Wrangler</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>メンズ &gt; パンツ &gt; デニム</g:product_type>
       <g:gender>male</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>インディゴブルー・ミディアムウォッシュ、ストーンウォッシュ加工</g:color>
+      <g:color>濃いインディゴブルー</g:color>
       <g:size>ウエスト80cm</g:size>
       <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
     </item>
     <item>
       <g:id>K11552</g:id>
       <title>1980〜90年代頃 WPL 11935 ライトブルー デニムパンツ メンズ</title>
-      <description>薄色ウォッシュのコットンデニム、ブーツカットシルエット。右脚から左脚にかけて黄色いペイントが飛び散り、それ自体が個性になっています。</description>
+      <description>薄色ウォッシュのコットンデニム、ブーツカットシルエット。右脚から左脚にかけて黄色いペイントの飛び散りがあります。</description>
       <link>https://kobanzame-kawagoe.com/journal/k11552-wpl-11935/</link>
       <g:image_link>https://kobanzame-kawagoe.com/assets/products/k11552/v2_front.jpg</g:image_link>
       <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11552/v2_back.jpg</g:additional_image_link>
@@ -957,27 +957,6 @@
       <g:product_type>アクセサリー &gt; ネックレス</g:product_type>
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
-    </item>
-    <item>
-      <g:id>K11290</g:id>
-      <title>GAW カレンシルバーチャームのネックレス</title>
-      <description>カレンシルバーのチャームを小判鮫で加工して仕立てたオリジナル（GAW）のネックレス。四つ葉型のトップにハンマードテクスチャーが入っています。</description>
-      <link>https://kobanzame-kawagoe.com/journal/k11290/</link>
-      <g:image_link>https://kobanzame-kawagoe.com/assets/products/k11290/01.jpg</g:image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11290/02.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11290/03.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11290/04.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11290/05.jpg</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>4950 JPY</g:price>
-      <g:condition>used</g:condition>
-      <g:brand>GAW</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>アクセサリー &gt; ネックレス</g:product_type>
-      <g:gender>unisex</g:gender>
-      <g:age_group>adult</g:age_group>
-      <g:color>カレンシルバー</g:color>
       <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
     </item>
     <item>

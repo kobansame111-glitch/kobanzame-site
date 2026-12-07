@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-07",
  "shop": "古着屋 小判鮫（KOBANZAME）",
  "site": "https://kobanzame-kawagoe.com/",
  "currency": "JPY",
  "note": "小判鮫（古着屋・埼玉県川越市）の公開中の商品の一覧です。商品はすべて一点ものです。\"availability\" が \"sold\" の品（status_label が SOLD）は売れていて買えません。価格は税込・送料込み（国内）の日本円です。",
  "count": 101,
- "in_stock_count": 75,
+ "in_stock_count": 74,
  "items": [
   {
    "sku": "K11493",
@@ -70,8 +70,7 @@
     "https://kobanzame-kawagoe.com/assets/products/k11511/04.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11511/05.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11511/06.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11511/07.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11511/08.jpg"
+    "https://kobanzame-kawagoe.com/assets/products/k11511/07.jpg"
    ]
   },
   {
@@ -102,8 +101,7 @@
     "https://kobanzame-kawagoe.com/assets/products/k11453/16.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11453/17.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11453/18.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11453/19.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11453/20.jpg"
+    "https://kobanzame-kawagoe.com/assets/products/k11453/19.jpg"
    ]
   },
   {
@@ -111,7 +109,7 @@
    "name": "1980〜90年代頃 ダークブラウン レザーボンバージャケット メンズ 古着",
    "brand": "表記なし",
    "size": "身幅46cm",
-   "price_jpy_tax_incl": 85800,
+   "price_jpy_tax_incl": 19800,
    "availability": "in_stock",
    "status_label": "在庫あり（1点）",
    "url": "https://kobanzame-kawagoe.com/journal/k11525/",
@@ -527,8 +525,8 @@
   },
   {
    "sku": "K11492",
-   "name": "1970〜80年代頃 インディゴブルー デニムパンツ メンズ 古着",
-   "brand": "表記なし",
+   "name": "1970〜80年代頃 Wrangler インディゴブルー デニムパンツ メンズ 古着",
+   "brand": "Wrangler",
    "size": "ウエスト80cm",
    "price_jpy_tax_incl": 7480,
    "availability": "in_stock",
@@ -551,8 +549,7 @@
     "https://kobanzame-kawagoe.com/assets/products/k11492/14.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11492/15.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11492/16.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11492/17.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11492/18.jpg"
+    "https://kobanzame-kawagoe.com/assets/products/k11492/17.jpg"
    ]
   },
   {
@@ -951,23 +948,6 @@
     "https://kobanzame-kawagoe.com/assets/products/k11517/09.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11517/10.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11517/11.jpg"
-   ]
-  },
-  {
-   "sku": "K11290",
-   "name": "GAW カレンシルバーチャームのネックレス",
-   "brand": "GAW",
-   "size": "",
-   "price_jpy_tax_incl": 4950,
-   "availability": "in_stock",
-   "status_label": "在庫あり（1点）",
-   "url": "https://kobanzame-kawagoe.com/journal/k11290/",
-   "images": [
-    "https://kobanzame-kawagoe.com/assets/products/k11290/01.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11290/02.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11290/03.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11290/04.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11290/05.jpg"
    ]
   },
   {
@@ -1971,6 +1951,23 @@
     "https://kobanzame-kawagoe.com/assets/products/k11466/10.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11466/11.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11466/12.jpg"
+   ]
+  },
+  {
+   "sku": "K11290",
+   "name": "GAW カレンシルバーチャームのネックレス",
+   "brand": "GAW",
+   "size": "",
+   "price_jpy_tax_incl": 4950,
+   "availability": "sold",
+   "status_label": "SOLD",
+   "url": "https://kobanzame-kawagoe.com/journal/k11290/",
+   "images": [
+    "https://kobanzame-kawagoe.com/assets/products/k11290/01.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11290/02.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11290/03.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11290/04.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11290/05.jpg"
    ]
   },
   {
