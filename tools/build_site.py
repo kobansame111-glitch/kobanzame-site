@@ -344,6 +344,7 @@ T = {
   'util': '<b>毎週水曜 新着入荷</b>　送料込み・決済確認後3日以内に発送（月・火定休を除く）',
   'nav': [('/#list', '商品一覧'), ('/blog/', 'ブログ'), ('/#store', '店舗'), ('/#faq', 'Q&amp;A')],
   'hero_h': 'One<br>of <em>One.</em>',
+  'hero_h1': '川越の古民家古着屋 小判鮫',   # 2026-12-07：見た目の「One of One.」は残し、ページの見出し（h1）に地域の言葉を出す
   'hero_p': '埼玉・川越、築約80年の古民家から。<br>国内外で買い付けたヴィンテージ古着と、オリジナルの「GAW」。<br>どれも一点もので、同じものはありません。',   # 2026-11-04 龍さん：文ごとに改行（PC・スマホとも読みやすく）
   'hero_btn': '一点ものを見る',
   'map': '地図を開く ／ 川越市元町1-14-5',
@@ -380,7 +381,7 @@ T = {
   'gm': 'Googleマップ', 'rank_new': '新品・未使用', 'rank_vin': 'ヴィンテージ（経年あり）', 'rank': '状態 {r}',
   'cats': {'outer': 'アウター', 'tops': 'トップス', 'bottoms': 'パンツ・スカート', 'dress': 'ワンピース', 'shoes': '靴', 'acc': 'アクセサリー・GAW', 'other': '小物・雑貨'},
   'nf_p': 'お探しのページは見つかりませんでした。売れた商品も、ふだんはSOLDとしてページを残しています。', 'nf_btn': 'オンラインで買える一点もの',
-  'top_title': '古着屋 小判鮫 KOBANZAME｜埼玉・川越の古民家ヴィンテージ古着店',
+  'top_title': '川越の古着屋 小判鮫｜古民家ヴィンテージショップ KOBANZAME',   # 2026-12-07 チャッピー P-1207-08：地域の言葉を先頭に
   'top_desc': '埼玉県川越市元町、築約80年の古民家で営業する古着屋 小判鮫（KOBANZAME）。国内外で買い付けたヴィンテージ古着と、オリジナルのリメイクアクセサリー「GAW」。すべて一点もの。サイトからクレジットカードで購入できます（送料込み）。',
   'jr_title': 'ジャーナル｜古着屋 小判鮫 KOBANZAME', 'jr_desc': '一点ものの古着とGAWアクセサリーの成り立ちの記録。写真と採寸つきで、掲載中の商品はクレジットカードで購入できます（送料込み）。',
   'no_en': '',
@@ -389,6 +390,7 @@ T = {
   'util': '<b>New arrivals every Wednesday</b>　Shipping included · Dispatched within 3 days of payment (closed Mon & Tue)',
   'nav': [('/en/#list', 'Shop'), ('/blog/', 'Blog'), ('/en/#store', 'Store'), ('/en/#faq', 'FAQ')],
   'hero_h': 'One<br>of <em>One.</em>',
+  'hero_h1': 'Kobanzame — a vintage clothing shop in an old house in Kawagoe',
   'hero_p': 'From an 80-year-old wooden house in Kawagoe, Saitama. Vintage clothing sourced in Japan and abroad, and our own remake line, GAW. Every piece is one of a kind.',
   'hero_btn': 'See the pieces',
   'map': 'Open map / 1-14-5 Motomachi, Kawagoe',
@@ -1053,8 +1055,10 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .maplink{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.9);border:1px solid var(--kin);color:var(--kinari);font-size:12px;letter-spacing:.06em;padding:8px 12px;text-decoration:none}
 .maplink svg{width:14px;height:14px;flex:none}
 .hero-copy{padding:32px 0 40px}
-.hero h1{font-family:var(--roman);font-weight:500;font-style:italic;font-size:clamp(56px,11vw,120px);line-height:.92;letter-spacing:.01em}
-.hero h1 em{font-style:italic;color:var(--kin)}
+.hero .hero-big{font-family:var(--roman);font-weight:500;font-style:italic;font-size:clamp(56px,11vw,120px);line-height:.92;letter-spacing:.01em}
+.hero .hero-big em{font-style:italic;color:var(--kin)}
+.hero .hero-guide{margin:14px 0 0;font-size:13px}.hero .hero-guide a{text-decoration:underline;text-underline-offset:3px}
+.hero .hero-h1{font-size:15px;font-weight:700;letter-spacing:.08em;line-height:1.6;margin:14px 0 0}
 .hero p{font-family:var(--mincho);font-size:16px;margin-top:18px;max-width:28em;color:var(--kinari)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;letter-spacing:.12em;text-decoration:none;border:1px solid var(--kin);color:var(--kinari);font-size:14px;text-align:center}
 .btn:hover{background:rgba(0,0,0,.05)}
@@ -1247,8 +1251,8 @@ header.site .hnav{justify-self:end}
 .tile .tt i{font-style:normal;font-family:var(--gothic);font-size:12px;letter-spacing:.12em;background:var(--sumi);color:var(--kinari);padding:8px 18px}
 @media(max-width:639px){.tile .tt{bottom:12px;gap:8px}.tile .tt b{font-size:14px}.tile .tt i{font-size:10px;padding:6px 10px}.menubtn{font-size:0;gap:0}}
 .hero{border-bottom:0;margin-top:56px}
-.hero h1{font-family:var(--roman);font-style:normal;font-weight:400;font-size:clamp(44px,8vw,92px);letter-spacing:0}
-.hero h1 em{font-style:normal;color:var(--kinari)}
+.hero .hero-big{font-family:var(--roman);font-style:normal;font-weight:400;font-size:clamp(44px,8vw,92px);letter-spacing:0}
+.hero .hero-big em{font-style:normal;color:var(--kinari)}
 .hero p{font-family:var(--mincho)}
 .days,.maplink{border-color:var(--line);color:var(--kinari)}
 .days b{color:var(--kinari);font-weight:600}
@@ -1858,6 +1862,20 @@ COMMON_FAQ = {
            ('Other questions?', 'Please send us an Instagram DM or an email.')],
 }
 
+# ---------- Old Pawn Notes の解説記事へのリンク（2026-12-07 チャッピー P-1207-08）----------
+# OPN（同じ運営者の英語の解説サイト）で、その品番の実物を使って書いた記事がある商品だけに出す。表は data/opn_links.json。
+try:
+    OPN_LINKS = json.load(open(os.path.join(ROOT, 'data', 'opn_links.json'), encoding='utf-8')).get('links', {})
+except Exception:
+    OPN_LINKS = {}
+def opn_html(p, lang):
+    arts = OPN_LINKS.get(str(p.get('sku', '')).upper(), [])[:2]
+    if not arts:
+        return ''
+    head_t = 'この品を使った解説記事（英語・同じ運営者の Old Pawn Notes）' if lang == 'ja' else 'Read more about this piece (Old Pawn Notes — same owner)'
+    lis = ''.join(f'<li><a href="https://oldpawnnotes.com/{esc(a["slug"])}/" rel="noopener">{esc(a["title"])}</a></li>' for a in arts)
+    return f'<details><summary>{head_t}</summary><ul class="opn">{lis}</ul></details>'
+
 def pfaq_html(p, lang):
     own = [((f.get('q_en') or f['q']) if lang == 'en' else f['q'], (f.get('a_en') or f['a']) if lang == 'en' else f['a']) for f in PFAQ.get(p['sku'], [])]
     items = own + COMMON_FAQ[lang]
@@ -2045,9 +2063,11 @@ for lang in ('ja', 'en'):
         </div>
       </div>
       <div class="hero-copy">
-        <h1>{t['hero_h']}</h1>
+        <div class="hero-big">{t['hero_h']}</div>
+        <h1 class="hero-h1">{t['hero_h1']}</h1>
         <p>{t['hero_p']}</p>
         <a class="btn" href="#list">{t['hero_btn']}</a>
+        <p class="hero-guide"><a href="{P}/guide/">{'はじめての方へ：川越で古着屋を探している方へ' if lang == 'ja' else 'First time in Kawagoe? Our shop guide'}</a></p>
       </div>
     </div>
   </section>{HERO_SLIDE_JS}
@@ -2320,6 +2340,7 @@ for lang in ('ja', 'en'):
       <details open><summary>{t['story']}</summary><div class="story">{('<p>' + esc(loc(p, 'lead', lang)) + '</p>') if loc(p, 'lead', lang) else ''}
 {loc(p, 'body_html', lang)}</div></details>
       <details><summary>{t['specs']}</summary><dl class="spec">{spec}</dl><p class="howto">{t['howto']}</p></details>
+      {opn_html(p, lang)}
       {KX.product_fit_html(p, lang, cat_of(p))}
       <details><summary>{t['delivery']}</summary><div class="story"><p>{wrap_ship(t['delivery_p'])}</p></div></details>
       {pfaq_html(p, lang)}

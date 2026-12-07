@@ -1,0 +1,173 @@
+{
+ "note": "Old Pawn Notes（同じ運営者の英語の解説サイト）で、その品番の実物を使って書いた記事。tools/build_site.py が商品ページに「この品の解説記事」として出す。OPN に記事が増えたら作り直す（品番 K+5桁 を記事の本文から拾う）。",
+ "links": {
+  "K10153": [
+   {
+    "slug": "copyright-year-on-printed-shirts",
+    "title": "Does the © year on a printed shirt tell you when it was made?"
+   }
+  ],
+  "K11191": [
+   {
+    "slug": "copyright-year-on-printed-shirts",
+    "title": "Does the © year on a printed shirt tell you when it was made?"
+   }
+  ],
+  "K11626": [
+   {
+    "slug": "french-mission-impossible-promo-tee-made-in-ireland",
+    "title": "Why is a Mission: Impossible promo tee in French, and made in Ireland?"
+   }
+  ],
+  "K10889": [
+   {
+    "slug": "how-to-tell-a-vintage-jacket-is-deadstock",
+    "title": "How can you tell a vintage jacket was never sold? Reading two paper tags"
+   }
+  ],
+  "K11181": [
+   {
+    "slug": "japanese-silver-hallmarks",
+    "title": "Japanese Silver Marks: What SV925, SV950, 純銀 and the Mint Mark Mean"
+   }
+  ],
+  "K11314": [
+   {
+    "slug": "japanese-size-tags-what-m-means",
+    "title": "What does the size on a Japanese tag mean? Reading \"M\", and why we still measure"
+   },
+   {
+    "slug": "zucca-made-in-france-japanese-brand",
+    "title": "Made in France, sold by a Tokyo company: is ZUCCa Japanese or French?"
+   }
+  ],
+  "K11438": [
+   {
+    "slug": "japanese-size-tags-what-m-means",
+    "title": "What does the size on a Japanese tag mean? Reading \"M\", and why we still measure"
+   }
+  ],
+  "K10854": [
+   {
+    "slug": "leather-bound-decanter-florence",
+    "title": "Why is a glass decanter wrapped in tooled leather?"
+   }
+  ],
+  "K10538": [
+   {
+    "slug": "made-in-italy-expressly-for-explained",
+    "title": "What does \"Made in Italy — Expressly for ___\" mean on a label?"
+   }
+  ],
+  "K11437": [
+   {
+    "slug": "reading-japanese-clothing-labels",
+    "title": "How to Read Japanese Clothing Labels: 品質表示, 取扱い方 and Care Symbols"
+   }
+  ],
+  "K11201": [
+   {
+    "slug": "rothco-bdu-issue-or-commercial",
+    "title": "Military issue or commercial? Reading the labels in a pair of Rothco BDU trousers"
+   },
+   {
+    "slug": "vintage-size-tags-europe-us",
+    "title": "European 54, Swedish 56, US \"Small Regular\": what vintage size tags mean"
+   }
+  ],
+  "K11190": [
+   {
+    "slug": "the-v-stitch-on-a-sweatshirt",
+    "title": "What is the little V stitched below a sweatshirt's collar?"
+   }
+  ],
+  "K11463": [
+   {
+    "slug": "us-desert-night-camouflage-grid",
+    "title": "Why does the US desert night parka have a grid? Reading the pattern on a 1981 parka"
+   }
+  ],
+  "K11411": [
+   {
+    "slug": "vintage-size-tags-europe-us",
+    "title": "European 54, Swedish 56, US \"Small Regular\": what vintage size tags mean"
+   }
+  ],
+  "K11419": [
+   {
+    "slug": "vintage-size-tags-europe-us",
+    "title": "European 54, Swedish 56, US \"Small Regular\": what vintage size tags mean"
+   }
+  ],
+  "K11541": [
+   {
+    "slug": "what-does-vera-pelle-mean",
+    "title": "What does \"vera pelle\" mean on a leather tag?"
+   }
+  ],
+  "K11549": [
+   {
+    "slug": "what-is-a-b3-shearling-flight-jacket",
+    "title": "What is a B-3 (shearling) flight jacket?"
+   }
+  ],
+  "K11560": [
+   {
+    "slug": "what-is-lambswool",
+    "title": "What is lambswool, and how is it different from ordinary wool?"
+   },
+   {
+    "slug": "what-is-the-woolmark",
+    "title": "What is the Woolmark (the swirl on a wool label)?"
+   }
+  ],
+  "K10835": [
+   {
+    "slug": "what-is-papillio-cork-footbed",
+    "title": "What is Papillio, and why do these sandals have a cork footbed?"
+   }
+  ],
+  "K11494": [
+   {
+    "slug": "what-makes-a-coat-a-pea-coat",
+    "title": "What makes a coat a \"pea coat\"?"
+   }
+  ],
+  "K10781": [
+   {
+    "slug": "why-boots-have-a-lug-sole",
+    "title": "Why do some boots have a chunky, toothed sole?"
+   }
+  ],
+  "K10824": [
+   {
+    "slug": "why-dress-shirts-have-a-back-pleat",
+    "title": "Why does a dress shirt have a pleat down the back?"
+   }
+  ],
+  "K10917": [
+   {
+    "slug": "why-fire-resistant-flight-trousers-say-nylon",
+    "title": "Why does a 1971 fire-resistant flight trouser label say \"nylon\"?"
+   }
+  ],
+  "K11493": [
+   {
+    "slug": "why-jackets-have-shoulder-straps",
+    "title": "What are the straps on a jacket's shoulders?"
+   }
+  ],
+  "K11263": [
+   {
+    "slug": "why-leather-vests-have-cloth-backs",
+    "title": "Why does a leather vest have a cloth back? Reading a MATCH work vest"
+   }
+  ],
+  "K11395": [
+   {
+    "slug": "why-suede-changes-shade",
+    "title": "Why does suede change shade when you stroke it?"
+   }
+  ]
+ }
+}
