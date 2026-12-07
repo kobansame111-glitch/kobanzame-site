@@ -241,11 +241,12 @@ check('部品方式：前の8人の頼み文は1文字も変えない', [pv.tryo
 check('部品方式：前の8人の頼み文（灰色のTを置き換える）', ('replacing the plain gray T-shirt' in old_tq, 'Keep the gray trousers and white sneakers' in old_tq), (True, True))
 _top = {'category': 'メンズ／アウター／ジャケット', 'genre': 'outer', 'spec': [['サイズ', '実寸 身幅58cm・着丈58cm・肩幅58cm']]}
 _tv = pv.tryon_prompt(_top, 'M06')
-check('部品方式：トップスは白Tの上に重ね、アウターは前を閉じる・黒ズボンと黒い靴は残す',
-      all(w in _tv for w in ('OVER the plain white T-shirt', 'closed at the front', 'Keep the plain black trousers and plain black shoes', 'chest width (flat) 58 cm')), True)
+check('部品方式：トップスは白Tの上に重ね、アウターは前を開ける（12/7）・黒ズボンと黒い靴は残す',
+      all(w in _tv for w in ('OVER the plain white T-shirt', 'OPEN at the front (unbuttoned or unzipped)', 'Keep the plain black trousers and plain black shoes', 'chest width (flat) 58 cm')), True)
 check('部品方式：同じ姿勢・立ち位置・カメラ・画角・背景・輪郭を動かさない',
       all(w in _tv for w in ('SAME pose', 'SAME standing position', 'SAME camera position', 'SAME framing', 'SAME background', 'head, hands and feet', 'Change ONLY')), True)
-check('部品方式：アウターでないトップスは「前を閉じる」を書かない', 'closed at the front' in pv.tryon_prompt({'category': 'トップス／ニット', 'genre': 'tops'}, 'F05'), False)
+check('部品方式：アウターでないトップスは「前を開ける」を書かない', 'OPEN at the front' in pv.tryon_prompt({'category': 'トップス／ニット', 'genre': 'tops'}, 'F05'), False)
+check('12/7：アウターに「前を閉じる」はもう書かない', 'closed at the front' in _tv, False)
 _bt = {'category': 'メンズ／パンツ／デニム', 'genre': 'bottoms', 'spec': [['サイズ', '実寸 ウエスト74cm・股上31.5cm・股下78.5cm・わたり幅32.5cm・裾幅19.5cm']]}
 _bv = pv.tryon_prompt(_bt, 'M05')
 check('部品方式：パンツは黒ズボンと入れ替え・白Tは外に出す・黒い靴は残す・寸法4つ',
@@ -418,7 +419,8 @@ pv.ORIENT_ON = False
 check('向き：台帳に「写真の向き」が残る', any('写真の向き' in l for l in open(pv.COST_CSV, encoding='utf-8')), True)
 
 # ---- 安い型との比べ（2026-12-06・cheap） ----
-_req = open(os.path.join(HERE, '..', 'data', 'ai_cost', 'TRYON_REQUEST'), encoding='utf-8').read()
+# 12/6 の頼みの写し（data/ai_cost/TRYON_REQUEST は使うと消えるので、テストは中身をここに持つ・12/7）
+_req = 'K11309 M05 front cheap\nK10614 M05 front cheap\nK11494 F06 front cheap\nK11450 F06 front cheap\nK10562 M06 front cheap\n'
 check('cheap：今日の頼み5行が全部 cheap', sorted(pv.tryon_cheap(_req)),
       sorted([('K11309', 'M05'), ('K10614', 'M05'), ('K11494', 'F06'), ('K11450', 'F06'), ('K10562', 'M06')]))
 check('cheap：書かなければ安い型にしない・小文字も・品番とモデルの組で見る',
@@ -433,11 +435,11 @@ check('cheap：設定は 4:5・画像と文字・大きさの指定なし（1K �
 check('cheap：ファイル名', (pv.tryon_out_name('K11309', 'M05', 'front', True), pv.tryon_out_name('K11309', 'M05', 'front'),
                          pv.tryon_out_name('K11309', 'M05', 'back')), ('K11309_M05_cheap.jpg', 'K11309_M05.jpg', 'K11309_M05_back.jpg'))
 _rx = r'(K\d{5})_([MF]0[1-8])\.jpg$'
-check('cheap：検品・掲載の正規表現は _cheap を拾わない', (bool(re.match(_rx, 'K11309_M05_cheap.jpg')), bool(re.match(_rx, 'K11309_M05.jpg'))), (False, True))
+check('cheap：掲載の正規表現は _cheap を拾わない', (bool(re.match(_rx, 'K11309_M05_cheap.jpg')), bool(re.match(_rx, 'K11309_M05.jpg'))), (False, True))
 check('cheap：掲載の計画に _cheap は入らない',
       pv.publish_plan([{'sku': 'K11309', 'status': 'available', 'images': ['/assets/products/k11309/01.jpg']}],
                       {'K11309_M05_cheap.jpg': {'状態': '合格'}}, '20261206'), [])
-check('cheap：photo_v2.py の正規表現も同じ（2か所）', open(os.path.join(HERE, 'photo_v2.py'), encoding='utf-8').read().count("r'(K\\d{5})_([MF]0[1-8])\\.jpg$'"), 2)
+check('12/7：掲載（publish_plan）の正規表現は正面だけのまま', "re.match(r'(K\\d{5})_([MF]0[1-8])\\.jpg$', name)" in open(os.path.join(HERE, 'photo_v2.py'), encoding='utf-8').read(), True)
 
 # 模擬：make_tryon を Gemini なしで通す（5枚が _cheap.jpg・README は追記・台帳に cheap）
 _t = tempfile.mkdtemp()
@@ -464,19 +466,20 @@ _od = os.path.join(pv.TRYON_DIR, pv.now_jst().strftime('%Y%m%d')); os.makedirs(_
 open(os.path.join(_od, 'README.txt'), 'w', encoding='utf-8').write('着せる試し（前の回）\nK10562_M06.jpg：21.22円\n')
 Image.new('RGB', (10, 10)).save(os.path.join(_od, 'K11309_M05.jpg'))
 _before = open(os.path.join(_od, 'K11309_M05.jpg'), 'rb').read()
-_tp = [{'sku': s, 'status': 'available', 'genre': g, 'category': c, 'images': ['/assets/products/x/01.jpg'], 'spec': [['サイズ', '着丈70cm・身幅55cm']]}
+_tp = [{'sku': s, 'status': 'available', 'genre': g, 'category': c, 'images': ['/assets/products/x/01.jpg'], 'spec': [['サイズ', '着丈70cm・身幅55cm・わたり幅30cm']]}
        for s, g, c in (('K11309', 'tops', 'トップス／シャツ'), ('K10614', 'outer', 'アウター／ジャケット'), ('K11494', 'tops', 'トップス／ニット'),
                        ('K11450', 'tops', 'トップス／スウェット'), ('K10562', 'bottoms', 'パンツ／デニム'))]
 open(pv.TRYON_FILE, 'w', encoding='utf-8').write(_req)
 _b2 = pv.Budget(); _sp0 = _b2.spent
+_n0 = len(list(csv.DictReader(open(pv.COST_CSV, encoding='utf-8'))))
 pv.make_tryon(_tp, _b2)
 _made = sorted(n for n in os.listdir(_od) if n.endswith('_cheap.jpg'))
 check('模擬：5枚が _cheap.jpg の名前でできる', _made,
       sorted(f'{s}_{m}_cheap.jpg' for s, m in (('K11309', 'M05'), ('K10614', 'M05'), ('K11494', 'F06'), ('K11450', 'F06'), ('K10562', 'M06'))))
 check('模擬：上の型の絵（K11309_M05.jpg）は上書きしない', open(os.path.join(_od, 'K11309_M05.jpg'), 'rb').read() == _before, True)
-check('模擬：Gemini は安い型だけを5回・4:5 で呼ぶ', [(p.split('/')[1].split(':')[0], b['generationConfig']) for p, b in _tc],
+check('模擬：画像は安い型だけを5回・4:5 で呼ぶ（検品の文字の型は別に数える・12/7）', [(p.split('/')[1].split(':')[0], b['generationConfig']) for p, b in _tc if 'image' in p],
       [(pv.IMAGE_MODEL, pv.TRYON_CHEAP_GEN)] * 5)
-check('模擬：1回に画像2枚（モデル＋商品）と頼み文', [[('inline_data' in x, 'text' in x) for x in b['contents'][0]['parts']] for p, b in _tc][0],
+check('模擬：1回に画像2枚（モデル＋商品）と頼み文', [[('inline_data' in x, 'text' in x) for x in b['contents'][0]['parts']] for p, b in _tc if 'image' in p][0],
       [(True, False), (True, False), (False, True)])
 _rd = open(os.path.join(_od, 'README.txt'), encoding='utf-8').read()
 check('模擬：README は追記（前の回の行が残る）', '前の回' in _rd and 'K10562_M06.jpg：21.22円' in _rd, True)
@@ -484,13 +487,163 @@ check('模擬：README に回の見出し行と5枚', (_rd.count('===== 着せ�
 _rows = [r for r in csv.DictReader(open(pv.COST_CSV, encoding='utf-8')) if '着せる試し' in r['処理']]
 check('模擬：台帳の処理に cheap・型は安い型', [('cheap' in r['処理'], r['モデル']) for r in _rows], [(True, pv.IMAGE_MODEL)] * 5)
 _one = [float(r['概算円']) for r in _rows]
-check('模擬：1枚 約5.3円（15円・40円の上限の内側）', (all(5.0 < y < 6.0 for y in _one), abs((_b2.spent - _sp0) - sum(_one)) < 0.05), (True, True))
+_all = [float(r['概算円'] or 0) for r in list(csv.DictReader(open(pv.COST_CSV, encoding='utf-8')))[_n0:]]
+check('模擬：1枚 約5.3円（15円・40円の上限の内側）・使ったお金は台帳の行（着せる＋検品＋結果）の合計と同じ',
+      (all(5.0 < y < 6.0 for y in _one), abs((_b2.spent - _sp0) - sum(_all)) < 0.05), (True, True))
 check('模擬：頼みのファイルは消える', os.path.exists(pv.TRYON_FILE), False)
 open(pv.TRYON_FILE, 'w', encoding='utf-8').write('K11309 M05 front back cheap\n')
 _tc.clear(); pv.make_tryon(_tp, _b2)
 _rd2 = open(os.path.join(_od, 'README.txt'), encoding='utf-8').read()
 check('模擬：同じ日の2回目も追記（見出し2つ・前の5枚が残る）', (_rd2.count('===== 着せる試し'), sum(1 for l in _rd2.splitlines() if '_cheap.jpg：' in l)), (2, 6))
-check('模擬：cheap は back を作らない', (len(_tc), any(n.endswith('_back.jpg') and 'K11309_M05' in n for n in os.listdir(_od))), (1, False))
+check('模擬：cheap は back を作らない', (len([1 for p, b in _tc if 'image' in p]), any(n.endswith('_back.jpg') and 'K11309_M05' in n for n in os.listdir(_od))), (1, False))
+
+# ---- 2026-12-07：検品に太さ・丈・安い型→落ちたら上の型 ----
+check('12/7：検品の項目に太さ・丈を足した（前の8つはそのまま）', pv.CHECK_ITEMS,
+      ('text_logo', 'print_pattern', 'color', 'sleeve_length', 'neckline_collar', 'buttons_pockets', 'garment_type', 'no_added_details', 'silhouette_width', 'length'))
+_pants = {'category': 'メンズ／パンツ／デニム', 'genre': 'bottoms', 'spec': [['サイズ', '実寸 ウエスト74cm・股上31.5cm・股下78.5cm・わたり幅32.5cm・裾幅19.5cm']]}
+_k11308 = {'category': 'メンズ／パンツ／パンツ', 'genre': 'bottoms', 'spec': [['サイズ', '実寸 ウエスト64cm・股上35cm・股下82cm']]}
+check('12/7：検品に渡す実寸（ズボン：わたり幅・裾幅・股下）', pv.fit_measures(_pants),
+      'Real measurements of this garment: thigh width (flat) 32.5 cm, hem width (flat) 19.5 cm, inseam 78.5 cm. Use them to judge silhouette_width and length. ')
+check('12/7：検品に渡す実寸（トップス：身幅・着丈）・無ければ空', (pv.fit_measures(_top), pv.fit_measures({}), pv.fit_measures(None)),
+      ('Real measurements of this garment: chest width (flat) 58 cm, body length 58 cm. Use them to judge silhouette_width and length. ', '', ''))
+_cp = pv.tryon_check_prompt(pv.fit_measures(_pants))
+check('12/7：検品の頼み文に10項目・太さ・丈・実寸・ボタンの数と並び',
+      (all(f'"{k}"' in _cp for k in pv.CHECK_ITEMS), 'slimmer or wider' in _cp, 'hem position' in _cp, 'thigh width (flat) 32.5 cm' in _cp,
+       'EXACT number' in _cp and 'arrangement' in _cp), (True, True, True, True, True))
+check('12/7：胸から上は丈・袖を見ない／後ろ姿は全部', (pv.check_items_for('bust'), pv.check_items_for('back')),
+      (tuple(k for k in pv.CHECK_ITEMS if k not in ('length', 'sleeve_length')), pv.CHECK_ITEMS))
+_all_same = {'items': {k: 'same' for k in pv.CHECK_ITEMS}}
+check('12/7：見比べの判定（全部 same→合格・different→不一致・unsure→判定不能・抜け→判定不能）',
+      [pv.fit_status(_all_same)[0], pv.fit_status({'items': dict(_all_same['items'], silhouette_width='different')})[0],
+       pv.fit_status({'items': dict(_all_same['items'], length='unsure')})[0], pv.fit_status({'items': {'color': 'same'}})[0]],
+      ['合格', '不一致', '判定不能', '判定不能'])
+check('12/7：太さが違えば載せない（tryon_verdict も）', pv.tryon_verdict({'items': dict(_all_same['items'], silhouette_width='different')})[0], False)
+check('12/7：2つの検品を合わせる', [pv.combine_status('合格', '合格'), pv.combine_status('合格', '判定不能'), pv.combine_status('判定不能', '不一致'),
+                                 pv.combine_status('合格', 'システム障害'), pv.combine_status()], ['合格', '判定不能', '不一致', 'システム障害', 'システム障害'])
+check('12/7：行の作り方（既定 auto・pro・cheap・両方なら pro）',
+      pv.tryon_modes('K10001 M05 front\nK10002 M06 pro\nK10003 F05 front cheap\nK10004 F06 cheap pro\nK10005 M01 cheapest'),
+      {('K10001', 'M05'): 'auto', ('K10002', 'M06'): 'pro', ('K10003', 'F05'): 'cheap', ('K10004', 'F06'): 'pro', ('K10005', 'M01'): 'auto'})
+check('12/7：pro は向きとしては読まない', pv.tryon_poses('K10002 M06 front back pro'), {'K10002': ['front', 'back']})
+check('12/7：試しのファイル名', (pv.tryon_try_name('K10001', 'M05', 'cheap'), pv.tryon_try_name('K10001', 'M05', 'pro')), ('K10001_M05_cheap.jpg', 'K10001_M05_pro.jpg'))
+check('12/7：ズボンは わたり幅か裾幅 が要る（K11308 は無い）', (pv.bottom_width_ok(_pants), pv.bottom_width_ok(_k11308),
+      pv.bottom_width_ok({'spec': [['サイズ', '平置き：ウエスト36／わたり25／総丈78cm']]}), pv.bottom_width_ok({'spec': [['サイズ', '裾幅20cm']]})), (True, False, True, True))
+_bv2 = pv.tryon_prompt(_pants, 'M05')
+check('12/7：ズボンの頼み文に「細く・太くしない」', 'Do not make the legs slimmer or wider than in image 2; keep the exact silhouette (leg width, taper and length) of image 2' in _bv2, True)
+check('12/7：トップスの頼み文には足の文を入れない', 'legs slimmer' in _tv, False)
+check('12/7：検品の対象（正面・安い型・上の型・後ろ姿・胸から上）と元の写真', [pv.check_target(n) for n in
+      ('K10001_M05.jpg', 'K10001_M05_cheap.jpg', 'K10001_M05_pro.jpg', 'K10001_M05_back.jpg', 'K10001_M05_bust.jpg', 'K10001_src.jpg', 'K10001_src_back.jpg', 'F06_K1+K2.jpg')],
+      [('K10001', 'M05', 'front', 'K10001_src.jpg'), ('K10001', 'M05', 'front', 'K10001_src.jpg'), ('K10001', 'M05', 'front', 'K10001_src.jpg'),
+       ('K10001', 'M05', 'back', 'K10001_src_back.jpg'), ('K10001', 'M05', 'bust', 'K10001_src.jpg'), None, None, None])
+check('12/7：掲載の計画は正面の合格だけ（_cheap・_pro・_back・_bust の合格は載せない）',
+      pv.publish_plan([{'sku': 'K10009', 'status': 'available', 'images': ['/assets/products/k10009/01.jpg']}],
+                      {'K10009_M05_cheap.jpg': {'状態': '合格'}, 'K10009_M05_pro.jpg': {'状態': '合格'}, 'K10009_M05_back.jpg': {'状態': '合格'},
+                       'K10009_F05_bust.jpg': {'状態': '合格'}}, 'x'), [])
+
+# 見比べの検品の AI 代が台帳に残るか（Gemini の代わりに JSON を返す）
+_fit_calls = []
+
+
+def _fit_http(path, body=None, timeout=180):
+    _fit_calls.append((path, body))
+    return {'candidates': [{'content': {'parts': [{'text': json.dumps({'items': dict({k: 'same' for k in pv.CHECK_ITEMS}, silhouette_width='different'), 'problem': '細い'})}]}}],
+            'usageMetadata': {'promptTokenCount': 600, 'candidatesTokenCount': 60, 'thoughtsTokenCount': 300}}
+
+
+pv.gemini_http = _fit_http
+_n1 = len(list(csv.DictReader(open(pv.COST_CSV, encoding='utf-8'))))
+_fst = pv.tryon_fit_check(Image.new('RGB', (40, 50)), Image.new('RGB', (40, 50)), 'K10007', pv.Budget(), _pants)
+_fr = list(csv.DictReader(open(pv.COST_CSV, encoding='utf-8')))[_n1:]
+check('12/7：見比べの検品 → 太さが違えば不一致', _fst[0], '不一致')
+check('12/7：見比べの検品の AI 代が台帳に1行（文字の型・0円より多い）', [(r['処理'], r['モデル'], float(r['概算円']) > 0) for r in _fr],
+      [('着せた写真の検品（太さ・丈ほか）', pv.TEXT_MODEL, True)])
+check('12/7：見比べの検品の頼み文に実寸が入る', 'thigh width (flat) 32.5 cm' in _fit_calls[0][1]['contents'][0]['parts'][2]['text'], True)
+
+# 模擬：安い型→検品→落ちたら上の型（検品は台本どおりの答えを返す・Gemini の画像は _tryon_http）
+pv.gemini_http = _tryon_http
+_script, _seen = [], []
+_real_check_one = pv.tryon_check_one
+
+
+def _fake_check(src, out, sku, budget, p=None, pose='front'):
+    _seen.append((sku, pose))
+    budget.record(sku, '検品v2 模擬', pv.TEXT_MODEL, {'usageMetadata': {'promptTokenCount': 1000, 'candidatesTokenCount': 100}})
+    return _script.pop(0), '模擬の理由', {'模擬': 1}
+
+
+pv.tryon_check_one = _fake_check
+_fp = [{'sku': s, 'status': 'available', 'genre': 'outer', 'category': 'メンズ／アウター／ジャケット', 'images': ['/assets/products/x/01.jpg'],
+        'spec': [['サイズ', '実寸 身幅58cm・着丈58cm・肩幅58cm']]} for s in ('K20101', 'K20102', 'K20103', 'K20104', 'K20105')]
+_fp.append(dict(_k11308, sku='K20106', status='available', images=['/assets/products/x/01.jpg']))
+
+
+def _run(req, script, budget=None):
+    _tc.clear(); _seen.clear(); _script[:] = script
+    open(pv.TRYON_FILE, 'w', encoding='utf-8').write(req)
+    pv.make_tryon(_fp, budget or pv.Budget())
+    return [p.split('/')[1].split(':')[0] for p, b in _tc if 'image' in p]
+
+
+_rp = os.path.join(_od, 'README.txt')
+check('模擬12/7：安い型で合格→上の型は呼ばない', _run('K20101 M05 front\n', ['合格']), [pv.IMAGE_MODEL])
+check('模擬12/7：合格の絵は <品番>_<モデル>.jpg（_cheap は残らない）',
+      (os.path.exists(os.path.join(_od, 'K20101_M05.jpg')), os.path.exists(os.path.join(_od, 'K20101_M05_cheap.jpg'))), (True, False))
+_det = json.load(open(os.path.join(_od, 'CHECK_detail.json'), encoding='utf-8'))
+check('模擬12/7：CHECK_detail に合格と型（安い型）', (_det['K20101_M05.jpg']['状態'], _det['K20101_M05.jpg']['型']), ('合格', pv.IMAGE_MODEL))
+check('模擬12/7：掲載の計画にそのまま乗る', pv.publish_plan([dict(_fp[0], images=['/assets/products/k20101/01.jpg'])], _det, 'x'), [('K20101', 'M05', 'K20101_M05.jpg')])
+_res = [r for r in csv.DictReader(open(pv.COST_CSV, encoding='utf-8')) if r['品番'] == 'K20101' and '着用画像の結果' in r['処理']]
+check('模擬12/7：台帳に結果の行（型・合格・0円）', [(r['処理'], r['モデル'], r['概算円'], r['作った画像']) for r in _res],
+      [('着用画像の結果 M05 front cheap：合格', pv.IMAGE_MODEL, '0.00', '1')])
+check('模擬12/7：README に型と結果', 'K20101_M05.jpg：合格（gemini-3.1-flash-lite-image で作った・cheap 合格）' in open(_rp, encoding='utf-8').read(), True)
+
+check('模擬12/7：安い型が不合格→上の型を1回→合格', _run('K20102 M06\n', ['不一致', '合格']), [pv.IMAGE_MODEL, pv.PRO_IMAGE_MODEL])
+_det = json.load(open(os.path.join(_od, 'CHECK_detail.json'), encoding='utf-8'))
+check('模擬12/7：合格は上の型の絵・安い型の絵は不合格の記録で残る',
+      (os.path.exists(os.path.join(_od, 'K20102_M06.jpg')), _det['K20102_M06.jpg']['型'], _det['K20102_M06_cheap.jpg']['状態'],
+       os.path.exists(os.path.join(_od, 'K20102_M06_pro.jpg'))), (True, pv.PRO_IMAGE_MODEL, '不一致', False))
+check('模擬12/7：README に「cheap 不一致→pro 合格」', 'cheap 不一致→pro 合格' in open(_rp, encoding='utf-8').read(), True)
+
+check('模擬12/7：検品できない（判定不能）も上の型で作り直す・両方不合格なら作らない', _run('K20103 F05\n', ['判定不能', '不一致']),
+      [pv.IMAGE_MODEL, pv.PRO_IMAGE_MODEL])
+check('模擬12/7：両方不合格→ <品番>_<モデル>.jpg は無い・README に理由', (os.path.exists(os.path.join(_od, 'K20103_F05.jpg')),
+      'K20103_F05.jpg：作らず（安い型も上の型も合格せず：cheap 判定不能→pro 不一致）' in open(_rp, encoding='utf-8').read()), (False, True))
+check('模擬12/7：検品は2回だけ（作り直しは1回だけ）', len(_seen), 2)
+
+check('模擬12/7：pro の行は最初から上の型・落ちても作り直さない', _run('K20104 M05 pro\n', ['不一致']), [pv.PRO_IMAGE_MODEL])
+check('模擬12/7：cheap の行は安い型だけ・落ちても作り直さない', _run('K20105 M05 cheap\n', ['不一致']), [pv.IMAGE_MODEL])
+check('模擬12/7：ズボンにわたり幅・裾幅が無ければ作らない（AI を呼ばない）', (_run('K20106 F06\n', []), _seen,
+      'K20106 F06：作らず（ズボンの実寸に わたり幅・裾幅 のどちらも無い' in open(_rp, encoding='utf-8').read()), ([], [], True))
+
+_bc = pv.Budget(); _bc.spent = pv.MONTH_CAP_YEN - 10
+check('模擬12/7：月の上限の近くでは作らない（AI を呼ばない）', (_run('K20101 F05\n', ['合格'], _bc), _seen), ([], []))
+check('模擬12/7：上限で止まったことを README に', 'K20101_F05_cheap.jpg：お金の上限' in open(_rp, encoding='utf-8').read()
+      and 'K20101_F05.jpg：作らず（安い型も上の型も合格せず：cheap 上限で作らず）' in open(_rp, encoding='utf-8').read(), True)
+_bc2 = pv.Budget(); _bc2.spent = pv.MONTH_CAP_YEN - pv.TRYON_PER_IMAGE_YEN - 3
+check('模擬12/7：安い型の後に上限に届いたら上の型は作らない', _run('K20102 F05\n', ['不一致', '合格'], _bc2), [pv.IMAGE_MODEL])
+open(pv.STOP_FILE, 'w').write('x')
+check('模擬12/7：STOP があれば作らない', _run('K20103 M06\n', ['合格']), [])
+os.remove(pv.STOP_FILE)
+
+# 検品だけの頼み（TRYCHECK）が _cheap・_back・_bust も見る（back は背面の写真と比べる）
+_cf = os.path.join(pv.TRYON_DIR, '20991231'); os.makedirs(_cf)
+for _n in ('K20201_M05.jpg', 'K20201_M05_cheap.jpg', 'K20201_M05_back.jpg', 'K20201_M05_bust.jpg', 'K20201_src.jpg', 'K20201_src_back.jpg', 'README.txt'):
+    if _n.endswith('.jpg'):
+        Image.new('RGB', (20, 20), (200, 0, 0) if 'back' in _n else (0, 0, 200)).save(os.path.join(_cf, _n))
+_srcs = []
+
+
+def _fake_check2(src, out, sku, budget, p=None, pose='front'):
+    _srcs.append((pose, src.getpixel((0, 0))[0] > 100, (p or {}).get('sku')))
+    return '合格', '', {}
+
+
+pv.tryon_check_one = _fake_check2
+pv.TRYCHECK_FILE = os.path.join(_t, 'TRYCHECK_REQUEST'); open(pv.TRYCHECK_FILE, 'w').write('20991231\n')
+pv.check_tryon_folder(pv.Budget(), [{'sku': 'K20201'}])
+check('12/7：検品だけの頼みは4枚を見る（back は背面の写真と）', sorted(_srcs),
+      sorted([('front', False, 'K20201'), ('front', False, 'K20201'), ('back', True, 'K20201'), ('bust', False, 'K20201')]))
+check('12/7：載せてよいは正面の合格だけ', [l for l in open(os.path.join(_cf, 'CHECK.txt'), encoding='utf-8').read().splitlines() if '（載せてよい）' in l],
+      ['K20201_M05.jpg：合格（載せてよい）'])
+pv.tryon_check_one = _real_check_one
 
 print(f'NG {ng}件／{ok + ng}' if ng else f'photo_v2：全部 OK（{ok}件）')
 sys.exit(1 if ng else 0)
