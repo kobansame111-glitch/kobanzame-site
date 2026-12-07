@@ -122,6 +122,9 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 .cp-note-ink{font-size:12px;color:var(--usu);line-height:1.7;margin:6px 0 0}
 .cp-msg{padding:10px 12px;border:1px solid var(--kin);margin:10px 0;font-size:13px;line-height:1.7}
 .cp-msg.bad{border-color:#d9534f;color:#e8786f}
+.cp-close{display:inline-block;margin:0 0 14px;padding:6px 12px;border:1px solid var(--ink,#111);font-size:13px;letter-spacing:.04em}
+.cp-close b{font-weight:700}
+.cp-close.is-ended{border-style:dashed;color:var(--usu)}
 .cp-prep{padding:12px 14px;border:1px dashed var(--line,#ccc);color:var(--usu);font-size:14px;line-height:1.8;margin:10px 0}
 .cp-rules{color:var(--usu);font-size:13px;line-height:1.8;margin:6px 0 0;padding-left:1.1em}
 .cp-rules li{margin:4px 0}
@@ -186,6 +189,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 <section class="cp-cd" id="cp-cd" aria-live="off" aria-label="OPEN までのカウントダウン" data-open-at="2026-12-08T11:00:00Z"><img class="cp-cd-shark" src="/assets/custom/01.png?v=537d87f3" alt="" width="640" height="640" decoding="async" fetchpriority="high"><div class="cp-cd-en">OPENS IN</div><div class="cp-cd-ja">OPEN まで<wbr> あと</div><div class="cp-cd-time" id="cp-cd-time"><span class="cd-g"><span class="cd-n" data-u="時間">--</span><small>時間</small></span><span class="cd-g"><span class="cd-n" data-u="分">--</span><small>分</small></span><span class="cd-g"><span class="cd-n" data-u="秒">--</span><small>秒</small></span></div><div class="cp-cd-now" aria-hidden="true">NOW OPEN</div><button type="button" class="cp-cd-go" id="cp-cd-go">注文する ↓</button><div class="cp-cd-date">2026.12.08 TUE 20:00 JST <span>—</span> ONLINE RELEASE</div><a class="cp-cd-down" href="#cp-top"><b aria-hidden="true">↓</b>型・柄・<wbr>見本は<wbr>今から<wbr>見られます</a></section><script>(function(){var e=document.getElementById("cp-cd");if(!e)return;if(Date.now()>=1796727600000){e.hidden=true;return}var t=e.getBoundingClientRect().top+(window.scrollY||0);e.style.setProperty("--cpw",Math.max(420,Math.round(window.innerHeight-t))+"px")})();</script><main class="wrap page cp" id="cp-top">
   <h1>カスタムプリント 古着スウェット</h1>
   <p class="cp-lead">古着の<wbr>スウェット1枚に、<wbr>小判鮫オリジナルの<wbr>タトゥー柄を<wbr>刷ってお届けします<wbr>（オンライン限定・受注生産）。</p>
+  <p class="cp-close" id="cp-close">期間限定｜受付は<wbr> <b>12/20<wbr>（日）<wbr>23:59</b> まで</p>
   <div class="cp-concept"><div><b>HAND PICKED.</b><p>一着ずつ、<wbr>自分たちの<wbr>目で<wbr>選んで<wbr>買い付けてきた<wbr>古着です。<wbr>その<wbr>中から、<wbr>その<wbr>日の<wbr>気分で<wbr>一着<wbr>選びます。<wbr>何色の、<wbr>どこの<wbr>ブランドが<wbr>届くかは<wbr>僕たち次第。</p></div><div><b>BLACK or WHITE.</b><p>インクは<wbr>白か<wbr>黒しか<wbr>使いません。<wbr>どっちで<wbr>刷るかは、<wbr>ボディを<wbr>目の<wbr>前に<wbr>した<wbr>刷り手が<wbr>決めます。</p></div></div>
 
   <div class="cp-stick">
@@ -222,7 +226,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 <div class="cp-zoom" id="cp-zoom" hidden><div class="cp-zoom-in"><div id="cp-zoom-svg"></div><button type="button" class="btn" id="cp-zoom-close">閉じる</button></div></div>
 <div class="cp-bar" id="cp-bar"><div class="cp-sum"><div class="cp-total" id="cp-total">型を<wbr>えらんでください</div><div class="cp-what" id="cp-what"></div></div><button type="button" class="btn kin cp-order cp-wait" id="cp-order" disabled>12/8 20:00 から<wbr>
 注文できます</button></div>
-<script>(function(){var EP="https://script.google.com/macros/s/AKfycbwqMemm4-Eq5dUa4v7sHWsgQAHxd5sLTJf_Pn50UGC5HK68hN3QoaUo5F7sd1EctPRC9w/exec",CFG={"enabled": true, "openAt": 1796727600000, "openShort": "12/8 20:00", "confetti": true, "bodyEx": 3000, "placeEx": 2000, "placeExL": 3000, "placeExO": 2500, "tax": 0.1, "sizes": ["S", "M", "L", "XL"], "places": [{"id": "f_big", "side": "front", "kind": "L", "label": "前・真ん中（大きい柄）", "x": 371, "top": 186, "box_w_cm": 26, "box_h_cm": 30}, {"id": "f_tl", "side": "front", "kind": "S", "label": "前・左上（着たときの右胸）", "x": 273, "top": 204, "box_w_cm": 8, "box_h_cm": 10}, {"id": "f_tr", "side": "front", "kind": "S", "label": "前・右上（着たときの左胸）", "x": 469, "top": 204, "box_w_cm": 8, "box_h_cm": 10}, {"id": "f_bl", "side": "front", "kind": "S", "label": "前・左下（着たときの右すそ寄り）", "x": 273, "top": 470, "box_w_cm": 8, "box_h_cm": 10}, {"id": "f_br", "side": "front", "kind": "S", "label": "前・右下（着たときの左すそ寄り）", "x": 469, "top": 470, "box_w_cm": 8, "box_h_cm": 10}, {"id": "b_big", "side": "back", "kind": "L", "label": "後ろ・真ん中（大きい柄）", "x": 366, "top": 125, "box_w_cm": 30, "box_h_cm": 35}, {"id": "b_tl", "side": "back", "kind": "S", "label": "後ろ・左上（左の肩甲骨のあたり）", "x": 268, "top": 130, "box_w_cm": 8, "box_h_cm": 10}, {"id": "b_tr", "side": "back", "kind": "S", "label": "後ろ・右上（右の肩甲骨のあたり）", "x": 464, "top": 130, "box_w_cm": 8, "box_h_cm": 10}, {"id": "b_bl", "side": "back", "kind": "S", "label": "後ろ・左下（左のすそ寄り）", "x": 268, "top": 470, "box_w_cm": 8, "box_h_cm": 10}, {"id": "b_br", "side": "back", "kind": "S", "label": "後ろ・右下（右のすそ寄り）", "x": 464, "top": 470, "box_w_cm": 8, "box_h_cm": 10}], "designs": [{"id": "01", "name": "サメとコバンザメ", "file": "/assets/custom/01.png?v=537d87f3", "kind": "L", "ratio_w": 10.5, "ratio_h": 10.0, "short": "サメ"}, {"id": "02", "name": "短刀とハートとバラ（HAND PICKED）", "file": "/assets/custom/02.png?v=73a59d52", "kind": "S", "ratio_w": 9.5, "ratio_h": 11.0, "short": "HAND PICKED"}, {"id": "03", "name": "ツバメと時の鐘", "file": "/assets/custom/03.png?v=4d94213f", "kind": "S", "ratio_w": 10.5, "ratio_h": 10.5, "short": "時の鐘"}, {"id": "04", "name": "招き猫パンサー", "file": "/assets/custom/04.png?v=f1136bd0", "kind": "L", "ratio_w": 10.0, "ratio_h": 11.5, "short": "招き猫"}, {"id": "05", "name": "錨とコバンザメ", "file": "/assets/custom/05.png?v=c1db9644", "kind": "S", "ratio_w": 8.5, "ratio_h": 12.5, "short": "錨"}], "presets": [{"id": "good-catch", "name": "GOOD CATCH", "desc": "左胸に小さい HAND PICKED、背中に大きいサメとコバンザメ。", "picks": {"f_tr": "02", "b_big": "01"}}, {"id": "one-point", "name": "ONE POINT", "desc": "左胸にワンポイント。柄を5つの中からえらべます。", "choose": {"place": "f_tr", "designs": ["04", "01", "02", "05", "03"], "default": "04"}}, {"id": "signature", "name": "SIGNATURE", "desc": "前に大きいサメとコバンザメ。", "picks": {"f_big": "01"}}, {"id": "double", "name": "DOUBLE", "desc": "前に大きい招き猫パンサー、背中の上に小さいツバメと時の鐘。", "picks": {"f_big": "04", "b_tl": "03"}}], "tag": {"file": "/assets/custom/tag.png?v=29f0f756", "side": "front", "x": 376, "top": 36, "w_cm": 7, "h_cm": 4.2, "size_x": 0.85, "size_y": 0.79, "size_font": 0.19, "label": "首の内側のプリントタグ（全部の型に付きます・サイズ入り）"}, "pxPerCm": 8.9, "bodies": {"front": {"file": "/assets/custom/body_front.webp?v=bc6a1455", "w": 744, "h": 715, "cx": 371, "left": 148, "right": 594, "top": 130, "mid": 385, "bottom": 640}, "back": {"file": "/assets/custom/body_back.webp?v=ab447793", "w": 744, "h": 715, "cx": 366, "left": 143, "right": 589, "top": 130, "mid": 385, "bottom": 640}}};
+<script>(function(){var EP="https://script.google.com/macros/s/AKfycbwqMemm4-Eq5dUa4v7sHWsgQAHxd5sLTJf_Pn50UGC5HK68hN3QoaUo5F7sd1EctPRC9w/exec",CFG={"enabled": true, "openAt": 1796727600000, "openShort": "12/8 20:00", "closeAt": 1797778799000, "closeShort": "12/20（日）23:59", "confetti": true, "bodyEx": 3000, "placeEx": 2000, "placeExL": 3000, "placeExO": 2500, "tax": 0.1, "sizes": ["S", "M", "L", "XL"], "places": [{"id": "f_big", "side": "front", "kind": "L", "label": "前・真ん中（大きい柄）", "x": 371, "top": 186, "box_w_cm": 26, "box_h_cm": 30}, {"id": "f_tl", "side": "front", "kind": "S", "label": "前・左上（着たときの右胸）", "x": 273, "top": 204, "box_w_cm": 8, "box_h_cm": 10}, {"id": "f_tr", "side": "front", "kind": "S", "label": "前・右上（着たときの左胸）", "x": 469, "top": 204, "box_w_cm": 8, "box_h_cm": 10}, {"id": "f_bl", "side": "front", "kind": "S", "label": "前・左下（着たときの右すそ寄り）", "x": 273, "top": 470, "box_w_cm": 8, "box_h_cm": 10}, {"id": "f_br", "side": "front", "kind": "S", "label": "前・右下（着たときの左すそ寄り）", "x": 469, "top": 470, "box_w_cm": 8, "box_h_cm": 10}, {"id": "b_big", "side": "back", "kind": "L", "label": "後ろ・真ん中（大きい柄）", "x": 366, "top": 125, "box_w_cm": 30, "box_h_cm": 35}, {"id": "b_tl", "side": "back", "kind": "S", "label": "後ろ・左上（左の肩甲骨のあたり）", "x": 268, "top": 130, "box_w_cm": 8, "box_h_cm": 10}, {"id": "b_tr", "side": "back", "kind": "S", "label": "後ろ・右上（右の肩甲骨のあたり）", "x": 464, "top": 130, "box_w_cm": 8, "box_h_cm": 10}, {"id": "b_bl", "side": "back", "kind": "S", "label": "後ろ・左下（左のすそ寄り）", "x": 268, "top": 470, "box_w_cm": 8, "box_h_cm": 10}, {"id": "b_br", "side": "back", "kind": "S", "label": "後ろ・右下（右のすそ寄り）", "x": 464, "top": 470, "box_w_cm": 8, "box_h_cm": 10}], "designs": [{"id": "01", "name": "サメとコバンザメ", "file": "/assets/custom/01.png?v=537d87f3", "kind": "L", "ratio_w": 10.5, "ratio_h": 10.0, "short": "サメ"}, {"id": "02", "name": "短刀とハートとバラ（HAND PICKED）", "file": "/assets/custom/02.png?v=73a59d52", "kind": "S", "ratio_w": 9.5, "ratio_h": 11.0, "short": "HAND PICKED"}, {"id": "03", "name": "ツバメと時の鐘", "file": "/assets/custom/03.png?v=4d94213f", "kind": "S", "ratio_w": 10.5, "ratio_h": 10.5, "short": "時の鐘"}, {"id": "04", "name": "招き猫パンサー", "file": "/assets/custom/04.png?v=f1136bd0", "kind": "L", "ratio_w": 10.0, "ratio_h": 11.5, "short": "招き猫"}, {"id": "05", "name": "錨とコバンザメ", "file": "/assets/custom/05.png?v=c1db9644", "kind": "S", "ratio_w": 8.5, "ratio_h": 12.5, "short": "錨"}], "presets": [{"id": "good-catch", "name": "GOOD CATCH", "desc": "左胸に小さい HAND PICKED、背中に大きいサメとコバンザメ。", "picks": {"f_tr": "02", "b_big": "01"}}, {"id": "one-point", "name": "ONE POINT", "desc": "左胸にワンポイント。柄を5つの中からえらべます。", "choose": {"place": "f_tr", "designs": ["04", "01", "02", "05", "03"], "default": "04"}}, {"id": "signature", "name": "SIGNATURE", "desc": "前に大きいサメとコバンザメ。", "picks": {"f_big": "01"}}, {"id": "double", "name": "DOUBLE", "desc": "前に大きい招き猫パンサー、背中の上に小さいツバメと時の鐘。", "picks": {"f_big": "04", "b_tl": "03"}}], "tag": {"file": "/assets/custom/tag.png?v=29f0f756", "side": "front", "x": 376, "top": 36, "w_cm": 7, "h_cm": 4.2, "size_x": 0.85, "size_y": 0.79, "size_font": 0.19, "label": "首の内側のプリントタグ（全部の型に付きます・サイズ入り）"}, "pxPerCm": 8.9, "bodies": {"front": {"file": "/assets/custom/body_front.webp?v=bc6a1455", "w": 744, "h": 715, "cx": 371, "left": 148, "right": 594, "top": 130, "mid": 385, "bottom": 640}, "back": {"file": "/assets/custom/body_back.webp?v=ab447793", "w": 744, "h": 715, "cx": 366, "left": 143, "right": 589, "top": 130, "mid": 385, "bottom": 640}}};
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function yen(n){return Number(n).toLocaleString("ja-JP")+"円"}
@@ -303,14 +307,16 @@ function renderSum(){
   var t=CFG.tag||{};if(t.file&&n)lines.push(esc(t.label||"")+"（横"+esc(t.w_cm)+"×縦"+esc(t.h_cm)+"cm）");
   var sl=$("cp-sumlines");if(sl)sl.innerHTML=(st.size?"サイズ "+esc(st.size):"サイズ：まだ")+"<br>"+(pr?"型："+esc(pr.name)+"<br>":"")+lines.join("<br>");
   var open=isOpen();
-  var ok=CFG.enabled&&!!EP&&open&&n>0&&!!pr&&!!st.size&&!st.busy;var btn=$("cp-order");if(btn){btn.disabled=!ok;if(!st.busy){btn.textContent=open?ORDER_LABEL:(CFG.openShort+" から\n注文できます");btn.classList.toggle("cp-wait",!open)}}
+  var ok=CFG.enabled&&!!EP&&open&&n>0&&!!pr&&!!st.size&&!st.busy;var btn=$("cp-order");if(btn){btn.disabled=!ok;if(!st.busy){var end=isEnded();btn.textContent=open?ORDER_LABEL:(end?"受付は\n終了しました":(CFG.openShort+" から\n注文できます"));btn.classList.toggle("cp-wait",!open)}}
+  var cl=$("cp-close");if(cl&&isEnded()&&!cl.classList.contains("is-ended")){cl.textContent="カスタムプリントの受付は "+CFG.closeShort+" で終了しました。ありがとうございました。";cl.classList.add("is-ended")}
 }
 /* ---- 受付の開始（open_at）：カウントダウン・開始前は注文を止める・開始後に紙吹雪（2026-12-07） ----
    時刻は端末の地域（タイムゾーン）に関係ない絶対時刻（Date.now()）で比べる。端末の時計が大きくずれているときは、
    このページを配ったサーバーの時刻（Date ヘッダー）で直す（取れなければ端末の時計のまま）。本当の受付の可否はサーバー（66番）が決める。 */
 var ORDER_LABEL="お支払いへ進む",OFF=0,cdTimer=null,lastOpen=null;
 function nowMs(){return Date.now()+OFF}
-function isOpen(){return !CFG.openAt||nowMs()>=CFG.openAt}
+function isEnded(){return !!CFG.closeAt&&nowMs()>=CFG.closeAt}
+function isOpen(){return (!CFG.openAt||nowMs()>=CFG.openAt)&&!isEnded()}
 function pad(n){return (n<10?"0":"")+n}
 var CKEY="kbz-custom-confetti-"+CFG.openAt;
 function seenConfetti(){try{return window.localStorage.getItem(CKEY)==="1"}catch(e){return false}}   /* 読めないときは「まだ見ていない」＝出すだけ */
@@ -344,7 +350,7 @@ function tick(){
     setNum("時間",pad(h));setNum("分",pad(m));setNum("秒",pad(sec));
     if(cd)cd.setAttribute("aria-label","OPEN まで あと "+h+"時間"+m+"分"+sec+"秒")}
   if(lastOpen!==open){var was=lastOpen;lastOpen=open;renderSum();
-    if(open&&was===false){confetti();nowOpen()}   /* カウントダウン中に開いていて 0 になった瞬間：NOW OPEN → たたむ */
+    if(open&&was===false&&!isEnded()){confetti();nowOpen()}   /* カウントダウン中に開いていて 0 になった瞬間：NOW OPEN → たたむ */
   }
   if(open&&cd&&!cd.classList.contains("is-open"))cd.hidden=true;   /* 開始の後に開いた人には待合室を出さない */
   clearTimeout(cdTimer);cdTimer=null;
@@ -370,12 +376,15 @@ function syncClock(done){var fin=false,end=function(){if(!fin){fin=true;done()}}
   try{var t1=Date.now();fetch(location.href,{method:"HEAD",cache:"no-store"}).then(function(r){var d=Date.parse(r.headers.get("date")||"");
     if(!isNaN(d)){var off=d+(Date.now()-t1)/2-Date.now();if(Math.abs(off)>30000)OFF=off}end()}).catch(end)}catch(e){end();return}
   setTimeout(end,1200)}
+/* 受付の終了（close_at・2026-12-08）：ページを開いたまま終了時刻を過ぎたら、ボタンを止めて「終了しました」に変える */
+function watchClose(){if(!CFG.closeAt)return;var r=CFG.closeAt-nowMs();if(r<=0){renderSum();return}
+  setTimeout(watchClose,Math.min(r+50,6*3600*1000))}
 function startOpenAt(){
   if(!CFG.openAt)return;
   var bar=$("cp-bar"),cd0=$("cp-cd");if(bar&&cd0)cd0.style.setProperty("--cpbar",bar.offsetHeight+"px");   /* 下に止めた注文の欄に、待合室の下（スクロールの合図）が隠れないように */
-  lastOpen=isOpen();tick();
+  lastOpen=!CFG.openAt||nowMs()>=CFG.openAt;tick();   /* 「開始したか」だけで比べる（終了の後に開いた人に、開始の演出を出さない・Codex #241 P2） */
   syncClock(function(){tick();
-    if(lastOpen&&!seenConfetti())confetti()});   /* 開始後に初めて開いた人には1回だけ */
+    if(lastOpen&&!isEnded()&&!seenConfetti())confetti()});   /* 開始後に初めて開いた人には1回だけ */
 }
 function choosePreset(pr){
   CFG.places.forEach(function(p){st.pick[p.id]=""});
@@ -391,6 +400,7 @@ function cpLockControls(on){
 function order(){
   if(st.busy)return;   /* 送信中は2回目を受け付けない（返事を待つ間に柄を変えても、ボタンは再び押せない） */
   if(!CFG.enabled||!EP){msg("ただいま受付の準備中です。",true);return}
+  if(isEnded()){msg("カスタムプリントの受付は終了しました。",true);renderSum();return}   /* 終了の後は送らない */
   if(!isOpen()){msg(CFG.openShort+" から注文できます。",true);return}   /* 開始前は送らない（無理に押されても） */
   var pr=presetById(st.mode);if(!pr||!placesChosen()){msg("型をえらんでください。",true);return}
   if(!st.size){msg("サイズをえらんでください。",true);return}
@@ -403,6 +413,7 @@ function order(){
     st.busy=false;cpLockControls(false);btn.textContent=t0;renderSum();
     if(j&&j.code==="full")msg("ただいま受付が混み合っています（同時にお作りできる数に達しました）。少し時間をおいてお試しください。",true);
     else if(j&&j.code==="closed")msg("ただいまカスタムプリントの受付を止めています。",true);
+    else if(j&&j.code==="ended")msg("カスタムプリントの受付は終了しました。",true);   /* サーバー（66番）が終了の後を断ったとき */
     else if(j&&j.code==="notyet")msg((CFG.openShort||"開始の時刻")+" から注文できます。",true);   /* サーバー（66番）が開始前を断るようになったとき用 */
     else msg("うまく受け付けられませんでした。少し時間をおいて、もう一度お試しください。",true);
   }).catch(function(){st.busy=false;cpLockControls(false);btn.textContent=t0;renderSum();msg("通信がうまくいきませんでした。電波の良い所で、もう一度お試しください。",true)});
@@ -417,6 +428,7 @@ document.addEventListener("DOMContentLoaded",function(){
   if(CFG.presets.length)choosePreset(CFG.presets[0]);else refresh();   /* はじめは先頭の型をえらんだ状態で見せる */
   var btn=$("cp-order");if(btn)btn.onclick=order;
   startOpenAt();
+  if(CFG.closeAt){if(CFG.openAt)setTimeout(watchClose,1500);else syncClock(function(){renderSum();watchClose()})}   /* 時計合わせ（syncClock）のあとに見張りを始める */
 });
 })();</script><footer class="site"><div class="wrap">
   <div class="big"><img src="/assets/seal-light-256.png" alt="" width="64" height="64">Kobanzame</div>
