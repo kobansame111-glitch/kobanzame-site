@@ -12,7 +12,7 @@
 - 合計（税込）も同じ画面ですぐ変わる。場所を1つも選ばないと注文できない。
 - 注文は今の購入の仕組み（63c・CART_ENDPOINT）に「action: custom」を足して送る。送るのは「サイズ・場所ごとの柄ID」だけ（金額は送らない＝サーバーが計算し直す）。{ok,url} が返ったら Square のお支払い画面へ。
 - enabled が true でないとき（63c のカスタム受付がまだ本番に出ていない間）は「準備中」を出し、注文ボタンは出さない。見本と値段は見せる。
-- 受付の開始（data/custom.json の open_at・confetti・2026-12-07）：開始前はページの上にカウントダウン（UTC の絶対時刻と比べる）を出し、注文ボタンを止める。
+- 受付の開始（data/custom.json の open_at・confetti・2026-12-07）：開始前はヘッダーの下から画面の下までの「待合室」（黒地・白いサメ・特大のカウントダウン。UTC の絶対時刻と比べる）を出し、注文ボタンを止める（2026-12-07 待合室に変更）。0 になったら NOW OPEN →紙吹雪→待合室をたたんで下のページへ。
   開始時刻になると開き直さなくても押せる。開始後に初めて開いた人に1回だけ紙吹雪（localStorage に印・動きを減らす設定の人には出さない）。
 - ページの下に「STYLE SAMPLE」（data/custom.json の style_samples・着たときのイメージ画像4枚・2026-12-07）。AI 画像なので本文だけに出す（構造化データ・og:image には入れない）。
 """
@@ -145,28 +145,60 @@ def _css():
 .cp-style-grid img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border:1px solid var(--line,#ddd)}
 .cp-style-grid figcaption{font-size:11px;color:var(--usu);line-height:1.5;margin-top:4px}
 @media(min-width:700px){.cp-style-grid{grid-template-columns:repeat(4,1fr)}}
-/* 受付開始までのカウントダウン（2026-12-07・open_at の前だけ） */
-.cp-cd{margin:0 0 16px;padding:16px 12px 14px;border:2px solid var(--kinari);text-align:center;background:var(--sumi)}
+/* 受付開始までの「待合室」（2026-12-07・open_at の前だけ）：ヘッダーの下から画面の下まで、黒地に白いサメと特大の数字 */
+.cp-cd{position:relative;box-sizing:border-box;min-height:var(--cpw,calc(100svh - var(--hh,68px)));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.4svh,14px);padding:clamp(14px,2.6svh,36px) 12px calc(var(--cpbar,76px) + clamp(48px,7svh,72px));background:#0b0b0b;color:#fff;text-align:center;overflow:hidden}
 .cp-cd[hidden]{display:none}
-.cp-cd .cp-cd-en{font-family:var(--mincho,serif);font-size:12px;letter-spacing:.32em;color:var(--usu)}
-.cp-cd .cp-cd-ja{font-size:15px;letter-spacing:.08em;margin-top:6px}
-.cp-cd .cp-cd-time{display:block;font-family:var(--mincho,serif);font-size:clamp(30px,9vw,52px);line-height:1.15;letter-spacing:.02em;color:var(--kinari);font-variant-numeric:tabular-nums;margin:4px 0}
-.cp-cd .cp-cd-time small{font-size:.42em;margin:0 .15em 0 .05em}
-.cp-cd .cp-cd-date{font-size:13px;letter-spacing:.12em;color:var(--kin)}
-.cp-cd .cp-cd-note{font-size:12px;color:var(--usu);margin:6px 0 0;line-height:1.6}
+.cp-cd::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.07),transparent 62%);pointer-events:none}
+.cp-cd>*{position:relative}
+.cp-cd .cp-cd-shark{width:min(52vw,25svh,280px);height:auto;aspect-ratio:1;filter:invert(1);opacity:.95;display:block}
+.cp-cd .cp-cd-en{font-family:var(--mincho,sans-serif);font-size:12px;letter-spacing:.42em;color:#9a9a9a;margin-right:-.42em}
+.cp-cd .cp-cd-ja{font-size:15px;letter-spacing:.1em;color:#fff}
+.cp-cd .cp-cd-time{display:flex;justify-content:center;align-items:flex-start;font-family:var(--mincho,sans-serif);font-weight:800;font-size:min(20vw,17svh,170px);line-height:1;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:0}
+.cp-cd .cd-g{position:relative;display:inline-flex;flex-direction:column;align-items:center}
+.cp-cd .cd-g+.cd-g{margin-left:.32em}
+.cp-cd .cd-g+.cd-g::before{content:":";position:absolute;left:-.25em;top:-.04em;width:.18em;text-align:center;color:#b3262d}
+.cp-cd .cd-n{display:inline-block;min-width:2ch;text-align:center}
+.cp-cd .cd-g small{font-size:max(11px,.1em);font-weight:400;letter-spacing:.2em;color:#9a9a9a;margin-top:.35em;margin-right:-.2em}
+.cp-cd .cd-flip{animation:cpCdIn .42s cubic-bezier(.2,.7,.2,1)}
+@keyframes cpCdIn{from{opacity:0;transform:translateY(-14%)}to{opacity:1;transform:none}}
+.cp-cd .cp-cd-date{font-size:clamp(11px,3.2vw,14px);letter-spacing:.16em;color:#fff;border-top:1px solid #b3262d;padding-top:10px;margin-top:4px}
+.cp-cd .cp-cd-date span{color:#9a9a9a}
+.cp-cd .cp-cd-down{position:absolute;left:0;right:0;bottom:calc(var(--cpbar,76px) + 4px);font-size:12px;letter-spacing:.08em;color:#bdbdbd;text-decoration:none;padding:8px 0}
+.cp-cd .cp-cd-down b{display:block;font-size:18px;line-height:1;margin-bottom:4px;animation:cpCdBob 1.8s ease-in-out infinite}
+@keyframes cpCdBob{0%,100%{transform:none}50%{transform:translateY(5px)}}
+/* 0 になった瞬間：NOW OPEN（数字の場所に出す）→ 待合室がたたまれて下のページへ */
+.cp-cd .cp-cd-now{display:none;font-family:var(--mincho,sans-serif);font-weight:800;font-size:min(14.5vw,17svh,170px);line-height:1;letter-spacing:.04em;color:#fff;white-space:nowrap}
+.cp-cd .cp-cd-go{display:none;min-height:52px;padding:0 28px;border:1px solid #fff;background:#fff;color:#0b0b0b;font:inherit;font-size:16px;letter-spacing:.1em;cursor:pointer}
+.cp-cd.is-open .cp-cd-time,.cp-cd.is-open .cp-cd-ja,.cp-cd.is-open .cp-cd-en,.cp-cd.is-open .cp-cd-down{display:none}
+.cp-cd.is-open .cp-cd-now,.cp-cd.is-open .cp-cd-go{display:block}
+.cp-cd.is-open .cp-cd-now{animation:cpCdNow .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes cpCdNow{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+.cp-cd.is-out{min-height:0;transition:height .5s ease,padding .5s ease;padding-top:0;padding-bottom:0}
+@media(prefers-reduced-motion:reduce){.cp-cd .cd-flip,.cp-cd .cp-cd-down b,.cp-cd.is-open .cp-cd-now{animation:none}.cp-cd.is-out{transition:none}}
 .cp-confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2000}
 </style>"""
 
 
 def _countdown_html(oi):
-    """開始前に出すカウントダウンの箱。数字はブラウザで1秒ごとに書き換える（最初の文字は作った時点の残り）。"""
-    return ('<section class="cp-cd" id="cp-cd" aria-live="off" data-open-at="' + _esc(oi['utc']) + '">'
+    """開始前に出す「待合室」（2026-12-07 龍さん「待たせる感じに、ボンと大きく」）。ヘッダーの下から画面の下までの黒い画面に、
+    白抜きのサメ・特大のカウントダウン・開始日時・スクロールの合図。数字はブラウザで1秒ごとに書き換える。
+    すぐ後ろの小さいスクリプトで、①開始の後に開いた人には描く前に隠す（静的なページは開始前に作られたままなので）
+    ②上のお知らせの帯の高さを引いて、画面の下までの高さ（--cpw）を決める。"""
+    grp = ''.join('<span class="cd-g"><span class="cd-n" data-u="' + u + '">--</span><small>' + u + '</small></span>' for u in ('時間', '分', '秒'))
+    return ('<section class="cp-cd" id="cp-cd" aria-live="off" aria-label="OPEN までのカウントダウン" data-open-at="' + _esc(oi['utc']) + '">'
+            '<img class="cp-cd-shark" src="' + _esc(_v('/assets/custom/01.png')) + '" alt="" width="640" height="640" decoding="async" fetchpriority="high">'
             '<div class="cp-cd-en">OPENS IN</div>'
             '<div class="cp-cd-ja">OPEN まで あと</div>'
-            '<span class="cp-cd-time" id="cp-cd-time">--<small>時間</small>--<small>分</small>--<small>秒</small></span>'
-            '<div class="cp-cd-date">' + _esc(oi['label']) + '</div>'
-            '<p class="cp-cd-note">' + _esc(oi['short']) + ' から注文できます。型・柄・見本は今から見られます。</p>'
-            '</section>')
+            '<div class="cp-cd-time" id="cp-cd-time">' + grp + '</div>'
+            '<div class="cp-cd-now" aria-hidden="true">NOW OPEN</div>'
+            '<button type="button" class="cp-cd-go" id="cp-cd-go">注文する ↓</button>'
+            '<div class="cp-cd-date">' + _esc(oi['label']) + ' <span>—</span> ONLINE RELEASE</div>'
+            '<a class="cp-cd-down" href="#cp-top"><b aria-hidden="true">↓</b>型・柄・見本は今から見られます</a>'
+            '</section>'
+            '<script>(function(){var e=document.getElementById("cp-cd");if(!e)return;'
+            'if(Date.now()>=' + str(oi['ms']) + '){e.hidden=true;return}'
+            'var t=e.getBoundingClientRect().top+(window.scrollY||0);'
+            'e.style.setProperty("--cpw",Math.max(420,Math.round(window.innerHeight-t))+"px")})();</script>')
 
 
 def _style_html(cfg):
@@ -326,15 +358,32 @@ function confetti(){
 function tick(){
   if(!CFG.openAt)return;
   var cd=$("cp-cd"),r=CFG.openAt-nowMs(),open=r<=0;
-  if(cd)cd.hidden=open;
-  if(!open){var s=Math.ceil(r/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60,tm=$("cp-cd-time");
-    if(tm)tm.innerHTML=h+'<small>時間</small>'+pad(m)+'<small>分</small>'+pad(sec)+'<small>秒</small>';
+  if(!open){var s=Math.ceil(r/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+    if(cd)cd.hidden=false;
+    setNum("時間",pad(h));setNum("分",pad(m));setNum("秒",pad(sec));
     if(cd)cd.setAttribute("aria-label","OPEN まで あと "+h+"時間"+m+"分"+sec+"秒")}
   if(lastOpen!==open){var was=lastOpen;lastOpen=open;renderSum();
-    if(open&&was===false)confetti();   /* カウントダウン中に開いていて 0 になった瞬間 */
+    if(open&&was===false){confetti();nowOpen()}   /* カウントダウン中に開いていて 0 になった瞬間：NOW OPEN → たたむ */
   }
-  if(open&&cdTimer){clearInterval(cdTimer);cdTimer=null}
+  if(open&&cd&&!cd.classList.contains("is-open"))cd.hidden=true;   /* 開始の後に開いた人には待合室を出さない */
+  clearTimeout(cdTimer);cdTimer=null;
+  if(!open)cdTimer=setTimeout(tick,(r%1000||1000)+15);   /* 次の秒の変わり目に合わせて動かす（0 になる瞬間が最大1秒遅れないように） */
 }
+function reduced(){try{return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)}catch(e){return false}}
+/* 待合室の数字：変わった所だけ書き換え、変わった数字は少し上からふっと入る（動きを減らす設定の人には CSS で止める） */
+function setNum(u,v){var cd=$("cp-cd");if(!cd)return;var n=cd.querySelector('.cd-n[data-u="'+u+'"]');if(!n||n.textContent===v)return;
+  var first=n.textContent==="--";n.textContent=v;if(!first){n.classList.remove("cd-flip");void n.offsetWidth;n.classList.add("cd-flip")}}
+/* 待合室をたたんで、下のページ（説明・型・注文欄）を見せる。もう下まで読み進めていた人は、見ている所がずれないように戻す */
+var cdClosed=false;
+function closeWait(){var cd=$("cp-cd");if(!cd||cdClosed)return;cdClosed=true;
+  var h=cd.offsetHeight,below=(window.scrollY||0)>cd.offsetTop+h-10;
+  if(below||reduced()){cd.hidden=true;if(below)window.scrollBy(0,-h);return}
+  cd.style.height=h+"px";void cd.offsetHeight;cd.classList.add("is-out");cd.style.height="0px";
+  var done=false,fin=function(){if(done)return;done=true;cd.hidden=true;cd.style.height=""};
+  cd.addEventListener("transitionend",function(e){if(e.target===cd)fin()});setTimeout(fin,650)}
+/* 0 になった瞬間：待合室が「NOW OPEN」に切り替わる（紙吹雪は confetti()）。1.4秒後に待合室がたたまれて下のページへ（「注文する ↓」ですぐ進める） */
+function nowOpen(){var cd=$("cp-cd");if(!cd)return;cd.classList.add("is-open");cd.setAttribute("aria-label","NOW OPEN");
+  var go=$("cp-cd-go");if(go)go.onclick=closeWait;setTimeout(closeWait,1400)}
 /* サーバーの時刻（Date ヘッダー）を1回だけ見る。1.2秒で返らなければ端末の時計のまま進める */
 function syncClock(done){var fin=false,end=function(){if(!fin){fin=true;done()}};
   try{var t1=Date.now();fetch(location.href,{method:"HEAD",cache:"no-store"}).then(function(r){var d=Date.parse(r.headers.get("date")||"");
@@ -342,9 +391,9 @@ function syncClock(done){var fin=false,end=function(){if(!fin){fin=true;done()}}
   setTimeout(end,1200)}
 function startOpenAt(){
   if(!CFG.openAt)return;
+  var bar=$("cp-bar"),cd0=$("cp-cd");if(bar&&cd0)cd0.style.setProperty("--cpbar",bar.offsetHeight+"px");   /* 下に止めた注文の欄に、待合室の下（スクロールの合図）が隠れないように */
   lastOpen=isOpen();tick();
-  if(!lastOpen)cdTimer=setInterval(tick,1000);
-  syncClock(function(){tick();if(!lastOpen&&!cdTimer)cdTimer=setInterval(tick,1000);
+  syncClock(function(){tick();
     if(lastOpen&&!seenConfetti())confetti()});   /* 開始後に初めて開いた人には1回だけ */
 }
 function choosePreset(pr){
@@ -393,7 +442,7 @@ document.addEventListener("DOMContentLoaded",function(){
 
 def build(write, head, foot, endpoint, shop_name, cfg, now=None):
     """カスタムプリント注文ページ /custom/ を書き出す。enabled のとき True を返す（サイトマップに入れる）。
-    now：作る時刻（テスト用。ふだんは今）。open_at より前に作ったときは、カウントダウンの箱と「◯/◯ ◯:◯ から注文できます」のボタンで作る。
+    now：作る時刻（テスト用。ふだんは今）。open_at より前に作ったときは、待合室（カウントダウン）と「◯/◯ ◯:◯ から注文できます」のボタンで作る。
     開始の後に作り直したときは箱を出さない（ブラウザ側でも、開始時刻を過ぎたら箱を隠してボタンを押せるようにする）。"""
     path = '/custom/'
     notices = cfg.get('notices', [])
@@ -417,8 +466,8 @@ def build(write, head, foot, endpoint, shop_name, cfg, now=None):
 
     def page(ordering, cd='', btn='お支払いへ進む'):
         return _css() + f'''
-<main class="wrap page cp">
-  {{TESTNOTE}}{cd}<h1>カスタムプリント 古着スウェット</h1>
+{cd}<main class="wrap page cp" id="cp-top">
+  {{TESTNOTE}}<h1>カスタムプリント 古着スウェット</h1>
   <p class="cp-lead">古着のスウェット1枚に、小判鮫オリジナルのタトゥー柄を刷ってお届けします（オンライン限定・受注生産）。</p>
   <div class="cp-concept">{concept_html}</div>
 
