@@ -1057,7 +1057,6 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .hero-copy{padding:32px 0 40px}
 .hero .hero-big{font-family:var(--roman);font-weight:500;font-style:italic;font-size:clamp(56px,11vw,120px);line-height:.92;letter-spacing:.01em}
 .hero .hero-big em{font-style:italic;color:var(--kin)}
-.cbanner{padding:12px 0 0}.cbanner-a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:2px solid var(--kin);border-radius:6px;text-decoration:none;color:inherit}.cbanner-a b{font-size:16px;letter-spacing:.04em}.cbanner-a span{font-size:13px;color:var(--kin)}.cbanner-a:hover{opacity:.85}
 .hero .hero-guide{margin:14px 0 0;font-size:13px}.hero .hero-guide a{text-decoration:underline;text-underline-offset:3px}
 .hero .hero-h1{font-size:15px;font-weight:700;letter-spacing:.08em;line-height:1.6;margin:14px 0 0}
 .hero p{font-family:var(--mincho);font-size:16px;margin-top:18px;max-width:28em;color:var(--kinari)}
@@ -1894,29 +1893,6 @@ def pfaq_html(p, lang):
 import arrival_notice
 NEWTOP_N = 6   # 2026-11-03 龍さん決定A：トップの1画面目に今週の新着の実物（写真・値段・身幅）
 
-def custom_banner(lang):
-    """2026-12-08 龍さん「サイトに入るとどこで買えるか分かりにくい」：トップの1画面目にカスタムプリント（/custom/）への入口。
-    日本語だけ（/custom/ は日本語のページ）。data/custom.json の enabled が true の間だけ出し、close_at を過ぎたらブラウザ側で隠す。"""
-    if lang != 'ja':
-        return ''
-    try:
-        with open(os.path.join(ROOT, 'data', 'custom.json'), encoding='utf-8') as _f:
-            cfg = json.load(_f)
-    except FileNotFoundError:
-        return ''
-    except Exception as _e:   # Codex P1：読めない時は理由を残す（バナーは出さない）
-        print('[custom_banner] data/custom.json を読めませんでした（トップの入口は出しません）: ' + type(_e).__name__ + ' ' + str(_e)[:120])
-        return ''
-    if not cfg.get('enabled'):
-        return ''
-    import custom_page as _cp   # Codex P2：注文ページと同じ読み方（日本時間で表示・絶対時刻で隠す）
-    ci = _cp.close_info(cfg)
-    until = (ci['short'] + ' まで') if ci else ''
-    hide = (f'<script>(function(){{var e=document.getElementById("cbanner");if(!e)return;var c={int(ci["ms"])};function h(){{if(Date.now()>=c){{e.hidden=true;return true}}return false}}if(!h()){{var w=setInterval(function(){{if(h())clearInterval(w)}},30000)}}}})()</script>'
-            if ci else '')
-    return (f'<section class="cbanner" id="cbanner"><div class="wrap"><a class="cbanner-a" href="/custom/">'
-            f'<b>カスタムプリント古着スウェット 受付中</b><span>期間限定{("｜" + until) if until else ""}　注文はこちら →</span></a></div></section>{hide}')
-
 def newtop_html(lang):
     """トップ最上段：新しい順の売り物6点。新着（NEW_DAYS 以内）が少なければ新しい順で足す。"""
     P = pre(lang)
@@ -2081,7 +2057,6 @@ for lang in ('ja', 'en'):
 <main>
   {bf_hero(lang)}
   {hol_notice(lang)}
-  {custom_banner(lang)}
   {newtop_html(lang)}
   <section class="tiles" aria-label="{'カテゴリ' if lang == 'ja' else 'Categories'}">
     <div class="wrap tgrid">{tiles_html(lang)}</div>
