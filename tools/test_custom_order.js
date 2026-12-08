@@ -70,7 +70,9 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
     // はじめは先頭の型（GOOD CATCH＝左胸に HAND PICKED・背中に大きいサメ）・サイズはまだ
     check('はじめ：先頭の型 GOOD CATCH がえらばれ、合計 8,800円', [await p.evaluate(() => document.querySelector('#cp-presets button[aria-pressed=true]').dataset.id), (await totalText(p)).indexOf('8,800円') >= 0], ['good-catch', true]);
     check('はじめ：見本に左胸と背中の大きい柄が出る', [await slotHas(p, 'f_tr'), await slotHas(p, 'b_big'), await slotHas(p, 'f_big')], [true, true, false]);
-    check('はじめ：サイズは何もえらばれていない・注文ボタンは押せない', [await p.evaluate(() => document.querySelectorAll('#cp-sizes button[aria-pressed=true]').length), await orderDisabled(p), (await p.evaluate(() => document.getElementById('cp-what').textContent)).indexOf('サイズをえらんでください') >= 0], [0, true, true]);
+    check('はじめ：サイズは何もえらばれていない・注文ボタンは押せる（押すとサイズを促す・2026-12-08）', [await p.evaluate(() => document.querySelectorAll('#cp-sizes button[aria-pressed=true]').length), await orderDisabled(p), (await p.evaluate(() => document.getElementById('cp-what').textContent)).indexOf('サイズをえらんでください') >= 0], [0, false, true]);
+    await p.click('#cp-order'); await p.waitForTimeout(200);
+    check('サイズなしで押す：送らずに「サイズをえらんでください」が出る', (await p.evaluate(() => document.getElementById('cp-msg').textContent)).indexOf('サイズをえらんでください') >= 0, true);
     await sizeClick(p, 1); await p.waitForTimeout(40);
     check('サイズをえらぶと注文ボタンが押せる', await orderDisabled(p), false);
     check('はじめ：柄のボタンは出ない（ONE POINT のときだけ）', await p.evaluate(() => document.getElementById('cp-choose-sec').hidden), true);

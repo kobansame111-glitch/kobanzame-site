@@ -342,7 +342,7 @@ function renderSum(){
   var t=CFG.tag||{};if(t.file&&n)lines.push(esc(t.label||"")+"（横"+esc(t.w_cm)+"×縦"+esc(t.h_cm)+"cm）");
   var sl=$("cp-sumlines");if(sl)sl.innerHTML=(st.size?"サイズ "+esc(st.size):"サイズ：まだ")+"<br>"+(pr?"型："+esc(pr.name)+"<br>":"")+lines.join("<br>");
   var open=isOpen();
-  var ok=CFG.enabled&&!!EP&&open&&n>0&&!!pr&&!!st.size&&!st.busy;var btn=$("cp-order");if(btn){btn.disabled=!ok;if(!st.busy){var end=isEnded();btn.textContent=open?ORDER_LABEL:(end?"受付は\n終了しました":(CFG.openShort+" から\n注文できます"));btn.classList.toggle("cp-wait",!open)}}
+  var ok=CFG.enabled&&!!EP&&open&&n>0&&!!pr&&!!st.size&&!st.busy;var needSize=CFG.enabled&&!!EP&&open&&n>0&&!!pr&&!st.size&&!st.busy;var btn=$("cp-order");if(btn){btn.disabled=!(ok||needSize);if(!st.busy){var end=isEnded();btn.textContent=open?ORDER_LABEL:(end?"受付は\n終了しました":(CFG.openShort+" から\n注文できます"));btn.classList.toggle("cp-wait",!open)}}
   var cl=$("cp-close");if(cl&&isEnded()&&!cl.classList.contains("is-ended")){cl.textContent="カスタムプリントの受付は "+CFG.closeShort+" で終了しました。ありがとうございました。";cl.classList.add("is-ended")}
 }
 /* ---- 受付の開始（open_at）：カウントダウン・開始前は注文を止める・開始後に紙吹雪（2026-12-07） ----
@@ -438,7 +438,7 @@ function order(){
   if(isEnded()){msg("カスタムプリントの受付は終了しました。",true);renderSum();return}   /* 終了の後は送らない */
   if(!isOpen()){msg(CFG.openShort+" から注文できます。",true);return}   /* 開始前は送らない（無理に押されても） */
   var pr=presetById(st.mode);if(!pr||!placesChosen()){msg("型をえらんでください。",true);return}
-  if(!st.size){msg("サイズをえらんでください。",true);return}
+  if(!st.size){msg("サイズをえらんでください。",true);var sz=$("cp-sizes");if(sz&&sz.scrollIntoView)sz.scrollIntoView({behavior:"smooth",block:"center"});return}
   st.busy=true;cpLockControls(true);var btn=$("cp-order");btn.disabled=true;var t0=btn.textContent;btn.textContent="準備中…";
   /* 送るのは サイズ・型のID・（ONE POINT なら）柄のID だけ（場所・金額は送らない＝サーバーが型の中身と金額を決める） */
   var body={action:"custom",size:st.size,menu:pr.id,design:(pr.choose?(st.pick[pr.choose.place]||""):"")};
