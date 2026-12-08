@@ -1902,14 +1902,17 @@ def custom_banner(lang):
     try:
         with open(os.path.join(ROOT, 'data', 'custom.json'), encoding='utf-8') as _f:
             cfg = json.load(_f)
-    except Exception:
+    except FileNotFoundError:
+        return ''
+    except Exception as _e:   # Codex P1：読めない時は理由を残す（バナーは出さない）
+        print('[custom_banner] data/custom.json を読めませんでした（トップの入口は出しません）: ' + type(_e).__name__ + ' ' + str(_e)[:120])
         return ''
     if not cfg.get('enabled'):
         return ''
     import custom_page as _cp   # Codex P2：注文ページと同じ読み方（日本時間で表示・絶対時刻で隠す）
     ci = _cp.close_info(cfg)
     until = (ci['short'] + ' まで') if ci else ''
-    hide = (f'<script>(function(){{var e=document.getElementById("cbanner");if(e&&Date.now()>={int(ci["ms"])})e.hidden=true}})()</script>'
+    hide = (f'<script>(function(){{var e=document.getElementById("cbanner");if(!e)return;var c={int(ci["ms"])};function h(){{if(Date.now()>=c){{e.hidden=true;return true}}return false}}if(!h()){{var w=setInterval(function(){{if(h())clearInterval(w)}},30000)}}}})()</script>'
             if ci else '')
     return (f'<section class="cbanner" id="cbanner"><div class="wrap"><a class="cbanner-a" href="/custom/">'
             f'<b>カスタムプリント古着スウェット 受付中</b><span>期間限定{("｜" + until) if until else ""}　注文はこちら →</span></a></div></section>{hide}')
