@@ -1,8 +1,12 @@
 {
- "publish_date": "2026-12-03",
- "made_at": "2026-12-02 19:33",
- "count": 0,
- "skus": [],
+ "publish_date": "2026-12-10",
+ "made_at": "2026-12-09 08:24",
+ "count": 3,
+ "skus": [
+  "K11580",
+  "K11616",
+  "K11567"
+ ],
  "skipped_no_photo": [],
- "image": ""
+ "image": "/assets/announce/2026-12-10.jpg"
 }
