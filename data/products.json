@@ -12963,11 +12963,178 @@
    "back_i": 2,
    "front_url": "/assets/products/k11567/v2_front.jpg",
    "front_check": {
-    "brighten": 0.0,
+    "brighten": 0,
     "garment_l": 104.8,
     "bg": "normal"
    },
    "back_error": "RuntimeError('数字の検査で不合格：背景が透けて明るくなった量 5.5（5.0以上）＝白飛び')"
   }
+ },
+ {
+  "sku": "K11584",
+  "slug": "k11584",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "1970〜80年代頃 赤 長袖Tシャツ レディース 古着",
+  "product_name": "1970〜80年代頃 赤 長袖Tシャツ レディース 古着",
+  "brand": "表記なし",
+  "category": "レディース／トップス／Tシャツ",
+  "material": "",
+  "published_date": "2026-12-08",
+  "prices": {
+   "store": 14800,
+   "site": 14800,
+   "mercari": 16280
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-08",
+  "links": {},
+  "images": [
+   "/assets/products/k11584/01.jpg",
+   "/assets/products/k11584/02.jpg",
+   "/assets/products/k11584/03.jpg",
+   "/assets/products/k11584/04.jpg",
+   "/assets/products/k11584/05.jpg",
+   "/assets/products/k11584/06.jpg",
+   "/assets/products/k11584/07.jpg",
+   "/assets/products/k11584/08.jpg",
+   "/assets/products/k11584/09.jpg",
+   "/assets/products/k11584/10.jpg",
+   "/assets/products/k11584/11.jpg",
+   "/assets/products/k11584/12.jpg"
+  ],
+  "thumb": "/assets/products/k11584/thumb.jpg",
+  "summary_text": "赤地に青×黒のサイコデリック調グラフィック、「Vitamin Sex」「Sex Spritze」の文字と水着女性イラストが刷られた、1970〜80年代頃のレディース長袖Tシャツです。現代感覚でSS〜Sサイズ相当。",
+  "summary_points": [
+   "赤地・青×黒プリント／「Vitamin Sex」「Sex Spritze」文字グラフィック＋水着女性イラスト（注射器モチーフ）の長袖Tシャツ（ロングスリーブカットソー）"
+  ],
+  "lead": "",
+  "body_html": "<p>- 1970〜80年代頃 長袖Tシャツ 古着<br>- Color：赤地・青×黒プリント／「Vitamin Sex」「Sex Spritze」文字グラフィック＋水着女性イラスト（注射器モチーフ）</p><p>長袖Tシャツです。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "表記なし"
+   ],
+   [
+    "店頭での名前",
+    "KOBANZAME Sex Spirits Thermal L/S Tee"
+   ],
+   [
+    "色",
+    "赤地・青×黒プリント／「Vitamin Sex」「Sex Spritze」文字グラフィック＋水着女性イラスト（注射器モチーフ）"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "tops",
+  "genre_by": "auto-keyword-2026-12-08",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-08",
+   "needs": [
+    "性別は自動判定：レディース（写真：レディース（タグサイズ「7」は日本の婦人服号数））→ 違えばClaudeへ",
+    "値札の価格が読めない → KMS の 14,800 円（税別）で作った",
+    "ブランド（刻印・タグ）が確定していない → 「表記なし」にしてある",
+    "素材が確定していない（推定のまま or 不明）→ 仕様表に載せていない",
+    "実寸が無い（採寸の紙が読めていない）→ 仕様表のサイズ欄なし",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）"
+   ]
+  },
+  "gender_by": "写真：レディース（タグサイズ「7」は日本の婦人服号数）"
+ },
+ {
+  "sku": "K11586",
+  "slug": "k11586-slipknot",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "2010年代頃 Slipknot ブラック バンドTシャツ",
+  "product_name": "2010年代頃 Slipknot ブラック バンドTシャツ",
+  "brand": "Slipknot",
+  "category": "トップス／Tシャツ",
+  "material": "",
+  "published_date": "2026-12-08",
+  "prices": {
+   "store": 8800,
+   "site": 8800,
+   "mercari": 9680
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-08",
+  "links": {},
+  "images": [
+   "/assets/products/k11586/01.jpg",
+   "/assets/products/k11586/02.jpg",
+   "/assets/products/k11586/03.jpg",
+   "/assets/products/k11586/04.jpg",
+   "/assets/products/k11586/05.jpg",
+   "/assets/products/k11586/06.jpg",
+   "/assets/products/k11586/07.jpg",
+   "/assets/products/k11586/08.jpg",
+   "/assets/products/k11586/09.jpg",
+   "/assets/products/k11586/10.jpg",
+   "/assets/products/k11586/11.jpg"
+  ],
+  "thumb": "/assets/products/k11586/thumb.jpg",
+  "summary_text": "Slipknotの2018年公式ライセンス品。ゴートデーモン系グラフィックをフロントに配したブラックのバンドT。退色と使用感が乗った、XLサイズの一枚です。",
+  "summary_points": [
+   "ブラック・フロントにSlipknotロゴ＋ゴートデーモン系グラフィック（白・赤）、バックに赤文字テキストプリントのバンドTシャツ（半袖クルーネック）（ブランド：Slipknot）"
+  ],
+  "lead": "",
+  "body_html": "<p>- 2010年代頃 Slipknot バンドTシャツ<br>- Color：ブラック・フロントにSlipknotロゴ＋ゴートデーモン系グラフィック（白・赤）、バックに赤文字テキストプリント</p><p>SlipknotのバンドTシャツです。</p><h2>状態</h2><p>状態：フロント裾左側に小さな汚れ数点、フロント右袖付け根付近に小穴あり、全体的に退色・使用感あり、裾の縫い目に軽いほつれ。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "Slipknot"
+   ],
+   [
+    "タグの表記",
+    "Slipknot（バンドロゴ）、©2018 Slipknot Under License to Storm by Bravado.com All Rights Reserved（バック裾部に小文字で印刷）"
+   ],
+   [
+    "店頭での名前",
+    "Slipknot Goat Tee"
+   ],
+   [
+    "色",
+    "ブラック・フロントにSlipknotロゴ＋ゴートデーモン系グラフィック（白・赤）、バックに赤文字テキストプリント"
+   ],
+   [
+    "年代・生産",
+    "2018年前後（バック裾の©2018表記による）"
+   ],
+   [
+    "状態",
+    "フロント裾左側に小さな汚れ数点、フロント右袖付け根付近に小穴あり、全体的に退色・使用感あり、裾の縫い目に軽いほつれ"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "tops",
+  "genre_by": "auto-keyword-2026-12-08",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-08",
+   "needs": [
+    "性別を決められなかった（手がかりなし）→ 性別なしの分類にしてある。マネキンはメンズ、メルカリのカテゴリは空欄になる",
+    "値札の価格が読めない → KMS の 8,800 円（税別）で作った",
+    "ブランド欄は短い名前（Slipknot）にした。タグの表記の全文は仕様表「タグの表記」",
+    "素材が確定していない（推定のまま or 不明）→ 仕様表に載せていない",
+    "実寸が無い（採寸の紙が読めていない）→ 仕様表のサイズ欄なし",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（tops）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "手がかりなし"
  }
 ]
