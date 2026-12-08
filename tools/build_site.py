@@ -1906,15 +1906,11 @@ def custom_banner(lang):
         return ''
     if not cfg.get('enabled'):
         return ''
-    close = cfg.get('close_at') or ''
-    until = ''
-    try:
-        _d = datetime.datetime.fromisoformat(close)
-        until = f'{_d.month}/{_d.day}（{"月火水木金土日"[_d.weekday()]}）{_d.hour}:{_d.minute:02d} まで'
-    except Exception:
-        close = ''
-    hide = (f'<script>(function(){{var e=document.getElementById("cbanner");if(e&&Date.now()>=Date.parse("{esc(close)}"))e.hidden=true}})()</script>'
-            if close else '')
+    import custom_page as _cp   # Codex P2：注文ページと同じ読み方（日本時間で表示・絶対時刻で隠す）
+    ci = _cp.close_info(cfg)
+    until = (ci['short'] + ' まで') if ci else ''
+    hide = (f'<script>(function(){{var e=document.getElementById("cbanner");if(e&&Date.now()>={int(ci["ms"])})e.hidden=true}})()</script>'
+            if ci else '')
     return (f'<section class="cbanner" id="cbanner"><div class="wrap"><a class="cbanner-a" href="/custom/">'
             f'<b>カスタムプリント古着スウェット 受付中</b><span>期間限定{("｜" + until) if until else ""}　注文はこちら →</span></a></div></section>{hide}')
 
