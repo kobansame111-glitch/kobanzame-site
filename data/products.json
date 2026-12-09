@@ -6974,7 +6974,7 @@
   "published_date": "2026-11-11",
   "prices": {
    "store": 13800,
-   "site": 13800,
+   "site": 12500,
    "mercari": 15180
   },
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-09",
@@ -7080,6 +7080,12 @@
     "garment_l": 151.1,
     "bg": "normal"
    }
+  },
+  "price_ai": {
+   "at": "2026-12-10",
+   "from": 13800,
+   "to": 12500,
+   "by": "pl_76"
   }
  },
  {
@@ -7096,7 +7102,7 @@
   "published_date": "2026-11-11",
   "prices": {
    "store": 14800,
-   "site": 14800,
+   "site": 13400,
    "mercari": 16280
   },
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-09",
@@ -7203,6 +7209,12 @@
     "garment_l": 148.3,
     "bg": "normal"
    }
+  },
+  "price_ai": {
+   "at": "2026-12-10",
+   "from": 14800,
+   "to": 13400,
+   "by": "pl_76"
   }
  },
  {
@@ -7219,7 +7231,7 @@
   "published_date": "2026-11-11",
   "prices": {
    "store": 3400,
-   "site": 3400,
+   "site": 3100,
    "mercari": 3740
   },
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-10",
@@ -7307,6 +7319,12 @@
    "date": "2026-11-10",
    "front_i": -1,
    "back_i": -1
+  },
+  "price_ai": {
+   "at": "2026-12-10",
+   "from": 3400,
+   "to": 3100,
+   "by": "pl_76"
   }
  },
  {
@@ -7539,7 +7557,7 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-11-11",
   "prices": {
    "mercari": 8580,
-   "site": 7800,
+   "site": 7100,
    "store": 7800
   },
   "product_name": "Made in Italy Expressly for Hess's クルーネックニットセーター",
@@ -7590,6 +7608,12 @@
   "title": "Made in Italy Expressly for Hess's クルーネックニットセーター",
   "photo_rotate": {
    "06.jpg": 270
+  },
+  "price_ai": {
+   "at": "2026-12-10",
+   "from": 7800,
+   "to": 7100,
+   "by": "pl_76"
   }
  },
  {
