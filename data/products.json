@@ -12990,7 +12990,8 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-08",
   "links": {},
   "images": [
-   "/assets/products/k11584/01.jpg",
+   "/assets/products/k11584/v2_front.jpg",
+   "/assets/products/k11584/v2_back.jpg",
    "/assets/products/k11584/02.jpg",
    "/assets/products/k11584/03.jpg",
    "/assets/products/k11584/04.jpg",
@@ -12998,12 +12999,11 @@
    "/assets/products/k11584/06.jpg",
    "/assets/products/k11584/07.jpg",
    "/assets/products/k11584/08.jpg",
-   "/assets/products/k11584/09.jpg",
    "/assets/products/k11584/10.jpg",
    "/assets/products/k11584/11.jpg",
    "/assets/products/k11584/12.jpg"
   ],
-  "thumb": "/assets/products/k11584/thumb.jpg",
+  "thumb": "/assets/products/k11584/v2_thumb.jpg",
   "summary_text": "赤地に青×黒のサイコデリック調グラフィック、「Vitamin Sex」「Sex Spritze」の文字と水着女性イラストが刷られた、1970〜80年代頃のレディース長袖Tシャツです。現代感覚でSS〜Sサイズ相当。",
   "summary_points": [
    "赤地・青×黒プリント／「Vitamin Sex」「Sex Spritze」文字グラフィック＋水着女性イラスト（注射器モチーフ）の長袖Tシャツ（ロングスリーブカットソー）"
@@ -13049,7 +13049,38 @@
    ],
    "approved_at": "2026-12-09"
   },
-  "gender_by": "写真：レディース（タグサイズ「7」は日本の婦人服号数）"
+  "gender_by": "写真：レディース（タグサイズ「7」は日本の婦人服号数）",
+  "images_orig": [
+   "/assets/products/k11584/01.jpg",
+   "/assets/products/k11584/02.jpg",
+   "/assets/products/k11584/03.jpg",
+   "/assets/products/k11584/04.jpg",
+   "/assets/products/k11584/05.jpg",
+   "/assets/products/k11584/06.jpg",
+   "/assets/products/k11584/07.jpg",
+   "/assets/products/k11584/08.jpg",
+   "/assets/products/k11584/09.jpg",
+   "/assets/products/k11584/10.jpg",
+   "/assets/products/k11584/11.jpg",
+   "/assets/products/k11584/12.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-09",
+   "front_i": 0,
+   "back_i": 8,
+   "front_url": "/assets/products/k11584/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.0,
+    "garment_l": 96.1,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k11584/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.1,
+    "garment_l": 88.1,
+    "bg": "normal"
+   }
+  }
  },
  {
   "sku": "K11586",
@@ -13158,7 +13189,8 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-09",
   "links": {},
   "images": [
-   "/assets/products/k11619/01.jpg",
+   "/assets/products/k11619/v2_front.jpg",
+   "/assets/products/k11619/v2_back.jpg",
    "/assets/products/k11619/02.jpg",
    "/assets/products/k11619/03.jpg",
    "/assets/products/k11619/04.jpg",
@@ -13168,7 +13200,6 @@
    "/assets/products/k11619/08.jpg",
    "/assets/products/k11619/09.jpg",
    "/assets/products/k11619/10.jpg",
-   "/assets/products/k11619/11.jpg",
    "/assets/products/k11619/12.jpg",
    "/assets/products/k11619/13.jpg",
    "/assets/products/k11619/14.jpg",
@@ -13176,7 +13207,7 @@
    "/assets/products/k11619/16.jpg",
    "/assets/products/k11619/17.jpg"
   ],
-  "thumb": "/assets/products/k11619/thumb.jpg",
+  "thumb": "/assets/products/k11619/v2_thumb.jpg",
   "summary_text": "dunhillのウール100%ポロシャツ、イタリア製。グレー×ブラックのワッフル柄ニットに、無地のグレー衿とカフスが落ち着いた顔をしています。",
   "summary_points": [
    "グレー×ブラック 細かいワッフル（格子）柄ニット、衿・カフスはソリッドグレーの長袖ウールポロシャツ（ブランド：dunhill）",
@@ -13233,7 +13264,43 @@
    ],
    "approved_at": "2026-12-09"
   },
-  "gender_by": "写真：メンズ（着る人から見て右側にボタンが付いており、ポロシャツのメンズ仕様）"
+  "gender_by": "写真：メンズ（着る人から見て右側にボタンが付いており、ポロシャツのメンズ仕様）",
+  "images_orig": [
+   "/assets/products/k11619/01.jpg",
+   "/assets/products/k11619/02.jpg",
+   "/assets/products/k11619/03.jpg",
+   "/assets/products/k11619/04.jpg",
+   "/assets/products/k11619/05.jpg",
+   "/assets/products/k11619/06.jpg",
+   "/assets/products/k11619/07.jpg",
+   "/assets/products/k11619/08.jpg",
+   "/assets/products/k11619/09.jpg",
+   "/assets/products/k11619/10.jpg",
+   "/assets/products/k11619/11.jpg",
+   "/assets/products/k11619/12.jpg",
+   "/assets/products/k11619/13.jpg",
+   "/assets/products/k11619/14.jpg",
+   "/assets/products/k11619/15.jpg",
+   "/assets/products/k11619/16.jpg",
+   "/assets/products/k11619/17.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-09",
+   "front_i": 0,
+   "back_i": 10,
+   "front_url": "/assets/products/k11619/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.3,
+    "garment_l": 130.1,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k11619/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.3,
+    "garment_l": 129.1,
+    "bg": "normal"
+   }
+  }
  },
  {
   "sku": "K11620",
@@ -13255,7 +13322,8 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-09",
   "links": {},
   "images": [
-   "/assets/products/k11620/01.jpg",
+   "/assets/products/k11620/v2_front.jpg",
+   "/assets/products/k11620/14.jpg",
    "/assets/products/k11620/02.jpg",
    "/assets/products/k11620/03.jpg",
    "/assets/products/k11620/04.jpg",
@@ -13268,12 +13336,11 @@
    "/assets/products/k11620/11.jpg",
    "/assets/products/k11620/12.jpg",
    "/assets/products/k11620/13.jpg",
-   "/assets/products/k11620/14.jpg",
    "/assets/products/k11620/15.jpg",
    "/assets/products/k11620/16.jpg",
    "/assets/products/k11620/17.jpg"
   ],
-  "thumb": "/assets/products/k11620/thumb.jpg",
+  "thumb": "/assets/products/k11620/v2_thumb.jpg",
   "summary_text": "POLO SPORT RALPH LAURENの1990年代頃のラガーシャツ型ポロ。ブルー×ブラック×イエローのボーダーが鮮やかで、状態も概ね良好です。",
   "summary_points": [
    "ブルー×ブラック×イエロー ボーダー切替の長袖ポロシャツ（ラガーシャツ型）（ブランド：POLO SPORT RALPH LAUREN）",
@@ -13330,7 +13397,38 @@
    ],
    "approved_at": "2026-12-09"
   },
-  "gender_by": "写真の見立て：メンズ（ボタンが着る人から見て右側、サイズ・シルエットからも男性向け）・実寸が大きめ（肩幅46・身幅55）"
+  "gender_by": "写真の見立て：メンズ（ボタンが着る人から見て右側、サイズ・シルエットからも男性向け）・実寸が大きめ（肩幅46・身幅55）",
+  "images_orig": [
+   "/assets/products/k11620/01.jpg",
+   "/assets/products/k11620/02.jpg",
+   "/assets/products/k11620/03.jpg",
+   "/assets/products/k11620/04.jpg",
+   "/assets/products/k11620/05.jpg",
+   "/assets/products/k11620/06.jpg",
+   "/assets/products/k11620/07.jpg",
+   "/assets/products/k11620/08.jpg",
+   "/assets/products/k11620/09.jpg",
+   "/assets/products/k11620/10.jpg",
+   "/assets/products/k11620/11.jpg",
+   "/assets/products/k11620/12.jpg",
+   "/assets/products/k11620/13.jpg",
+   "/assets/products/k11620/14.jpg",
+   "/assets/products/k11620/15.jpg",
+   "/assets/products/k11620/16.jpg",
+   "/assets/products/k11620/17.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-09",
+   "front_i": 0,
+   "back_i": 13,
+   "front_url": "/assets/products/k11620/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.0,
+    "garment_l": 76.1,
+    "bg": "normal"
+   },
+   "back_error": "RuntimeError('仕上がり確認で不合格：衣食の一部が切れている')"
+  }
  },
  {
   "sku": "K10471",
@@ -13352,7 +13450,8 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-09",
   "links": {},
   "images": [
-   "/assets/products/k10471/01.jpg",
+   "/assets/products/k10471/v2_front.jpg",
+   "/assets/products/k10471/v2_back.jpg",
    "/assets/products/k10471/02.jpg",
    "/assets/products/k10471/03.jpg",
    "/assets/products/k10471/04.jpg",
@@ -13362,14 +13461,13 @@
    "/assets/products/k10471/08.jpg",
    "/assets/products/k10471/09.jpg",
    "/assets/products/k10471/10.jpg",
-   "/assets/products/k10471/11.jpg",
    "/assets/products/k10471/12.jpg",
    "/assets/products/k10471/13.jpg",
    "/assets/products/k10471/14.jpg",
    "/assets/products/k10471/15.jpg",
    "/assets/products/k10471/16.jpg"
   ],
-  "thumb": "/assets/products/k10471/thumb.jpg",
+  "thumb": "/assets/products/k10471/v2_thumb.jpg",
   "summary_text": "イタリア製・パープルボーダーのハーフジップニット。ウール主体と思われる素材の毛羽立ちと光沢が、90年代頃の色づかいをいまも鮮やかに保っています。",
   "summary_points": [
    "パープル・ライトグレー・チャコールグレー ボーダー柄のハーフジップ ニットセーター（ブランド：YRO58® made in italy）",
@@ -13422,6 +13520,41 @@
    ],
    "approved_at": "2026-12-09"
   },
-  "gender_by": "写真：レディース（手書きタグに「Ladies」と明記）"
+  "gender_by": "写真：レディース（手書きタグに「Ladies」と明記）",
+  "images_orig": [
+   "/assets/products/k10471/01.jpg",
+   "/assets/products/k10471/02.jpg",
+   "/assets/products/k10471/03.jpg",
+   "/assets/products/k10471/04.jpg",
+   "/assets/products/k10471/05.jpg",
+   "/assets/products/k10471/06.jpg",
+   "/assets/products/k10471/07.jpg",
+   "/assets/products/k10471/08.jpg",
+   "/assets/products/k10471/09.jpg",
+   "/assets/products/k10471/10.jpg",
+   "/assets/products/k10471/11.jpg",
+   "/assets/products/k10471/12.jpg",
+   "/assets/products/k10471/13.jpg",
+   "/assets/products/k10471/14.jpg",
+   "/assets/products/k10471/15.jpg",
+   "/assets/products/k10471/16.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-09",
+   "front_i": 0,
+   "back_i": 10,
+   "front_url": "/assets/products/k10471/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.5,
+    "garment_l": 71.0,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k10471/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.6,
+    "garment_l": 73.7,
+    "bg": "normal"
+   }
+  }
  }
 ]
