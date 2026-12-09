@@ -318,7 +318,7 @@ footer.site .hair{background:var(--line);opacity:1}
 .gal img{aspect-ratio:1/1}
 /* ---- 2026-10-09 A案「漆喰と墨」：店の壁と梁の色。地＝漆喰、文字＝墨、アクセント＝柿渋（買うボタン）と真鍮（細線） ---- */
 :root{--sumi:#F4F0E8;--susu:#EAE4D8;--kinari:#120A07;--kin:#7C4412;--kin2:#AD8951;--usu:#5E554C;--line:#DCD3C3}
-/* 2026-12-09 龍さん「色味が少し明るい。MoMA のサイトのカラーチャートを参考に」：茶・生成りの色味を抜き、白・黒・灰色の段階（MoMA の 111〜eee）に。SOLD だけ MoMA の赤 */
+/* 2026-12-09 色味を落ち着かせる（MoMA のサイトのカラーチャートを参考）：茶・生成りの色味を抜き、白・黒・灰色の段階（MoMA の 111〜eee）に。SOLD だけ MoMA の赤 */
 :root{--sumi:#FFFFFF;--susu:#EEEEEE;--kinari:#000000;--kin:#000000;--kin2:#CCCCCC;--usu:#666666;--line:#DDDDDD;--sold:#E42D00}
 header.site{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
 .logo{flex-direction:row;align-items:center;gap:10px;text-decoration:none}
