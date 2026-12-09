@@ -13136,5 +13136,197 @@
    ]
   },
   "gender_by": "手がかりなし"
+ },
+ {
+  "sku": "K11619",
+  "slug": "k11619-dunhill",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "1990〜2000年代頃 dunhill グレー 長袖ウールポロシャツ メンズ",
+  "product_name": "1990〜2000年代頃 dunhill グレー 長袖ウールポロシャツ メンズ",
+  "brand": "dunhill",
+  "category": "メンズ／トップス／シャツ",
+  "material": "100% WOOL",
+  "published_date": "2026-12-09",
+  "prices": {
+   "store": 7800,
+   "site": 7800,
+   "mercari": 8580
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-09",
+  "links": {},
+  "images": [
+   "/assets/products/k11619/01.jpg",
+   "/assets/products/k11619/02.jpg",
+   "/assets/products/k11619/03.jpg",
+   "/assets/products/k11619/04.jpg",
+   "/assets/products/k11619/05.jpg",
+   "/assets/products/k11619/06.jpg",
+   "/assets/products/k11619/07.jpg",
+   "/assets/products/k11619/08.jpg",
+   "/assets/products/k11619/09.jpg",
+   "/assets/products/k11619/10.jpg",
+   "/assets/products/k11619/11.jpg",
+   "/assets/products/k11619/12.jpg",
+   "/assets/products/k11619/13.jpg",
+   "/assets/products/k11619/14.jpg",
+   "/assets/products/k11619/15.jpg",
+   "/assets/products/k11619/16.jpg",
+   "/assets/products/k11619/17.jpg"
+  ],
+  "thumb": "/assets/products/k11619/thumb.jpg",
+  "summary_text": "dunhillのウール100%ポロシャツ、イタリア製。グレー×ブラックのワッフル柄ニットに、無地のグレー衿とカフスが落ち着いた顔をしています。",
+  "summary_points": [
+   "グレー×ブラック 細かいワッフル（格子）柄ニット、衿・カフスはソリッドグレーの長袖ウールポロシャツ（ブランド：dunhill）",
+   "素材：100% WOOL",
+   "実寸 身幅54cm・着丈66cm・肩幅54cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- 1990〜2000年代頃 dunhill 長袖ウールポロシャツ<br>- Quality：100% WOOL<br>- Color：グレー×ブラック 細かいワッフル（格子）柄ニット、衿・カフスはソリッドグレー<br>- Size：身幅54cm（Mくらいのサイズ感）</p><p>dunhillの長袖ウールポロシャツです。</p><p>ウールは、軽くて空気を含むので、あたたかい素材です。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "dunhill"
+   ],
+   [
+    "店頭での名前",
+    "dunhill Wool Polo Shirt"
+   ],
+   [
+    "素材",
+    "100% WOOL"
+   ],
+   [
+    "色",
+    "グレー×ブラック 細かいワッフル（格子）柄ニット、衿・カフスはソリッドグレー"
+   ],
+   [
+    "サイズ",
+    "実寸 身幅54cm・着丈66cm・肩幅54cm"
+   ],
+   [
+    "原産国",
+    "MADE IN ITALY"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "tops",
+  "genre_by": "auto-keyword-2026-12-09",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-09",
+   "needs": [
+    "性別は自動判定：メンズ（写真：メンズ（着る人から見て右側にボタンが付いており、ポロシャツのメンズ仕様））→ 違えばClaudeへ",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（tops）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "写真：メンズ（着る人から見て右側にボタンが付いており、ポロシャツのメンズ仕様）"
+ },
+ {
+  "sku": "K11620",
+  "slug": "k11620-polo-sport-ralph-lauren",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "1990年代頃 POLO SPORT RALPH LAUREN 長袖ポロシャツ",
+  "product_name": "1990年代頃 POLO SPORT RALPH LAUREN 長袖ポロシャツ",
+  "brand": "POLO SPORT RALPH LAUREN",
+  "category": "メンズ／トップス／シャツ",
+  "material": "綿 100%",
+  "published_date": "2026-12-09",
+  "prices": {
+   "store": 6800,
+   "site": 6800,
+   "mercari": 7480
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-09",
+  "links": {},
+  "images": [
+   "/assets/products/k11620/01.jpg",
+   "/assets/products/k11620/02.jpg",
+   "/assets/products/k11620/03.jpg",
+   "/assets/products/k11620/04.jpg",
+   "/assets/products/k11620/05.jpg",
+   "/assets/products/k11620/06.jpg",
+   "/assets/products/k11620/07.jpg",
+   "/assets/products/k11620/08.jpg",
+   "/assets/products/k11620/09.jpg",
+   "/assets/products/k11620/10.jpg",
+   "/assets/products/k11620/11.jpg",
+   "/assets/products/k11620/12.jpg",
+   "/assets/products/k11620/13.jpg",
+   "/assets/products/k11620/14.jpg",
+   "/assets/products/k11620/15.jpg",
+   "/assets/products/k11620/16.jpg",
+   "/assets/products/k11620/17.jpg"
+  ],
+  "thumb": "/assets/products/k11620/thumb.jpg",
+  "summary_text": "POLO SPORT RALPH LAURENの1990年代頃のラガーシャツ型ポロ。ブルー×ブラック×イエローのボーダーが鮮やかで、状態も概ね良好です。",
+  "summary_points": [
+   "ブルー×ブラック×イエロー ボーダー切替の長袖ポロシャツ（ラガーシャツ型）（ブランド：POLO SPORT RALPH LAUREN）",
+   "素材：綿 100%",
+   "実寸 身幅55cm・着丈69cm・肩幅46cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- 1990年代頃 POLO SPORT RALPH LAUREN 長袖ポロシャツ<br>- Quality：綿 100%<br>- Color：ブルー×ブラック×イエロー ボーダー切替<br>- Size：身幅55cm（Lくらいのサイズ感）</p><p>POLO SPORT RALPH LAURENの長袖ポロシャツです。</p><p>綿は、肌ざわりがやわらかく、汗をよく吸う素材です。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "POLO SPORT RALPH LAUREN"
+   ],
+   [
+    "店頭での名前",
+    "POLO SPORT Polo Shirt / Blue"
+   ],
+   [
+    "素材",
+    "綿 100%"
+   ],
+   [
+    "色",
+    "ブルー×ブラック×イエロー ボーダー切替"
+   ],
+   [
+    "サイズ",
+    "実寸 身幅55cm・着丈69cm・肩幅46cm"
+   ],
+   [
+    "原産国",
+    "中国製"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "tops",
+  "genre_by": "auto-keyword-2026-12-09",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-09",
+   "needs": [
+    "性別は自動判定：メンズ（写真の見立て：メンズ（ボタンが着る人から見て右側、サイズ・シルエットからも男性向け）・実寸が大きめ（肩幅46・身幅55））→ 違えばClaudeへ",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（tops）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "写真の見立て：メンズ（ボタンが着る人から見て右側、サイズ・シルエットからも男性向け）・実寸が大きめ（肩幅46・身幅55）"
  }
 ]
