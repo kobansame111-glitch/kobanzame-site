@@ -428,12 +428,12 @@ T = {
   'hold_p': 'We will hold it at the shop in Kawagoe for {n} days. Send the message below by Instagram DM or email.',
   'hold_code': 'Hold request / {sku} / visit date: / name:',
   'hold_to': 'Send to', 'hold_mail': 'Email', 'hold_note': 'If it sells first in the shop or online, we will let you know.',
-  'ship': '<b>One of a kind, 1 in stock.</b> You will go to Square\'s secure checkout. If it sells first elsewhere we may not be able to accept your order, and you will get a full refund.<br>Online checkout ships within Japan. For overseas shipping, please contact us before buying.<br>If the payment screen does not open from an overseas connection, please email us at ' + SHOP['email'] + '.',   # S-1129-02
+  'ship': '<b>One of a kind, 1 in stock.</b> You will go to Square\'s secure checkout. If it sells first elsewhere we may not be able to accept your order, and you will get a full refund.<br>Online checkout ships within Japan. For overseas shipping, please contact us before buying. Overseas delivery can take 1–2 weeks, and import duties and taxes are paid by the recipient on delivery.<br>If the payment screen does not open from an overseas connection, please email us at ' + SHOP['email'] + '.',   # S-1129-02
   'stock1': '1 in stock', 'width': 'Chest {w} cm',
   'assure': ['Shipping within Japan included', 'No account needed', 'Secure checkout by Square', 'Ships within 3 days · full refund if sold'],
   'mercari_buy': '', 'ask_ig': 'Ask about size or condition (Instagram)',
   'intl_h': 'Outside Japan?',
-  'intl_p': 'Ships from Kawagoe, Japan by EMS (about 7–10 days). We quote shipping for your country and send a Square invoice. Import duties and taxes are paid by the buyer.',
+  'intl_p': 'Ships from Kawagoe, Japan by FedEx or Japan Post. Please allow 1–2 weeks for delivery (packing, export paperwork and customs). We quote shipping for your country and send a Square invoice. Import duties and taxes are not included: the recipient pays them to the carrier on delivery.',   # 2026-12-09 オーナー「関税は相手が払う・海外は1〜2週間もらう可能性」
   'intl_btn': 'Ask for a shipping quote',
   'intl_no': 'This piece cannot be shipped outside Japan (export rules for the material).',
   'story': 'The story', 'specs': 'Details & size', 'delivery': 'Shipping & returns',
@@ -519,7 +519,7 @@ FAQ = {
     ('Opening hours?', 'Open 12:00–20:00. Closed every Monday and Tuesday. Changes are announced on Instagram.'),
     ('What do you sell?', 'Vintage clothing sourced in Japan and abroad (men\'s and women\'s) and GAW, our own line of remade accessories. Every piece is one of a kind.'),
     ('What is GAW?', 'Kobanzame\'s own remake accessory line. We turn materials such as old spoons into one-of-a-kind pendants, bangles and more.'),
-    ('Can I buy online?', 'Yes. Pieces on this site can be bought by credit card through Square. Online checkout ships within Japan; for overseas shipping, contact us first.'),
+    ('Can I buy online?', 'Yes. Pieces on this site can be bought by credit card through Square. Online checkout ships within Japan; for overseas shipping, contact us first. Overseas delivery can take 1–2 weeks, and import duties and taxes are paid by the recipient on delivery.'),
     ('Is shipping included?', 'Yes. Prices on this site include tax and domestic shipping.'),
     ('When will it arrive?', 'We dispatch within 3 days of payment (excluding our closed days).'),
     ('Can I return it?', 'As these are one-of-a-kind vintage items, we do not accept returns for change of mind. If the item differs significantly from the description or we sent the wrong item, email us within 4 days of arrival.'),
@@ -1909,7 +1909,7 @@ COMMON_FAQ = {
            ('お店で見ることはできますか？', 'オンラインに在庫がある商品は、店頭でもご覧になることができます。確実にご覧になりたい場合や、いらっしゃる時にご覧になりたい場合は、一度ご連絡ください。'),   # 2026-11-05 龍さんの文
            ('ほかに聞きたいことがあるときは？', 'InstagramのDM、またはメールでのお問い合わせをお待ちしております。')],   # 2026-11-04 龍さんの文
     'en': [('How do you measure?', 'Laid flat. Compare with a piece you own, laid flat the same way.'),
-           ('Is shipping included?', 'Within Japan, yes. Outside Japan, ask for a shipping quote.'),
+           ('Is shipping included?', 'Within Japan, yes. Outside Japan, ask for a shipping quote. Overseas delivery can take 1–2 weeks, and import duties and taxes are paid by the recipient on delivery.'),
            ('Can I see it in the shop?', 'Items in stock online can also be seen in the shop. If you want to be sure, or want to see it when you visit, please contact us first.'),
            ('Other questions?', 'Please send us an Instagram DM or an email.')],
 }
@@ -2574,7 +2574,7 @@ write('/en/legal/index.html', head('en', 'Legal notice & privacy | Kobanzame', '
   <p>This is an English summary. The official notices are the Japanese pages: <a href="/tokushoho/">特定商取引法に基づく表記</a> and <a href="/privacy/">プライバシーポリシー</a>.</p>
   <h2>Seller</h2><p>Plug Inc. (Kobanzame). Responsible: Ryu Shimazaki. {ADDR['en']}. Email: {SHOP['email']}. Phone number disclosed on request.</p>
   <h2>Prices and payment</h2><p>Prices are shown including tax and domestic shipping. {PRICE_NOTE['en']} {PRICE_AT_ORDER['en']} Payment by credit card through Square's checkout; the order is confirmed at payment.</p>
-  <h2>Delivery</h2><p><span class="shipwhen">Dispatched within 3 days of payment (excluding closed days)</span>. Online checkout ships within Japan; contact us before buying for overseas shipping.</p>
+  <h2>Delivery</h2><p><span class="shipwhen">Dispatched within 3 days of payment (excluding closed days)</span>. Online checkout ships within Japan; contact us before buying for overseas shipping. Overseas delivery can take 1–2 weeks (packing, export paperwork and customs). Import duties and taxes are not included and are paid by the recipient to the carrier on delivery.</p>
   <h2>Returns</h2><p>No returns for change of mind on one-of-a-kind vintage items. If the item differs significantly from the description or we sent the wrong item, email us within 4 days of arrival; we cover return shipping and refund or exchange.</p>
   <h2>Licence</h2><p>Licensed secondhand dealer: Saitama Prefectural Public Safety Commission No. 431080060786.</p>
   <h2>Privacy</h2><p>We collect only what an order or inquiry needs (name, contact, delivery address) and use it only for that purpose. Card details are processed by Square; we never receive or store card numbers. We do not share personal data without consent except as required by law or for delivery.{_PRIV_BOT_EN}</p>
@@ -2698,7 +2698,7 @@ GUIDE = {
    ('New arrivals', 'New pieces arrive every Wednesday, and go up on this site on Wednesday morning.'),
    ('GAW', 'Our own accessory line: old materials such as spoons remade into pendants, bangles and more. Each one is one of a kind.'),
    ('Holding a piece', 'Every piece is one of a kind, so we do not hold items, online or in the shop. First come, first served.'),
-   ('Buying online', 'Pieces on this site can be bought by credit card through Square. Online checkout ships within Japan; for overseas shipping, please contact us before buying.'),
+   ('Buying online', 'Pieces on this site can be bought by credit card through Square. Online checkout ships within Japan; for overseas shipping, please contact us before buying. Overseas delivery can take 1–2 weeks, and import duties and taxes are paid by the recipient on delivery.'),
   ],
   'faq': [
    ('Where is Kobanzame?', f'At {ADDR["en"]}, in an 80-year-old wooden house.'),
