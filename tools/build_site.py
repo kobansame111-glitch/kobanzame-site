@@ -79,6 +79,19 @@ except Exception as _e:   # 失敗してもサイトづくりは止めない
     print(f'  [向き] 回す処理を飛ばしました: {_e}')
 _en_path = os.path.join(ROOT, 'data/products_en.json')
 EN = json.load(open(_en_path, encoding='utf-8')) if os.path.exists(_en_path) else {}
+# 2026-12-05 龍さん「タイ語と台湾にも対応」：日本語・英語のほかの言語（/th/・/zh-tw/）。中身と止め方は tools/site_i18n.py。
+#   画面の文は data/i18n/<言語>.json（英語の文 → 訳）、商品の説明は data/products_th.json・data/products_zh_tw.json（形は products_en.json と同じ）。
+#   訳が無い文・商品は英語のまま出す（訳が無い商品のページは検索に出さない）。値段は円のまま。
+import site_i18n as I18N
+LANGS = ('ja', 'en') + tuple(I18N.EXTRA_LANGS)
+XT = I18N.Tr(ROOT, {'{email}': SHOP['email']})
+XP = {_L: I18N.load_products(ROOT, _L) for _L in I18N.EXTRA_LANGS}   # {言語: {品番: 訳}}
+def tr(lang, s):
+    """英語の文 s を、その言語の文にする（日本語・英語のページではそのまま。訳が無ければ英語のまま）"""
+    return XT.t(lang, s)
+def has_tr(p, lang):
+    """足した言語で、この商品の訳があるか（日本語・英語は True）"""
+    return lang not in XP or p['sku'] in XP[lang]
 # 2026-11-03 龍さん決定A：お客さまから聞かれたことを商品ページに戻す（商品ごとの Q&A）。data/product_faq.json
 _faq_path = os.path.join(ROOT, 'data/product_faq.json')
 PFAQ = {k: v for k, v in (json.load(open(_faq_path, encoding='utf-8')) if os.path.exists(_faq_path) else {}).items() if not k.startswith('_')}
@@ -179,6 +192,7 @@ BF_STYLE = ('<style>'
   '.bffw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}'
   '</style>')
 def _bf_data(lang):
+    lang = I18N.base_lang(lang)   # 足した言語（/th/・/zh-tw/）は、セールの告知の文をまだ用意していないので英語の文
     return json.dumps([{'f': p['f'], 't': p['t'], 'tf': p['tf'],
                         'x': p[lang], 'h': p['hero_' + lang], 'pl': p['pill_' + lang],
                         'tx': p['tease_' + lang], 'th': p['tease_hero_' + lang], 'tpl': p['tease_pill_' + lang]} for p in BF_PERIODS], ensure_ascii=False)
@@ -255,7 +269,7 @@ def bf_note(lang, kind):
     """購入ボタンの上・カートの合計の下に出す説明（割引が始まっている間だけ・bf_band の script が #hidden を外す）。"""
     if not BF_PERIODS:
         return ''
-    return '<p class="bfnote" hidden>' + esc(BF_NOTE[kind][lang]) + '</p>'
+    return '<p class="bfnote" hidden>' + esc(BF_NOTE[kind][I18N.base_lang(lang)]) + '</p>'
 
 # ---------- お休みのお知らせ・発送の切り替え（2026-11-11 龍さん・日本時間で自動）----------
 # 店舗休業：11/25〜12/4（再開12/5）。お知らせと帯は 11/18 0:00〜12/5 0:00 に自動表示。
@@ -329,8 +343,9 @@ def hol_band(lang):
     return '<div class="holband" id="holband" role="status" hidden>' + esc(HOLIDAY['band_' + lang]) + '</div>'
 def hol_notice(lang):
     ttl = 'お休みのお知らせ' if lang == 'ja' else 'Shop closure'
-    return '<div class="holnotice" id="holnotice" hidden><b>' + ttl + '</b>' + esc(HOLIDAY['full_' + lang]) + '</div>'
+    return '<div class="holnotice" id="holnotice" hidden><b>' + ttl + '</b>' + esc(HOLIDAY['full_' + I18N.base_lang(lang)]) + '</div>'
 def site_notice_js(lang):
+    lang = I18N.base_lang(lang)   # 足した言語は、休業・発送の切り替えの文をまだ用意していないので英語の文
     salt = json.dumps(SHIPWIN[lang], ensure_ascii=False)
     return (HOL_STYLE + '<script>(function(){function go(){var n=Date.now();'
             'if(n>=' + str(_HOL_F) + '&&n<' + str(_HOL_T) + '){["holband","holnotice"].forEach(function(id){var e=document.getElementById(id);if(e)e.hidden=false;});}'
@@ -558,7 +573,7 @@ def esc(s):
     return html.escape(str(s))
 
 def pre(lang):
-    return '/en' if lang == 'en' else ''
+    return I18N.prefix(lang)   # 日本語は ''、英語は '/en'、足した言語は '/th'・'/zh-tw'
 
 def site_price(p):
     base = int(p['prices']['site'])
@@ -596,7 +611,7 @@ def buyable(p):
 def cart_add_html(p, lang, name, price, path, img):
     return (f'<button type="button" class="btn ghost cartadd" hidden data-sku="{esc(p["sku"])}" data-name="{esc(name)}" '
             f'data-price="{int(price)}" data-url="{esc(path)}" data-img="{esc(img)}">'
-            + ('カートに入れる' if lang == 'ja' else 'Add to cart') + '</button>')
+            + ('カートに入れる' if lang == 'ja' else tr(lang, 'Add to cart')) + '</button>')
 
 CART_T = {
   'ja': {'add': 'カートに入れる', 'in': 'カートに入っています（カートを見る）', 'added': 'カートに入れました', 'max': 'カートには10点まで入れられます',
@@ -710,7 +725,7 @@ CART_PAGE = {
 USD_NOTE = '<p class="usdnote" hidden>Approximate US$ at today’s exchange rate. You pay in Japanese yen; your card company sets the final amount.</p>'
 
 def money(n, lang):
-    return f'¥{n:,}' if lang == 'en' else f'{n:,}円'
+    return f'{n:,}円' if lang == 'ja' else f'¥{n:,}'   # 英語と足した言語は「¥12,000」（円のまま。ドルなどの目安は英語のページだけ＝usd_span）
 
 def release(p):
     r = p.get('release')
@@ -725,7 +740,9 @@ def is_sold(p):
 BRAND_EN = {'表記なし': 'Not indicated', 'ノーブランド': 'No brand'}
 def brand_disp(p, lang):
     b = (p.get('brand') or '').strip()
-    return BRAND_EN.get(b, b) if lang == 'en' else b
+    if lang == 'ja':
+        return b
+    return tr(lang, BRAND_EN[b]) if b in BRAND_EN else b   # 実在のブランド名は訳さない
 
 def cat_of(p):
     # 2026-10-08 products.json に genre（写真から判定したジャンル）があればそれを優先。無ければカテゴリの文字で判定
@@ -840,8 +857,11 @@ def thumb_of(p):
     return card_image(thumb_src(p))[0]
 
 def loc(p, key, lang):
-    """英語ページでは products_en.json の値を使う（無ければ日本語のまま）"""
-    if lang == 'en' and p['sku'] in EN and key in EN[p['sku']]:
+    """英語ページでは products_en.json の値を使う（無ければ日本語のまま）。
+    足した言語のページでは data/products_<言語>.json の値、無ければ英語、それも無ければ日本語"""
+    if lang in XP and p['sku'] in XP[lang] and key in XP[lang][p['sku']]:
+        return XP[lang][p['sku']][key]
+    if lang != 'ja' and p['sku'] in EN and key in EN[p['sku']]:
         return EN[p['sku']][key]
     return p[key]
 
@@ -942,7 +962,7 @@ CRUMB_NAMES = {'blog': ('ブログ', 'Blog'), 'journal': ('ジャーナル', 'Jo
                'guide': ('川越で古着屋を探している方へ', 'Kawagoe vintage guide'), 'legal': ('', 'Legal notice & privacy')}
 def add_crumb_ld(ld, lang, title, path):
     """2026-10-23 SEO：パンくず（BreadcrumbList）が無いページに、URL から作って足す"""
-    if path in ('/', '/en/') or path.endswith('404.html'):
+    if path in ('/', '/en/') or path in tuple(I18N.prefix(_L) + '/' for _L in I18N.EXTRA_LANGS) or path.endswith('404.html'):
         return ld
     g = ld.get('@graph') if isinstance(ld, dict) else None
     if g is None or any(n.get('@type') == 'BreadcrumbList' for n in g):
@@ -954,6 +974,8 @@ def add_crumb_ld(ld, lang, title, path):
     for i, sg in enumerate(segs):
         url += '/' + sg
         nm = CRUMB_NAMES.get(sg, ('', ''))[0 if lang == 'ja' else 1] or CRUMB_NAMES.get(sg, ('', ''))[0]
+        if I18N.is_extra(lang):
+            nm = tr(lang, CRUMB_NAMES.get(sg, ('', ''))[1]) or nm   # 足した言語：英語の名前を訳す（英語の名前が無い物は今までどおり）
         if i == len(segs) - 1 and (i > 0 or not nm):
             nm = re.split(r'｜| \| ', title)[0]
         items.append({'@type': 'ListItem', 'position': len(items) + 1, 'name': nm or sg, 'item': BASE + url + '/'})
@@ -1377,6 +1399,26 @@ def other_path(path, lang):
     p = path[3:] if path.startswith('/en') else path
     return '/tokushoho/' if p == '/legal/' else (p or '/')
 
+def lang_paths(path, lang, xlangs=None):
+    """このページの、言語ごとの住所 {言語: パス}（2026-12-05 足した言語 /th/・/zh-tw/ のため）。
+    日本語・英語は今までどおり other_path で決める。足した言語は、日本語と英語が同じ形の組（/x/ と /en/x/）で、
+    その言語にもあるページ（tools/site_i18n.py の has_extra_page）のときだけ入る。
+    xlangs：足した言語のうち、入れてよい言語（商品ページで「訳がある言語だけ」にする時に渡す。None なら全部）"""
+    if lang in ('ja', 'en'):
+        alt = other_path(path, lang)
+        ja_p, en_p = (path, alt) if lang == 'ja' else (alt, path)
+        out = {'ja': ja_p, 'en': en_p}
+        if not (has_en_pair(path, lang) and en_p == '/en' + ja_p):
+            return out
+    else:
+        ja_p = I18N.strip_prefix(lang, path)
+        out = {'ja': ja_p, 'en': other_path(ja_p, 'ja')}
+    for _L in I18N.EXTRA_LANGS:
+        xp = I18N.extra_path(_L, ja_p)
+        if xp and (xlangs is None or _L in xlangs):
+            out[_L] = xp
+    return out
+
 # 2026-12-04 来た道（kobanzame-brain の 63e）：その訪問（タブ）の最初のページで、流入元・最初のページ・UTM を sessionStorage に1回だけ入れる。
 #   購入ボタン・カートの「まとめて購入する」が、品番と一緒に受付（63c）へ送る＝売れた時の台帳と LINE に「来た道：Google → /en/journal/…（英語）」が出る。
 #   流入元は 64番の計測（TRACK_JS）と同じ考え方：referrer の hostname だけ（パス・クエリは取らない）。自分のサイトからは "(site)"、referrer が無ければ空（＝直接）。
@@ -1425,7 +1467,8 @@ def news_items_html(items):
         f'      <li data-until="{n["until"]}"' + (f' data-from="{n["from"]}"' if n.get('from') else '') + f'><time datetime="{n["date"]}">{n["date"].replace("-", ".")}</time><p>{html.escape(n["text"])}</p></li>'
         for n in items)
 
-def head(lang, title, desc, path, og_type='website', image=None, extra_ld=None, noindex=False, extra_preconnect=None):
+def head(lang, title, desc, path, og_type='website', image=None, extra_ld=None, noindex=False, extra_preconnect=None, xlangs=None):
+    """xlangs（2026-12-05）：足した言語（/th/・/zh-tw/）のうち、このページの訳がある言語。hreflang に入れるのはその言語だけ。None なら全部"""
     t = T[lang]
     if len(desc) > 160:   # 2026-10-23 SEO：検索結果で切れないよう説明文は160字まで
         desc = desc[:157].rstrip() + '…'
@@ -1438,20 +1481,25 @@ def head(lang, title, desc, path, og_type='website', image=None, extra_ld=None, 
     verify = ((f'<meta name="google-site-verification" content="{esc(GSC_VERIFY)}">\n' if GSC_VERIFY else '') +
               (f'<meta name="msvalidate.01" content="{esc(BING_VERIFY)}">\n' if BING_VERIFY else '') +
               (f'<meta name="facebook-domain-verification" content="{esc(META_VERIFY)}">\n' if META_VERIFY else '')) if path in ('/', '/en/') else ''
-    alt = other_path(path, lang)
-    ja_url = BASE + (path if lang == 'ja' else alt)
-    en_url = BASE + (path if lang == 'en' else alt)
-    navs = ''.join(f'<a class="n" href="{h}">{l}</a>' for h, l in t['nav'] + ([T_WS_NAV[lang]] if WS_OPEN else []))
+    sw = lang_paths(path, lang)             # 言語ボタンの行き先（足した言語は、訳がまだ無いページにも行ける）
+    xlp = lang_paths(path, lang, xlangs)    # hreflang に入れる住所（訳がある言語だけ）
+    ja_url = BASE + sw['ja']
+    en_url = BASE + sw['en']
+    navs =''.join(f'<a class="n" href="{h}">{l}</a>' for h, l in t['nav'] + ([T_WS_NAV[lang]] if WS_OPEN else []))
     ja_cur = 'true' if lang == 'ja' else 'false'
     en_cur = 'true' if lang == 'en' else 'false'
     tabs = tabs_html(lang, path)
+    xhref = ''.join(f'<link rel="alternate" hreflang="{I18N.hreflang(_L)}" href="{BASE}{xlp[_L]}">\n' for _L in I18N.EXTRA_LANGS if _L in xlp)
     hreflang = (f'<link rel="alternate" hreflang="ja" href="{ja_url}">\n'
                 f'<link rel="alternate" hreflang="en" href="{en_url}">\n'
-                f'<link rel="alternate" hreflang="x-default" href="{ja_url}">\n') if has_en_pair(path, lang) else ''
+                f'<link rel="alternate" hreflang="x-default" href="{ja_url}">\n' + xhref) if (has_en_pair(path, lang) and (lang in ('ja', 'en') or lang in xlp)) else ''
+    # 言語ボタン：日本語・英語のページは今までどおり2つ（I18N.SWITCH_ON_BASE を True にすると、足した言語のボタンも出る）。足した言語のページは4つ
+    xsw = ''.join(f'<a href="{sw.get(_L) or I18N.prefix(_L) + "/"}" lang="{I18N.html_lang(_L)}" aria-current="{"true" if lang == _L else "false"}">{I18N.label(_L)}</a>'
+                  for _L in I18N.EXTRA_LANGS) if (I18N.is_extra(lang) or I18N.SWITCH_ON_BASE) else ''
     # 2026-12-01 S-1130-07 item6：商品ページ・カートだけ、購入後につなぐ先へ前もって接続（preconnect）。extra_preconnect は (接続先, crossoriginか) の並び
     pc = ''.join('<link rel="dns-prefetch" href="%s"><link rel="preconnect" href="%s"%s>' % (o, o, ' crossorigin' if x else '') for (o, x) in (extra_preconnect or []))
     return f'''<!doctype html>
-<html lang="{lang}">
+<html lang="{I18N.html_lang(lang)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1465,7 +1513,7 @@ def head(lang, title, desc, path, og_type='website', image=None, extra_ld=None, 
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{esc(img)}">
 <meta property="og:site_name" content="{SHOP['name']}">
-<meta property="og:locale" content="{'en_US' if lang == 'en' else 'ja_JP'}">
+<meta property="og:locale" content="{I18N.og_locale(lang)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">
 {hreflang}<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
@@ -1479,10 +1527,10 @@ def head(lang, title, desc, path, og_type='website', image=None, extra_ld=None, 
 <body>
 {bf_band(lang)}{hol_band(lang)}{site_notice_js(lang)}<div class="util">{wrap_ship(t['util'])}</div>{NEWS_JS if NEWS else ''}
 <header class="site"><div class="wrap">
-  <div class="hl"><button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="drawer"><i aria-hidden="true"></i>{t['menu']}</button><a class="cartlink" href="{pre(lang)}/cart/" aria-label="{'カート' if lang == 'ja' else 'Cart'}" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8zm3 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="ct">{'カート' if lang == 'ja' else 'Cart'}</span><span class="cartn"></span></a></div>
+  <div class="hl"><button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="drawer"><i aria-hidden="true"></i>{t['menu']}</button><a class="cartlink" href="{pre(lang)}/cart/" aria-label="{'カート' if lang == 'ja' else tr(lang, 'Cart')}" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8zm3 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="ct">{'カート' if lang == 'ja' else tr(lang, 'Cart')}</span><span class="cartn"></span></a></div>
   <a class="logo" href="{pre(lang)}/" aria-label="小判鮫 KOBANZAME"><img src="/assets/seal-128.png" alt="" width="44" height="44"><span class="wm"><b>KOBANZAME</b><span>小判鮫 ・ KAWAGOE</span></span></a>
   <div class="hnav">{navs}
-    <nav class="lang" aria-label="言語 / Language"><a href="{alt if lang == 'en' else path}" lang="ja" aria-current="{ja_cur}">日本語</a><a href="{alt if lang == 'ja' else path}" lang="en" aria-current="{en_cur}">EN</a></nav>
+    <nav class="lang" aria-label="言語 / Language"><a href="{sw['ja']}" lang="ja" aria-current="{ja_cur}">日本語</a><a href="{sw['en']}" lang="en" aria-current="{en_cur}">EN</a>{xsw}</nav>
   </div>
 </div>{tabs}</header>
 ''' + drawer_html(lang)
@@ -1521,8 +1569,8 @@ def tabs_html(lang, path):
     cur = 'blog' if path.startswith('/blog') else ''
     items = ''.join(f'<a href="{href[k]}"' + (' data-cat="new"' if k == 'new' else (' data-cat=""' if k == 'list' else '')) + (' aria-current="page"' if k == cur else '') + f'>{l}</a>'
                     for k, l in TABS[lang] if k != 'new' or has_new)
-    items += f'<a class="cartlink tabcart" href="{P}/cart/" hidden>{"カート" if lang == "ja" else "Cart"}<span class="cartn"></span></a>'   # 2026-11-04 カート（中身があるときだけ）
-    return f'<nav class="tabs" aria-label="{"メイン" if lang == "ja" else "Main"}">{items}</nav>'
+    items += f'<a class="cartlink tabcart" href="{P}/cart/" hidden>{"カート" if lang == "ja" else tr(lang, "Cart")}<span class="cartn"></span></a>'   # 2026-11-04 カート（中身があるときだけ）
+    return f'<nav class="tabs" aria-label="{"メイン" if lang == "ja" else tr(lang, "Main")}">{items}</nav>'
 
 def drawer_html(lang):
     t = T[lang]
@@ -1562,23 +1610,24 @@ def foot(lang):
     t = T[lang]
     P = pre(lang)
     ja = lang == 'ja'
-    lic = ('古物商許可：' + SHOP['kobutsu']) if ja else 'Licensed secondhand dealer: Saitama Prefectural Public Safety Commission No. 431080060786'
+    lic = ('古物商許可：' + SHOP['kobutsu']) if ja else tr(lang, 'Licensed secondhand dealer: Saitama Prefectural Public Safety Commission No. 431080060786')
     hours = HOURS_LINE[lang]
+    X = lambda s: tr(lang, s)   # 足した言語（/th/・/zh-tw/）では英語の文を訳す。英語のページではそのまま
     def col(h, links):
         return f'<div class="fcol"><h3>{h}</h3><ul>' + ''.join(f'<li><a href="{u}"' + (' rel="noopener"' if u.startswith('http') else '') + f'>{l}</a></li>' for u, l in links) + '</ul></div>'
     # 2026-10-23 龍さん「一番下に小さいメニューしかない」→ お買い物／読みもの／お店 の3列に分ける
     shop = [(f'{P}/#list', t['menu_all'])] + ([(f'{P}/?cat=new#list', NEW_LABEL[lang])] if any(is_new(p) for p in avail_live) else []) \
-         + [(f'{P}/?cat={c}#list', t['cats'][c]) for c in CATS_PRESENT] + [(SHOP['mercari'], 'メルカリShops' if ja else 'Mercari Shops')]
-    read = [('/blog/', 'ブログ' if ja else 'Blog (Japanese)'), ('/guide/' if ja else '/en/guide/', '川越で古着屋を探している方へ' if ja else 'Kawagoe vintage guide')] \
+         + [(f'{P}/?cat={c}#list', t['cats'][c]) for c in CATS_PRESENT] + [(SHOP['mercari'], 'メルカリShops' if ja else X('Mercari Shops'))]
+    read = [('/blog/', 'ブログ' if ja else X('Blog (Japanese)')), ('/guide/' if ja else '/en/guide/', '川越で古着屋を探している方へ' if ja else (X('Kawagoe vintage guide (English)') if I18N.is_extra(lang) else 'Kawagoe vintage guide'))] \
          + ([('/news/', 'お知らせ')] if ja and NEWS else []) \
          + ([('/automation/', '小判鮫サポート（お店の仕組みづくり）')] if ja else [])
-    store = [(f'{P}/#store', '場所・営業時間' if ja else 'Address & hours'), (f'{P}/#faq', 'よくある質問' if ja else 'FAQ')] \
+    store = [(f'{P}/#store', '場所・営業時間' if ja else X('Address & hours')), (f'{P}/#faq', 'よくある質問' if ja else X('FAQ'))] \
           + ([T_WS_NAV[lang]] if WS_OPEN else []) + [(SHOP['gmaps'], t['gm']), (SHOP['instagram'], 'Instagram')]
-    cols = col('お買い物' if ja else 'Shop', shop) + col('読みもの' if ja else 'Read', read) + col('お店' if ja else 'The shop', store)
+    cols = col('お買い物' if ja else X('Shop'), shop) + col('読みもの' if ja else X('Read'), read) + col('お店' if ja else X('The shop'), store)
     legal = '　・　'.join(f'<a href="{h}">{l}</a>' for h, l in t['legal'])
     return f'''<footer class="site"><div class="wrap">
   <div class="big"><img src="/assets/seal-light-256.png" alt="" width="64" height="64">Kobanzame</div>
-  <nav class="fcols" aria-label="{'サイトの案内' if ja else 'Site map'}">{cols}</nav>
+  <nav class="fcols" aria-label="{'サイトの案内' if ja else X('Site map')}">{cols}</nav>
   <div class="hair"></div>
   <div>古着屋 小判鮫／{ADDR[lang]}／{hours}<br>
     {lic}<br>
@@ -1615,7 +1664,7 @@ def _wbr_text(t):
 
 _WRITTEN = set()
 def write(path, text):
-    if path.endswith('.html'):
+    if path.endswith('.html') and not I18N.is_extra_path(path):   # 日本語の文節の切れ目（budoux）は、足した言語（/th/・/zh-tw/）のページには入れない（漢字の並びを日本語として切ってしまうため）
         text = wbr(text)
     full = os.path.join(ROOT, path.lstrip('/'))
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -1723,7 +1772,8 @@ ZOOM_CSS = """
 @media(max-width:640px){.lb .lbp,.lb .lbn{display:none}}
 """
 import site_extras as KX   # 2026-10-31 お気に入り＋比較・店頭で見たい・手持ちの服と比べる（中身は tools/site_extras.py）
-write('/assets/site.css', CSS.strip() + '\n' + A11Y_CSS.strip() + '\n' + NEWS_CSS.strip() + '\n' + BLOG_CSS.strip() + '\n' + NAV_CSS.strip() + '\n' + ZOOM_CSS.strip() + '\n' + KX.EXTRAS_CSS.strip() + '\n')
+KX.TR = tr   # 2026-12-05 足した言語（/th/・/zh-tw/）で、site_extras の中の英語の文も訳す
+write('/assets/site.css', CSS.strip() + '\n' + A11Y_CSS.strip() + '\n' + NEWS_CSS.strip() + '\n' + BLOG_CSS.strip() + '\n' + NAV_CSS.strip() + '\n' + ZOOM_CSS.strip() + '\n' + KX.EXTRAS_CSS.strip() + '\n' + I18N.EXTRA_CSS)
 
 # 2026-10-23 龍さん決定：トップにブログの新着3本を写真つきで出す（日本語だけ。ブログは日本語のみのため）
 def blog_top_html(lang, n=3):
@@ -1830,9 +1880,9 @@ INFO_KEYS = {
 
 def info_rows(p, lang):
     spec = {k: v for k, v in loc(p, 'spec', lang)}
-    rows = [('商品名' if lang == 'ja' else 'Item', disp_name(p, lang))]
+    rows = [('商品名' if lang == 'ja' else tr(lang, 'Item'), disp_name(p, lang))]
     seen = set()
-    for key, label in INFO_KEYS[lang]:
+    for key, label in INFO_KEYS[lang if has_tr(p, lang) else 'en']:   # 足した言語で訳がまだ無い商品は、仕様表が英語なので英語の項目名で読む
         v = str(spec.get(key, '')).strip()
         if not v or label in seen:
             continue
@@ -1844,7 +1894,7 @@ def info_rows(p, lang):
         rows.append((label, v))
         seen.add(label)
     for f in PFAQ.get(p['sku'], []):   # 聞かれて答えた寸法などを表にも出す
-        s = f.get('spec_en' if lang == 'en' else 'spec')
+        s = f.get('spec' if lang == 'ja' else 'spec_en')   # 足した言語は英語の答え（商品ごとの Q&A の訳はまだ無い）
         if s and len(s) == 2:
             rows.append((s[0], s[1]))
     return rows
@@ -1885,10 +1935,10 @@ def opn_html(p, lang):
     return f'<details><summary>{head_t}</summary><ul class="opn">{lis}</ul></details>'
 
 def pfaq_html(p, lang):
-    own = [((f.get('q_en') or f['q']) if lang == 'en' else f['q'], (f.get('a_en') or f['a']) if lang == 'en' else f['a']) for f in PFAQ.get(p['sku'], [])]
+    own = [((f.get('q_en') or f['q']) if lang != 'ja' else f['q'], (f.get('a_en') or f['a']) if lang != 'ja' else f['a']) for f in PFAQ.get(p['sku'], [])]   # 足した言語は英語の Q&A（訳はまだ無い）
     items = own + COMMON_FAQ[lang]
     body = ''.join(f'<dt>{esc(q)}</dt><dd>{wrap_ship(esc(a))}</dd>' for q, a in items)
-    return f'<details{" open" if own else ""}><summary>{"よくある質問" if lang == "ja" else "Questions"}</summary><dl class="pfaq">{body}</dl></details>'
+    return f'<details{" open" if own else ""}><summary>{"よくある質問" if lang == "ja" else tr(lang, "Questions")}</summary><dl class="pfaq">{body}</dl></details>'
 
 import arrival_notice
 NEWTOP_N = 6   # 2026-11-03 龍さん決定A：トップの1画面目に今週の新着の実物（写真・値段・身幅）
@@ -1901,9 +1951,9 @@ def newtop_html(lang):
         return ''
     ja = lang == 'ja'
     cards = ''.join(card_html(p, lang, lazy=(i >= 2)) for i, p in enumerate(ps))
-    return (f'<section class="newtop" aria-label="{"今週の新着" if ja else "New this week"}"><div class="wrap">'
-            f'<div class="bhead"><h2>NEW ARRIVAL<small>{"毎週水曜20時に新着" if ja else "New pieces every Wednesday, 8 pm JST"}</small></h2>'
-            f'<a class="ball" href="{P}/?cat=new#list">{"新着をすべて見る" if ja else "See all new"}</a></div>'
+    return (f'<section class="newtop" aria-label="{"今週の新着" if ja else tr(lang, "New this week")}"><div class="wrap">'
+            f'<div class="bhead"><h2>NEW ARRIVAL<small>{"毎週水曜20時に新着" if ja else tr(lang, "New pieces every Wednesday, 8 pm JST")}</small></h2>'
+            f'<a class="ball" href="{P}/?cat=new#list">{"新着をすべて見る" if ja else tr(lang, "See all new")}</a></div>'
             f'{arrival_notice.html(lang, arrival_notice.latest_date(avail_live))}'   # 2026-12-04 C-1123-01：入荷の無い水曜だけ1行出す（tools/arrival_notice.py）
             f'<div class="grid">{cards}</div></div></section>')
 
@@ -1969,8 +2019,8 @@ def finder(lang):
 def list_js(lang):
     t = T[lang]
     msg = json.dumps({'empty_w': t['empty_w'], 'empty': t['empty'], 'fit': t['fit'], 'same': t['same'], 'unit': t['unit'], 'count_unit': t['count_unit'],
-                      'labels': dict(t['cats'], new=NEW_LABEL[lang]), 'here': 'いま見ているのは' if lang == 'ja' else 'Showing',
-                      'shown': '{c}を表示（{n}）' if lang == 'ja' else 'Showing {c} ({n})', 'all': 'すべての商品を表示' if lang == 'ja' else 'Showing all items', 'bands': PRICE_BANDS}, ensure_ascii=False)
+                      'labels': dict(t['cats'], new=NEW_LABEL[lang]), 'here': 'いま見ているのは' if lang == 'ja' else tr(lang, 'Showing'),
+                      'shown': '{c}を表示（{n}）' if lang == 'ja' else tr(lang, 'Showing {c} ({n})'), 'all': 'すべての商品を表示' if lang == 'ja' else tr(lang, 'Showing all items'), 'bands': PRICE_BANDS}, ensure_ascii=False)
     return '''<script>
 (function(){
   var M=''' + msg + ''';
@@ -2030,19 +2080,42 @@ HERO_SLIDES = sorted('/assets/hero/' + f for f in os.listdir(os.path.join(ROOT, 
 HERO_SLIDES_HTML = ''.join(f'<img class="hero-img hero-slide" src="{esc(u)}" alt="" loading="lazy" decoding="async">' for u in HERO_SLIDES)
 HERO_SLIDE_JS = '' if not HERO_SLIDES else '''<script>(function(){var s=[].slice.call(document.querySelectorAll('.hero-ph .hero-slide'));if(!s.length||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var i=-1;setInterval(function(){if(i>=0)s[i].classList.remove('on');i=(i+1)%(s.length+1);if(i<s.length)s[i].classList.add('on');else i=-1;},5000);})();</script>'''
 
-for lang in ('ja', 'en'):
+# ---------- 足した言語（/th/・/zh-tw/）の文言（2026-12-05）----------
+# 英語の文言の写しを作り、data/i18n/<言語>.json にある訳で置き換える（訳が無い文は英語のまま・最後にログへ一覧）。
+# 文の中の '/en/…' は、その言語にあるページ（トップ・一覧・商品・カート・お気に入り・特商法）だけ '/th/…' などに付け替わる。
+NO_TR_NOTE = 'This description has not been translated yet. The details below are in English.'
+NO_EN_NOTE_X = 'This description has not been translated yet. The details below are in Japanese.'
+for _L in I18N.EXTRA_LANGS:
+    T[_L] = XT.clone(_L, T['en'])
+    FAQ[_L] = XT.clone(_L, FAQ['en'])
+    ADDR[_L] = ADDR['en']                       # 住所は英語の書き方のまま（海外からの郵便・地図で通じる形）
+    HOURS_LINE[_L] = tr(_L, HOURS_LINE['en'])
+    PRICE_NOTE[_L] = tr(_L, PRICE_NOTE['en'])
+    PRICE_AT_ORDER[_L] = tr(_L, PRICE_AT_ORDER['en'])
+    CART_T[_L] = XT.clone(_L, CART_T['en'])
+    CART_PAGE[_L] = XT.clone(_L, CART_PAGE['en'])
+    NEW_LABEL[_L] = tr(_L, NEW_LABEL['en'])
+    INFO_KEYS[_L] = [(tr(_L, k), tr(_L, l)) for k, l in INFO_KEYS['en']]   # 商品の訳（data/products_<言語>.json）の仕様表は、この訳した項目名で書く
+    COMMON_FAQ[_L] = XT.clone(_L, COMMON_FAQ['en'])
+    TABS[_L] = [(k, tr(_L, l)) for k, l in TABS['en']]
+    if WS_OPEN:
+        T_WS_NAV[_L] = (T_WS_NAV['en'][0], tr(_L, T_WS_NAV['en'][1] + ' (English)'))   # ワークショップのページは英語のページへ
+    KX.TX[_L] = XT.clone(_L, KX.TX['en'])
+    KX.MEASURE_LABEL[_L] = XT.clone(_L, KX.MEASURE_LABEL['en'])
+
+for lang in LANGS:
     t = T[lang]
     P = pre(lang)
-    cards = '\n'.join(card_html(p, lang, findable=True) for p in list_live)   # 検索用の文字は絞り込む一覧のカードだけに付ける（ページを重くしない）。S-1201-03：在庫あり＋売れて30日以内の SOLD（全体の30%まで）
+    cards ='\n'.join(card_html(p, lang, findable=True) for p in list_live)   # 検索用の文字は絞り込む一覧のカードだけに付ける（ページを重くしない）。S-1201-03：在庫あり＋売れて30日以内の SOLD（全体の30%まで）
     top_ld = {'@context': 'https://schema.org', '@graph': [org_node(), faq_ld(lang),
-              {'@type': 'WebSite', '@id': BASE + P + '/#website', 'url': BASE + P + '/', 'name': SHOP['name'], 'inLanguage': lang,
+              {'@type': 'WebSite', '@id': BASE + P + '/#website', 'url': BASE + P + '/', 'name': SHOP['name'], 'inLanguage': I18N.html_lang(lang),
                'publisher': {'@id': BASE + '/#store'}}]}
     faq_html = '\n'.join(f'    <details' + (f' id="{FAQ_IDS[q]}"' if q in FAQ_IDS else '') + f'><summary>{esc(q)}</summary><p>{wrap_ship(esc(a))}</p></details>' for q, a in FAQ[lang])
     # 2026-11-20 「3日以内に発送」の欄は、11/24〜12/3 だけ「12/3から順に発送」に差し替える（site_notice_js が .shiptile の b・span を書き換える）
     trust = ''.join((f'<div class="shiptile"><b>{h}</b><span>{s.format(gm=SHOP["gmaps"])}</span></div>' if h in SHIPTILE_HEADS
                      else f'<div><b>{h}</b><span>{s.format(gm=SHOP["gmaps"])}</span></div>') for h, s in t['trust'])
     store_dl = ''.join(f'<dt>{k}</dt><dd>{ADDR[lang] + " ・ <a href=" + chr(34) + SHOP["gmaps"] + chr(34) + " rel=" + chr(34) + "noopener" + chr(34) + ">" + t["gm"] + "</a>" if v is None else v}</dd>' for k, v in t['store_dl'])
-    hero_alt = '小判鮫の店内（川越・元町の古民家）' if lang == 'ja' else 'Inside Kobanzame, an old wooden house in Kawagoe'
+    hero_alt = '小判鮫の店内（川越・元町の古民家）' if lang == 'ja' else tr(lang, 'Inside Kobanzame, an old wooden house in Kawagoe')
     # お知らせ欄（日本語のトップだけ・お知らせが1件以上あるときだけ出す）
     news_section = '' if (lang != 'ja' or not NEWS) else f'''  <section class="news" id="news" aria-labelledby="news-h">
     <div class="wrap">
@@ -2058,7 +2131,7 @@ for lang in ('ja', 'en'):
   {bf_hero(lang)}
   {hol_notice(lang)}
   {newtop_html(lang)}
-  <section class="tiles" aria-label="{'カテゴリ' if lang == 'ja' else 'Categories'}">
+  <section class="tiles" aria-label="{'カテゴリ' if lang == 'ja' else tr(lang, 'Categories')}">
     <div class="wrap tgrid">{tiles_html(lang)}</div>
   </section>
   <section class="hero">
@@ -2080,7 +2153,7 @@ for lang in ('ja', 'en'):
     </div>
   </section>{HERO_SLIDE_JS}
 {news_section}  <div class="wrap">
-    <div class="herebar" id="herebar" hidden><button type="button" class="here" id="herego"></button><button type="button" class="back" id="hereback">{'すべての商品に戻る' if lang == 'ja' else 'Show all'}</button></div>
+    <div class="herebar" id="herebar" hidden><button type="button" class="here" id="herego"></button><button type="button" class="back" id="hereback">{'すべての商品に戻る' if lang == 'ja' else tr(lang, 'Show all')}</button></div>
     <div class="catrow" role="group">{catrow(lang)}</div>
     <div class="sec-head" id="list"><h2>{t['list_h']}<small>{t['list_s']}</small></h2><span class="count" id="count">{len(avail_live)}{t['count_unit']}</span></div>
     {finder(lang)}
@@ -2108,7 +2181,7 @@ for lang in ('ja', 'en'):
 
     # ジャーナル（一覧の別入口）
     list_ld = {'@context': 'https://schema.org', '@graph': [org_node(),
-               {'@type': 'CollectionPage', 'name': t['jr_title'], 'url': BASE + P + '/journal/', 'inLanguage': lang,
+               {'@type': 'CollectionPage', 'name': t['jr_title'], 'url': BASE + P + '/journal/', 'inLanguage': I18N.html_lang(lang),
                 'mainEntity': {'@type': 'ItemList', 'itemListElement': [
                     {'@type': 'ListItem', 'position': i + 1, 'url': BASE + P + f"/journal/{p['slug']}/", 'name': disp_name(p, lang)}
                     for i, p in enumerate(list_live)]}}]}
@@ -2206,11 +2279,15 @@ for lang in ('ja', 'en'):
   });
 })();
 </script>'''
+    # 足した言語のページでは、写真の拡大の案内（閉じる・次の写真など）を英語の文にする（日本語のページ以外は英語、の判定に替えるだけ。訳はまだ無い）
+    _gal_js = GAL_JS.replace("document.documentElement.lang==='en'", "document.documentElement.lang!=='ja'") if I18N.is_extra(lang) else GAL_JS
+    _xl_ok = tuple(_L for _L in I18N.EXTRA_LANGS)   # 下で商品ごとに「訳がある言語」に絞る
     for p in products:
         rel = release(p)
         if rel == 'hidden':
             continue
         path = P + f"/journal/{p['slug']}/"
+        _xl = tuple(_L for _L in _xl_ok if p['sku'] in XP[_L])   # この商品の訳がある、足した言語（hreflang に入れるのはこれだけ）
         price = site_price(p)
         sold = is_sold(p)
         name = disp_name(p, lang)   # 2026-11-23 日本語ページで product_name が英語だけの品は、日本語の題名（見出し・カート・構造化データも）
@@ -2225,7 +2302,7 @@ for lang in ('ja', 'en'):
                                      'deliveryTime': {'@type': 'ShippingDeliveryTime',
                                                       'handlingTime': {'@type': 'QuantitativeValue', 'minValue': 0, 'maxValue': 3, 'unitCode': 'DAY'},
                                                       'transitTime': {'@type': 'QuantitativeValue', 'minValue': 1, 'maxValue': 3, 'unitCode': 'DAY'}}}}
-        author = {'@type': 'Person', 'name': '龍' if lang == 'ja' else 'Ryu', 'jobTitle': '小判鮫オーナー・専属バイヤー' if lang == 'ja' else 'Owner & buyer, Kobanzame', 'worksFor': {'@id': BASE + '/#store'}}
+        author = {'@type': 'Person', 'name': '龍' if lang == 'ja' else 'Ryu', 'jobTitle': '小判鮫オーナー・専属バイヤー' if lang == 'ja' else tr(lang, 'Owner & buyer, Kobanzame'), 'worksFor': {'@id': BASE + '/#store'}}
         ld = {'@context': 'https://schema.org', '@graph': [
             {'@type': 'Product', '@id': BASE + path + '#product', 'name': name, 'sku': p['sku'],
              'description': loc(p, 'summary_text', lang), 'image': [abs_url(u) for u in real_images(p)], 'brand': {'@type': 'Brand', 'name': p['brand']},
@@ -2235,7 +2312,7 @@ for lang in ('ja', 'en'):
              'additionalProperty': [{'@type': 'PropertyValue', 'name': k, 'value': v} for k, v in p.get('spec', []) if k not in ('発送',)],
              **({'subjectOf': {'@type': 'BlogPosting', 'url': BASE + '/blog/' + p['slug'] + '/'}} if p['slug'] in BLOG_SLUGS else {})},
             {'@type': 'BlogPosting', '@id': BASE + path + '#article', 'headline': loc(p, 'title', lang), 'image': abs_url(p['images'][0]),
-             'datePublished': p.get('published_date', TODAY), 'dateModified': TODAY, 'inLanguage': lang,
+             'datePublished': p.get('published_date', TODAY), 'dateModified': TODAY, 'inLanguage': I18N.html_lang(lang if has_tr(p, lang) else 'en'),
              'author': author, 'publisher': {'@id': BASE + '/#store'}, 'about': {'@id': BASE + path + '#product'}, 'mainEntityOfPage': BASE + path},
             {'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'name': 'HOME', 'item': BASE + P + '/'},
@@ -2276,6 +2353,8 @@ for lang in ('ja', 'en'):
           <p class="ship">{t['hold_note']}</p>
         </div>'''
         noen = f'<p class="noen">{t["no_en"]}</p>' if (lang == 'en' and not has_en(p)) else ''
+        if I18N.is_extra(lang) and not has_tr(p, lang):   # 足した言語で訳がまだ無い商品：英語（英語も無ければ日本語）の説明のまま出す、と1行ことわる
+            noen = f'<p class="noen">{esc(tr(lang, NO_TR_NOTE if has_en(p) else NO_EN_NOTE_X))}</p>'
         # 2026-11-03 龍さん決定（全部A）：購入ボタンの下に短い安心の4行／メルカリでも買える／質問の入口／英語は海外発送の見積
         assure = ''
         if sold or not buyable(p):
@@ -2285,7 +2364,7 @@ for lang in ('ja', 'en'):
             if lang == 'ja' and p['links'].get('mercari'):
                 assure += f'<a class="btn ghost" href="{esc(p["links"]["mercari"])}" rel="noopener">{t["mercari_buy"]}</a>'
             buy_extra = f'<a class="askig" href="{SHOP["instagram"]}" rel="noopener">{t["ask_ig"]}</a>'
-            if lang == 'en':
+            if lang != 'ja':   # 英語と足した言語：海外発送の見積の案内（送料は国ごとに見積・関税と輸入時の税はお客さま負担）
                 if NO_EXPORT_RE.search(' '.join(str(x) for x in (p.get('title', ''), p.get('product_name', ''), p.get('material', ''), json.dumps(p.get('spec', ''), ensure_ascii=False)))):
                     buy_extra += f'<div class="intl"><b>{t["intl_h"]}</b><p>{t["intl_no"]}</p></div>'
                 else:
@@ -2297,7 +2376,7 @@ for lang in ('ja', 'en'):
         relp = reco_of(p, avail_live, 4 if sold else 3)   # 2026-10-29 点数づけ（reco_score）に変更。S-1201-03：SOLD の商品ページには、似ている在庫あり（点数が高い順）を4点
         rel_cards = ''.join(card_html(x, lang) for x in relp)
         if sold:
-            _rh = ('Similar pieces in stock<small>This piece has sold</small>' if lang == 'en' else '似ている在庫あり<small>この品は売れました</small>')
+            _rh = ('似ている在庫あり<small>この品は売れました</small>' if lang == 'ja' else tr(lang, 'Similar pieces in stock<small>This piece has sold</small>'))
         else:
             _rh = f'Recommended<small>{t["related"]}</small>'
         related = f'<section class="related"><h2>{_rh}</h2><div class="grid">{rel_cards}</div></section>' if rel_cards else ''
@@ -2306,18 +2385,19 @@ for lang in ('ja', 'en'):
         if lang == 'ja' and name != loc(p, 'product_name', lang):   # 日本語の題名を見出しにした品（disp_name）は、英語名を見出しの下に小さく出す
             _h1sub = loc(p, 'product_name', lang)
         ttl = loc(p, 'title', lang)
-        if lang == 'en' and not has_en(p):
+        _no_tr = (lang == 'en' and not has_en(p)) or (I18N.is_extra(lang) and not has_tr(p, lang) and not has_en(p))   # 英語も、その言語の訳も無い商品（説明は日本語のまま出る）
+        if _no_tr:
             _b = p['brand'] if str(p.get('brand', '')).isascii() and p.get('brand') else 'Vintage'
             ttl = f"{_b} {CAT_EN.get(cat_of(p), '')} ({p['sku']})".replace('  ', ' ').strip()
         suf = f"｜{SHOP['name']}" if lang == 'ja' else ' | Kobanzame Vintage, Kawagoe'
         if len(ttl + suf) > 60:
             suf = '｜小判鮫 川越' if lang == 'ja' else ' | Kobanzame'
         pdesc = loc(p, 'summary_text', lang)
-        if lang == 'en' and not has_en(p):   # 訳が無い商品の英語ページは、日本語ページと同じ説明文にしない
+        if _no_tr:   # 訳が無い商品の英語ページ（と足した言語のページ）は、日本語ページと同じ説明文にしない
             pdesc = f"{_b} {CAT_EN.get(cat_of(p), 'item')} ({p['sku']}), one of a kind, at Kobanzame vintage clothing shop in Kawagoe, Japan. Full description in Japanese."
         page = head(lang, ttl + suf, pdesc, path, og_type='article',
-                    image=imgs[0], extra_ld=ld, noindex=(p.get('noindex', False) or rel == 'draft'),
-                    extra_preconnect=(CART_PRECONNECT if buy_via_cart() else None)) + f'''{draft_banner}
+                    image=imgs[0], extra_ld=ld, noindex=(p.get('noindex', False) or rel == 'draft' or (I18N.is_extra(lang) and not has_tr(p, lang))),   # 足した言語で訳がまだ無い商品のページは検索に出さない（中身が英語のため）
+                    extra_preconnect=(CART_PRECONNECT if buy_via_cart() else None), xlangs=_xl) + f'''{draft_banner}
 <main class="wrap">
   <div class="crumb"><a href="{P}/">HOME</a><span>／</span><a href="{P}/?cat={cat_of(p)}#list">{t['cats'][cat_of(p)]}</a><span>／</span><span>{esc(p['sku'])}</span></div>
   <div class="pdp">
@@ -2353,13 +2433,13 @@ for lang in ('ja', 'en'):
       <details><summary>{t['delivery']}</summary><div class="story"><p>{wrap_ship(t['delivery_p'])}</p></div></details>
       {pfaq_html(p, lang)}
       <div class="byline">{t['byline']}</div>
-      {('<p class="toblog"><a href="/blog/' + p['slug'] + '/">' + ('この一着のことをブログで読む →' if lang == 'ja' else 'Read about this piece on our blog (Japanese) →') + '</a></p>') if p['slug'] in BLOG_SLUGS else ''}
+      {('<p class="toblog"><a href="/blog/' + p['slug'] + '/">' + ('この一着のことをブログで読む →' if lang == 'ja' else tr(lang, 'Read about this piece on our blog (Japanese) →')) + '</a></p>') if p['slug'] in BLOG_SLUGS else ''}
     </div>
   </div>
   {related}
 </main>
 {bar}
-{GAL_JS}
+{_gal_js}
 {KX.extras_js(lang, HOLIDAY_MONDAYS, NEWHOURS_FROM, CLOSED_WEEKDAYS_JS)}
 ''' + foot(lang)
         write(path + 'index.html', page)
@@ -2370,6 +2450,11 @@ for lang in ('ja', 'en'):
 <main class="wrap nf"><h1>Not Found</h1><p>{t['nf_p']}</p><a class="btn" href="/#list">{t['nf_btn']}</a></main>
 ''' + foot('ja')
         write('/404.html', nf)
+    elif I18N.is_extra(lang):   # 足した言語の 404（/th/404.html・/zh-tw/404.html）。Cloudflare Pages は、いちばん近い階層の 404.html を出す
+        nf = head(lang, tr(lang, 'Page not found | Kobanzame vintage, Kawagoe'), tr(lang, 'We could not find that page.'), P + '/404.html', noindex=True) + f'''
+<main class="wrap nf"><h1>Not Found</h1><p>{t['nf_p']}</p><a class="btn" href="{P}/#list">{t['nf_btn']}</a></main>
+''' + foot(lang)
+        write(P + '/404.html', nf)
     else:
         nf = head('en', 'Page not found | Kobanzame vintage, Kawagoe', 'We could not find that page.', '/en/404.html', noindex=True) + f'''
 <main class="wrap nf"><h1>Not Found</h1><p>{t['nf_p']}</p><a class="btn" href="/en/#list">{t['nf_btn']}</a></main>
@@ -2447,6 +2532,19 @@ write('/en/tokushoho/index.html', head('en', 'Specified Commercial Transactions 
 <p class="lawnote" style="margin-bottom:20px">This is an English translation of our Japanese legal notice (<a href="/tokushoho/">/tokushoho/</a>, established September 30, 2026). If there is any difference, the Japanese version applies.</p>
 <dl>{law_en_html}</dl><p style="color:var(--usu);font-size:13px;margin-top:24px">Established: September 30, 2026</p></main>
 ''' + foot('en'))
+
+# ---------- 特定商取引法に基づく表記（足した言語の訳 /th/tokushoho/・/zh-tw/tokushoho/。正式な表記は日本語ページ） ----------
+# 2026-12-05：英語の訳（LAW_EN）と同じ項目・同じ中身を、data/i18n/<言語>.json の訳で出す。項目は足さない。訳が無い項目は英語のまま出る。
+XT.ph['{manager}'] = dict(LAW_EN)['Operations manager']   # 責任者の名前は訳のファイルに書かない（公開リポジトリの決まり）。札にして、訳さずそのまま出す
+for _L in I18N.EXTRA_LANGS:
+    _xpre = I18N.prefix(_L)
+    _law_x =''.join(f'<dt>{esc(tr(_L, k))}</dt><dd>{esc(tr(_L, v))}</dd>' for k, v in LAW_EN)
+    _law_note = tr(_L, 'This is a translation of our Japanese legal notice (<a href="/tokushoho/">/tokushoho/</a>, established September 30, 2026). If there is any difference, the Japanese version applies.')
+    write(_xpre + '/tokushoho/index.html', head(_L, tr(_L, 'Specified Commercial Transactions Act notice | Kobanzame'), tr(_L, 'Translation of the legal notice (Specified Commercial Transactions Act) for Kobanzame (Plug Inc.): seller, address, prices, payment, delivery, returns and exchanges, and secondhand dealer licence.'), _xpre + '/tokushoho/') + f'''
+<main class="wrap page lawtable"><h1>{esc(tr(_L, 'Specified Commercial Transactions Act notice'))}</h1>
+<p class="lawnote" style="margin-bottom:20px">{_law_note}</p>
+<dl>{_law_x}</dl><p style="color:var(--usu);font-size:13px;margin-top:24px">{esc(tr(_L, 'Established: September 30, 2026'))}</p></main>
+''' + foot(_L))
 
 # 2026-11-06 龍さん決定（ボット 2A）：ボットが動いている間だけ出す段落（BOT_ENDPOINT が空なら出さない）
 _PRIV_BOT_JA = ('  <h2>AIによる自動応答</h2><p>サイトの「AIに質問する」欄に書かれた質問は、返事を作るために AI のサービス（外部の事業者）へ送ります。'
@@ -2635,7 +2733,7 @@ for lang, g in GUIDE.items():
 ''' + foot(lang))
 
 # ---------- カートのページ（/cart/・/en/cart/・検索には出さない） ----------
-for _cl in ('ja', 'en'):
+for _cl in LANGS:
     _c = CART_PAGE[_cl]
     _cpath = pre(_cl) + '/cart/'
     write(_cpath + 'index.html', head(_cl, _c['title'], _c['title'], _cpath, noindex=True, extra_preconnect=(CART_PRECONNECT if buy_via_cart() else None)) + f"""
@@ -2650,7 +2748,7 @@ for _cl in ('ja', 'en'):
     <p class="ship cartship" style="margin:0 0 12px">{wrap_ship(esc(_c['ship']))}</p>
     <button type="button" class="btn kin" id="cartgo" style="width:100%">{esc(_c['go'])}</button>
     <ul class="assure" style="margin-top:12px">{''.join(f'<li>{esc(x)}</li>' for x in _c['notes'])}</ul>
-    <p class="cartlegal" style="margin-top:12px;font-size:12px"><a href="{pre(_cl)}/tokushoho/">{'特定商取引法に基づく表記' if _cl == 'ja' else 'Specified Commercial Transactions Act notice'}</a></p>
+    <p class="cartlegal" style="margin-top:12px;font-size:12px"><a href="{pre(_cl)}/tokushoho/">{'特定商取引法に基づく表記' if _cl == 'ja' else tr(_cl, 'Specified Commercial Transactions Act notice')}</a></p>
   </div>
 </main>
 """ + foot(_cl))
@@ -3049,8 +3147,8 @@ for lang in ('ja', 'en'):
 ''' + foot(lang))
 
 # ---------- お気に入り（2026-10-31・tools/site_extras.py）：人ごとのページなので検索には出さない（noindex・sitemap に入れない）----------
-write('/assets/items.json', KX.items_json(live, loc, site_price, is_sold, thumb_of))
-for lang in ('ja', 'en'):
+write('/assets/items.json', KX.items_json(live, loc, site_price, is_sold, thumb_of, XP))
+for lang in LANGS:
     _t = KX.TX[lang]
     write(pre(lang) + '/favorites/index.html', head(lang, _t['fav_title'] + ('｜' + SHOP['name'] if lang == 'ja' else ' | Kobanzame'), _t['fav_local'], pre(lang) + '/favorites/', noindex=True)
           + KX.favorites_page_main(lang) + KX.favorites_js(lang) + foot(lang))
@@ -3066,6 +3164,10 @@ for lang in ('ja', 'en'):
     pages += [P + '/', P + '/journal/'] + [P + f"/journal/{p['slug']}/" for p in live]
 pages += ['/tokushoho/', '/privacy/', '/en/legal/', '/guide/', '/en/guide/', '/automation/', '/seisan/'] + (['/workshop/', '/en/workshop/'] if WS_OPEN else [])
 pages += ['/news/', '/en/news/']
+# 2026-12-05 足した言語（/th/・/zh-tw/）：トップ・一覧・特商法の訳と、訳がある商品のページだけサイトマップに入れる（訳が無い商品のページは noindex）
+for _L in I18N.EXTRA_LANGS:
+    _xpre = I18N.prefix(_L)
+    pages += [_xpre + '/', _xpre + '/journal/', _xpre + '/tokushoho/'] + [_xpre + f"/journal/{p['slug']}/" for p in live if p['sku'] in XP[_L]]
 if old_sold:   # S-1201-03：売れて30日を過ぎた商品の一覧
     pages += ['/sold/']
 if CUSTOM_ENABLED:   # カスタムプリント注文ページ（受付が始まってから＝enabled のときだけ検索に出す）
@@ -3172,6 +3274,7 @@ write('/feed/google.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
       + ''.join(feed_items) + '  </channel>\n</rss>\n')
 
 print('built', len(pages), 'pages', '/ feed', len(feed_items), 'items')
+XT.report()   # 足した言語で、訳が無く英語のまま出した文の一覧（サイトは作る）
 
 # 一覧カード用サムネイル（WebP）の結果（2026-11-15 重い件の直し）
 _ts = _thumb_stats
@@ -3187,11 +3290,11 @@ if _ts['made'] or _ts['reused'] or _ts['failed']:
 # 古いまま（54ではなく55など）になっていた。ここで、この回に作らなかった商品ページのメニューの数を、いまの数に合わせる（ページのほかの所は触らない）。
 def _refresh_stale_drawer_counts():
     fixed = []
-    for _lang in ('ja', 'en'):
+    for _lang in LANGS:
         _n = {'': len([p for p in live if not is_sold(p)]), 'new': len([p for p in avail_live if is_new(p)])}
         for _c in CATS_PRESENT:
             _n[_c] = len([p for p in live if not is_sold(p) and cat_of(p) == _c])
-        _dir = os.path.join(ROOT, 'journal') if _lang == 'ja' else os.path.join(ROOT, 'en', 'journal')
+        _dir = os.path.join(ROOT, 'journal') if _lang == 'ja' else os.path.join(ROOT, _lang, 'journal')
         if not os.path.isdir(_dir):
             continue
         for _name in sorted(os.listdir(_dir)):
