@@ -13328,5 +13328,96 @@
    ]
   },
   "gender_by": "写真の見立て：メンズ（ボタンが着る人から見て右側、サイズ・シルエットからも男性向け）・実寸が大きめ（肩幅46・身幅55）"
+ },
+ {
+  "sku": "K10471",
+  "slug": "k10471-yro58-made-in-italy",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "YRO58® made in italy ハーフジップ ニットセーター",
+  "product_name": "YRO58® made in italy ハーフジップ ニットセーター",
+  "brand": "YRO58® made in italy",
+  "category": "レディース／トップス／ニット",
+  "material": "",
+  "published_date": "2026-12-09",
+  "prices": {
+   "store": 4800,
+   "site": 4800,
+   "mercari": 5280
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-09",
+  "links": {},
+  "images": [
+   "/assets/products/k10471/01.jpg",
+   "/assets/products/k10471/02.jpg",
+   "/assets/products/k10471/03.jpg",
+   "/assets/products/k10471/04.jpg",
+   "/assets/products/k10471/05.jpg",
+   "/assets/products/k10471/06.jpg",
+   "/assets/products/k10471/07.jpg",
+   "/assets/products/k10471/08.jpg",
+   "/assets/products/k10471/09.jpg",
+   "/assets/products/k10471/10.jpg",
+   "/assets/products/k10471/11.jpg",
+   "/assets/products/k10471/12.jpg",
+   "/assets/products/k10471/13.jpg",
+   "/assets/products/k10471/14.jpg",
+   "/assets/products/k10471/15.jpg",
+   "/assets/products/k10471/16.jpg"
+  ],
+  "thumb": "/assets/products/k10471/thumb.jpg",
+  "summary_text": "イタリア製・パープルボーダーのハーフジップニット。ウール主体と思われる素材の毛羽立ちと光沢が、90年代頃の色づかいをいまも鮮やかに保っています。",
+  "summary_points": [
+   "パープル・ライトグレー・チャコールグレー ボーダー柄のハーフジップ ニットセーター（ブランド：YRO58® made in italy）",
+   "実寸 身幅58cm・着丈70.5cm・肩幅50cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- YRO58® made in italy ハーフジップ ニットセーター<br>- Color：パープル・ライトグレー・チャコールグレー ボーダー柄<br>- Size：身幅58cm（Lくらいのサイズ感）</p><p>YRO58® made in italyのハーフジップ ニットセーターです。</p><h2>状態</h2><p>状態：衿元付け根部分（衿と身頃の接合部）にほつれ・解れあり（写真7枚目に確認）。全体的な使用感は軽微。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "YRO58® made in italy"
+   ],
+   [
+    "店頭での名前",
+    "パープル・ライトグレー・チャコールグレー ボーダー柄のハーフジップ ニットセーター"
+   ],
+   [
+    "色",
+    "パープル・ライトグレー・チャコールグレー ボーダー柄"
+   ],
+   [
+    "サイズ",
+    "実寸 身幅58cm・着丈70.5cm・肩幅50cm"
+   ],
+   [
+    "原産国",
+    "made in italy"
+   ],
+   [
+    "状態",
+    "衿元付け根部分（衿と身頃の接合部）にほつれ・解れあり（写真7枚目に確認）。全体的な使用感は軽微"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "tops",
+  "genre_by": "auto-keyword-2026-12-09",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-09",
+   "needs": [
+    "性別は自動判定：レディース（写真：レディース（手書きタグに「Ladies」と明記））→ 違えばClaudeへ",
+    "値札の写真なし → KMS の 4,800 円（税別）で作った",
+    "素材が確定していない（推定のまま or 不明）→ 仕様表に載せていない",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（tops）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "写真：レディース（手書きタグに「Ladies」と明記）"
  }
 ]
