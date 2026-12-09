@@ -780,6 +780,10 @@ pv.tryon_check_v4, pv.tryon_fit_check, pv.gemini_http = _v4_keep, _fit_keep, _gh
 # 下書きに入れた着用画像を、公開のとき（背景をそろえる処理）に落とさない
 check('着用画像：場所（images にある時だけ）', (pv.ai_wear_url({'ai_wear': {'url': '/a/ai_wear_M06.jpg'}, 'images': ['/a/01.jpg', '/a/ai_wear_M06.jpg']}),
       pv.ai_wear_url({'ai_wear': {'url': '/a/ai_wear_M06.jpg'}, 'images': ['/a/01.jpg']})), ('/a/ai_wear_M06.jpg', None))
+check('並び（12/9）：正面が失敗して背面だけできた時も、1枚目は元の正面', pv.new_image_list(['/a/01.jpg', '/a/02.jpg', '/a/03.jpg'], 0, 1, None, '/a/v2_back.jpg'),
+      ['/a/01.jpg', '/a/v2_back.jpg', '/a/03.jpg'])
+check('並び（12/9）：正面も背面もできた時は今までどおり', pv.new_image_list(['/a/01.jpg', '/a/02.jpg', '/a/03.jpg'], 0, 1, '/a/v2_front.jpg', '/a/v2_back.jpg', '/a/v2_mannequin.jpg'),
+      ['/a/v2_front.jpg', '/a/v2_mannequin.jpg', '/a/v2_back.jpg', '/a/03.jpg'])
 check('着用画像：並べ直したあと2枚目に戻す', pv.keep_ai_wear(['/a/v2_front.jpg', '/a/v2_back.jpg', '/a/ai_wear_M06.jpg', '/a/03.jpg'], '/a/ai_wear_M06.jpg'),
       ['/a/v2_front.jpg', '/a/ai_wear_M06.jpg', '/a/v2_back.jpg', '/a/03.jpg'])
 check('着用画像：無ければそのまま', pv.keep_ai_wear(['/a/1.jpg', '/a/2.jpg'], None), ['/a/1.jpg', '/a/2.jpg'])
