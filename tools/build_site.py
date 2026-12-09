@@ -671,7 +671,7 @@ function post(body){var c=typeof AbortController!=="undefined"?new AbortControll
 return fetch(EP,{method:"POST",body:JSON.stringify(body),signal:c?c.signal:undefined}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);return j},function(e){clearTimeout(t);throw e})}
 /* S-1130-05：長い案内（お支払い画面を準備しています／少し時間がかかります／まだお支払いは完了していません）は、この黒い案内の1か所だけに出す。画面に固定して、固定バーがあればそのすぐ上に出す（どのボタンから押しても、画面の中に見える）。ボタンの中は「準備中…」と回る印だけ */
 var WN=null;
-function near(x){if(!WN){WN=document.createElement("div");WN.setAttribute("role","status");WN.style.cssText="position:fixed;left:16px;right:16px;z-index:60;background:#120A07;color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.3)";WN.addEventListener("click",function(){WN.hidden=true});document.body.appendChild(WN)}
+function near(x){if(!WN){WN=document.createElement("div");WN.setAttribute("role","status");WN.style.cssText="position:fixed;left:16px;right:16px;z-index:60;background:#000000;color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.3)";WN.addEventListener("click",function(){WN.hidden=true});document.body.appendChild(WN)}
 var bar=document.querySelector(".bar"),h=bar&&bar.offsetHeight?bar.offsetHeight:0;WN.style.bottom=(h+8)+"px";WN.textContent=x||"";WN.hidden=!x}
 function lock(on){BUSY=on;document.querySelectorAll("a.buyc[data-sku]").forEach(function(x){if(on){x.setAttribute("aria-busy","true");if(x.getAttribute("data-t0")===null)x.setAttribute("data-t0",x.textContent);x.textContent=T.prep}else{x.removeAttribute("aria-busy");if(x.getAttribute("data-t0")!==null){x.textContent=x.getAttribute("data-t0");x.removeAttribute("data-t0")}}})}
 /* 決済画面から「戻る」で帰ってきたとき（ブラウザが前の状態を覚えていて、ボタンが「準備中」のまま固まる）は、読み込み直して元に戻す */
@@ -1300,7 +1300,7 @@ header.site .hnav{justify-self:end}
 .store dd a,.holdbox a{color:var(--kinari);text-decoration:underline}
 details summary{font-family:var(--mincho)}
 details summary:after{font-family:var(--gothic);color:var(--kinari)}
-footer.site{background:var(--kinari);border-top:0;color:#c9bfae;font-size:11.5px}
+footer.site{background:var(--kinari);border-top:0;color:#999999;font-size:11.5px}
 footer.site .big{font-family:var(--roman);font-style:normal;font-weight:700;font-size:28px;letter-spacing:.18em}
 .blocks{display:flex;flex-direction:column;gap:56px}
 .block .bhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--kinari);padding-bottom:10px;margin-bottom:18px}
@@ -1329,21 +1329,23 @@ footer.site .hair{background:var(--line);opacity:1}
 .gal img{aspect-ratio:1/1}
 /* ---- 2026-10-09 A案「漆喰と墨」：店の壁と梁の色。地＝漆喰、文字＝墨、アクセント＝柿渋（買うボタン）と真鍮（細線） ---- */
 :root{--sumi:#F4F0E8;--susu:#EAE4D8;--kinari:#120A07;--kin:#7C4412;--kin2:#AD8951;--usu:#5E554C;--line:#DCD3C3}
-header.site{background:rgba(244,240,232,.94);border-bottom:1px solid var(--line)}
+/* 2026-12-09 龍さん「色味が少し明るい。MoMA のサイトのカラーチャートを参考に」：茶・生成りの色味を抜き、白・黒・灰色の段階（MoMA の 111〜eee）に。SOLD だけ MoMA の赤 */
+:root{--sumi:#FFFFFF;--susu:#EEEEEE;--kinari:#000000;--kin:#000000;--kin2:#CCCCCC;--usu:#666666;--line:#DDDDDD;--sold:#E42D00}
+header.site{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
 .logo{flex-direction:row;align-items:center;gap:10px;text-decoration:none}
 .logo img{width:44px;height:44px;flex:none}
 .logo .wm{display:flex;flex-direction:column;gap:3px;line-height:1}
 @media(max-width:760px){.logo img{width:36px;height:36px}.logo{gap:8px}}
 /* S-1129-01a：スマホ幅(375px)でロゴが「KOBANZAM／E」と途中で折れていた。1行に収める */
 @media(max-width:760px){.logo .wm{min-width:0}.logo b{white-space:nowrap;font-size:16px;letter-spacing:.1em}}
-.btn.kin:hover{background:var(--kinari)}
+.btn.kin:hover{background:#444444}
 /* 2026-11-13 購入ボタン：押したらすぐ「準備中」と分かるように（二度押しも防ぐ） */
 .buyc[aria-busy=true],#cartgo:disabled{opacity:.65;cursor:wait;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .buyc[aria-busy=true]::before,#cartgo:disabled::before{content:'';display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:kzspin .8s linear infinite}
 @keyframes kzspin{to{transform:rotate(360deg)}}
 .block .bhead{border-bottom-color:var(--kin2)}
 .card .pr{color:var(--kinari)}
-.tile:after{background:linear-gradient(180deg,transparent 45%,rgba(18,10,7,.5))}
+.tile:after{background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.5))}
 footer.site{position:relative;overflow:hidden;padding-block:56px 48px}
 footer.site .wrap{position:relative;z-index:1}
 footer.site a{color:var(--sumi)}
@@ -1362,7 +1364,7 @@ h1,h2,h3{text-wrap:balance}
 @media(hover:hover){.card:hover .ph img.alt{opacity:1}.card:hover .ph img:not(.alt){transform:scale(1.02)}}
 .tgrid{gap:12px;padding-inline:var(--gutter)}
 @media(min-width:640px){.tgrid{gap:20px;padding-inline:24px}}
-.tile:after{background:linear-gradient(180deg,transparent 60%,rgba(18,10,7,.32))}
+.tile:after{background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.32))}
 .tile .tt b{font-family:var(--gothic);font-weight:500;letter-spacing:.14em;font-size:clamp(14px,1.6vw,20px)}
 .tile img{transition:transform 1.6s ease}
 .tile:hover img{transform:scale(1.05)}
@@ -1372,7 +1374,7 @@ h1,h2,h3{text-wrap:balance}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
 .rv.in{opacity:1;transform:none}
 header.site{transition:box-shadow .3s ease}
-header.site.sc{box-shadow:0 6px 20px -14px rgba(18,10,7,.35)}
+header.site.sc{box-shadow:0 6px 20px -14px rgba(0,0,0,.35)}
 .btn,.ball{transition:background .25s ease,color .25s ease}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 '''
@@ -1762,12 +1764,12 @@ ZOOM_CSS = """
 .lb.zoom .lbv img{cursor:zoom-out}
 .lb.pan .lbv img{transition:none}
 .lb.single .lbp,.lb.single .lbn{display:none}
-.lb button{position:absolute;background:rgba(244,240,232,.92);color:#120A07;border:0;width:48px;height:48px;font-size:22px;line-height:48px;cursor:pointer;font-family:var(--gothic)}
+.lb button{position:absolute;background:rgba(255,255,255,.92);color:#000000;border:0;width:48px;height:48px;font-size:22px;line-height:48px;cursor:pointer;font-family:var(--gothic)}
 .lb .lbx{top:12px;right:12px}
 .lb .lbp{left:12px;top:50%;transform:translateY(-50%)}
 .lb .lbn{right:12px;top:50%;transform:translateY(-50%)}
-.lb .lbc{position:absolute;left:12px;top:12px;line-height:24px;color:#F4F0E8;font-size:13px;font-variant-numeric:tabular-nums;background:rgba(18,10,7,.6);padding:4px 12px}
-.lb .lbh{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);color:#F4F0E8;font-size:12px;opacity:.8;white-space:nowrap}
+.lb .lbc{position:absolute;left:12px;top:12px;line-height:24px;color:#FFFFFF;font-size:13px;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.6);padding:4px 12px}
+.lb .lbh{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);color:#FFFFFF;font-size:12px;opacity:.8;white-space:nowrap}
 .lb.zoom .lbh,.lb.zoom .lbp,.lb.zoom .lbn{display:none}
 @media(max-width:640px){.lb .lbp,.lb .lbn{display:none}}
 """
