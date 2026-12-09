@@ -1,0 +1,16 @@
+{
+ "_説明": "crop_chin.py の設定。数字は「画像の上から何％の高さか」。2026-12-09 に 12/6 の着用画像を mediapipe で測った値（python3 tools/crop_chin.py calibrate <フォルダ> で測り直せる）。",
+ "_線の決め方": "line_pct＝口（唇）とあごの真ん中＝顔の上を切る線（目・鼻は線より上＝切り落とす）／thigh_pct＝腰とひざの真ん中（太もも中ほど）／ankle_pct＝かかと−0.5％（足首）／waist_pct＝腰＋1％（寄りの下端）",
+ "line_step_pct": 0.4,
+ "long_garment_cm": 90,
+ "ankle_category_words": ["パンツ", "ズボン", "デニム", "ジーンズ", "スラックス", "スカート"],
+ "sku_kind": {},
+ "models": {
+  "M01": {"line_pct": 16.8, "thigh_pct": 61.0, "ankle_pct": 89.4, "waist_pct": 52.7},
+  "M02": {"line_pct": 15.9, "thigh_pct": 61.4, "ankle_pct": 90.4, "waist_pct": 52.3},
+  "M05": {"line_pct": 18.0, "thigh_pct": 61.6, "ankle_pct": 90.9, "waist_pct": 52.7},
+  "M06": {"line_pct": 17.9, "thigh_pct": 61.3, "ankle_pct": 89.7, "waist_pct": 52.8},
+  "F02": {"line_pct": 15.9, "thigh_pct": 60.7, "ankle_pct": 90.2, "waist_pct": 51.4},
+  "F06": {"line_pct": 17.4, "thigh_pct": 60.7, "ankle_pct": 89.9, "waist_pct": 51.6}
+ }
+}
