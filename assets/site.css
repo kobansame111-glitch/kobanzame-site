@@ -531,3 +531,7 @@ table.cmp th:first-child{color:var(--usu);font-weight:500;white-space:nowrap;wid
 #cmphint.warn{color:var(--kin)}
 .favgone{font-size:13px;color:var(--usu);margin:0 0 8px}
 .favcell.gone{border:1px dashed var(--line);padding:12px;justify-content:space-between}
+html:lang(th){--mincho:"Noto Sans Thai","Sarabun","Leelawadee UI","Thonburi",system-ui,sans-serif;--gothic:"Jost","Noto Sans Thai","Sarabun","Leelawadee UI","Thonburi",system-ui,sans-serif}
+html:lang(zh-TW){--mincho:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--gothic:"Jost","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media(max-width:760px){html:lang(th) .hnav .lang a,html:lang(zh-TW) .hnav .lang a{padding:4px 5px;font-size:11px;letter-spacing:0}}
+@media(max-width:370px){html:lang(th) .logo .wm,html:lang(zh-TW) .logo .wm{display:none}}
