@@ -149,24 +149,7 @@ NEWS_BAND = [n for n in NEWS if n['band']][:NEWS_BAND_MAX]
 # 帯は静的な HTML に埋め込み、見る人の時計ではなく「決まった時刻（日本時間）」で出す／隠す（下の f〜t を Date.now() と比べる）。
 # 終わりは「翌0:00・含まない」＝前日の 23:59 まで。商品ごとの値段に取り消し線・通常価格は出さない（二重価格表示を避ける）。
 BF_SALES = [
-    {'from': '2026-11-12 00:00', 'to': '2026-11-16 00:00',
-     'tease_from': '2026-11-11 00:00',   # 事前告知を出し始める時刻（割引の開始は from のまま）
-     'ja': 'BLACK FRIDAY ｜ オンライン限定・カートで全品20%引き（11/15まで）', 'en': 'BLACK FRIDAY | Online only — 20% off all items at cart checkout (until Nov 15)',
-     'hero_ja': 'オンラインストア限定 ｜ カートで全品20%引き（11月15日まで）', 'hero_en': 'Online store only — 20% off all items at cart checkout (until Nov 15)',
-     'pill_ja': 'カートで20%引き（11/15まで）', 'pill_en': '20% off at cart (until Nov 15)',
-     'tease_ja': 'BLACK FRIDAY ｜ オンライン限定・まもなく開始・カートで全品20%引き（11/12 0:00〜11/15）', 'tease_en': 'BLACK FRIDAY | Online only — Starts soon — 20% off all items at cart (Nov 12 0:00–Nov 15)',
-     'tease_hero_ja': 'オンラインストア限定 ｜ まもなく開始 ｜ カートで全品20%引き（11/12 0:00〜11/15）', 'tease_hero_en': 'Online store only — Starts soon — 20% off all items at cart (Nov 12 0:00 – Nov 15)',
-     'tease_pill_ja': 'まもなく20%引き', 'tease_pill_en': 'Coming soon'},
-    {'from': '2026-11-27 00:00', 'to': '2026-11-30 00:00',
-     'tease_from': '2026-11-26 00:00',
-     # 2026-11-20 「全品20%引き」を「最大20%引き」に：カートの割引は80%を100円単位で切り上げ（＋原価の下限）なので、実際は品によって18〜20%（販売中55点のうちちょうど20%は1点）。言い過ぎを避ける（景表法）
-     # 2026-11-28 告知の整理（龍さん・Manus・ChatGPT・受付デスクのレビュー）：上の帯は1行・「何が・条件・いつまで」だけ。発送はお休みの枠に1か所
-     'ja': 'BLACK FRIDAY｜カートで最大20%引き（11/29まで）', 'en': 'BLACK FRIDAY | Up to 20% off at cart (until Nov 29)',
-     'hero_ja': 'オンラインストア限定 ｜ カートで最大20%引き（11月29日まで）｜ この期間のご注文は12/3以降に順次発送', 'hero_en': 'Online store only — up to 20% off at cart checkout (until Nov 29) — orders ship from Dec 3',
-     'pill_ja': 'カートで最大20%引き', 'pill_en': 'Up to 20% off at cart',
-     'tease_ja': 'BLACK FRIDAY ｜ オンライン限定・まもなく開始・カートで最大20%引き（11/27 0:00〜11/29）・ご注文は12/3以降に順次発送', 'tease_en': 'BLACK FRIDAY | Online only — Starts soon — up to 20% off at cart (Nov 27 0:00–Nov 29) — orders ship from Dec 3',
-     'tease_hero_ja': 'オンラインストア限定 ｜ まもなく開始 ｜ カートで最大20%引き（11/27 0:00〜11/29）｜ ご注文は12/3以降に順次発送', 'tease_hero_en': 'Online store only — Starts soon — up to 20% off at cart (Nov 27 0:00 – Nov 29) — orders ship from Dec 3',
-     'tease_pill_ja': 'まもなく最大20%引き', 'tease_pill_en': 'Coming soon'},
+    # 2026-12-10 ブラックフライデー（11/12〜11/15・11/27〜11/29）は終わったので、この表から外した（商品ページ・帯に古いBFの文を残さない。履歴は git）
     # 2026-12-10 歳末セール（龍さん決定）：店頭とサイト同時・12/12 0:00〜12/31 23:59・品番ごとに 30%／15%／なし（YE_SKU_RATES）。
     # カートの割引（63c の QC_YE_RATES）と同じ表・同じ日付。100円単位の切り上げと原価の下限で率が少し小さくなる品があるので「最大」と書く（景表法・BFと同じ）。
     {'from': '2026-12-12 00:00', 'to': '2027-01-01 00:00', 'tease_from': '2026-12-11 00:00', 'by_sku': True,
@@ -229,7 +212,8 @@ def bf_band(lang):
       # 2026-12-10 歳末セール：品番ごとの率のセール（k=1）では、率のある商品（data-bfr）にだけ注記を出し、{r} を率に置き換える。カートの注記（data-bfr="c"）は出す。
       # 注記の文は期間の種類で切り替える（data-k0＝一律のセール用・data-k1＝品番ごとのセール用）
       'var ns=document.querySelectorAll(".bfnote");function nt(){var t=Date.now(),a=null;for(var u=0;u<P.length;u++){if(t>=P[u].f&&t<P[u].t){a=P[u];break;}}'
-        'for(var j=0;j<ns.length;j++){var e=ns[j],r=e.getAttribute("data-bfr")||"",k=a?a.k:0,sh=!!a&&(!k||r==="c"||+r>0),tx=e.getAttribute(k?"data-k1":"data-k0");'
+        'var YF=' + str(_bf_ms(YE_SHIP_WIN['from'])) + ',YT=' + str(_bf_ms(YE_SHIP_WIN['to'])) + ';'
+        'for(var j=0;j<ns.length;j++){var e=ns[j];if(e.classList.contains("yeship")){e.hidden=!(t>=YF&&t<YT);continue;}var r=e.getAttribute("data-bfr")||"",k=a?a.k:0,sh=!!a&&(!k||r==="c"||+r>0),tx=e.getAttribute(k?"data-k1":"data-k0");'
           'if(sh&&tx!==null)e.textContent=tx.replace("{r}",r);e.hidden=!sh;}}'
       'if(ns.length){nt();setInterval(nt,30000);}'
       'if(!st)return;'
@@ -281,12 +265,6 @@ def bf_pill(lang, sku=''):
     return '<span class="bfpill"' + (f' data-bfr="{r}"' if r else '') + ' hidden></span>'
 # 2026-11-20 修理の列1：割引が「見えない」直し。値段・割引額はサイトで計算しない（カートの受付 63c が原価の下限を見て決めるので、サイトで出すと食い違う）。
 # 割引が始まっている間だけ、購入ボタンの上・カートの合計の下に「割引はお支払い画面で反映される」と書く。取り消し線・元の値段・通常価格は出さない（二重価格表示を避ける）。
-BF_NOTE = {
-  'pdp':  {'ja': 'ブラックフライデー中は、カートで最大20%引き（品によって割引率は異なります）。表示の値段は割引前です。割引後の金額は、お支払い画面（Square）に表示されます。',
-           'en': 'Black Friday: up to 20% off (the discount varies by item). The price shown is before the discount; the discounted amount appears on the checkout screen (Square).'},
-  'cart': {'ja': 'ブラックフライデー中は、最大20%引き（品によって割引率は異なります）。この合計は割引前です。割引後の金額は、お支払い画面（Square）に表示されます。',
-           'en': 'Black Friday: up to 20% off (the discount varies by item). This total is before the discount; the discounted amount appears on the checkout screen (Square).'},
-}
 # 2026-12-10 歳末セール（品番ごとの率）の注記。{r} は商品の率（15 か 30）に JS が置き換える。
 YE_NOTE = {
   'pdp':  {'ja': '歳末セール：この商品は最大{r}%OFF（12/31まで）。表示の値段は割引前です。割引後の金額は、お支払い画面（Square）に表示されます。',
@@ -301,8 +279,25 @@ def bf_note(lang, kind, sku=''):
         return ''
     bl = I18N.base_lang(lang)
     r = 'c' if kind == 'cart' else (ye_rate(sku) or '')
-    return ('<p class="bfnote"' + (f' data-bfr="{r}"' if r else '') + f' data-k0="{esc(BF_NOTE[kind][bl])}" data-k1="{esc(YE_NOTE[kind][bl])}" hidden>'
-            + esc(BF_NOTE[kind][bl]) + '</p>')
+    tx = YE_NOTE[kind][bl].replace('{r}', str(r))
+    return '<p class="bfnote"' + (f' data-bfr="{r}"' if r else '') + f' data-k1="{esc(YE_NOTE[kind][bl])}" hidden>' + esc(tx) + '</p>'
+
+# 2026-12-10 年末の発送のお休み（龍さん決定）：12/28〜12/31 は発送なし。この間のご注文は年明けから順に発送。商品ページ・カートに出す。
+# 年明けの発送開始日は龍さんの決定待ち＝YE_SHIP_START を空にしておく（空の間は日にちを書かない文になる）。例：'1月5日（火）'
+YE_SHIP_START = ''
+YE_SHIP_WIN = {'from': '2026-12-12 00:00', 'to': '2027-01-01 00:00'}   # 出す期間（セールと同じ。発送の再開日が決まったら延ばす）
+def ye_ship_text(lang):
+    bl = I18N.base_lang(lang)
+    if bl == 'en':
+        st = ('ship from ' + YE_SHIP_START + ', in order.') if YE_SHIP_START else 'ship in order after the New Year (the start date will be announced).'
+        return 'Year-end: no shipments from Dec 28 to Dec 31. Orders placed during this time ' + st
+    st = (YE_SHIP_START + 'から順に発送します。') if YE_SHIP_START else '年明けに順次発送します（発送を始める日は決まり次第お知らせします）。'
+    return '年末のお知らせ：12月28日（月）〜12月31日（木）は発送をお休みします。この間のご注文は、' + st
+def ye_ship_note(lang):
+    """商品ページ・カートに出す年末の発送のお休み（期間は YE_SHIP_WIN・日本時間。bf_band の script が #hidden を外す）。"""
+    if not BF_PERIODS:
+        return ''
+    return '<p class="bfnote yeship" hidden>' + esc(ye_ship_text(lang)) + '</p>'
 
 # ---------- お休みのお知らせ・発送の切り替え（2026-11-11 龍さん・日本時間で自動）----------
 # 店舗休業：11/25〜12/4（再開12/5）。お知らせと帯は 11/18 0:00〜12/5 0:00 に自動表示。
@@ -2455,7 +2450,7 @@ for lang in LANGS:
       <dl class="pinfo">{''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in info_rows(p, lang))}</dl>
       {noen}
       <div class="buybox">
-        {bfn}
+        {bfn}{ye_ship_note(lang) if bfn else ''}
         {buy}
         {assure}
         {hold}
@@ -2782,7 +2777,7 @@ for _cl in LANGS:
   <div id="cartbox" hidden>
     <ul class="cartlist" id="cartlist"></ul>
     <div class="carttotal"><span>{esc(CART_T[_cl]['total'])}</span><span id="carttotal"></span></div>
-    {bf_note(_cl, 'cart')}
+    {bf_note(_cl, 'cart')}{ye_ship_note(_cl)}
     <p class="ship cartship" style="margin:0 0 12px">{wrap_ship(esc(_c['ship']))}</p>
     <button type="button" class="btn kin" id="cartgo" style="width:100%">{esc(_c['go'])}</button>
     <ul class="assure" style="margin-top:12px">{''.join(f'<li>{esc(x)}</li>' for x in _c['notes'])}</ul>
