@@ -21,6 +21,11 @@ def main():
         make(root, 'k1', '01.jpg', (400, 300))
         make(root, 'k1', '02.jpg', (400, 300))
         products = [{'sku': 'K1', 'photo_rotate': {'01.jpg': 90, '02.jpg': 0, '../x.jpg': 90, '09.jpg': 90}}]
+        # 2026-12-10：スイッチのファイルが無ければ回さない（自動回転は止めている）
+        assert pr.apply_rotations(root, products, log=lambda *_: None) == 0
+        with Image.open(os.path.join(root, 'assets/products/k1/01.jpg')) as im:
+            assert im.size == (400, 300), im.size
+        open(os.path.join(root, pr.AUTO_SWITCH), 'w').close()
         n = pr.apply_rotations(root, products, log=lambda *_: None)
         assert n == 1, n
         with Image.open(os.path.join(root, 'assets/products/k1/01.jpg')) as im:
