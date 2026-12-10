@@ -84,6 +84,20 @@ EN = json.load(open(_en_path, encoding='utf-8')) if os.path.exists(_en_path) els
 #   画面の文は data/i18n/<言語>.json（英語の文 → 訳）、商品の説明は data/products_th.json・data/products_zh_tw.json（形は products_en.json と同じ）。
 #   訳が無い文・商品は英語のまま出す（訳が無い商品のページは検索に出さない）。値段は円のまま。
 import site_i18n as I18N
+import intl_estimate as INTL   # 2026-12-10 海外の「送料の目安」「関税・税の目安」（料金表は data/shipping_rates.json・data/duty_rates.json）
+
+def intl_select(lang, sid):
+    """国を選ぶ欄（中身はブラウザの assets/intl.js が入れる。JS が使えない時は何も出ない）"""
+    _l = 'ja' if lang == 'ja' else 'en'
+    _lab = '発送先の国' if _l == 'ja' else 'Ship to'
+    return f'<label class="intl-lab" for="{sid}">{_lab}</label><select class="intl-sel" id="{sid}" data-lang="{_l}"></select>'
+
+def intl_bar(lang):
+    """ページ上部（英語・足した言語のページ）：国を選ぶと、商品ページとカートで送料・関税の目安が出る"""
+    if lang == 'ja':
+        return ''
+    return (f'<div class="intlbar"><div class="wrap">{intl_select(lang, "intlbar-sel")}'
+            f'<span class="intl-bar-hint" data-lang="en">Pick your country for shipping and duty estimates.</span></div></div>')
 LANGS = ('ja', 'en') + tuple(I18N.EXTRA_LANGS)
 XT = I18N.Tr(ROOT, {'{email}': SHOP['email']})
 XP = {_L: I18N.load_products(ROOT, _L) for _L in I18N.EXTRA_LANGS}   # {言語: {品番: 訳}}
@@ -434,7 +448,7 @@ T = {
   'assure': ['Shipping within Japan included', 'No account needed', 'Secure checkout by Square', 'Ships within 3 days · full refund if sold'],
   'mercari_buy': '', 'ask_ig': 'Ask about size or condition (Instagram)',
   'intl_h': 'Outside Japan?',
-  'intl_p': 'Ships from Kawagoe, Japan by FedEx or Japan Post. Please allow 1–2 weeks for delivery (packing, export paperwork and customs). We quote shipping for your country and send a Square invoice. Import duties and taxes are not included: the recipient pays them to the carrier on delivery.',   # 2026-12-09 オーナー「関税は相手が払う・海外は1〜2週間もらう可能性」
+  'intl_p': 'Ships from Kawagoe, Japan by FedEx or Japan Post. Please allow 1–2 weeks for delivery (packing, export paperwork and customs). We quote shipping for your country and send a Square invoice. Import duties and taxes are not included in the item price: the recipient usually pays them to the carrier on delivery (US orders: prepaid, see the estimate below).',   # 2026-12-09 オーナー「関税は相手が払う・海外は1〜2週間もらう可能性」
   'intl_btn': 'Ask for a shipping quote',
   'intl_no': 'This piece cannot be shipped outside Japan (export rules for the material).',
   'story': 'The story', 'specs': 'Details & size', 'delivery': 'Shipping & returns',
@@ -1209,6 +1223,19 @@ header.site .tabs a.cartlink[hidden]{display:none}
 .askig{font-size:12.5px;color:var(--usu)}
 .intl{border:1px solid var(--line);padding:12px 14px;display:grid;gap:8px;font-size:13px;line-height:1.7}
 .intl p{margin:0}
+.intlbar{background:var(--ink2,#1d1b18);border-bottom:1px solid var(--line);font-size:13px}
+.intlbar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.intl-lab{font-size:12px;color:var(--usu)}
+.intl-sel{font:inherit;font-size:14px;min-height:44px;padding:4px 8px;max-width:100%}
+.intl-bar-hint{color:var(--usu);font-size:12.5px}
+.intl-box{display:grid;gap:6px}
+.intl-out{font-size:13px;line-height:1.7}
+.intl-out p{margin:0 0 4px}
+.intl-l{list-style:none;margin:6px 0;padding:0;display:grid;gap:8px}
+.intl-l li{display:grid;gap:2px}
+.intl-l li>b{font-size:16px}
+.intl-l small{color:var(--usu);font-size:12px}
+.intl-n{color:var(--usu);font-size:12px}
 .card .sz{font-size:12px;color:var(--usu)}
 .newtop{padding:18px 0 6px}
 .newtop .bhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
@@ -1528,7 +1555,7 @@ def head(lang, title, desc, path, og_type='website', image=None, extra_ld=None, 
 {LAND_JS}{beacon}{track}
 {verify}</head>
 <body>
-{bf_band(lang)}{hol_band(lang)}{site_notice_js(lang)}<div class="util">{wrap_ship(t['util'])}</div>{NEWS_JS if NEWS else ''}
+{bf_band(lang)}{hol_band(lang)}{site_notice_js(lang)}<div class="util">{wrap_ship(t['util'])}</div>{intl_bar(lang)}{NEWS_JS if NEWS else ''}
 <header class="site"><div class="wrap">
   <div class="hl"><button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="drawer"><i aria-hidden="true"></i>{t['menu']}</button><a class="cartlink" href="{pre(lang)}/cart/" aria-label="{'カート' if lang == 'ja' else tr(lang, 'Cart')}" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8zm3 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="ct">{'カート' if lang == 'ja' else tr(lang, 'Cart')}</span><span class="cartn"></span></a></div>
   <a class="logo" href="{pre(lang)}/" aria-label="小判鮫 KOBANZAME"><img src="/assets/seal-128.png" alt="" width="44" height="44"><span class="wm"><b>KOBANZAME</b><span>小判鮫 ・ KAWAGOE</span></span></a>
@@ -1640,6 +1667,7 @@ def foot(lang):
 {REVEAL_JS}
 {USD_JS if lang == 'en' else ''}
 {cart_js(lang)}
+{'<script src="/assets/intl.js" defer></script>' if lang != 'ja' else ''}
 </body>
 </html>
 '''
@@ -2374,6 +2402,7 @@ for lang in LANGS:
                     _sub = urllib.parse.quote(f'Shipping quote: {p["sku"]}')
                     _body = urllib.parse.quote(f'Item: {p["sku"]}\nCountry:\nPostal code:\n')
                     buy_extra += (f'<div class="intl"><b>{t["intl_h"]}</b><p>{t["intl_p"]}</p>'
+                                  f'<div class="intl-box">{intl_select(lang, "intl-sel-" + p["sku"])}<div class="intl-out" data-lang="en" data-sku="{esc(p["sku"])}" aria-live="polite"></div></div>'   # 2026-12-10 国を選ぶと送料と関税・税の目安
                                   f'<a class="btn ghost" href="mailto:{SHOP["email"]}?subject={_sub}&body={_body}">{t["intl_btn"]}</a></div>')
         draft_banner = f'<div class="draftnote">{t["draft"]}</div>' if rel == 'draft' else ''
         relp = reco_of(p, avail_live, 4 if sold else 3)   # 2026-10-29 点数づけ（reco_score）に変更。S-1201-03：SOLD の商品ページには、似ている在庫あり（点数が高い順）を4点
@@ -2747,6 +2776,7 @@ for _cl in LANGS:
   <div id="cartbox" hidden>
     <ul class="cartlist" id="cartlist"></ul>
     <div class="carttotal"><span>{esc(CART_T[_cl]['total'])}</span><span id="carttotal"></span></div>
+    <div class="intl-box" style="margin:0 0 14px">{intl_select(_cl, "intl-sel-cart")}<div class="intl-out" data-lang="{'ja' if _cl == 'ja' else 'en'}" aria-live="polite"></div></div>{'<script src="/assets/intl.js" defer></script>' if _cl == 'ja' else ''}
     {bf_note(_cl, 'cart')}
     <p class="ship cartship" style="margin:0 0 12px">{wrap_ship(esc(_c['ship']))}</p>
     <button type="button" class="btn kin" id="cartgo" style="width:100%">{esc(_c['go'])}</button>
@@ -3151,6 +3181,14 @@ for lang in ('ja', 'en'):
 
 # ---------- お気に入り（2026-10-31・tools/site_extras.py）：人ごとのページなので検索には出さない（noindex・sitemap に入れない）----------
 write('/assets/items.json', KX.items_json(live, loc, site_price, is_sold, thumb_of, XP))
+# 2026-12-10 海外の送料・関税の目安：料金表の点検（おかしければここで止まる）→ ブラウザ用の /assets/intl.json と intl.js
+_ship, _duty = INTL.load()
+INTL.validate(_ship, _duty)
+_noexp = lambda p: bool(NO_EXPORT_RE.search(' '.join(str(x) for x in (p.get('title', ''), p.get('product_name', ''), p.get('material', ''), json.dumps(p.get('spec', ''), ensure_ascii=False)))))
+_intl_items = [(p['sku'], site_price(p), p.get('category', ''), _noexp(p)) for p in avail_live if buyable(p)]
+write('/assets/intl.json', json.dumps(INTL.client_json(_ship, _duty, _intl_items), ensure_ascii=False, separators=(',', ':')))
+write('/assets/intl.js', open(os.path.join(ROOT, 'tools/intl_client.js'), encoding='utf-8').read())
+print('海外の目安：重さの既定値を使った品＝', INTL.default_weight_skus(_intl_items) or 'なし')
 for lang in LANGS:
     _t = KX.TX[lang]
     write(pre(lang) + '/favorites/index.html', head(lang, _t['fav_title'] + ('｜' + SHOP['name'] if lang == 'ja' else ' | Kobanzame'), _t['fav_local'], pre(lang) + '/favorites/', noindex=True)

@@ -1,0 +1,280 @@
+{
+ "_説明": "関税・税の『目安』。お客さまには必ず estimate（目安）として出し、確定額は各国の税関が決める。率は変わりやすいので checked_on を見て古ければ更新する。",
+ "checked_on": "2026-12-10",
+ "valid_for_days": 60,
+ "categories": {
+  "apparel": "衣類（古着含む）",
+  "shoes": "靴",
+  "accessory": "アクセサリー・小物"
+ },
+ "countries": {
+  "US": {
+   "ja": "アメリカ",
+   "en": "United States",
+   "model": "ddp",
+   "currency": "USD",
+   "jpy_per_unit": 155,
+   "duty_pct": {
+    "apparel": [
+     15,
+     15
+    ],
+    "shoes": [
+     15,
+     15
+    ],
+    "accessory": [
+     15,
+     15
+    ]
+   },
+   "vat_pct": 0,
+   "vat_name": "",
+   "de_minimis": null,
+   "flat_duty": null,
+   "confidence": "medium",
+   "note_ja": "日本からの輸入品は、日米合意の上限15%（上乗せ込み）が目安。法的な根拠（関税の種類）は2026年に入って変わっており、率が動く可能性がある。州の売上税は輸入時には取られない。",
+   "note_en": "Roughly 15% all-in for goods from Japan under the US–Japan agreement. The legal basis changed in 2026, so the rate may move. No state sales tax is collected at import.",
+   "sources": [
+    {
+     "label": "日本郵便：米国あて郵便物の受付再開（関税の前払い）",
+     "url": "https://www.post.japanpost.jp/int/information/2026/0413_01_en.html",
+     "checked_on": "2026-12-10",
+     "note": "2026-04-14 から、米国あては関税の前払い（DDP）が条件。100ドル以下は前払い不要という案内。"
+    },
+    {
+     "label": "日本郵便：米国あて受付の拡大（2026-10-15〜）",
+     "url": "https://www.post.japanpost.jp/service/send/oversea/information/2026/1014_01_en.html",
+     "checked_on": "2026-12-10",
+     "note": "許可された事業者（Zonos・SafePackage）での事前申告が必要という案内。検索結果の要約で確認。"
+    },
+    {
+     "label": "日本郵便：米国の少額免税の終了",
+     "url": "https://www.post.japanpost.jp/int/information/2025/0825_01_en.html",
+     "checked_on": "2026-12-10",
+     "note": "2025-08-29 に米国の少額免税（de minimis）が全ての国で終了。"
+    },
+    {
+     "label": "米日合意の実施（15%の上限）",
+     "url": "https://www.fedex.com/content/dam/fedex/us-united-states/International/United_States_-_Japan_agreement_implementation.pdf",
+     "checked_on": "2026-12-10",
+     "note": "検索結果の要約で確認。2026-02 の最高裁判決後の扱いは変動中。"
+    }
+   ]
+  },
+  "TH": {
+   "ja": "タイ",
+   "en": "Thailand",
+   "model": "recipient",
+   "currency": "THB",
+   "jpy_per_unit": 4.7,
+   "duty_pct": {
+    "apparel": [
+     30,
+     40
+    ],
+    "shoes": [
+     30,
+     40
+    ],
+    "accessory": [
+     20,
+     30
+    ]
+   },
+   "vat_pct": 7,
+   "vat_name": "VAT",
+   "vat_on": "cif_plus_duty",
+   "de_minimis": null,
+   "flat_duty": null,
+   "confidence": "low",
+   "note_ja": "2026-01-01 から1,500バーツ以下の関税免除は廃止。衣類・靴は最大30%、40%への引き上げ計画の報道もあるため幅で出す。アクセサリーの率は未確認の仮置き。",
+   "note_en": "Thailand ended its duty exemption for low-value parcels on 1 Jan 2026. Fashion is up to 30% and reportedly may rise toward 40%, so we show a range.",
+   "sources": [
+    {
+     "label": "Tilleke & Gibbins：タイ、少額輸入の関税免除を廃止",
+     "url": "https://www.tilleke.com/insights/thailand-to-remove-import-duty-exemption-for-low-value-goods/",
+     "checked_on": "2026-12-10",
+     "note": "検索結果の要約で確認（本文は直接読めていない）。"
+    },
+    {
+     "label": "Nation Thailand：低額輸入の免税廃止",
+     "url": "https://www.nationthailand.com/business/trade/40060170",
+     "checked_on": "2026-12-10",
+     "note": "衣類・靴は最大30%という報道。"
+    },
+    {
+     "label": "DHL：少額免税の一覧",
+     "url": "https://www.dhl.com/discover/en-th/logistics-advice/import-export-advice/de-minimis-thresholds-guide",
+     "checked_on": "2026-12-10",
+     "note": "VAT 7%。"
+    }
+   ]
+  },
+  "TW": {
+   "ja": "台湾",
+   "en": "Taiwan",
+   "model": "recipient",
+   "currency": "TWD",
+   "jpy_per_unit": 4.9,
+   "duty_pct": {
+    "apparel": [
+     10,
+     20
+    ],
+    "shoes": [
+     10,
+     20
+    ],
+    "accessory": [
+     5,
+     10
+    ]
+   },
+   "vat_pct": 5,
+   "vat_name": "VAT",
+   "vat_on": "cif_plus_duty",
+   "de_minimis": {
+    "local": 2000,
+    "applies": "duty_and_vat",
+    "basis": "parcel_cif"
+   },
+   "flat_duty": null,
+   "confidence": "low",
+   "note_ja": "1個口のCIF価格が2,000台湾ドル以下なら関税・税とも免除。超えると関税（衣類は素材で5〜20%程度）と営業税5%。率は公式の関税表で未確認の目安。",
+   "note_en": "Parcels up to NT$2,000 (CIF) are exempt from duty and tax. Above that, duty (about 5–20% for clothing, by material) plus 5% VAT.",
+   "sources": [
+    {
+     "label": "台湾税関：少額免税（CIF 2,000台湾ドル）",
+     "url": "https://web.customs.gov.tw/en/link/3300",
+     "checked_on": "2026-12-10",
+     "note": "検索結果の要約で確認。"
+    },
+    {
+     "label": "台湾財政部：郵便物・宅配便の免税の規定",
+     "url": "https://law-out.mof.gov.tw/EngLawContent.aspx?id=20440",
+     "checked_on": "2026-12-10",
+     "note": "検索結果の要約で確認。"
+    },
+    {
+     "label": "DHL：台湾の輸入税ガイド",
+     "url": "https://www.dhl.com/discover/en-my/logistics-advice/import-export-advice/your-guide-to-import-duty-taxes-in-taiwan",
+     "checked_on": "2026-12-10",
+     "note": "VAT 5%。衣類0〜30%（平均）。"
+    }
+   ]
+  },
+  "DE": {
+   "ja": "ドイツ",
+   "en": "Germany",
+   "model": "recipient",
+   "currency": "EUR",
+   "jpy_per_unit": 180,
+   "duty_pct": {
+    "apparel": [
+     12,
+     12
+    ],
+    "shoes": [
+     8,
+     17
+    ],
+    "accessory": [
+     4,
+     4
+    ]
+   },
+   "vat_pct": 19,
+   "vat_name": "VAT (MwSt.)",
+   "vat_on": "cif_plus_duty",
+   "de_minimis": null,
+   "flat_duty": {
+    "local": 3,
+    "per": "item",
+    "max_value_local": 150,
+    "from": "2026-07-01"
+   },
+   "confidence": "medium",
+   "note_ja": "2026-07-01 から、150ユーロ以下の個人あて小包は関税が1点3ユーロの定額（〜2028-07-01の暫定）。150ユーロを超えると通常の関税率（衣類12%など）。付加価値税19%は金額に関係なくかかる。",
+   "note_en": "Since 1 Jul 2026 a flat €3 customs duty per item applies to consignments up to €150 (temporary, until 1 Jul 2028). Above €150 the normal tariff applies (clothing about 12%). 19% VAT is due on any value.",
+   "sources": [
+    {
+     "label": "EU委員会：低額小包の関税3ユーロ",
+     "url": "https://commission.europa.eu/news-and-media/news/ensuring-fairness-and-safety-eur3-customs-duty-low-value-parcels-2026-06-29_en",
+     "checked_on": "2026-12-10",
+     "note": "2026-07-01 から適用。2028-07-01 まで。"
+    },
+    {
+     "label": "EU税関：定額関税のガイダンス",
+     "url": "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en",
+     "checked_on": "2026-12-10",
+     "note": "Regulation (EU) 2026/382・Delegated Reg. 2026/1022。"
+    },
+    {
+     "label": "Baker McKenzie：EUの少額免税の廃止",
+     "url": "https://globalimportblog.bakermckenzie.com/2026/07/02/eu-low-value-consignment-relief-abolished-and-eur-3-customs-duty-introduced-from-1-july-2026/",
+     "checked_on": "2026-12-10",
+     "note": ""
+    }
+   ]
+  },
+  "TR": {
+   "ja": "トルコ",
+   "en": "Türkiye",
+   "model": "recipient",
+   "currency": "TRY",
+   "jpy_per_unit": 3.6,
+   "duty_pct": {
+    "apparel": [
+     30,
+     60
+    ],
+    "shoes": [
+     30,
+     60
+    ],
+    "accessory": [
+     30,
+     60
+    ]
+   },
+   "vat_pct": 20,
+   "vat_name": "VAT (KDV)",
+   "vat_on": "cif_plus_duty",
+   "de_minimis": null,
+   "flat_duty": null,
+   "confidence": "low",
+   "note_ja": "2026年1月にトルコは少額（30ユーロ以下）の簡易通関を廃止。以前の定額関税は日本など非EUからで60%。現在の率は商品の分類で決まり、情報が割れているため30〜60%の幅で出す。為替は目安。",
+   "note_en": "Türkiye abolished its simplified low-value customs entry in early 2026. Sources conflict on the current rate, so we show a wide 30–60% range.",
+   "sources": [
+    {
+     "label": "EY：トルコ、B2C越境ECの簡易通関を廃止",
+     "url": "https://taxnews.ey.com/news/2026-0158-turkiye-removes-simplified-entries-for-b2c-e-commerce-imports",
+     "checked_on": "2026-12-10",
+     "note": "2026-01-09 の記事。"
+    },
+    {
+     "label": "EY：トルコ、定額関税の引き上げ（2024）",
+     "url": "https://www.ey.com/en_gl/technical/tax-alerts/turkiye-reduces-allowed-value-limits-on-and-increases-duties-applicable-to-b2c-e-commerce-shipments",
+     "checked_on": "2026-12-10",
+     "note": "非EUは60%だった。"
+    },
+    {
+     "label": "Trade.gov：トルコの越境EC",
+     "url": "https://trade.gov/country-commercial-guides/turkey-ecommerce",
+     "checked_on": "2026-12-10",
+     "note": "30%（EU）／60%（その他）の記載。"
+    }
+   ]
+  }
+ },
+ "unverified": [
+  "為替（jpy_per_unit）は2026-12-10時点の概算で、実際の為替では動く。",
+  "古着の輸入規制（特にトルコ・タイ・台湾）は未確認。出荷前に確認する。",
+  "各国の公式サイトはこのセッションのネットワークから直接読めず、検索結果の要約で確認した。PR で『公式ページで再確認』を依頼している。"
+ ],
+ "other_countries": {
+  "ja": "関税は到着時にお客さま払い（目安は出さない）",
+  "en": "Customs duties and taxes are paid by the recipient on arrival (no estimate shown)."
+ }
+}
