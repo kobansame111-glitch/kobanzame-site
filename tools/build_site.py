@@ -283,13 +283,14 @@ def bf_note(lang, kind, sku=''):
     return '<p class="bfnote"' + (f' data-bfr="{r}"' if r else '') + f' data-k1="{esc(YE_NOTE[kind][bl])}" hidden>' + esc(tx) + '</p>'
 
 # 2026-12-10 年末の発送のお休み（龍さん決定）：12/28〜12/31 は発送なし。この間のご注文は年明けから順に発送。商品ページ・カートに出す。
-# 年明けの発送開始日は龍さんの決定待ち＝YE_SHIP_START を空にしておく（空の間は日にちを書かない文になる）。例：'1月5日（火）'
-YE_SHIP_START = ''
-YE_SHIP_WIN = {'from': '2026-12-12 00:00', 'to': '2027-01-01 00:00'}   # 出す期間（セールと同じ。発送の再開日が決まったら延ばす）
+# 年明けの発送開始日は YE_SHIP_START（空にすると日にちを書かない文になる）
+YE_SHIP_START = '1月6日（水）'   # 2026-12-10 龍さん：年明けの発送開始は1/6（SHIPWIN と同じ日）
+YE_SHIP_START_EN = 'Jan 6'
+YE_SHIP_WIN = {'from': '2026-12-12 00:00', 'to': '2027-01-06 00:00'}   # 出す期間（セール開始〜発送再開日の前まで）
 def ye_ship_text(lang):
     bl = I18N.base_lang(lang)
     if bl == 'en':
-        st = ('ship from ' + YE_SHIP_START + ', in order.') if YE_SHIP_START else 'ship in order after the New Year (the start date will be announced).'
+        st = ('ship from ' + YE_SHIP_START_EN + ', in order.') if YE_SHIP_START else 'ship in order after the New Year (the start date will be announced).'
         return 'Year-end: no shipments from Dec 28 to Dec 31. Orders placed during this time ' + st
     st = (YE_SHIP_START + 'から順に発送します。') if YE_SHIP_START else '年明けに順次発送します（発送を始める日は決まり次第お知らせします）。'
     return '年末のお知らせ：12月28日（月）〜12月31日（木）は発送をお休みします。この間のご注文は、' + st
