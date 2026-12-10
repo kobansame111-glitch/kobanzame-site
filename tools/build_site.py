@@ -71,6 +71,7 @@ ADDR = {'ja': '〒350-0062 埼玉県川越市元町1-14-5', 'en': '1-14-5 Motoma
 
 products = json.load(open(os.path.join(ROOT, 'data/products.json'), encoding='utf-8'))
 # 2026-12-06 商品写真の向きを正しくする（21番 AI の判定 → 67番が photo_rotate を書く → ここで回す。tools/photo_rotate.py）
+#   2026-12-10 から自動では回さない（data/photo_rotate_auto_on があるときだけ）。向きの検品と直しは tools/photo_orientation.py
 try:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import photo_rotate as _photo_rotate

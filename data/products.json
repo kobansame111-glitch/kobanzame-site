@@ -2224,7 +2224,7 @@
    "https://assets.mercari-shops-static.com/-/large/plain/2JT8vVaFcNFRhBESKTR8Nu.jpg",
    "https://assets.mercari-shops-static.com/-/large/plain/2JT8vVaRjtyjjZGhZPwjgG.jpg",
    "https://assets.mercari-shops-static.com/-/large/plain/2JT8vVedX9sqd6GDHjcHSu.jpg",
-   "https://assets.mercari-shops-static.com/-/large/plain/2JT8vVaqmhTbS5XHuBEqXX.jpg",
+   "/assets/products/k10835/05.jpg",
    "https://assets.mercari-shops-static.com/-/large/plain/2JT8vVaBW887ecrwnowfRD.jpg",
    "https://assets.mercari-shops-static.com/-/large/plain/2JT8vVa76EkTHQQ8PBBNv2.jpg",
    "https://assets.mercari-shops-static.com/-/large/plain/2JT8vVa5BjUjsRWU3qkuEj.jpg",
@@ -2273,7 +2273,8 @@
    "from": 7800,
    "to": 7100,
    "by": "pl_76"
-  }
+  },
+  "photo_checked": "2026-12-10"
  },
  {
   "sku": "K10857",
@@ -5481,7 +5482,8 @@
    "from": 16800,
    "to": 15200,
    "by": "pl_76"
-  }
+  },
+  "photo_checked": "2026-12-10"
  },
  {
   "sku": "K11463",
@@ -7740,7 +7742,8 @@
    "model": "F03",
    "checked": "20261128",
    "check": "v4.2"
-  }
+  },
+  "photo_checked": "2026-12-10"
  },
  {
   "sku": "K10824",
@@ -8528,7 +8531,8 @@
     "garment_l": 90.7,
     "bg": "normal"
    }
-  }
+  },
+  "photo_checked": "2026-12-10"
  },
  {
   "sku": "K11513",
@@ -9442,7 +9446,8 @@
     "garment_l": 90.3,
     "bg": "normal"
    }
-  }
+  },
+  "photo_checked": "2026-12-10"
  },
  {
   "sku": "K11523",
@@ -9585,7 +9590,8 @@
     "garment_l": 88,
     "bg": "normal"
    }
-  }
+  },
+  "photo_checked": "2026-12-10"
  },
  {
   "sku": "K11526",
@@ -10102,7 +10108,8 @@
     "garment_l": 111,
     "bg": "normal"
    }
-  }
+  },
+  "photo_checked": "2026-12-10"
  },
  {
   "sku": "K11454",
@@ -10935,7 +10942,8 @@
     "garment_l": 56.2,
     "bg": "normal"
    }
-  }
+  },
+  "photo_checked": "2026-12-10"
  },
  {
   "sku": "K11538",
@@ -12402,7 +12410,8 @@
     "garment_l": 147.2,
     "bg": "normal"
    }
-  }
+  },
+  "photo_checked": "2026-12-10"
  },
  {
   "sku": "K11580",
@@ -12756,9 +12765,7 @@
     "bg": "normal"
    }
   },
-  "photo_rotate": {
-   "02.jpg": 270
-  }
+  "photo_checked": "2026-12-10"
  },
  {
   "sku": "K11617",
@@ -12945,12 +12952,12 @@
   },
   "gender_by": "写真の見立て：メンズ（トグル・ジップが着る人から見て右側に開く構造）",
   "photo_rotate": {
-   "01.jpg": 180,
+   "01.jpg": 90,
    "thumb.jpg": 90,
    "02.jpg": 270,
-   "03.jpg": 90,
-   "04.jpg": 180,
-   "05.jpg": 270,
+   "03.jpg": 270,
+   "04.jpg": 90,
+   "05.jpg": 90,
    "06.jpg": 90,
    "08.jpg": 270,
    "09.jpg": 270,
@@ -12993,7 +13000,8 @@
     "bg": "normal"
    },
    "back_error": "RuntimeError('数字の検査で不合格：背景が透けて明るくなった量 5.5（5.0以上）＝白飛び')"
-  }
+  },
+  "photo_checked": "2026-12-10"
  },
  {
   "sku": "K11584",
@@ -13102,7 +13110,8 @@
     "garment_l": 88.1,
     "bg": "normal"
    }
-  }
+  },
+  "photo_checked": "2026-12-10"
  },
  {
   "sku": "K11586",
@@ -13319,7 +13328,8 @@
     "garment_l": 129.1,
     "bg": "normal"
    }
-  }
+  },
+  "photo_checked": "2026-12-10"
  },
  {
   "sku": "K11620",

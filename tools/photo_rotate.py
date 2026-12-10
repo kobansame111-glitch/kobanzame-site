@@ -11,6 +11,9 @@
 - 一覧カード用の小さい写真（thumb/*.webp）は消して、次の組み立てで作り直させる。
 - EXIF に「向き」の印がある写真は、まずその印どおりに起こしてから回す（スマホの縦横の印を反映）。
 
+2026-12-10 から：自動では回さない（data/photo_rotate_auto_on を置いたときだけ回す）。AI の判定は「候補」として残し、
+  向きの検品と直しは tools/photo_orientation.py（一覧画像を目で見て、直すと決めた写真だけ回す）で行う。
+
 してはいけないこと：Drive の元の写真は触らない（ここで回すのはサイトのリポジトリの写真だけ）。
 失敗しても、サイトづくりは止めない（その写真は回さずに次へ）。
 """
@@ -52,8 +55,19 @@ def rotate_file(fp, deg):
         out.save(fp, 'JPEG', quality=90, optimize=True)   # exif を渡さない＝撮影情報は消える
 
 
+AUTO_SWITCH = 'data/photo_rotate_auto_on'
+
+
 def apply_rotations(root, products, log=print):
-    """products の "photo_rotate" を見て、まだ回していない写真を回す。回した枚数を返す。"""
+    """products の "photo_rotate" を見て、まだ回していない写真を回す。回した枚数を返す。
+    2026-12-10 龍さん OK：自動では回さない（AI の判定が K11567 で正しい写真を横倒しにしたため）。
+    photo_rotate は「候補」として残し、受付デスクが tools/photo_orientation.py の一覧画像を目で見て直す。
+    もう一度自動で回すには data/photo_rotate_auto_on というファイルを置く。"""
+    if not os.path.exists(os.path.join(root, AUTO_SWITCH)):
+        n = sum(1 for p in products if isinstance(p.get('photo_rotate'), dict) and p.get('photo_rotate'))
+        if n:
+            log(f'  [向き] 自動回転は止めています（AI の候補がある商品 {n}点。目視の検品で直す：tools/photo_orientation.py）')
+        return 0
     ledger = _load_ledger(root)
     done = 0
     for p in products:
@@ -61,7 +75,7 @@ def apply_rotations(root, products, log=print):
         if not isinstance(rot, dict) or not rot:
             continue
         sku = str(p.get('sku') or '').lower()
-        if not sku:
+        if not sku or p.get('photo_checked'):     # 目視の検品で直した商品は自動では回さない（tools/photo_orientation.py）
             continue
         for name, deg in rot.items():
             try:
