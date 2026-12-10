@@ -310,9 +310,10 @@ HOLIDAY = {
   'full_ja': '店舗は12月4日（金）までお休みし、12月5日（土）13:00に再開します。オンラインのご注文は受付中で、12月3日から順に発送します。',
   'full_en': 'The shop is closed until Dec 4 (Fri) and reopens Dec 5 (Sat) at 13:00. Online orders are open and ship from Dec 3, in order.',
 }
-SHIPWIN = {'from': '2026-11-24 00:00', 'to': '2026-12-03 00:00',
-           'ja': '11月24日以降のご注文は、12月3日から順に発送します',
-           'en': 'Orders placed on or after Nov 24 will be dispatched from Dec 3, in order.'}
+# 2026-12-10 龍さん：年末年始は発送開始を 1/6 に。店は 12/28〜31 休み・年内の最終営業は 12/27（日）＝12/26 以降のご注文は 1/6 から順に発送（前の窓 11/24〜12/3 は終わった）
+SHIPWIN = {'from': '2026-12-26 00:00', 'to': '2027-01-06 00:00',
+           'ja': '12月26日以降のご注文は、1月6日から順に発送します',
+           'en': 'Orders placed on or after Dec 26 will be dispatched from Jan 6, in order.'}
 _HOL_F, _HOL_T = _bf_ms(HOLIDAY['from']), _bf_ms(HOLIDAY['to'])
 _SHIP_F, _SHIP_T = _bf_ms(SHIPWIN['from']), _bf_ms(SHIPWIN['to'])
 SHIPWIN['en'] = SHIPWIN['en'].rstrip('.')   # 2026-11-23 英語の文の後ろにすでに「.」が続く所（お届けの欄など）で「..」にならないよう、差し替える文の最後の「.」は付けない
