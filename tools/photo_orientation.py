@@ -31,6 +31,10 @@
        photo_checked がある商品は、自動回転（photo_rotate_auto_on）を入れ直しても回さない。
      - 記録はサイトで公開される。--by に人の名前を書かない（「受付デスク（目視）」など役目で書く）。
 
+決まり（2026-12-10 龍さん）：値札（値段が読める物）・手書きの採寸メモが写った写真は、サイトに出さない。
+  一覧画像を見るとき、向きのほかにこれも見る。該当する写真は tools/photo_hidden.py で表示から外す（消さずに外すだけ・戻せる。
+  data/photo_hidden.json）。sheet の最後に出る「値札・採寸メモの候補」は機械の目安なので、必ず目で見て決める。
+
 してはいけないこと：Drive の元の写真は触らない。メルカリから読んでいる写真（http で始まる）は回さない（別に写しを置く）。
 """
 import argparse
@@ -328,6 +332,27 @@ def cmd_sheet(args):
         print('AI の候補（自動では回していない。目で見て決める）：')
         for r in hints:
             print(f"  {r['cell']} {r['sku']} {os.path.basename(r['rel'])} 右に{r['hint']}度")
+    # 2026-12-10 決まり：値札（値段が読める物）・手書きの採寸メモが写った写真はサイトに出さない（歳末セールの二重価格の誤解を防ぐ）。
+    #   機械の候補（見落とす・間違えることがある）を出す。一覧画像を目で見て、該当する写真を
+    #   python3 tools/photo_hidden.py hide k10471/15.jpg ... で外す（消さずに外すだけ・戻せる）
+    try:
+        import photo_hidden
+        already = photo_hidden.load()
+        cands = []
+        for r in recs:
+            if r.get('error') or os.path.basename(r['rel']).startswith('v2_'):
+                continue
+            if os.path.basename(r['rel']) in already.get(str(r['sku']).upper(), []):
+                continue
+            k, w, c = photo_hidden.tag_like(os.path.join(ROOT, r['rel']))
+            if c:
+                cands.append(r)
+        if cands:
+            print('値札・採寸メモの候補（機械の目安。目で見て決める。該当すれば photo_hidden.py hide で外す）：')
+            for r in cands:
+                print(f"  {r['cell']} {r['sku']} {os.path.basename(r['rel'])}")
+    except Exception as e:
+        print(f'  注意：値札・メモの候補は出せませんでした… {e!r}')
 
 
 def main():

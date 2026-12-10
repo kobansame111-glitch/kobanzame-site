@@ -80,6 +80,14 @@ try:
     _photo_rotate.apply_rotations(ROOT, products)
 except Exception as _e:   # 失敗してもサイトづくりは止めない
     print(f'  [向き] 回す処理を飛ばしました: {_e}')
+# 2026-12-10 値札・手書きの採寸メモが写った写真をサイトの表示から外す（data/photo_hidden.json・消さずに外すだけ。tools/photo_hidden.py）
+try:
+    import photo_hidden as _photo_hidden
+    _n_hidden = _photo_hidden.apply_hidden(ROOT, products)
+    if _n_hidden:
+        print(f'  [写真を外す] 値札・メモの写真を {_n_hidden}枚、表示から外しました')
+except Exception as _e:   # 失敗してもサイトづくりは止めない
+    print(f'  [写真を外す] 外す処理を飛ばしました: {_e!r}')
 _en_path = os.path.join(ROOT, 'data/products_en.json')
 EN = json.load(open(_en_path, encoding='utf-8')) if os.path.exists(_en_path) else {}
 # 2026-12-05 龍さん「タイ語と台湾にも対応」：日本語・英語のほかの言語（/th/・/zh-tw/）。中身と止め方は tools/site_i18n.py。
