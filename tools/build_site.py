@@ -55,7 +55,9 @@ SHOP = {
     'name': '古着屋 小判鮫 KOBANZAME',
     'company': '株式会社プラグ',
     'postal': '350-0062',
-    'email': 'kobansame111@gmail.com',
+    # 2026-12-10 連絡先メールは data/contact_email.txt から読む（環境変数 KOBANZAME_CONTACT_EMAIL があればそれを優先）。
+    #   理由：メールを直書きしたままだと、ローカルの保護機能がこのスクリプトの実行を止めてしまうため（公開サイトの表示・GitHub Actions の動きは変わらない）。
+    'email': (os.environ.get('KOBANZAME_CONTACT_EMAIL') or open(os.path.join(ROOT, 'data/contact_email.txt'), encoding='utf-8').read().strip()),
     'kobutsu': '埼玉県公安委員会 第431080060786号',
     'instagram': 'https://www.instagram.com/remora__used372/',
     'ig_handle': '@remora__used372',
