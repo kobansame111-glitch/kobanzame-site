@@ -143,29 +143,21 @@ def load_news():
 NEWS = load_news()
 NEWS_BAND = [n for n in NEWS if n['band']][:NEWS_BAND_MAX]
 
-# ---------- ブラックフライデー（2026-11-10 龍さん決定A）：期間中だけ、上に告知の帯 ----------
-# カートの割引（gas/site-automation/63c_cart_v1.gs の QC_SALES）と「必ず同じ日付・率」にする。
+# ---------- セールの告知帯（旧：ブラックフライデー 2026-11-10 → S-1210-01：YEAR END SALE に差し替え）----------
+# 期間中だけ、上に告知の帯を出す。割引そのもの（カートの金額）は gas/site-automation の 63c／80番が決める。
 # 帯は静的な HTML に埋め込み、見る人の時計ではなく「決まった時刻（日本時間）」で出す／隠す（下の f〜t を Date.now() と比べる）。
 # 終わりは「翌0:00・含まない」＝前日の 23:59 まで。商品ごとの値段に取り消し線・通常価格は出さない（二重価格表示を避ける）。
+# 変数名の BF_ は旧名のまま（直す行を減らすため）。前のセール（ブラックフライデー）の期間・文は終わったので消した。
 BF_SALES = [
-    {'from': '2026-11-12 00:00', 'to': '2026-11-16 00:00',
-     'tease_from': '2026-11-11 00:00',   # 事前告知を出し始める時刻（割引の開始は from のまま）
-     'ja': 'BLACK FRIDAY ｜ オンライン限定・カートで全品20%引き（11/15まで）', 'en': 'BLACK FRIDAY | Online only — 20% off all items at cart checkout (until Nov 15)',
-     'hero_ja': 'オンラインストア限定 ｜ カートで全品20%引き（11月15日まで）', 'hero_en': 'Online store only — 20% off all items at cart checkout (until Nov 15)',
-     'pill_ja': 'カートで20%引き（11/15まで）', 'pill_en': '20% off at cart (until Nov 15)',
-     'tease_ja': 'BLACK FRIDAY ｜ オンライン限定・まもなく開始・カートで全品20%引き（11/12 0:00〜11/15）', 'tease_en': 'BLACK FRIDAY | Online only — Starts soon — 20% off all items at cart (Nov 12 0:00–Nov 15)',
-     'tease_hero_ja': 'オンラインストア限定 ｜ まもなく開始 ｜ カートで全品20%引き（11/12 0:00〜11/15）', 'tease_hero_en': 'Online store only — Starts soon — 20% off all items at cart (Nov 12 0:00 – Nov 15)',
-     'tease_pill_ja': 'まもなく20%引き', 'tease_pill_en': 'Coming soon'},
-    {'from': '2026-11-27 00:00', 'to': '2026-11-30 00:00',
-     'tease_from': '2026-11-26 00:00',
-     # 2026-11-20 「全品20%引き」を「最大20%引き」に：カートの割引は80%を100円単位で切り上げ（＋原価の下限）なので、実際は品によって18〜20%（販売中55点のうちちょうど20%は1点）。言い過ぎを避ける（景表法）
-     # 2026-11-28 告知の整理（龍さん・Manus・ChatGPT・受付デスクのレビュー）：上の帯は1行・「何が・条件・いつまで」だけ。発送はお休みの枠に1か所
-     'ja': 'BLACK FRIDAY｜カートで最大20%引き（11/29まで）', 'en': 'BLACK FRIDAY | Up to 20% off at cart (until Nov 29)',
-     'hero_ja': 'オンラインストア限定 ｜ カートで最大20%引き（11月29日まで）｜ この期間のご注文は12/3以降に順次発送', 'hero_en': 'Online store only — up to 20% off at cart checkout (until Nov 29) — orders ship from Dec 3',
-     'pill_ja': 'カートで最大20%引き', 'pill_en': 'Up to 20% off at cart',
-     'tease_ja': 'BLACK FRIDAY ｜ オンライン限定・まもなく開始・カートで最大20%引き（11/27 0:00〜11/29）・ご注文は12/3以降に順次発送', 'tease_en': 'BLACK FRIDAY | Online only — Starts soon — up to 20% off at cart (Nov 27 0:00–Nov 29) — orders ship from Dec 3',
-     'tease_hero_ja': 'オンラインストア限定 ｜ まもなく開始 ｜ カートで最大20%引き（11/27 0:00〜11/29）｜ ご注文は12/3以降に順次発送', 'tease_hero_en': 'Online store only — Starts soon — up to 20% off at cart (Nov 27 0:00 – Nov 29) — orders ship from Dec 3',
-     'tease_pill_ja': 'まもなく最大20%引き', 'tease_pill_en': 'Coming soon'},
+    {'from': '2026-12-12 00:00', 'to': '2027-01-01 00:00',
+     'tease_from': '2026-12-10 00:00',   # 事前告知を出し始める時刻（セールの開始は from のまま）
+     # 龍さん決定（S-1210-01）：KOBANZAME YEAR END SALE 12/12〜12/31・店頭とオンライン同時・最大30%OFF
+     'ja': 'YEAR END SALE｜12/12〜12/31｜店頭とオンライン同時・最大30%OFF', 'en': 'YEAR END SALE | Dec 12–31 | In store and online — up to 30% off',
+     'hero_ja': 'YEAR END SALE ｜ 12月12日〜12月31日 ｜ 店頭とオンライン同時・最大30%OFF', 'hero_en': 'YEAR END SALE | Dec 12–31 | In store and online — up to 30% off',
+     'pill_ja': '', 'pill_en': '',   # 品ごとの札は、割引率の設定（S-1210-01 の次のPR）ができてから出す。今は出さない
+     'tease_ja': 'YEAR END SALE｜12/12(土)から｜店頭とオンライン同時・最大30%OFF', 'tease_en': 'YEAR END SALE | From Sat, Dec 12 | In store and online at the same time — up to 30% off',
+     'tease_hero_ja': 'YEAR END SALE ｜ 12/12(土)から ｜ 店頭とオンライン同時・最大30%OFF', 'tease_hero_en': 'YEAR END SALE | From Sat, Dec 12 | In store and online at the same time — up to 30% off',
+     'tease_pill_ja': '', 'tease_pill_en': ''},
 ]
 _JST = datetime.timezone(datetime.timedelta(hours=9))
 def _bf_ms(s):
@@ -217,7 +209,7 @@ def bf_band(lang):
         'ps=document.querySelectorAll(".bfpill");'
       'function setT(x,h,pl){if(band){band.textContent=x;band.hidden=false;}'
         'if(ht)ht.textContent=h;if(hero)hero.hidden=false;'
-        'for(var j=0;j<ps.length;j++){ps[j].textContent=pl;ps[j].hidden=false;}}'
+        'for(var j=0;j<ps.length;j++){ps[j].textContent=pl;ps[j].hidden=!pl;}}'
       'var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;'
       'function fw(){if(RM)return;var c=document.createElement("canvas");c.className="bffw";document.body.appendChild(c);'
         'var ctx=c.getContext("2d"),DPR=Math.min(2,devicePixelRatio||1),W,H;'
@@ -257,17 +249,12 @@ def bf_pill(lang):
     if not BF_PERIODS:
         return ''
     return '<span class="bfpill" hidden></span>'
-# 2026-11-20 修理の列1：割引が「見えない」直し。値段・割引額はサイトで計算しない（カートの受付 63c が原価の下限を見て決めるので、サイトで出すと食い違う）。
-# 割引が始まっている間だけ、購入ボタンの上・カートの合計の下に「割引はお支払い画面で反映される」と書く。取り消し線・元の値段・通常価格は出さない（二重価格表示を避ける）。
-BF_NOTE = {
-  'pdp':  {'ja': 'ブラックフライデー中は、カートで最大20%引き（品によって割引率は異なります）。表示の値段は割引前です。割引後の金額は、お支払い画面（Square）に表示されます。',
-           'en': 'Black Friday: up to 20% off (the discount varies by item). The price shown is before the discount; the discounted amount appears on the checkout screen (Square).'},
-  'cart': {'ja': 'ブラックフライデー中は、最大20%引き（品によって割引率は異なります）。この合計は割引前です。割引後の金額は、お支払い画面（Square）に表示されます。',
-           'en': 'Black Friday: up to 20% off (the discount varies by item). This total is before the discount; the discounted amount appears on the checkout screen (Square).'},
-}
+# 購入ボタンの上・カートの合計の下の「割引はお支払い画面で反映される」注記。
+# 旧ブラックフライデーの文は終わったので消した。YEAR END SALE の注記は、品ごとの割引率の設定（次のPR）ができてから入れる＝今は出さない。
+BF_NOTE = {}
 def bf_note(lang, kind):
     """購入ボタンの上・カートの合計の下に出す説明（割引が始まっている間だけ・bf_band の script が #hidden を外す）。"""
-    if not BF_PERIODS:
+    if not BF_PERIODS or not BF_NOTE:
         return ''
     return '<p class="bfnote" hidden>' + esc(BF_NOTE[kind][I18N.base_lang(lang)]) + '</p>'
 
@@ -289,22 +276,16 @@ _HOL_F, _HOL_T = _bf_ms(HOLIDAY['from']), _bf_ms(HOLIDAY['to'])
 _SHIP_F, _SHIP_T = _bf_ms(SHIPWIN['from']), _bf_ms(SHIPWIN['to'])
 SHIPWIN['en'] = SHIPWIN['en'].rstrip('.')   # 2026-11-23 英語の文の後ろにすでに「.」が続く所（お届けの欄など）で「..」にならないよう、差し替える文の最後の「.」は付けない
 
-# ---------- お知らせ欄にも、店舗休業とブラックフライデーのしくみを出す（2026-11-23 外のレビュー⑤）----------
-# 休業：上の帯・お休みの枠と同じ期間（11/18 0:00〜12/5 0:00＝12/4 まで）だけ出す。from の前・until の後は、見る人のスマホ側（NEWS_JS）が隠す。
-# ブラックフライデー：カートの割引（gas/site-automation/63c_cart_v1.gs の QC_SALES）と同じ 11/27 0:00〜11/29 23:59。
-#   本文は 63c の実際の動きのとおり：クーポン不要・商品ページの「購入する」もカートも 63c の受付を通る（割引は支払いリンクの金額）・
-#   割引後の額＝税込×0.8 を100円単位で切り上げ（さらに、お店の下限より下がらない品がある）＝20%が上限で、品によっては20%に満たない。
-#   どの品が何%になるかは、お支払い画面（Square）の金額で分かる（サイトでは計算しない）。商品ページの値段は割引前のまま。
-_HOL_LAST = (datetime.date.fromisoformat(HOLIDAY['to'][:10]) - datetime.timedelta(days=1)).isoformat()
+# ---------- お知らせ欄：セールのお知らせ（S-1210-01）----------
+# 古い休業のお知らせ（N9：12/7・8休・12/14振替）は終わったので、サイト側で出さない（NEWS_HIDE）。
+# N9 はシート「小判鮫_サイトお知らせ」から 69番が data/news.json に戻すことがあるので、ファイルを消すだけでは足りない＝ここで外す。
+NEWS_HIDE = {'N9'}
 NEWS_AUTO = [
-    # 2026-11-28 告知の整理：お休みはトップの枠1か所にしたので、お知らせ欄からは外す（B1 は使わない）
-    # 2026-11-24 龍さん：本日（11/24）は短縮営業。11/24 だけ出す
-    {'id': 'B3', 'date': '2026-11-24', 'from': '2026-11-24', 'until': '2026-11-24', 'band': False,
-     'text': '本日11月24日（火）は、13:00〜16:00頃までの短縮営業です。'},
-    {'id': 'B2', 'date': '2026-11-23', 'from': '', 'until': '2026-11-29', 'band': False,
-     # 2026-11-28 告知の整理：1件・短く（割引の細かい説明は商品ページとカートの注記 bf_note にある）
-     'text': 'ブラックフライデー：11月29日（日）までオンラインストアがカートで最大20%引き。クーポン不要で、割引後の金額はお支払い画面に出ます。'},
+    {'id': 'B4', 'date': '2026-12-10', 'from': '2026-12-10', 'until': '2026-12-31', 'band': False,
+     'text': 'YEAR END SALE：12月12日（土）から12月31日（木）まで、店頭とオンラインで同時開催。最大30%OFF。'},
 ]
+NEWS = [n for n in NEWS if n['id'] not in NEWS_HIDE]
+NEWS_BAND = [n for n in NEWS if n['band']][:NEWS_BAND_MAX]
 NEWS = sorted(NEWS + [n for n in NEWS_AUTO if not n['until'] or n['until'] >= TODAY], key=lambda n: (n['date'], int(n['id'][1:])), reverse=True)
 HOL_STYLE = ('<style>'
   '.holband{background:#3b4a73;color:#fff;text-align:center;font-size:13px;letter-spacing:.02em;padding:7px 12px;line-height:1.5}'
