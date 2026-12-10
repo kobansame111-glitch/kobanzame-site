@@ -369,7 +369,7 @@ def wrap_ship(html):
             html = html.replace(ph, '<span class="shipwhen">' + ph + '</span>')
     return html
 SHIPTILE_HEADS = ('3日以内に発送', 'Ships in 3 days')
-SHIPTILE_TXT = {'ja': ('12/3から順に発送', '11/24以降のご注文'), 'en': ('Ships from Dec 3', 'Orders placed from Nov 24')}
+SHIPTILE_TXT = {'ja': ('1/6から順に発送', '12/26以降のご注文'), 'en': ('Ships from Jan 6', 'Orders placed from Dec 26')}   # 2026-12-10 SHIPWIN（12/26〜1/6）に合わせた
 def hol_band(lang):
     # 2026-11-28 告知の整理：お休み・発送の案内はトップの「お休みのお知らせ」の枠1か所にする（上の帯の2段目・お知らせ欄には出さない）
     return ''
