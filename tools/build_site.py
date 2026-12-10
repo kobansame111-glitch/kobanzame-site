@@ -83,6 +83,9 @@ EN = json.load(open(_en_path, encoding='utf-8')) if os.path.exists(_en_path) els
 #   画面の文は data/i18n/<言語>.json（英語の文 → 訳）、商品の説明は data/products_th.json・data/products_zh_tw.json（形は products_en.json と同じ）。
 #   訳が無い文・商品は英語のまま出す（訳が無い商品のページは検索に出さない）。値段は円のまま。
 import site_i18n as I18N
+import sale as SALE   # 2026-12-10 S-1210-01：YEAR END SALE の品ごとの割引率・年末休業の日付（data/sale.json）
+SALE_CFG = SALE.load(ROOT)
+SALE_RATES = SALE_CFG['rates']
 LANGS = ('ja', 'en') + tuple(I18N.EXTRA_LANGS)
 XT = I18N.Tr(ROOT, {'{email}': SHOP['email']})
 XP = {_L: I18N.load_products(ROOT, _L) for _L in I18N.EXTRA_LANGS}   # {言語: {品番: 訳}}
@@ -149,15 +152,16 @@ NEWS_BAND = [n for n in NEWS if n['band']][:NEWS_BAND_MAX]
 # 終わりは「翌0:00・含まない」＝前日の 23:59 まで。商品ごとの値段に取り消し線・通常価格は出さない（二重価格表示を避ける）。
 # 変数名の BF_ は旧名のまま（直す行を減らすため）。前のセール（ブラックフライデー）の期間・文は終わったので消した。
 BF_SALES = [
-    {'from': '2026-12-12 00:00', 'to': '2027-01-01 00:00',
+    {'from': SALE_CFG['period']['from'], 'to': SALE_CFG['period']['to'],
      'tease_from': '2026-12-10 00:00',   # 事前告知を出し始める時刻（セールの開始は from のまま）
      # 龍さん決定（S-1210-01）：KOBANZAME YEAR END SALE 12/12〜12/31・店頭とオンライン同時・最大30%OFF
      'ja': 'YEAR END SALE｜12/12〜12/31｜店頭とオンライン同時・最大30%OFF', 'en': 'YEAR END SALE | Dec 12–31 | In store and online — up to 30% off',
      'hero_ja': 'YEAR END SALE ｜ 12月12日〜12月31日 ｜ 店頭とオンライン同時・最大30%OFF', 'hero_en': 'YEAR END SALE | Dec 12–31 | In store and online — up to 30% off',
-     'pill_ja': '', 'pill_en': '',   # 品ごとの札は、割引率の設定（S-1210-01 の次のPR）ができてから出す。今は出さない
+     # 品ごとの札：割引率が入っている品だけ（{r} は率）。割引後の金額は決済画面で決まる。取り消し線・元の値段は出さない
+     'pill_ja': 'YEAR END SALE {r}%OFF', 'pill_en': 'YEAR END SALE {r}% OFF',
      'tease_ja': 'YEAR END SALE｜12/12(土)から｜店頭とオンライン同時・最大30%OFF', 'tease_en': 'YEAR END SALE | From Sat, Dec 12 | In store and online at the same time — up to 30% off',
      'tease_hero_ja': 'YEAR END SALE ｜ 12/12(土)から ｜ 店頭とオンライン同時・最大30%OFF', 'tease_hero_en': 'YEAR END SALE | From Sat, Dec 12 | In store and online at the same time — up to 30% off',
-     'tease_pill_ja': '', 'tease_pill_en': ''},
+     'tease_pill_ja': '12/12から {r}%OFF', 'tease_pill_en': '{r}% OFF from Dec 12'},
 ]
 _JST = datetime.timezone(datetime.timedelta(hours=9))
 def _bf_ms(s):
@@ -204,12 +208,13 @@ def bf_band(lang):
       'var ns=document.querySelectorAll(".bfnote");function nt(){var t=Date.now(),a=false;for(var u=0;u<P.length;u++){if(t>=P[u].f&&t<P[u].t){a=true;break;}}for(var j=0;j<ns.length;j++){ns[j].hidden=!a;}}'
       'if(ns.length){nt();setInterval(nt,30000);}'
       'if(!st)return;'
+      'var band=document.getElementById("bfband");if(band&&band.getAttribute("data-href")){band.style.cursor="pointer";band.onclick=function(){location.href=band.getAttribute("data-href");};}'
       'var band=document.getElementById("bfband"),hero=document.getElementById("bfhero"),'
         'ht=hero?hero.querySelector("[data-bfhero-text]"):null,cnt=document.getElementById("bfcount"),'
         'ps=document.querySelectorAll(".bfpill");'
       'function setT(x,h,pl){if(band){band.textContent=x;band.hidden=false;}'
         'if(ht)ht.textContent=h;if(hero)hero.hidden=false;'
-        'for(var j=0;j<ps.length;j++){ps[j].textContent=pl;ps[j].hidden=!pl;}}'
+        'for(var j=0;j<ps.length;j++){var r=ps[j].getAttribute("data-r");ps[j].textContent=pl.replace("{r}",r||"");ps[j].hidden=!(pl&&r);}}'
       'var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;'
       'function fw(){if(RM)return;var c=document.createElement("canvas");c.className="bffw";document.body.appendChild(c);'
         'var ctx=c.getContext("2d"),DPR=Math.min(2,devicePixelRatio||1),W,H;'
@@ -231,7 +236,8 @@ def bf_band(lang):
           'cnt.innerHTML="<small>"+CL.pre+"</small>"+o;}'
         'tk();iv=setInterval(tk,1000);}'
     )
-    return (BF_STYLE + '<div class="bfband" id="bfband" role="status" hidden></div>'
+    _sale_href = (pre(lang) + '/sale/') if SALE_RATES else ''   # 割引率が入っている時だけ、帯を押すと一覧ページへ
+    return (BF_STYLE + '<div class="bfband" id="bfband" role="status"' + (f' data-href="{_sale_href}"' if _sale_href else '') + ' hidden></div>'
             '<script>(function(){function go(){' + js + '}'
             'if(document.readyState!=="loading"){go();}else{document.addEventListener("DOMContentLoaded",go);}})();</script>')
 def bf_hero(lang):
@@ -244,19 +250,37 @@ def bf_hero(lang):
     return ('<div class="bfhero" id="bfhero" role="status" hidden><div class="bfhero-in">'
             '<span class="bfhero-k">BLACK FRIDAY</span><span class="bfhero-t" data-bfhero-text></span>'
             '<span class="bfcount" id="bfcount" hidden></span></div></div>')
-def bf_pill(lang):
-    """値段の近くに出る小さな札（期間中だけ）。取り消し線・元の値段は出さない。"""
-    if not BF_PERIODS:
+def bf_pill(lang, p=None):
+    """値段の近くに出る小さな札（期間中だけ・割引率が入っている品だけ）。取り消し線・元の値段は出さない。"""
+    r = SALE_RATES.get((p or {}).get('sku', ''))
+    if not BF_PERIODS or not r:
         return ''
-    return '<span class="bfpill" hidden></span>'
-# 購入ボタンの上・カートの合計の下の「割引はお支払い画面で反映される」注記。
-# 旧ブラックフライデーの文は終わったので消した。YEAR END SALE の注記は、品ごとの割引率の設定（次のPR）ができてから入れる＝今は出さない。
-BF_NOTE = {}
-def bf_note(lang, kind):
-    """購入ボタンの上・カートの合計の下に出す説明（割引が始まっている間だけ・bf_band の script が #hidden を外す）。"""
-    if not BF_PERIODS or not BF_NOTE:
+    return f'<span class="bfpill" data-r="{r}" hidden></span>'
+# 購入ボタンの上・カートの合計の下の「割引はお支払い画面で反映される」注記（YEAR END SALE の期間中だけ・bf_band の script が #hidden を外す）。
+# 値段・割引額はサイトで計算しない：割引後の金額はカートの受付（63c／80番）が決めて、お支払い画面（Square）に出る。取り消し線・元の値段は出さない。
+BF_NOTE = {
+  'pdp':  {'ja': 'YEAR END SALE中（12/31まで）：この商品は{r}%OFFです。表示の値段は割引前で、割引後の金額はお支払い画面（Square）に表示されます。',
+           'en': 'YEAR END SALE (until Dec 31): this item is {r}% off. The price shown is before the discount; the discounted amount appears on the checkout screen (Square).'},
+  'cart': {'ja': 'YEAR END SALE中（12/31まで）：対象の商品は、お支払い画面で割引後の金額になります（割引率は商品ごと）。この合計は割引前です。',
+           'en': 'YEAR END SALE (until Dec 31): eligible items are discounted on the checkout screen (the rate varies by item). This total is before the discount.'},
+}
+def bf_note(lang, kind, p=None):
+    """購入ボタンの上・カートの合計の下に出す説明。商品ページ（pdp）は、割引率が入っている品だけ。カートは、割引率が1つでも入っている時だけ。"""
+    if not BF_PERIODS or not SALE_RATES:
         return ''
-    return '<p class="bfnote" hidden>' + esc(BF_NOTE[kind][I18N.base_lang(lang)]) + '</p>'
+    t = BF_NOTE[kind][I18N.base_lang(lang)]
+    if kind == 'pdp':
+        r = SALE_RATES.get((p or {}).get('sku', ''))
+        if not r:
+            return ''
+        t = t.replace('{r}', str(r))
+    return '<p class="bfnote" hidden>' + esc(t) + '</p>'
+def ship_note(lang):
+    """商品ページ・カート（決済の前）に出す年末休業の発送の注意。日付は data/sale.json の ship（再開日を過ぎたら出ない）。"""
+    t = SALE.ship_notice(SALE_CFG['ship'], 'ja' if lang == 'ja' else 'en', TODAY)
+    if not t:
+        return ''
+    return f'<p class="shipnote" data-until="{SALE_CFG["ship"]["resume"]}" style="margin:0 0 12px;padding:8px 12px;border-left:3px solid var(--kin,#d4af37);font-size:13px;line-height:1.7;font-weight:600">{esc(t)}</p>'
 
 # ---------- お休みのお知らせ・発送の切り替え（2026-11-11 龍さん・日本時間で自動）----------
 # 店舗休業：11/25〜12/4（再開12/5）。お知らせと帯は 11/18 0:00〜12/5 0:00 に自動表示。
@@ -1849,7 +1873,7 @@ def card_html(p, lang, lazy=True, findable=False):
             f'<div class="brand">{esc(brand_disp(p, lang))}</div><div class="nm">{esc(disp_name(p, lang))}</div>'
             + (f'<div class="sz">{T[lang]["width"].format(w=wv)}</div>' if (wv and not sold) else '') +   # 2026-11-03 一覧で身幅が分かるように
             f'<span class="fit" hidden></span>'
-            f'<div class="pr">{money(site_price(p), lang)}<small>{t["tax"]}</small>{usd_span(site_price(p), lang)}{bf_pill(lang)}</div></a>')
+            f'<div class="pr">{money(site_price(p), lang)}<small>{t["tax"]}</small>{usd_span(site_price(p), lang)}{bf_pill(lang, p)}</div></a>')
 
 import urllib.parse
 # 2026-11-03 法務の目（v0 §7）：輸出に許可が要る恐れのある素材は、英語ページで海外発送の見積を出さない
@@ -2324,8 +2348,8 @@ for lang in LANGS:
                 buy = f'<a class="btn kin" href="{sq}" rel="noopener">{t["buy"]}</a>'
                 bar_btn = f'<a class="btn kin" href="{sq}" rel="noopener">{t["buy_s"]}</a>'
             buy += cart_add_html(p, lang, name, price, path, imgs[0] if imgs else '')   # 2026-11-04 カートA（受付が動くまで hidden）
-            bar = f'<div class="bar"><b>{money(price, lang)}{bf_pill(lang)}</b>{bar_btn}</div>'
-            bfn = bf_note(lang, 'pdp')   # 2026-11-20 購入ボタンの上に「割引はお支払い画面で反映」（割引が始まっている間だけ表示）
+            bar = f'<div class="bar"><b>{money(price, lang)}{bf_pill(lang, p)}</b>{bar_btn}</div>'
+            bfn = bf_note(lang, 'pdp', p) + ship_note(lang)   # 2026-11-20 購入ボタンの上に「割引はお支払い画面で反映」（割引が始まっている間だけ表示）
         else:
             buy, bar, bfn = f'<span class="soldout">{t["prep"]}</span>', '', ''
         hold = '' if (sold or not HOLD_ENABLED) else f'''<button type="button" class="btn ghost" id="holdbtn" aria-expanded="false" aria-controls="holdbox">{t['hold_btn'].format(n=HOLD_DAYS)}</button>
@@ -2393,7 +2417,7 @@ for lang in LANGS:
       <h1>{esc(_h1)}</h1>
       <div class="ttl">{esc(_h1sub)}</div>
       <div class="sku">ITEM NO. {esc(p['sku'])}</div>
-      <div class="price">{money(price, lang)}<small>{t['tax_ship']}</small>{usd_span(price, lang)}{bf_pill(lang)}</div>
+      <div class="price">{money(price, lang)}<small>{t['tax_ship']}</small>{usd_span(price, lang)}{bf_pill(lang, p)}</div>
       <p class="pnote">{PRICE_NOTE[lang]}</p>
       {USD_NOTE if lang == 'en' else ''}
       <div class="facts">{facts}</div>
@@ -2727,7 +2751,7 @@ for _cl in LANGS:
   <div id="cartbox" hidden>
     <ul class="cartlist" id="cartlist"></ul>
     <div class="carttotal"><span>{esc(CART_T[_cl]['total'])}</span><span id="carttotal"></span></div>
-    {bf_note(_cl, 'cart')}
+    {bf_note(_cl, 'cart')}{ship_note(_cl)}
     <p class="ship cartship" style="margin:0 0 12px">{wrap_ship(esc(_c['ship']))}</p>
     <button type="button" class="btn kin" id="cartgo" style="width:100%">{esc(_c['go'])}</button>
     <ul class="assure" style="margin-top:12px">{''.join(f'<li>{esc(x)}</li>' for x in _c['notes'])}</ul>
@@ -3140,6 +3164,28 @@ for lang in LANGS:
 from build_blog import build_blog
 blog_urls = build_blog()
 
+# ---------- /sale/・/en/sale/：YEAR END SALE 一覧（S-1210-01 ③・直リンクできる）----------
+# 割引率（data/sale.json の rates）が入っていて、いま買える品だけ。率の高い順→公開の新しい順。割引率が1つも無い時はページを作らない（空のページを検索に出さない）。
+SALE_ITEMS = sorted([x for x in avail_live if x.get('sku') in SALE_RATES], key=lambda x: str(x.get('published_date', '')), reverse=True)
+SALE_ITEMS.sort(key=lambda x: -SALE_RATES[x['sku']])   # 安定ソート：率の高い順・同じ率は公開の新しい順
+SALE_PAGE = {
+    'ja': {'t': 'YEAR END SALE｜12/12〜12/31｜' + SHOP['name'], 'h': 'YEAR END SALE', 'sub': '12/12(土)〜12/31(木)・店頭とオンライン同時',
+           'd': '古着屋 小判鮫の YEAR END SALE。12月12日〜12月31日、店頭とオンラインで同時開催。最大30%OFF。対象の商品の一覧です。', 'unit': '点',
+           'lead': '12月12日（土）〜12月31日（木）、店頭とオンラインで同じ割引率で開催します。割引後の金額はお支払い画面（Square）に表示されます。一点ものなので、売れた品は買えません。', 'home': 'HOME'},
+    'en': {'t': 'YEAR END SALE | Dec 12–31 | Kobanzame', 'h': 'YEAR END SALE', 'sub': 'Dec 12 (Sat) – Dec 31 (Thu) · In store and online',
+           'd': 'YEAR END SALE at Kobanzame, a vintage clothing shop in Kawagoe. Dec 12–31, in store and online at the same rates. Up to 30% off. Eligible items.', 'unit': ' items',
+           'lead': 'Dec 12 (Sat) – Dec 31 (Thu), in store and online at the same discount rates. The discounted amount appears on the checkout screen (Square). Every piece is one of a kind.', 'home': 'HOME'},
+}
+if SALE_ITEMS:
+    for _sl in ('ja', 'en'):
+        _sp, _st = pre(_sl) + '/sale/', SALE_PAGE[_sl]
+        _scards = '\n'.join(card_html(x, _sl) for x in SALE_ITEMS)
+        _sbody = (f'<main class="wrap">\n  <div class="crumb"><a href="{pre(_sl) or "/"}">{_st["home"]}</a><span>／</span><span>YEAR END SALE</span></div>\n'
+                  f'  <div class="sec-head jhead"><h1>{_st["h"]}<small>{esc(_st["sub"])}</small></h1><span class="count">{len(SALE_ITEMS)}{_st["unit"]}</span></div>\n'
+                  f'  <p style="margin:6px 0 18px;line-height:1.9;font-size:14px">{esc(_st["lead"])}</p>\n'
+                  f'  <div class="grid" id="grid">\n{_scards}\n  </div>\n  <div style="height:72px"></div>\n</main>\n')
+        write(_sp + 'index.html', head(_sl, _st['t'], _st['d'], _sp) + _sbody + foot(_sl))
+
 # ---------- robots.txt / sitemap.xml / llms.txt ----------
 pages = []
 for lang in ('ja', 'en'):
@@ -3153,6 +3199,8 @@ for _L in I18N.EXTRA_LANGS:
     pages += [_xpre + '/', _xpre + '/journal/', _xpre + '/tokushoho/'] + [_xpre + f"/journal/{p['slug']}/" for p in live if p['sku'] in XP[_L]]
 if old_sold:   # S-1201-03：売れて30日を過ぎた商品の一覧
     pages += ['/sold/']
+if SALE_ITEMS:   # S-1210-01：YEAR END SALE の一覧
+    pages += ['/sale/', '/en/sale/']
 if CUSTOM_ENABLED:   # カスタムプリント注文ページ（受付が始まってから＝enabled のときだけ検索に出す）
     pages += ['/custom/']
 pages += blog_urls   # ブログのページ
@@ -3244,7 +3292,7 @@ for p in avail_live:
         ('link', BASE + '/journal/' + p['slug'] + '/'), ('g:image_link', imgs[0]),
     ] + [('g:additional_image_link', u) for u in imgs[1:]] + [
         ('g:availability', 'in_stock'), ('g:price', f"{site_price(p)} JPY"), ('g:condition', cond),
-    ] + ([('g:brand', b)] if b else []) + [
+    ] + ([('g:sale_price', f"{SALE.sale_price(site_price(p), SALE_RATES[p['sku']])} JPY"), ('g:sale_price_effective_date', SALE.feed_date_range(SALE_CFG['period']))] if p['sku'] in SALE_RATES else []) + ([('g:brand', b)] if b else []) + [
         ('g:identifier_exists', 'no'), ('g:product_type', p.get('category', '').replace('／', ' > ')),
     ] + ([('g:gender', gender_of(p)), ('g:age_group', 'adult')] if not p.get('category', '').startswith('小物') else []) + ([('g:color', color_of(p))] if color_of(p) else []) + ([('g:size', size_of(p))] if size_of(p) else [])
     xml = ''.join(f'      <{k}>{_x(v)}</{k}>\n' for k, v in fields)
