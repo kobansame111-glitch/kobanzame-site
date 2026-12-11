@@ -176,7 +176,15 @@ YE_SKU_RATES = {**{k: 30 for k in 'K10015 K10153 K10159 K10471 K10538 K10562 K10
                                    'K11418 K11419 K11420 K11438 K11449 K11450 K11453 K11454 K11455 K11459 K11472 K11474 K11488 K11492 K11493 K11494 K11509 K11512 K11517 K11523 '
                                    'K11524 K11525 K11526 K11530 K11533 K11535 K11537 K11538').split()}}
 def ye_rate(sku):
-    return YE_SKU_RATES.get(sku or '', 0)
+    """表示に使う率（SALE のラベル・値段の下の札・商品ページの注記）。2026-12-12：原価の下限で割引がつかない品（YE_PRICE_TABLE の割引後が元の値段以上）は 0
+    ＝「SALE」と出しておいて決済では割引されない、を防ぐ（K11453・K11454 が当たっていた）。"""
+    r = YE_SKU_RATES.get(sku or '', 0)
+    ent = YE_PRICE_TABLE.get(sku or '') if r else None
+    if ent and int(ent[1]) >= _ye_tax(int(ent[0])):
+        return 0
+    return r
+def _ye_tax(base):
+    return (-(-int(base) * 11 // 100)) * 10   # 税抜→税込（10円単位の切り上げ・sale_page.tax_price と同じ）
 # 2026-12-11 歳末セールの割引後の値段（/sale/ に出す額）。{品番: [その時のサイトの値段（税抜）, 割引後の税込額]}。
 # カートの受付（63c の qc_discount_）が出す額を、12/11 に全69品で照らし合わせて写した（原価の下限で止まる品があるため、サイトでは計算し直せない）。
 # 品の値段（products.json の prices.site）が表の値と違う品は、割引後の額を保証できないので /sale/ に出さない（ビルドのログに残る）。

@@ -98,5 +98,11 @@ check('サイドメニューに SALE（日本語だけ・期間中だけ）', 'd
 check('1点限りの札は出さない（2026-12-12 龍さん・今後も）', 'tag = \'\'   # 2026-12-12' in _bs and '<span class="tag">{t["one"]}</span>' not in _bs, True)
 check('SALE のラベルは写真の左上・NEW は右上', "'.card .ph .bfbadge{position:absolute;left:6px;top:6px;" in _bs and '.newtag{position:absolute;right:6px;top:6px;' in _bs, True)
 
+# 2026-12-12 割引がつかない品（原価の下限で止まる）には SALE のラベル・札を出さない
+_g = {'YE_SKU_RATES': RATES, 'YE_PRICE_TABLE': TABLE}; exec(re.search(r'def ye_rate\(sku\):.*?\ndef _ye_tax\(base\):\n.*?\n', _bs, re.S).group(0), _g)
+_nodisc = sorted(k for k, (b, pr) in TABLE.items() if pr >= sp.tax_price(b))
+check('割引がつかない品は表示の率が0（ラベルを出さない）', [(_k, _g['ye_rate'](_k)) for _k in _nodisc], [(_k, 0) for _k in _nodisc])
+check('割引がつく品はそのままの率', _g['ye_rate']('K10015'), 30)
+
 print('\n%d OK / %d NG' % (ok, ng))
 sys.exit(1 if ng else 0)
