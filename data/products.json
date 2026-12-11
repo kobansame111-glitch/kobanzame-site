@@ -13928,5 +13928,746 @@
    "front_error": "RuntimeError('仕上がり確認で不合格：確認の返事が読めない：{\"clean\": false, \"problem\": \"\\\\u80cc\\\\u666f\\\\u306e\\\\u5199\\\\u308a\\\\u8fbc\\\\u307f\\\\u3084\\\\u7')",
    "back_error": "RuntimeError('仕上がり確認で不合格：上部の背景が切り抜かれており、ブーツの一部が欠損しています。')"
   }
+ },
+ {
+  "sku": "K11501",
+  "slug": "k11501-sws",
+  "published": true,
+  "release": "live",
+  "status": "available",
+  "title": "SWS ネイビー ウィンドウペンチェック スラックス メンズ",
+  "product_name": "SWS ネイビー ウィンドウペンチェック スラックス メンズ",
+  "brand": "SWS",
+  "category": "メンズ／パンツ／パンツ",
+  "material": "表地 ポリエステル80%・ビスコース20%／裏地 ポリエステル100%",
+  "published_date": "2026-12-11",
+  "prices": {
+   "store": 7200,
+   "site": 7200,
+   "mercari": 7920
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
+  "links": {},
+  "images": [
+   "/assets/products/k11501/01.jpg",
+   "/assets/products/k11501/02.jpg",
+   "/assets/products/k11501/03.jpg",
+   "/assets/products/k11501/04.jpg",
+   "/assets/products/k11501/05.jpg",
+   "/assets/products/k11501/06.jpg",
+   "/assets/products/k11501/07.jpg",
+   "/assets/products/k11501/08.jpg",
+   "/assets/products/k11501/09.jpg",
+   "/assets/products/k11501/10.jpg"
+  ],
+  "thumb": "/assets/products/k11501/thumb.jpg",
+  "summary_text": "SWSのウィンドウペンチェックのスラックス。",
+  "summary_points": [
+   "ネイビー×白のウィンドウペンチェックのスラックス（ブランド：SWS）",
+   "素材：ポリエステル80%・ビスコース20%",
+   "ITA50／USA34・実寸 ウエスト90cm・股下76cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- SWS スラックス<br>- Color：ネイビー×白（ウィンドウペンチェック）<br>- Size：ITA50／EUR44／USA34（ウエスト90・股上27・股下76・総丈100・ワタリ29・裾幅19cm）</p><p>SWSのスラックスです。ノータックで、両脇に斜めのポケット、後ろにボタン留めの玉縁ポケットが2つ。前はファスナーとボタン・カギホックで留めます。中国製です。</p><h2>状態</h2><p>状態：表地に軽い毛羽立ちあり。目立つ汚れ・穴は見当たらない</p>",
+  "spec": [
+   [
+    "ブランド",
+    "SWS"
+   ],
+   [
+    "タグの表記",
+    "SWS Stile italiano dal 1953／ITA 50・EUR 44・USA 34／MADE IN P.R.C."
+   ],
+   [
+    "店頭での名前",
+    "slacks"
+   ],
+   [
+    "色",
+    "ネイビー×白（ウィンドウペンチェック）"
+   ],
+   [
+    "サイズ",
+    "ITA50／EUR44／USA34（ウエスト90・股上27・股下76・総丈100・ワタリ29・裾幅19cm）"
+   ],
+   [
+    "素材",
+    "表地 ポリエステル80%・ビスコース20%／裏地 ポリエステル100%"
+   ],
+   [
+    "年代・生産",
+    "中国製"
+   ],
+   [
+    "状態",
+    "表地に軽い毛羽立ちあり。目立つ汚れ・穴は見当たらない"
+   ]
+  ],
+  "sku_confidence": "確定（採寸の紙に K11501）",
+  "genre": "bottoms",
+  "genre_by": "manual-photo-2026-12-11",
+  "draft_meta": {
+   "made_by": "claude（67番と同じ形・手作業）",
+   "version": "manual-2026-12-11",
+   "made_at": "2026-12-11",
+   "needs": [
+    "Claude が手作業で作った（67番の下書きと同じ形・2026-12-11 龍さんの依頼）",
+    "値段は Square の登録価格（税抜）。メルカリ欄は値札の税込額",
+    "値札・採寸の紙・スクショの写真は外した。向きは目で確認",
+    "値札の手書きは「Italy」だが、タグは MADE IN P.R.C.（中国製）→ タグどおり中国製と書いた"
+   ]
+  },
+  "gender_by": "タグのサイズ表記（ITA50／USA34）",
+  "square_item_name": "slacks"
+ },
+ {
+  "sku": "K11502",
+  "slug": "k11502-west-pacific",
+  "published": true,
+  "release": "live",
+  "status": "available",
+  "title": "West Pacific ネイビー ストライプ スラックス メンズ",
+  "product_name": "West Pacific ネイビー ストライプ スラックス メンズ",
+  "brand": "West Pacific",
+  "category": "メンズ／パンツ／パンツ",
+  "material": "",
+  "published_date": "2026-12-11",
+  "prices": {
+   "store": 8800,
+   "site": 8800,
+   "mercari": 9680
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
+  "links": {},
+  "images": [
+   "/assets/products/k11502/01.jpg",
+   "/assets/products/k11502/02.jpg",
+   "/assets/products/k11502/03.jpg",
+   "/assets/products/k11502/04.jpg",
+   "/assets/products/k11502/05.jpg",
+   "/assets/products/k11502/06.jpg"
+  ],
+  "thumb": "/assets/products/k11502/thumb.jpg",
+  "summary_text": "West Pacificのイタリア製ストライプスラックス。",
+  "summary_points": [
+   "ネイビー×グレーのストライプのスラックス（ブランド：West Pacific）",
+   "サイズ48・実寸 ウエスト87cm・股下76.5cm",
+   "イタリア製・裾はダブル"
+  ],
+  "lead": "",
+  "body_html": "<p>- West Pacific スラックス<br>- Color：ネイビー×グレー（ストライプ）<br>- Size：48（ウエスト87・股上27・股下76.5・総丈101・ワタリ30・裾幅18.5cm）</p><p>West Pacificのスラックスです。片側1本ずつのタック入りで、裾はダブル仕上げ。後ろにボタン留めの玉縁ポケットが2つ付きます。イタリア製です。</p><h2>状態</h2><p>状態：洗濯表示のタグに黄ばみ・端のほつれあり。表地は起毛の生地らしい毛羽あり。目立つ穴は見当たらない</p>",
+  "spec": [
+   [
+    "ブランド",
+    "West Pacific"
+   ],
+   [
+    "タグの表記",
+    "West Pacific／48／CALYPSO／MADE IN ITALY"
+   ],
+   [
+    "店頭での名前",
+    "slacks"
+   ],
+   [
+    "色",
+    "ネイビー×グレー（ストライプ）"
+   ],
+   [
+    "サイズ",
+    "48（ウエスト87・股上27・股下76.5・総丈101・ワタリ30・裾幅18.5cm）"
+   ],
+   [
+    "年代・生産",
+    "イタリア製"
+   ],
+   [
+    "状態",
+    "洗濯表示のタグに黄ばみ・端のほつれあり。表地は起毛の生地らしい毛羽あり。目立つ穴は見当たらない"
+   ]
+  ],
+  "sku_confidence": "確定（採寸の紙に K11502）",
+  "genre": "bottoms",
+  "genre_by": "manual-photo-2026-12-11",
+  "draft_meta": {
+   "made_by": "claude（67番と同じ形・手作業）",
+   "version": "manual-2026-12-11",
+   "made_at": "2026-12-11",
+   "needs": [
+    "Claude が手作業で作った（67番の下書きと同じ形・2026-12-11 龍さんの依頼）",
+    "値段は Square の登録価格（税抜）。メルカリ欄は値札の税込額",
+    "値札・採寸の紙・スクショの写真は外した。向きは目で確認",
+    "素材のタグが無い（値札の手書きは Wool）→ 仕様表に素材を載せていない"
+   ]
+  },
+  "gender_by": "タグのサイズ表記（48）・値札 W34",
+  "square_item_name": "slacks"
+ },
+ {
+  "sku": "K11504",
+  "slug": "k11504-slacks",
+  "published": true,
+  "release": "live",
+  "status": "available",
+  "title": "チャコールグレー タック入り スラックス メンズ",
+  "product_name": "チャコールグレー タック入り スラックス メンズ",
+  "brand": "",
+  "category": "メンズ／パンツ／パンツ",
+  "material": "",
+  "published_date": "2026-12-11",
+  "prices": {
+   "store": 13800,
+   "site": 13800,
+   "mercari": 15180
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
+  "links": {},
+  "images": [
+   "/assets/products/k11504/01.jpg",
+   "/assets/products/k11504/02.jpg",
+   "/assets/products/k11504/03.jpg",
+   "/assets/products/k11504/04.jpg",
+   "/assets/products/k11504/05.jpg",
+   "/assets/products/k11504/06.jpg"
+  ],
+  "thumb": "/assets/products/k11504/thumb.jpg",
+  "summary_text": "チャコールグレーのタック入りスラックス。",
+  "summary_points": [
+   "チャコールグレー（無地）のタック入りスラックス",
+   "サイズ50・実寸 ウエスト92cm・股下77.5cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- スラックス<br>- Color：チャコールグレー（無地）<br>- Size：50（ウエスト92・股上30・股下77.5・総丈104・ワタリ29.5・裾幅23cm）</p><p>タック入りのスラックスです。センターに折り目が入り、両脇に斜めのポケット、後ろにボタン留めの玉縁ポケットが2つ。ウエストは持ち出し付きで、ボタンとカギホックで留めます。</p><h2>状態</h2><p>状態：全体に軽い毛羽と糸くずあり。目立つ汚れ・穴は見当たらない</p>",
+  "spec": [
+   [
+    "ブランド",
+    "表記なし"
+   ],
+   [
+    "タグの表記",
+    "50/4"
+   ],
+   [
+    "店頭での名前",
+    "slacks"
+   ],
+   [
+    "色",
+    "チャコールグレー（無地）"
+   ],
+   [
+    "サイズ",
+    "50（ウエスト92・股上30・股下77.5・総丈104・ワタリ29.5・裾幅23cm）"
+   ],
+   [
+    "状態",
+    "全体に軽い毛羽と糸くずあり。目立つ汚れ・穴は見当たらない"
+   ]
+  ],
+  "sku_confidence": "確定（採寸の紙に K11504）",
+  "genre": "bottoms",
+  "genre_by": "manual-photo-2026-12-11",
+  "draft_meta": {
+   "made_by": "claude（67番と同じ形・手作業）",
+   "version": "manual-2026-12-11",
+   "made_at": "2026-12-11",
+   "needs": [
+    "Claude が手作業で作った（67番の下書きと同じ形・2026-12-11 龍さんの依頼）",
+    "値段は Square の登録価格（税抜）。メルカリ欄は値札の税込額",
+    "値札・採寸の紙・スクショの写真は外した。向きは目で確認",
+    "ブランド・素材のタグが写っていない（値札の手書きは Wool）→ 素材は載せていない"
+   ]
+  },
+  "gender_by": "タグのサイズ表記（50）・値札 W34〜W35",
+  "square_item_name": "slacks"
+ },
+ {
+  "sku": "K11505",
+  "slug": "k11505-wool-slacks",
+  "published": true,
+  "release": "live",
+  "status": "available",
+  "title": "ウール ダークチャコール ノータック スラックス メンズ",
+  "product_name": "ウール ダークチャコール ノータック スラックス メンズ",
+  "brand": "",
+  "category": "メンズ／パンツ／パンツ",
+  "material": "ウール（ウールマークのタグ）",
+  "published_date": "2026-12-11",
+  "prices": {
+   "store": 12800,
+   "site": 12800,
+   "mercari": 14080
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
+  "links": {},
+  "images": [
+   "/assets/products/k11505/01.jpg",
+   "/assets/products/k11505/02.jpg",
+   "/assets/products/k11505/03.jpg",
+   "/assets/products/k11505/04.jpg",
+   "/assets/products/k11505/05.jpg",
+   "/assets/products/k11505/06.jpg"
+  ],
+  "thumb": "/assets/products/k11505/thumb.jpg",
+  "summary_text": "ウールマークのタグが付いた、ノータックのスラックス。",
+  "summary_points": [
+   "ダークチャコール（無地）のノータックスラックス",
+   "素材：ウール（ウールマークのタグ）",
+   "I/D52・GB/USA 36×36・実寸 ウエスト88cm・股下84.5cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- スラックス<br>- Color：ダークチャコール（無地）<br>- Size：I/D 52・GB/USA 36×36・F/B 46（ウエスト88・股上29・股下84.5・総丈111・ワタリ32・裾幅21.5cm）</p><p>ノータックのスラックスです。センターに折り目が入り、後ろにボタン留めの玉縁ポケットが2つ。ウエスト裏はストライプの布です。チュニジア製です。</p><h2>状態</h2><p>状態：ウエスト裏の布に薄い黄ばみ・シミあり。洗濯表示のタグの端にほつれあり。表地に目立つ傷みは見当たらない</p>",
+  "spec": [
+   [
+    "ブランド",
+    "表記なし"
+   ],
+   [
+    "タグの表記",
+    "I/D 52・GB/USA 36X36・F/B 46／ウールマーク（PURA LANA VERGINE）／MADE IN TUNISIA"
+   ],
+   [
+    "店頭での名前",
+    "Slacks"
+   ],
+   [
+    "色",
+    "ダークチャコール（無地）"
+   ],
+   [
+    "サイズ",
+    "I/D 52・GB/USA 36×36・F/B 46（ウエスト88・股上29・股下84.5・総丈111・ワタリ32・裾幅21.5cm）"
+   ],
+   [
+    "素材",
+    "ウール（ウールマークのタグ）"
+   ],
+   [
+    "年代・生産",
+    "チュニジア製"
+   ],
+   [
+    "状態",
+    "ウエスト裏の布に薄い黄ばみ・シミあり。洗濯表示のタグの端にほつれあり。表地に目立つ傷みは見当たらない"
+   ]
+  ],
+  "sku_confidence": "確定（採寸の紙に K11505）",
+  "genre": "bottoms",
+  "genre_by": "manual-photo-2026-12-11",
+  "draft_meta": {
+   "made_by": "claude（67番と同じ形・手作業）",
+   "version": "manual-2026-12-11",
+   "made_at": "2026-12-11",
+   "needs": [
+    "Claude が手作業で作った（67番の下書きと同じ形・2026-12-11 龍さんの依頼）",
+    "値段は Square の登録価格（税抜）。メルカリ欄は値札の税込額",
+    "値札・採寸の紙・スクショの写真は外した。向きは目で確認",
+    "素材タグは一部が隠れて「PURA LANA VE…」＋ウールマーク → 「ウール」とだけ書いた"
+   ]
+  },
+  "gender_by": "タグのサイズ表記（I/D 52・36X36）",
+  "square_item_name": "Slacks"
+ },
+ {
+  "sku": "K11175",
+  "slug": "k11175-leather-dress",
+  "published": true,
+  "release": "live",
+  "status": "available",
+  "title": "ブラック レザー ノースリーブ ワンピース レディース",
+  "product_name": "ブラック レザー ノースリーブ ワンピース レディース",
+  "brand": "",
+  "category": "レディース／ワンピース／ワンピース",
+  "material": "",
+  "published_date": "2026-12-11",
+  "prices": {
+   "store": 22800,
+   "site": 22800,
+   "mercari": 25080
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
+  "links": {},
+  "images": [
+   "/assets/products/k11175/01.jpg",
+   "/assets/products/k11175/02.jpg",
+   "/assets/products/k11175/03.jpg",
+   "/assets/products/k11175/04.jpg",
+   "/assets/products/k11175/05.jpg"
+  ],
+  "thumb": "/assets/products/k11175/thumb.jpg",
+  "summary_text": "黒のレザーのノースリーブワンピース。",
+  "summary_points": [
+   "ブラック（無地）のレザーワンピース（ノースリーブ・ひざ丈）",
+   "実寸 着丈87.5cm・身幅40.5cm・肩幅33cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- レザー ノースリーブワンピース<br>- Color：ブラック（無地）<br>- Size：着丈87.5・身幅40.5・肩幅33cm</p><p>レザーのノースリーブワンピースです。丸首で、前は縦と胸下に切り替え。後ろは首から背中までのファスナーと、裾にスリット。全体に裏地が付いています。</p><h2>状態</h2><p>状態：全体に革のしわあり。後ろの裾のスリット付近に白い小さな汚れあり</p>",
+  "spec": [
+   [
+    "ブランド",
+    "表記なし"
+   ],
+   [
+    "店頭での名前",
+    "leather dress"
+   ],
+   [
+    "色",
+    "ブラック（無地）"
+   ],
+   [
+    "サイズ",
+    "着丈87.5・身幅40.5・肩幅33cm"
+   ],
+   [
+    "状態",
+    "全体に革のしわあり。後ろの裾のスリット付近に白い小さな汚れあり"
+   ]
+  ],
+  "sku_confidence": "照合で決定（値札 ¥22,800＋leather dress）",
+  "genre": "dress",
+  "genre_by": "manual-photo-2026-12-11",
+  "draft_meta": {
+   "made_by": "claude（67番と同じ形・手作業）",
+   "version": "manual-2026-12-11",
+   "made_at": "2026-12-11",
+   "needs": [
+    "Claude が手作業で作った（67番の下書きと同じ形・2026-12-11 龍さんの依頼）",
+    "値段は Square の登録価格（税抜）。メルカリ欄は値札の税込額",
+    "値札・採寸の紙・スクショの写真は外した。向きは目で確認",
+    "品番の写真が無い → 値札 ¥22,800＋Tax と「Ladies / Leather dress」で Square の K11175/leather dress（¥22,800）に決めた",
+    "ブランドのタグが写っていない（裏地の織り柄の文字は読み切れない）→ ブランドは表記なし"
+   ]
+  },
+  "gender_by": "値札に Ladies",
+  "square_item_name": "leather dress"
+ },
+ {
+  "sku": "K11176",
+  "slug": "k11176-kazzo",
+  "published": true,
+  "release": "live",
+  "status": "available",
+  "title": "KAZZO ブラック レザー タイトスカート レディース",
+  "product_name": "KAZZO ブラック レザー タイトスカート レディース",
+  "brand": "KAZZO",
+  "category": "レディース／スカート／スカート",
+  "material": "",
+  "published_date": "2026-12-11",
+  "prices": {
+   "store": 17800,
+   "site": 17800,
+   "mercari": 19580
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
+  "links": {},
+  "images": [
+   "/assets/products/k11176/01.jpg",
+   "/assets/products/k11176/02.jpg",
+   "/assets/products/k11176/03.jpg",
+   "/assets/products/k11176/04.jpg"
+  ],
+  "thumb": "/assets/products/k11176/thumb.jpg",
+  "summary_text": "KAZZOのレザーのタイトスカート。",
+  "summary_points": [
+   "ブラック（無地）のレザータイトスカート（ブランド：KAZZO）",
+   "実寸 ウエスト79cm・総丈75.5cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- KAZZO レザースカート<br>- Color：ブラック（無地）<br>- Size：ウエスト79・総丈75.5cm</p><p>KAZZOのレザーのタイトスカートです。後ろ中心にファスナーと、金具のスナップ2つ。前後に縦の切り替えが入り、後ろの裾は合わせのスリットです。</p><h2>状態</h2><p>状態：表面に革のしわあり。ファスナー周りの裏地のふちに軽いほつれあり</p>",
+  "spec": [
+   [
+    "ブランド",
+    "KAZZO"
+   ],
+   [
+    "タグの表記",
+    "KAZZO"
+   ],
+   [
+    "店頭での名前",
+    "leather skirt"
+   ],
+   [
+    "色",
+    "ブラック（無地）"
+   ],
+   [
+    "サイズ",
+    "ウエスト79・総丈75.5cm"
+   ],
+   [
+    "状態",
+    "表面に革のしわあり。ファスナー周りの裏地のふちに軽いほつれあり"
+   ]
+  ],
+  "sku_confidence": "照合で決定（値札 ¥17,800＋leather skirt）",
+  "genre": "bottoms",
+  "genre_by": "manual-photo-2026-12-11",
+  "draft_meta": {
+   "made_by": "claude（67番と同じ形・手作業）",
+   "version": "manual-2026-12-11",
+   "made_at": "2026-12-11",
+   "needs": [
+    "Claude が手作業で作った（67番の下書きと同じ形・2026-12-11 龍さんの依頼）",
+    "値段は Square の登録価格（税抜）。メルカリ欄は値札の税込額",
+    "値札・採寸の紙・スクショの写真は外した。向きは目で確認",
+    "品番の写真が無い → 値札 ¥17,800＋Tax と「Ladies / Leather Skirt」で Square の K11176/leather skirt（¥17,800）に決めた"
+   ]
+  },
+  "gender_by": "値札に Ladies",
+  "square_item_name": "leather skirt"
+ },
+ {
+  "sku": "K10762",
+  "slug": "k10762-sportman",
+  "published": true,
+  "release": "live",
+  "status": "available",
+  "title": "Sportman ウール ネイビー グリーンチェック スラックス メンズ",
+  "product_name": "Sportman ウール ネイビー グリーンチェック スラックス メンズ",
+  "brand": "Sportman",
+  "category": "メンズ／パンツ／パンツ",
+  "material": "ウール100%（Pure New Wool）",
+  "published_date": "2026-12-11",
+  "prices": {
+   "store": 12800,
+   "site": 12800,
+   "mercari": 14080
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
+  "links": {},
+  "images": [
+   "/assets/products/k10762/01.jpg",
+   "/assets/products/k10762/02.jpg",
+   "/assets/products/k10762/03.jpg",
+   "/assets/products/k10762/04.jpg",
+   "/assets/products/k10762/05.jpg",
+   "/assets/products/k10762/06.jpg"
+  ],
+  "thumb": "/assets/products/k10762/thumb.jpg",
+  "summary_text": "Sportmanのウールのチェックスラックス。",
+  "summary_points": [
+   "ネイビー×グリーンのチェックのスラックス（ブランド：Sportman）",
+   "素材：ウール100%（Pure New Wool）",
+   "実寸 ウエスト82cm・股下73cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- Sportman スラックス<br>- Color：ネイビー×グリーン（チェック）<br>- Size：ウエスト82・股上27・股下73・総丈97・ワタリ30・裾幅22cm</p><p>Sportmanのスラックスです。片側2本ずつのタック入りで、裾はダブル仕上げ。後ろにボタン留めの玉縁ポケットが2つ付きます。</p><h2>状態</h2><p>状態：表地に軽い毛羽と、前の裾近くに糸くずあり。目立つ汚れ・穴は見当たらない</p>",
+  "spec": [
+   [
+    "ブランド",
+    "Sportman"
+   ],
+   [
+    "タグの表記",
+    "Sportman trousers／Reine Schurwolle・Pure New Wool（ウールマーク）"
+   ],
+   [
+    "店頭での名前",
+    "checkered slacks/w32"
+   ],
+   [
+    "色",
+    "ネイビー×グリーン（チェック）"
+   ],
+   [
+    "サイズ",
+    "ウエスト82・股上27・股下73・総丈97・ワタリ30・裾幅22cm"
+   ],
+   [
+    "素材",
+    "ウール100%（Pure New Wool）"
+   ],
+   [
+    "状態",
+    "表地に軽い毛羽と、前の裾近くに糸くずあり。目立つ汚れ・穴は見当たらない"
+   ]
+  ],
+  "sku_confidence": "照合で決定（値札 ¥12,800＋checkered・W32・slacks）",
+  "genre": "bottoms",
+  "genre_by": "manual-photo-2026-12-11",
+  "draft_meta": {
+   "made_by": "claude（67番と同じ形・手作業）",
+   "version": "manual-2026-12-11",
+   "made_at": "2026-12-11",
+   "needs": [
+    "Claude が手作業で作った（67番の下書きと同じ形・2026-12-11 龍さんの依頼）",
+    "値段は Square の登録価格（税抜）。メルカリ欄は値札の税込額",
+    "値札・採寸の紙・スクショの写真は外した。向きは目で確認",
+    "品番の写真が無い → 値札 ¥12,800＋Tax と「Wool Slacks / Green / checkerd / W32」で Square の K10762/checkered slacks/w32（¥12,800）に決めた。Drive のフォルダ名は 10566 だったが、K10566 は値段なし（変動価格）で商品名も無い",
+    "同じ ¥12,800 の K11503/slacks もあるが、名前に柄・サイズの言葉が無いので候補から外した"
+   ]
+  },
+  "gender_by": "値札 W32・メンズの作り",
+  "square_item_name": "checkered slacks/w32"
+ },
+ {
+  "sku": "K10907",
+  "slug": "k10907-velvet-graham-spencer",
+  "published": true,
+  "release": "live",
+  "status": "available",
+  "title": "velvet BY GRAHAM & SPENCER ダークブラウン 総柄 シャツワンピース レディース",
+  "product_name": "velvet BY GRAHAM & SPENCER ダークブラウン 総柄 シャツワンピース レディース",
+  "brand": "velvet BY GRAHAM & SPENCER",
+  "category": "レディース／ワンピース／ワンピース",
+  "material": "",
+  "published_date": "2026-12-11",
+  "prices": {
+   "store": 8800,
+   "site": 8800,
+   "mercari": 9680
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
+  "links": {},
+  "images": [
+   "/assets/products/k10907/01.jpg",
+   "/assets/products/k10907/02.jpg",
+   "/assets/products/k10907/03.jpg",
+   "/assets/products/k10907/04.jpg",
+   "/assets/products/k10907/05.jpg"
+  ],
+  "thumb": "/assets/products/k10907/thumb.jpg",
+  "summary_text": "velvet BY GRAHAM & SPENCERの総柄シャツワンピース。",
+  "summary_points": [
+   "ダークブラウン×アイボリーの総柄シャツワンピース（ブランド：velvet BY GRAHAM & SPENCER）",
+   "サイズS・実寸 着丈 前90.5cm／後94cm・身幅47cm",
+   "ウエストはひもで絞れる・袖はタブで留めて折り返せる"
+  ],
+  "lead": "",
+  "body_html": "<p>- velvet BY GRAHAM &amp; SPENCER シャツワンピース<br>- Color：ダークブラウン×アイボリー（総柄）<br>- Size：S（着丈 前90.5／後94・身幅47・肩幅40・袖丈53.5cm）</p><p>velvet BY GRAHAM &amp; SPENCERのシャツワンピースです。シャツ襟で前はボタン留め。ウエストはひもで絞れ、袖はボタン付きのタブで折り返して留められます。裾は後ろが少し長い丸い形。インド製です。</p><h2>状態</h2><p>状態：脇の縫い目近く（ポケット口のあたり）に、生地の裂けとほつれあり（5枚目の写真）</p>",
+  "spec": [
+   [
+    "ブランド",
+    "velvet BY GRAHAM & SPENCER"
+   ],
+   [
+    "タグの表記",
+    "velvet BY GRAHAM & SPENCER／S／MADE IN INDIA"
+   ],
+   [
+    "店頭での名前",
+    "all-in-dress"
+   ],
+   [
+    "色",
+    "ダークブラウン×アイボリー（総柄）"
+   ],
+   [
+    "サイズ",
+    "S（着丈 前90.5／後94・身幅47・肩幅40・袖丈53.5cm）"
+   ],
+   [
+    "年代・生産",
+    "インド製"
+   ],
+   [
+    "状態",
+    "脇の縫い目近く（ポケット口のあたり）に、生地の裂けとほつれあり"
+   ]
+  ],
+  "sku_confidence": "照合で決定（値札 ¥8,800＋Graham & Spencer）",
+  "genre": "dress",
+  "genre_by": "manual-photo-2026-12-11",
+  "draft_meta": {
+   "made_by": "claude（67番と同じ形・手作業）",
+   "version": "manual-2026-12-11",
+   "made_at": "2026-12-11",
+   "needs": [
+    "Claude が手作業で作った（67番の下書きと同じ形・2026-12-11 龍さんの依頼）",
+    "値段は Square の登録価格（税抜）。メルカリ欄は値札の税込額",
+    "値札・採寸の紙・スクショの写真は外した。向きは目で確認",
+    "品番の写真が無い → 値札「Graham & Spencer / all-in-dress / ¥8,800+Tax」と Square の K10907/velvet/graham&spencer の名前で決めた",
+    "Square の値段は 5,800円だったが、2026-12-11 龍さんの指示で値札どおり 8,800円（税抜）に直した",
+    "素材のタグが写っていない → 素材は載せていない"
+   ]
+  },
+  "gender_by": "値札とタグの作り（レディースのS）",
+  "square_item_name": "velvet/graham&spencer"
+ },
+ {
+  "sku": "K10594",
+  "slug": "k10594-alpen-loden",
+  "published": true,
+  "release": "live",
+  "status": "available",
+  "title": "ALPEN LODEN オリーブグレー タック入り スラックス メンズ",
+  "product_name": "ALPEN LODEN オリーブグレー タック入り スラックス メンズ",
+  "brand": "ALPEN LODEN",
+  "category": "メンズ／パンツ／パンツ",
+  "material": "",
+  "published_date": "2026-12-11",
+  "prices": {
+   "store": 18000,
+   "site": 18000,
+   "mercari": 19800
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
+  "links": {},
+  "images": [
+   "/assets/products/k10594/01.jpg",
+   "/assets/products/k10594/02.jpg",
+   "/assets/products/k10594/03.jpg",
+   "/assets/products/k10594/04.jpg",
+   "/assets/products/k10594/05.jpg",
+   "/assets/products/k10594/06.jpg",
+   "/assets/products/k10594/07.jpg",
+   "/assets/products/k10594/08.jpg",
+   "/assets/products/k10594/09.jpg"
+  ],
+  "thumb": "/assets/products/k10594/thumb.jpg",
+  "summary_text": "ALPEN LODENのタック入りスラックス。",
+  "summary_points": [
+   "オリーブグレー（無地）のタック入りスラックス（ブランド：ALPEN LODEN）",
+   "サイズ50・実寸 ウエスト87cm・股下78cm",
+   "後ろにファスナー付きのポケット"
+  ],
+  "lead": "",
+  "body_html": "<p>- ALPEN LODEN スラックス<br>- Color：オリーブグレー（無地）<br>- Size：GR 50（ウエスト87・股上36・股下78・総丈105・ワタリ31.5・裾幅24cm）</p><p>ALPEN LODENのスラックスです。片側1本ずつのタック入りで、両脇に斜めのポケット。後ろはファスナー付きのポケットと、小さな玉縁ポケット。ウエストは持ち出し付きで、カギホックで留めます。内側に LINZNER ALPINE TRACHTEN のタグも付いています。</p><h2>状態</h2><p>状態：前のもも（右脇ポケットの下）に小さな穴あり（9枚目の写真）。ほかに目立つ汚れは見当たらない</p>",
+  "spec": [
+   [
+    "ブランド",
+    "ALPEN LODEN"
+   ],
+   [
+    "タグの表記",
+    "ALPEN LODEN／LINZNER ALPINE TRACHTEN／GR 50"
+   ],
+   [
+    "店頭での名前",
+    "Loden Wool Slacks"
+   ],
+   [
+    "色",
+    "オリーブグレー（無地）"
+   ],
+   [
+    "サイズ",
+    "GR 50（ウエスト87・股上36・股下78・総丈105・ワタリ31.5・裾幅24cm）"
+   ],
+   [
+    "状態",
+    "前のもも（右脇ポケットの下）に小さな穴あり。ほかに目立つ汚れは見当たらない"
+   ]
+  ],
+  "sku_confidence": "照合で決定（値札 ¥18,000＋Loden Wool Slacks）",
+  "genre": "bottoms",
+  "genre_by": "manual-photo-2026-12-11",
+  "draft_meta": {
+   "made_by": "claude（67番と同じ形・手作業）",
+   "version": "manual-2026-12-11",
+   "made_at": "2026-12-11",
+   "needs": [
+    "Claude が手作業で作った（67番の下書きと同じ形・2026-12-11 龍さんの依頼）",
+    "値段は Square の登録価格（税抜）。メルカリ欄は値札の税込額",
+    "値札・採寸の紙・スクショの写真は外した。向きは目で確認",
+    "品番の写真が無い → 値札「Loden Wool Slacks / W32 / ¥18,000+Tax」と Square の K10594/linden wool slacks の名前で決めた",
+    "Square は値段が空（変動価格）だったが、2026-12-11 龍さんの指示で値札どおり 18,000円（税抜）の固定価格にした",
+    "素材の表示タグが無い（値札の手書きは Loden Wool）→ 仕様表に素材を載せていない。値札の「80-90's・Australia」は確かめられないので書いていない"
+   ]
+  },
+  "gender_by": "値札 W32・メンズの作り",
+  "square_item_name": "linden wool slacks"
  }
 ]
