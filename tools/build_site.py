@@ -1667,7 +1667,7 @@ def drawer_html(lang):
   var fl=0;function fonts(){{if(fl)return;fl=1;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700&family=Noto+Sans+JP:wght@500;700&display=swap';document.head.appendChild(l);}}
   ['pointerdown','touchstart','mouseenter','focus'].forEach(function(ev){{b.addEventListener(ev,fonts,{{passive:true}});}});
   // SALE 枠：セールの終わり（12/31 の終わり）を過ぎていたら、再生成を待たずに隠す
-  var sl=d.querySelector('a.dsale');if(sl&&Date.now()>=+sl.getAttribute('data-until'))sl.parentNode.hidden=true;
+  var sl=d.querySelector('a.dsale');if(sl&&Date.now()>=+sl.getAttribute('data-sale-until'))sl.parentNode.hidden=true;
   function open(){{fonts();d.classList.add('open');d.setAttribute('aria-hidden','false');bg.hidden=false;b.setAttribute('aria-expanded','true');var a=d.querySelector('a');if(a)a.focus();}}
   function close(){{d.classList.remove('open');d.setAttribute('aria-hidden','true');bg.hidden=true;b.setAttribute('aria-expanded','false');}}
   b.addEventListener('click',function(){{d.classList.contains('open')?close():open();}});

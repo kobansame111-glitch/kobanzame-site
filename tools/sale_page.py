@@ -95,10 +95,11 @@ def menu_count(items, today, end):
 def menu_li(count, until_ms):
     """SALE 枠の <li>。黒地・白文字・太さ700（赤は使わない）。count が 0 以下なら空文字（＝枠を出さない）。
     表記は日本語・英語とも SALE。押すと /sale/（日本語だけのページ。英語ページからもここへ飛ぶ）。
-    data-until：この時刻（日本時間 12/31 の終わり）を過ぎたら、再生成を待たずにページ側の JS が枠を隠す。"""
+    data-sale-until：この時刻（日本時間 12/31 の終わり）を過ぎたら、再生成を待たずにページ側の JS が枠を隠す。
+    ※ data-until という名前は使わない：お知らせの期限を隠す既存のスクリプト（NEWS_JS）が、data-until を持つ要素を全部「日付の文字列」として比べて隠すため、数字（ミリ秒）を入れると常に隠れてしまう（2026-12-11 実機で発覚）。"""
     if not count or int(count) <= 0:
         return ''
-    return ('<li class="dsale-li"><a class="dsale" href="/sale/" data-until="%d">SALE<small>%d</small></a></li>'
+    return ('<li class="dsale-li"><a class="dsale" href="/sale/" data-sale-until="%d">SALE<small>%d</small></a></li>'
             % (int(until_ms), int(count)))
 
 

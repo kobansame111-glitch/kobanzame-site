@@ -94,9 +94,10 @@ check('メニュー件数：1/1 以降は 0', sp.menu_count(items, '2027-01-01',
 check('メニュー件数：セール品が 0 件なら 0', sp.menu_count([], '2026-12-20', '2027-01-01 00:00'), 0)
 UNTIL = sp.jst_ms('2027-01-01 00:00')
 li = sp.menu_li(4, UNTIL)
-check('枠：SALE と件数・/sale/ へのリンク・期限', ['>SALE<small>4</small>' in li, 'href="/sale/"' in li, 'data-until="%d"' % UNTIL in li], [True, True, True])
+check('枠：SALE と件数・/sale/ へのリンク・期限', ['>SALE<small>4</small>' in li, 'href="/sale/"' in li, 'data-sale-until="%d"' % UNTIL in li], [True, True, True])
 check('枠：赤を使わない（色は CSS 側・HTML に色の指定なし）', ['red' in li.lower(), '#b3261e' in li.lower(), 'style=' in li], [False, False, False])
 check('枠：0 件・負の数なら出さない（空文字）', [sp.menu_li(0, UNTIL), sp.menu_li(-1, UNTIL), sp.menu_li(None, UNTIL)], ['', '', ''])
+check('枠の属性は data-until を使わない（お知らせの期限を隠す NEWS_JS に巻き込まれて消えるため）', ['data-until' in li.replace('data-sale-until', ''), 'data-from' in li], [False, False])
 # 古いページのメニューの差し替え（出す・件数を直す・消す）。作り直したページと同じ形になる
 DR = '<nav class="drawer"><h3>ジャンルで選ぶ</h3><ul><li><a href="/#list" data-cat="">すべての商品<small>93</small></a></li></ul><h3>お店のこと</h3><ul><li><a href="/blog/">ブログ</a></li></ul></nav>'
 d1 = sp.put_in_drawer(DR, li)
