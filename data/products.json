@@ -14490,12 +14490,12 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
   "links": {},
   "images": [
-   "/assets/products/k11176/01.jpg",
-   "/assets/products/k11176/02.jpg",
+   "/assets/products/k11176/v2_front.jpg",
+   "/assets/products/k11176/v2_back.jpg",
    "/assets/products/k11176/03.jpg",
    "/assets/products/k11176/04.jpg"
   ],
-  "thumb": "/assets/products/k11176/thumb.jpg",
+  "thumb": "/assets/products/k11176/v2_thumb.jpg",
   "summary_text": "KAZZOのレザーのタイトスカート。",
   "summary_points": [
    "ブラック（無地）のレザータイトスカート（ブランド：KAZZO）",
@@ -14544,7 +14544,30 @@
    ]
   },
   "gender_by": "値札に Ladies",
-  "square_item_name": "leather skirt"
+  "square_item_name": "leather skirt",
+  "images_orig": [
+   "/assets/products/k11176/01.jpg",
+   "/assets/products/k11176/02.jpg",
+   "/assets/products/k11176/03.jpg",
+   "/assets/products/k11176/04.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-12",
+   "front_i": 1,
+   "back_i": 0,
+   "front_url": "/assets/products/k11176/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.0,
+    "garment_l": 86.7,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k11176/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.1,
+    "garment_l": 80.9,
+    "bg": "normal"
+   }
+  }
  },
  {
   "sku": "K10762",
@@ -14566,14 +14589,14 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
   "links": {},
   "images": [
-   "/assets/products/k10762/01.jpg",
-   "/assets/products/k10762/02.jpg",
+   "/assets/products/k10762/v2_front.jpg",
+   "/assets/products/k10762/v2_back.jpg",
    "/assets/products/k10762/03.jpg",
    "/assets/products/k10762/04.jpg",
    "/assets/products/k10762/05.jpg",
    "/assets/products/k10762/06.jpg"
   ],
-  "thumb": "/assets/products/k10762/thumb.jpg",
+  "thumb": "/assets/products/k10762/v2_thumb.jpg",
   "summary_text": "Sportmanのウールのチェックスラックス。",
   "summary_points": [
    "ネイビー×グリーンのチェックのスラックス（ブランド：Sportman）",
@@ -14628,7 +14651,32 @@
    ]
   },
   "gender_by": "値札 W32・メンズの作り",
-  "square_item_name": "checkered slacks/w32"
+  "square_item_name": "checkered slacks/w32",
+  "images_orig": [
+   "/assets/products/k10762/01.jpg",
+   "/assets/products/k10762/02.jpg",
+   "/assets/products/k10762/03.jpg",
+   "/assets/products/k10762/04.jpg",
+   "/assets/products/k10762/05.jpg",
+   "/assets/products/k10762/06.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-12",
+   "front_i": 0,
+   "back_i": 1,
+   "front_url": "/assets/products/k10762/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.1,
+    "garment_l": 73.8,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k10762/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.1,
+    "garment_l": 68.9,
+    "bg": "normal"
+   }
+  }
  },
  {
   "sku": "K10907",
@@ -14650,13 +14698,13 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
   "links": {},
   "images": [
-   "/assets/products/k10907/01.jpg",
-   "/assets/products/k10907/02.jpg",
+   "/assets/products/k10907/v2_front.jpg",
+   "/assets/products/k10907/v2_back.jpg",
    "/assets/products/k10907/03.jpg",
    "/assets/products/k10907/04.jpg",
    "/assets/products/k10907/05.jpg"
   ],
-  "thumb": "/assets/products/k10907/thumb.jpg",
+  "thumb": "/assets/products/k10907/v2_thumb.jpg",
   "summary_text": "velvet BY GRAHAM & SPENCERの総柄シャツワンピース。",
   "summary_points": [
    "ダークブラウン×アイボリーの総柄シャツワンピース（ブランド：velvet BY GRAHAM & SPENCER）",
@@ -14712,7 +14760,31 @@
    ]
   },
   "gender_by": "値札とタグの作り（レディースのS）",
-  "square_item_name": "velvet/graham&spencer"
+  "square_item_name": "velvet/graham&spencer",
+  "images_orig": [
+   "/assets/products/k10907/01.jpg",
+   "/assets/products/k10907/02.jpg",
+   "/assets/products/k10907/03.jpg",
+   "/assets/products/k10907/04.jpg",
+   "/assets/products/k10907/05.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-12",
+   "front_i": 0,
+   "back_i": 1,
+   "front_url": "/assets/products/k10907/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.1,
+    "garment_l": 69.8,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k10907/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.4,
+    "garment_l": 68.2,
+    "bg": "normal"
+   }
+  }
  },
  {
   "sku": "K10594",
@@ -14734,8 +14806,8 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
   "links": {},
   "images": [
-   "/assets/products/k10594/01.jpg",
-   "/assets/products/k10594/02.jpg",
+   "/assets/products/k10594/v2_front.jpg",
+   "/assets/products/k10594/v2_back.jpg",
    "/assets/products/k10594/03.jpg",
    "/assets/products/k10594/04.jpg",
    "/assets/products/k10594/05.jpg",
@@ -14744,7 +14816,7 @@
    "/assets/products/k10594/08.jpg",
    "/assets/products/k10594/09.jpg"
   ],
-  "thumb": "/assets/products/k10594/thumb.jpg",
+  "thumb": "/assets/products/k10594/v2_thumb.jpg",
   "summary_text": "ALPEN LODENのタック入りスラックス。",
   "summary_points": [
    "オリーブグレー（無地）のタック入りスラックス（ブランド：ALPEN LODEN）",
@@ -14796,6 +14868,35 @@
    ]
   },
   "gender_by": "値札 W32・メンズの作り",
-  "square_item_name": "linden wool slacks"
+  "square_item_name": "linden wool slacks",
+  "images_orig": [
+   "/assets/products/k10594/01.jpg",
+   "/assets/products/k10594/02.jpg",
+   "/assets/products/k10594/03.jpg",
+   "/assets/products/k10594/04.jpg",
+   "/assets/products/k10594/05.jpg",
+   "/assets/products/k10594/06.jpg",
+   "/assets/products/k10594/07.jpg",
+   "/assets/products/k10594/08.jpg",
+   "/assets/products/k10594/09.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-12",
+   "front_i": 0,
+   "back_i": 1,
+   "front_url": "/assets/products/k10594/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.0,
+    "garment_l": 82.0,
+    "bg": "normal",
+    "pad": 0.06
+   },
+   "back_url": "/assets/products/k10594/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.0,
+    "garment_l": 86.0,
+    "bg": "normal"
+   }
+  }
  }
 ]
