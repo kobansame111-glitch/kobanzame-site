@@ -95,5 +95,8 @@ check('帯は赤', "'.bfband{background:#b3261e;" in _bs, True)
 check('一覧の写真に赤いラベル（率のある品だけ）', 'def ye_badge' in _bs and 'data-t="SALE {{r}}%OFF"' in _bs and "ye_badge(lang, p.get(\"sku\", \"\"))" in _bs, True)
 check('サイドメニューに SALE（日本語だけ・期間中だけ）', 'def drawer_sale' in _bs and "{drawer_sale(lang)}" in _bs and "base_lang(lang) != 'ja'" in _bs, True)
 
+check('1点限りの札は出さない（2026-12-12 龍さん・今後も）', 'tag = \'\'   # 2026-12-12' in _bs and '<span class="tag">{t["one"]}</span>' not in _bs, True)
+check('SALE のラベルは写真の左上・NEW は右上', "'.card .ph .bfbadge{position:absolute;left:6px;top:6px;" in _bs and '.newtag{position:absolute;right:6px;top:6px;' in _bs, True)
+
 print('\n%d OK / %d NG' % (ok, ng))
 sys.exit(1 if ng else 0)

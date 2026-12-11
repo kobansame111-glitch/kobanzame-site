@@ -593,12 +593,12 @@ BLOG_CSS = """
 .blog-main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
 .blog-article{margin-top:24px}
 .blog-header{margin-bottom:32px}
-.blog-header time{font-family:'Jost',sans-serif;font-size:.85rem;color:var(--usu);letter-spacing:.04em}
-.blog-header h1{font-family:'Libre Caslon Text','Zen Kaku Gothic New',serif;font-size:1.6rem;line-height:1.5;margin:.4em 0 .3em;color:var(--kinari)}
+.blog-header time{font-family:'Libre Franklin',sans-serif;font-size:.85rem;color:var(--usu);letter-spacing:.04em}
+.blog-header h1{font-family:'Libre Caslon Text','Noto Sans JP',serif;font-size:1.6rem;line-height:1.5;margin:.4em 0 .3em;color:var(--kinari)}
 .blog-header .blog-author{font-size:.85rem;color:var(--usu)}
 .blog-teaser,.blog-body{font-size:1rem;line-height:1.85;color:var(--kinari)}
 .blog-teaser p,.blog-body p{margin:1.2em 0}
-.blog-teaser h2,.blog-body h2{font-family:'Libre Caslon Text','Zen Kaku Gothic New',serif;font-size:1.25rem;margin:2em 0 .6em;border-bottom:1px solid var(--line);padding-bottom:.3em}
+.blog-teaser h2,.blog-body h2{font-family:'Libre Caslon Text','Noto Sans JP',serif;font-size:1.25rem;margin:2em 0 .6em;border-bottom:1px solid var(--line);padding-bottom:.3em}
 .blog-teaser h3,.blog-body h3{font-size:1.1rem;margin:1.6em 0 .4em}
 .blog-paywall{background:var(--susu);border-radius:8px;padding:24px;margin:2em 0;text-align:center;color:var(--usu)}
 .blog-photo{margin:1.5em 0}
@@ -620,7 +620,7 @@ BLOG_CSS = """
 .blog-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.06)}
 .blog-card-img img{width:100%;height:200px;object-fit:cover;display:block}
 .blog-card-body{padding:16px}
-.blog-card-body time{font-family:'Jost',sans-serif;font-size:.78rem;color:var(--usu)}
+.blog-card-body time{font-family:'Libre Franklin',sans-serif;font-size:.78rem;color:var(--usu)}
 .blog-card-body h2{font-size:1.05rem;line-height:1.4;margin:.3em 0;color:var(--kinari)}
 .blog-card-body p{font-size:.85rem;color:var(--usu);line-height:1.5;margin:.3em 0 0}
 .blog-card-tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
