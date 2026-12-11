@@ -13949,8 +13949,8 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
   "links": {},
   "images": [
-   "/assets/products/k11501/01.jpg",
-   "/assets/products/k11501/02.jpg",
+   "/assets/products/k11501/v2_front.jpg",
+   "/assets/products/k11501/v2_back.jpg",
    "/assets/products/k11501/03.jpg",
    "/assets/products/k11501/04.jpg",
    "/assets/products/k11501/05.jpg",
@@ -13960,7 +13960,7 @@
    "/assets/products/k11501/09.jpg",
    "/assets/products/k11501/10.jpg"
   ],
-  "thumb": "/assets/products/k11501/thumb.jpg",
+  "thumb": "/assets/products/k11501/v2_thumb.jpg",
   "summary_text": "SWSのウィンドウペンチェックのスラックス。",
   "summary_points": [
    "ネイビー×白のウィンドウペンチェックのスラックス（ブランド：SWS）",
@@ -14018,7 +14018,36 @@
    ]
   },
   "gender_by": "タグのサイズ表記（ITA50／USA34）",
-  "square_item_name": "slacks"
+  "square_item_name": "slacks",
+  "images_orig": [
+   "/assets/products/k11501/01.jpg",
+   "/assets/products/k11501/02.jpg",
+   "/assets/products/k11501/03.jpg",
+   "/assets/products/k11501/04.jpg",
+   "/assets/products/k11501/05.jpg",
+   "/assets/products/k11501/06.jpg",
+   "/assets/products/k11501/07.jpg",
+   "/assets/products/k11501/08.jpg",
+   "/assets/products/k11501/09.jpg",
+   "/assets/products/k11501/10.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-11",
+   "front_i": 0,
+   "back_i": 1,
+   "front_url": "/assets/products/k11501/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.0,
+    "garment_l": 67.9,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k11501/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.0,
+    "garment_l": 67.1,
+    "bg": "normal"
+   }
+  }
  },
  {
   "sku": "K11502",
@@ -14040,14 +14069,14 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
   "links": {},
   "images": [
-   "/assets/products/k11502/01.jpg",
-   "/assets/products/k11502/02.jpg",
+   "/assets/products/k11502/v2_front.jpg",
+   "/assets/products/k11502/v2_back.jpg",
    "/assets/products/k11502/03.jpg",
    "/assets/products/k11502/04.jpg",
    "/assets/products/k11502/05.jpg",
    "/assets/products/k11502/06.jpg"
   ],
-  "thumb": "/assets/products/k11502/thumb.jpg",
+  "thumb": "/assets/products/k11502/v2_thumb.jpg",
   "summary_text": "West Pacificのイタリア製ストライプスラックス。",
   "summary_points": [
    "ネイビー×グレーのストライプのスラックス（ブランド：West Pacific）",
@@ -14101,7 +14130,32 @@
    ]
   },
   "gender_by": "タグのサイズ表記（48）・値札 W34",
-  "square_item_name": "slacks"
+  "square_item_name": "slacks",
+  "images_orig": [
+   "/assets/products/k11502/01.jpg",
+   "/assets/products/k11502/02.jpg",
+   "/assets/products/k11502/03.jpg",
+   "/assets/products/k11502/04.jpg",
+   "/assets/products/k11502/05.jpg",
+   "/assets/products/k11502/06.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-11",
+   "front_i": 0,
+   "back_i": 1,
+   "front_url": "/assets/products/k11502/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.2,
+    "garment_l": 55.9,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k11502/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.2,
+    "garment_l": 56.1,
+    "bg": "normal"
+   }
+  }
  },
  {
   "sku": "K11504",
@@ -14123,14 +14177,14 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
   "links": {},
   "images": [
-   "/assets/products/k11504/01.jpg",
-   "/assets/products/k11504/02.jpg",
+   "/assets/products/k11504/v2_front.jpg",
+   "/assets/products/k11504/v2_back.jpg",
    "/assets/products/k11504/03.jpg",
    "/assets/products/k11504/04.jpg",
    "/assets/products/k11504/05.jpg",
    "/assets/products/k11504/06.jpg"
   ],
-  "thumb": "/assets/products/k11504/thumb.jpg",
+  "thumb": "/assets/products/k11504/v2_thumb.jpg",
   "summary_text": "チャコールグレーのタック入りスラックス。",
   "summary_points": [
    "チャコールグレー（無地）のタック入りスラックス",
@@ -14179,7 +14233,32 @@
    ]
   },
   "gender_by": "タグのサイズ表記（50）・値札 W34〜W35",
-  "square_item_name": "slacks"
+  "square_item_name": "slacks",
+  "images_orig": [
+   "/assets/products/k11504/01.jpg",
+   "/assets/products/k11504/02.jpg",
+   "/assets/products/k11504/03.jpg",
+   "/assets/products/k11504/04.jpg",
+   "/assets/products/k11504/05.jpg",
+   "/assets/products/k11504/06.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-11",
+   "front_i": 0,
+   "back_i": 1,
+   "front_url": "/assets/products/k11504/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.0,
+    "garment_l": 66.6,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k11504/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.0,
+    "garment_l": 65.9,
+    "bg": "normal"
+   }
+  }
  },
  {
   "sku": "K11505",
@@ -14201,14 +14280,14 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
   "links": {},
   "images": [
-   "/assets/products/k11505/01.jpg",
-   "/assets/products/k11505/02.jpg",
+   "/assets/products/k11505/v2_front.jpg",
+   "/assets/products/k11505/v2_back.jpg",
    "/assets/products/k11505/03.jpg",
    "/assets/products/k11505/04.jpg",
    "/assets/products/k11505/05.jpg",
    "/assets/products/k11505/06.jpg"
   ],
-  "thumb": "/assets/products/k11505/thumb.jpg",
+  "thumb": "/assets/products/k11505/v2_thumb.jpg",
   "summary_text": "ウールマークのタグが付いた、ノータックのスラックス。",
   "summary_points": [
    "ダークチャコール（無地）のノータックスラックス",
@@ -14266,7 +14345,32 @@
    ]
   },
   "gender_by": "タグのサイズ表記（I/D 52・36X36）",
-  "square_item_name": "Slacks"
+  "square_item_name": "Slacks",
+  "images_orig": [
+   "/assets/products/k11505/01.jpg",
+   "/assets/products/k11505/02.jpg",
+   "/assets/products/k11505/03.jpg",
+   "/assets/products/k11505/04.jpg",
+   "/assets/products/k11505/05.jpg",
+   "/assets/products/k11505/06.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-11",
+   "front_i": 0,
+   "back_i": 1,
+   "front_url": "/assets/products/k11505/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.1,
+    "garment_l": 56.1,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k11505/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.1,
+    "garment_l": 59.1,
+    "bg": "normal"
+   }
+  }
  },
  {
   "sku": "K11175",
@@ -14288,13 +14392,13 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業で下書き 2026-12-11",
   "links": {},
   "images": [
-   "/assets/products/k11175/01.jpg",
-   "/assets/products/k11175/02.jpg",
+   "/assets/products/k11175/v2_front.jpg",
+   "/assets/products/k11175/v2_back.jpg",
    "/assets/products/k11175/03.jpg",
    "/assets/products/k11175/04.jpg",
    "/assets/products/k11175/05.jpg"
   ],
-  "thumb": "/assets/products/k11175/thumb.jpg",
+  "thumb": "/assets/products/k11175/v2_thumb.jpg",
   "summary_text": "黒のレザーのノースリーブワンピース。",
   "summary_points": [
    "ブラック（無地）のレザーワンピース（ノースリーブ・ひざ丈）",
@@ -14340,7 +14444,31 @@
    ]
   },
   "gender_by": "値札に Ladies",
-  "square_item_name": "leather dress"
+  "square_item_name": "leather dress",
+  "images_orig": [
+   "/assets/products/k11175/01.jpg",
+   "/assets/products/k11175/02.jpg",
+   "/assets/products/k11175/03.jpg",
+   "/assets/products/k11175/04.jpg",
+   "/assets/products/k11175/05.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-11",
+   "front_i": 0,
+   "back_i": 1,
+   "front_url": "/assets/products/k11175/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.1,
+    "garment_l": 84.7,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k11175/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.0,
+    "garment_l": 73.3,
+    "bg": "normal"
+   }
+  }
  },
  {
   "sku": "K11176",
