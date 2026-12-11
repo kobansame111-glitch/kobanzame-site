@@ -86,5 +86,14 @@ written.clear()
 sp.build(write, head, foot, items, today='2026-12-31', start='2026-12-12 00:00', end='2027-01-01 00:00', ship_line='', **args)
 check('12/31 はまだセール中（ページを作る）', 'sl-card' in written['/sale/index.html'], True)
 
+# ---- ⑦ 2026-12-12 割引率ごとの棚（30%OFF・15%OFF）と、色・ラベル・サイドメニュー ----
+_bs = open(os.path.join(HERE, 'build_site.py'), encoding='utf-8').read()
+_sp = open(os.path.join(HERE, 'sale_page.py'), encoding='utf-8').read()
+check('棚：割引率ごとの見出しと飛ぶボタン', all(k in _sp for k in ['class="sl-sec" id="off%d"', 'class="sl-jump" href="#off%d"', 'class="sl-h2"']), True)
+check('棚：売れて空になった棚とボタンは隠す', 'ss[k].hidden=!m' in _sp and 'jb.hidden=!m' in _sp, True)
+check('帯は赤', "'.bfband{background:#b3261e;" in _bs, True)
+check('一覧の写真に赤いラベル（率のある品だけ）', 'def ye_badge' in _bs and 'data-t="SALE {{r}}%OFF"' in _bs and "ye_badge(lang, p.get(\"sku\", \"\"))" in _bs, True)
+check('サイドメニューに SALE（日本語だけ・期間中だけ）', 'def drawer_sale' in _bs and "{drawer_sale(lang)}" in _bs and "base_lang(lang) != 'ja'" in _bs, True)
+
 print('\n%d OK / %d NG' % (ok, ng))
 sys.exit(1 if ng else 0)

@@ -209,18 +209,22 @@ BF_PERIODS = [{'f': _bf_ms(s['from']), 't': _bf_ms(s['to']), 'tf': _bf_ms(s['tea
                'tease_ja': s['tease_ja'], 'tease_en': s['tease_en'], 'tease_hero_ja': s['tease_hero_ja'], 'tease_hero_en': s['tease_hero_en'],
                'tease_pill_ja': s['tease_pill_ja'], 'tease_pill_en': s['tease_pill_en'], 'k': 1 if s.get('by_sku') else 0} for s in BF_SALES]
 BF_STYLE = ('<style>'
-  '.bfband{background:#111;color:#fff;text-align:center;font-size:13px;letter-spacing:.04em;padding:7px 12px;font-weight:600;line-height:1.4}'
+  '.bfband{background:#b3261e;color:#fff;text-align:center;font-size:13px;letter-spacing:.04em;padding:7px 12px;font-weight:600;line-height:1.4}'
   'a.bfband{display:block;color:#fff;text-decoration:none}a.bfband[hidden]{display:none}'   # 2026-12-11 帯を /sale/ へのリンクに（hidden が効くように）
   '.bfhero{background:#111;color:#fff;text-align:center;padding:30px 16px;border-top:3px solid var(--kin,#d4af37);border-bottom:3px solid var(--kin,#d4af37)}'
   '.bfhero-in{display:flex;flex-direction:column;align-items:center;gap:8px;line-height:1.1}'
   '.bfhero-k{font-family:var(--roman,"Libre Caslon Text",serif);font-weight:700;letter-spacing:.16em;font-size:clamp(32px,10vw,64px);color:var(--kin,#d4af37)}'
   '.bfhero-t{font-size:clamp(14px,4.2vw,20px);letter-spacing:.03em;font-weight:700}'
   # 2026-11-28 一覧のカードで黒い札が隣の値段に重なっていた → 値段の下に、小さな落ち着いた文字で1行（帯・重ね置きにしない・はみ出しは折り返す）
-  '.bfpill{display:block;margin:4px 0 0;color:#6b5847;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.4;white-space:normal;overflow-wrap:anywhere;max-width:100%}'
+  '.bfpill{display:block;margin:4px 0 0;color:#b3261e;font-size:11px;font-weight:700;letter-spacing:.02em;line-height:1.4;white-space:normal;overflow-wrap:anywhere;max-width:100%}'
   '.bfpill[hidden]{display:none}'  # hidden 属性が効くように（author CSS の display が UA の [hidden] を上書きしてしまうため）
-  '.bar .bfpill{display:block;margin:2px 0 0;padding:0;font-size:10px;width:max-content;max-width:100%;color:inherit;opacity:.8}'   # 2026-11-20 画面下の購入バーでは値段の下に小さく
-  '.bar .bfpill[hidden]{display:none}'   # 上の指定と同じ強さで後ろの display:block が勝ち、割引が無い期間にも空の札が出るのを防ぐ（Codex P3）
-  '.bfnote{margin:0 0 12px;padding:10px 12px;border:1px solid var(--kin,#d4af37);border-radius:8px;font-size:13px;line-height:1.7;font-weight:600}'
+  '.bar .bfpill{display:block;margin:2px 0 0;padding:0;font-size:10px;width:max-content;max-width:100%;color:#b3261e;opacity:1}'   # 2026-11-20 画面下の購入バーでは値段の下に小さく
+  '.bar .bfpill[hidden]{display:none}'
+  # 2026-12-12 龍さん：対象商品に分かりやすいラベル＝一覧の写真の左下に赤い「SALE ◯%OFF」（期間中・率のある品だけ。中身は JS が data-t の {r} を率に置き換える）
+  '.card .ph .bfbadge{position:absolute;left:8px;bottom:8px;margin:0;display:inline-block;width:auto;max-width:calc(100% - 16px);background:#b3261e;color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:2px;line-height:1.3;z-index:2}'
+  '.card .ph .bfbadge[hidden]{display:none}'
+  '.bfred{color:#b3261e!important}'   # 上の指定と同じ強さで後ろの display:block が勝ち、割引が無い期間にも空の札が出るのを防ぐ（Codex P3）
+  '.bfnote{margin:0 0 12px;padding:10px 12px;border:1px solid #b3261e;border-radius:8px;font-size:13px;line-height:1.7;font-weight:600;color:#b3261e}'
   '.bfnote[hidden]{display:none}'
   '.bfcount{font-family:var(--roman,"Libre Caslon Text",serif);font-weight:700;font-size:clamp(20px,5.5vw,34px);letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--kin,#d4af37);margin-top:2px}'
   '.bfcount small{font-size:.5em;font-weight:600;letter-spacing:.12em;opacity:.85;margin-right:.5em;vertical-align:.2em}'
@@ -257,7 +261,7 @@ def bf_band(lang):
         'ps=document.querySelectorAll(".bfpill");'
       'function setT(x,h,pl){if(band){band.textContent=x;band.hidden=false;}'
         'if(ht)ht.textContent=h;if(hero)hero.hidden=false;'
-        'for(var j=0;j<ps.length;j++){var r=ps[j].getAttribute("data-bfr")||"";if(per.k&&!(+r>0)){ps[j].hidden=true;continue;}ps[j].textContent=pl.replace("{r}",r);ps[j].hidden=false;}}'
+        'for(var j=0;j<ps.length;j++){var r=ps[j].getAttribute("data-bfr")||"";if(per.k&&!(+r>0)){ps[j].hidden=true;continue;}var dt=ps[j].getAttribute("data-t");ps[j].textContent=(dt&&st==="a"?dt:pl).replace("{r}",r);ps[j].hidden=false;}}'
       'var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;'
       'function fw(){if(RM)return;var c=document.createElement("canvas");c.className="bffw";document.body.appendChild(c);'
         'var ctx=c.getContext("2d"),DPR=Math.min(2,devicePixelRatio||1),W,H;'
@@ -295,6 +299,12 @@ def bf_hero(lang):
     return ('<div class="bfhero" id="bfhero" role="status" hidden><div class="bfhero-in">'
             '<span class="bfhero-k">BLACK FRIDAY</span><span class="bfhero-t" data-bfhero-text></span>'
             '<span class="bfcount" id="bfcount" hidden></span></div></div>')
+def ye_badge(lang, sku=''):
+    """2026-12-12 龍さん：一覧のカードの写真の左下に出す赤いラベル「SALE ◯%OFF」（歳末セールの対象の品番だけ・期間中だけ JS が出す。始まる前は値段の下の札と同じ「12/12から」の文）"""
+    r = ye_rate(sku)
+    if not BF_PERIODS or not r:
+        return ''
+    return f'<span class="bfpill bfbadge" data-bfr="{r}" data-t="SALE {{r}}%OFF" hidden></span>'
 def bf_pill(lang, sku=''):
     """値段の近くに出る小さな札（期間中だけ）。取り消し線・元の値段は出さない。歳末セール（品番ごと）は率のある品番だけに出る（data-bfr）。"""
     if not BF_PERIODS:
@@ -1645,6 +1655,16 @@ def tabs_html(lang, path):
     items += f'<a class="cartlink tabcart" href="{P}/cart/" hidden>{"カート" if lang == "ja" else tr(lang, "Cart")}<span class="cartn"></span></a>'   # 2026-11-04 カート（中身があるときだけ）
     return f'<nav class="tabs" aria-label="{"メイン" if lang == "ja" else tr(lang, "Main")}">{items}</nav>'
 
+YE_SALE = next((x for x in BF_SALES if x.get('by_sku')), None)
+def drawer_sale(lang):
+    """2026-12-12 龍さん：サイドメニューの一番上に赤い「SALE」（/sale/ へ・日本語だけ・セールの期間中だけ）。
+    ビルドの日がセールの終わり以降なら出さない。開いたまま終わりをまたいでも、ページの中の時刻判定で隠す（/sale/ は終わるとトップへ移る）。"""
+    if not YE_SALE or I18N.base_lang(lang) != 'ja' or TODAY >= YE_SALE['to'][:10]:
+        return ''
+    f, e = _bf_ms(YE_SALE['from']), _bf_ms(YE_SALE['to'])
+    return (f'<ul class="dsale" id="dsale"><li><a href="/sale/" class="bfred" style="font-weight:700;letter-spacing:.12em">SALE'
+            f'<small class="bfred">歳末セール 最大30%OFF</small></a></li></ul>'
+            f'<script>(function(){{var n=Date.now(),u=document.getElementById("dsale");if(u&&(n>={e}||n<{_bf_ms(YE_SALE["tease_from"])}))u.hidden=true;}})();</script>')
 def drawer_html(lang):
     t = T[lang]
     P = pre(lang)
@@ -1655,7 +1675,7 @@ def drawer_html(lang):
     return f'''<div class="drawer-bg" id="drawerbg" hidden></div>
 <nav class="drawer" id="drawer" aria-label="{t['menu']}" aria-hidden="true">
   <div class="dh"><b>小判鮫</b><button type="button" class="x" id="drawerx">{t['menu_close']}</button></div>
-  <h3>{t['menu_cats']}</h3>
+  {drawer_sale(lang)}<h3>{t['menu_cats']}</h3>
   <ul><li><a href="{P}/#list" data-cat="">{t['menu_all']}<small>{n_all}</small></a></li>{cats}</ul>
   <h3>{t['menu_more']}</h3>
   <ul>{more}</ul>
@@ -1935,7 +1955,7 @@ def card_html(p, lang, lazy=True, findable=False):
     _cturl, _ctw, _cth = card_image(thumb_src(p))   # 一覧カードは軽いWebP（ローカル）／メルカリ /medium（リモート）
     _ctdim = f' width="{_ctw}" height="{_cth}"' if _ctw else ''
     return (f'<a class="card{" sold" if sold else ""}" href="{pre(lang)}/journal/{p["slug"]}/" data-sku="{esc(p.get("sku", ""))}" data-cat="{cat_of(p)}" data-new="{1 if (not sold and is_new(p)) else 0}" data-w="{wv}" data-sold="{1 if sold else 0}"' + (f' data-p="{site_price(p)}" data-q="{esc(search_text(p))}"' if findable else '') + '>'
-            f'<div class="ph"><img src="{esc(_cturl)}" alt="{esc(disp_name(p, lang))}"{lz}{_ctdim}>{alt_img(p)}{tag}</div>'
+            f'<div class="ph"><img src="{esc(_cturl)}" alt="{esc(disp_name(p, lang))}"{lz}{_ctdim}>{alt_img(p)}{tag}{'' if sold else ye_badge(lang, p.get("sku", ""))}</div>'
             f'<div class="brand">{esc(brand_disp(p, lang))}</div><div class="nm">{esc(disp_name(p, lang))}</div>'
             + (f'<div class="sz">{T[lang]["width"].format(w=wv)}</div>' if (wv and not sold) else '') +   # 2026-11-03 一覧で身幅が分かるように
             f'<span class="fit" hidden></span>'
