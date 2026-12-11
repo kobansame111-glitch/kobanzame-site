@@ -177,6 +177,30 @@ YE_SKU_RATES = {**{k: 30 for k in 'K10015 K10153 K10159 K10471 K10538 K10562 K10
                                    'K11524 K11525 K11526 K11530 K11533 K11535 K11537 K11538').split()}}
 def ye_rate(sku):
     return YE_SKU_RATES.get(sku or '', 0)
+# 2026-12-11 歳末セールの割引後の値段（/sale/ に出す額）。{品番: [その時のサイトの値段（税抜）, 割引後の税込額]}。
+# カートの受付（63c の qc_discount_）が出す額を、12/11 に全69品で照らし合わせて写した（原価の下限で止まる品があるため、サイトでは計算し直せない）。
+# 品の値段（products.json の prices.site）が表の値と違う品は、割引後の額を保証できないので /sale/ に出さない（ビルドのログに残る）。
+# 原価が変わった・値段を変えた・率の表（YE_SKU_RATES）を変えたときは、63c と照らし直してこの表を直す（tools/sale_page.py の cart_discount が計算の写し）。
+YE_PRICE_TABLE = {
+    'K10015': [14080, 10900], 'K10153': [6800, 5300], 'K10159': [8580, 6700], 'K10471': [4800, 3700],
+    'K10538': [7100, 5500], 'K10562': [16800, 13000], 'K10614': [10800, 8400], 'K10715': [7800, 6100],
+    'K10743': [8100, 6300], 'K10780': [14300, 11100], 'K10824': [7800, 6100], 'K10835': [7100, 6600],
+    'K10837': [23800, 18400], 'K10846': [10500, 8100], 'K10854': [6800, 5300], 'K10856': [13700, 10600],
+    'K10857': [10500, 8100], 'K10889': [18000, 13900], 'K10909': [7800, 6100], 'K10917': [8800, 6800],
+    'K10951': [12800, 9900], 'K10962': [44500, 44160], 'K10990': [15800, 14800], 'K11021': [10500, 9900],
+    'K11054': [1700, 1600], 'K11060': [12500, 11700], 'K11165': [7800, 7300], 'K11181': [24800, 23200],
+    'K11190': [8800, 8300], 'K11191': [6800, 6400], 'K11197': [9800, 9200], 'K11201': [6800, 6400],
+    'K11263': [16800, 15800], 'K11265': [20600, 19300], 'K11286': [12500, 11700], 'K11288': [5300, 5000],
+    'K11306': [51000, 47700], 'K11308': [14500, 13600], 'K11309': [18000, 16900], 'K11314': [7800, 7300],
+    'K11395': [18000, 16900], 'K11418': [4800, 4500], 'K11419': [13700, 12900], 'K11420': [7800, 7300],
+    'K11438': [6800, 6400], 'K11449': [15800, 14800], 'K11450': [17800, 16700], 'K11453': [4400, 4840],
+    'K11454': [10800, 11880], 'K11455': [3600, 3400], 'K11459': [4200, 4000], 'K11472': [7800, 7300],
+    'K11474': [8800, 8300], 'K11488': [11800, 11100], 'K11492': [6800, 6400], 'K11493': [22000, 20600],
+    'K11494': [12800, 12000], 'K11509': [13400, 12600], 'K11512': [3100, 2900], 'K11517': [4800, 4500],
+    'K11523': [22800, 21400], 'K11524': [24800, 23200], 'K11525': [18000, 16900], 'K11526': [18000, 16900],
+    'K11530': [32800, 30700], 'K11533': [7500, 7100], 'K11535': [5800, 5500], 'K11537': [4100, 3900],
+    'K11538': [7200, 6800],
+}
 _JST = datetime.timezone(datetime.timedelta(hours=9))
 def _bf_ms(s):
     return int(datetime.datetime.strptime(s, '%Y-%m-%d %H:%M').replace(tzinfo=_JST).timestamp() * 1000)
@@ -186,6 +210,7 @@ BF_PERIODS = [{'f': _bf_ms(s['from']), 't': _bf_ms(s['to']), 'tf': _bf_ms(s['tea
                'tease_pill_ja': s['tease_pill_ja'], 'tease_pill_en': s['tease_pill_en'], 'k': 1 if s.get('by_sku') else 0} for s in BF_SALES]
 BF_STYLE = ('<style>'
   '.bfband{background:#111;color:#fff;text-align:center;font-size:13px;letter-spacing:.04em;padding:7px 12px;font-weight:600;line-height:1.4}'
+  'a.bfband{display:block;color:#fff;text-decoration:none}a.bfband[hidden]{display:none}'   # 2026-12-11 帯を /sale/ へのリンクに（hidden が効くように）
   '.bfhero{background:#111;color:#fff;text-align:center;padding:30px 16px;border-top:3px solid var(--kin,#d4af37);border-bottom:3px solid var(--kin,#d4af37)}'
   '.bfhero-in{display:flex;flex-direction:column;align-items:center;gap:8px;line-height:1.1}'
   '.bfhero-k{font-family:var(--roman,"Libre Caslon Text",serif);font-weight:700;letter-spacing:.16em;font-size:clamp(32px,10vw,64px);color:var(--kin,#d4af37)}'
@@ -254,7 +279,10 @@ def bf_band(lang):
           'cnt.innerHTML="<small>"+CL.pre+"</small>"+o;}'
         'tk();iv=setInterval(tk,1000);}'
     )
-    return (BF_STYLE + '<div class="bfband" id="bfband" role="status" hidden></div>'
+    # 2026-12-11 日本語の帯は /sale/（セール品の一覧）へのリンクにする（英語のページには /sale/ が無いので今までどおり）
+    band_el = ('<a class="bfband" id="bfband" role="status" href="/sale/" hidden></a>' if I18N.base_lang(lang) == 'ja'
+               else '<div class="bfband" id="bfband" role="status" hidden></div>')
+    return (BF_STYLE + band_el +
             '<script>(function(){function go(){' + js + '}'
             'if(document.readyState!=="loading"){go();}else{document.addEventListener("DOMContentLoaded",go);}})();</script>')
 def bf_hero(lang):
@@ -346,7 +374,7 @@ NEWS_AUTO = [
      'text': 'ブラックフライデー：11月29日（日）までオンラインストアがカートで最大20%引き。クーポン不要で、割引後の金額はお支払い画面に出ます。'},
     # 2026-12-10 歳末セール（龍さん決定）：店頭とオンライン同時。店は 12/28〜31 休み＝店頭は 12/27 まで。
     {'id': 'B4', 'date': '2026-12-11', 'from': '2026-12-11', 'until': '2026-12-31', 'band': False,
-     'text': 'YEAR END SALE：12月12日（土）から、対象商品が最大30%OFF（品によって15%または30%）。オンラインストアは12月31日（木）まで、店頭は年内最終営業の12月27日（日）まで。オンラインはクーポン不要で、割引後の金額はお支払い画面に出ます。'},
+     'link': '/sale/', 'text': 'YEAR END SALE：12月12日（土）から、対象商品が最大30%OFF（品によって15%または30%）。オンラインストアは12月31日（木）まで、店頭は年内最終営業の12月27日（日）まで。オンラインはクーポン不要で、割引後の金額はお支払い画面に出ます。'},
 ]
 NEWS = sorted(NEWS + [n for n in NEWS_AUTO if not n['until'] or n['until'] >= TODAY], key=lambda n: (n['date'], int(n['id'][1:])), reverse=True)
 HOL_STYLE = ('<style>'
@@ -1429,7 +1457,7 @@ JA_ONLY_PREFIXES = ('/blog/', '/automation/', '/reserve/', '/custom/', '/seisan/
 def has_en_pair(path, lang):
     return not (lang == 'ja' and path.startswith(JA_ONLY_PREFIXES))
 
-JA_ONLY_PREFIXES = JA_ONLY_PREFIXES + ('/sold/',)   # 2026-12-02 S-1201-03：売れた商品の一覧は日本語だけ（EN ボタンは英語のトップへ・hreflang は出さない）
+JA_ONLY_PREFIXES = JA_ONLY_PREFIXES + ('/sold/', '/sale/')   # 2026-12-11 /sale/（歳末セールの一覧）も日本語だけ。（/sold/ は 2026-12-02）  # 2026-12-02 S-1201-03：売れた商品の一覧は日本語だけ（EN ボタンは英語のトップへ・hreflang は出さない）
 
 def other_path(path, lang):
     """切り替え先（日本語⇔英語）のパス。英語ページが無いもの（特商法・プライバシー）は英語の法務ページへ"""
@@ -1509,7 +1537,7 @@ NEWS_JS = '''<script>document.addEventListener('DOMContentLoaded',function(){try
 def news_items_html(items):
     """お知らせの一覧（<li>）。本文は文字として出す（HTMLにしない）"""
     return '\n'.join(
-        f'      <li data-until="{n["until"]}"' + (f' data-from="{n["from"]}"' if n.get('from') else '') + f'><time datetime="{n["date"]}">{n["date"].replace("-", ".")}</time><p>{html.escape(n["text"])}</p></li>'
+        f'      <li data-until="{n["until"]}"' + (f' data-from="{n["from"]}"' if n.get('from') else '') + f'><time datetime="{n["date"]}">{n["date"].replace("-", ".")}</time><p>{html.escape(n["text"])}' + (f' <a href="{n["link"]}">セール品の一覧を見る</a>' if n.get('link') else '') + '</p></li>'
         for n in items)
 
 def head(lang, title, desc, path, og_type='website', image=None, extra_ld=None, noindex=False, extra_preconnect=None, xlangs=None):
@@ -2700,6 +2728,17 @@ if _hako_err:
     print('[hako] data/hako.json を読めませんでした（/hako/ は作りません）: ' + _hako_err)
 hako_page.build(write, head, foot, SHOP['name'], HAKO_CFG)
 
+# ---------- 歳末セールの一覧 /sale/（2026-12-11・tools/sale_page.py）----------
+# 対象＝YE_SKU_RATES の品で売れていない物。割引後の値段は YE_PRICE_TABLE（カート 63c と同じ額）。期間は BF_SALES の歳末セールと同じ。
+# 12/31 23:59 を過ぎると、トップへ移すだけのページになる（ページ内の日付判定＋ビルド）。
+import sale_page
+_ye = BF_SALES[-1]
+SALE_ITEMS = sale_page.collect(avail_live, YE_SKU_RATES, YE_PRICE_TABLE, is_sold, site_price)
+SALE_COUNT = sale_page.build(write, head, foot, SALE_ITEMS, lambda p: card_image(thumb_src(p)), lambda p: disp_name(p, 'ja'),
+                             lambda p: brand_disp(p, 'ja'), esc, SHOP['name'], org_node, BASE, TODAY, _ye['from'], _ye['to'],
+                             'オンラインのご注文は、' + YE_SHIP_START + 'から順に発送します。')
+print('[sale] /sale/ に並べた点数: %d' % SALE_COUNT)
+
 # ---------- 川越で古着屋を探している人向けの案内ページ（AI検索・検索エンジン対策 2026-10-06） ----------
 # AIや検索で「川越 古着屋」と聞かれたときに、そのまま答えになる文章を1ページにまとめる。
 # 他店との比較や「川越で一番」などの言い切りは書かない（景表法・事実確認できないため）。
@@ -3217,6 +3256,8 @@ if old_sold:   # S-1201-03：売れて30日を過ぎた商品の一覧
     pages += ['/sold/']
 if CUSTOM_ENABLED:   # カスタムプリント注文ページ（受付が始まってから＝enabled のときだけ検索に出す）
     pages += ['/custom/']
+if SALE_COUNT:   # 2026-12-11 歳末セールの一覧（期間中だけ）
+    pages += ['/sale/']
 pages += blog_urls   # ブログのページ
 write('/robots.txt', f'''# 小判鮫 公式サイト：検索エンジン・AI検索のどちらにも公開
 User-agent: *
