@@ -1656,14 +1656,19 @@ def drawer_html(lang):
 <nav class="drawer" id="drawer" aria-label="{t['menu']}" aria-hidden="true">
   <div class="dh"><b>小判鮫</b><button type="button" class="x" id="drawerx">{t['menu_close']}</button></div>
   <h3>{t['menu_cats']}</h3>
-  <ul><li><a href="{P}/#list" data-cat="">{t['menu_all']}<small>{n_all}</small></a></li>{cats}</ul>
+  <ul>{SALE_MENU_LI}<li><a href="{P}/#list" data-cat="">{t['menu_all']}<small>{n_all}</small></a></li>{cats}</ul>
   <h3>{t['menu_more']}</h3>
   <ul>{more}</ul>
 </nav>
 <script>
 (function(){{
   var b=document.getElementById('menubtn'),d=document.getElementById('drawer'),bg=document.getElementById('drawerbg'),x=document.getElementById('drawerx');
-  function open(){{d.classList.add('open');d.setAttribute('aria-hidden','false');bg.hidden=false;b.setAttribute('aria-expanded','true');var a=d.querySelector('a');if(a)a.focus();}}
+  // 2026-12-11 メニューの書体（Libre Franklin＋Noto Sans JP・太さ500と700だけ）は、メニューを開こうとした時に初めて読み込む（開かない人には1バイトも増やさない）
+  var fl=0;function fonts(){{if(fl)return;fl=1;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700&family=Noto+Sans+JP:wght@500;700&display=swap';document.head.appendChild(l);}}
+  ['pointerdown','touchstart','mouseenter','focus'].forEach(function(ev){{b.addEventListener(ev,fonts,{{passive:true}});}});
+  // SALE 枠：セールの終わり（12/31 の終わり）を過ぎていたら、再生成を待たずに隠す
+  var sl=d.querySelector('a.dsale');if(sl&&Date.now()>=+sl.getAttribute('data-until'))sl.parentNode.hidden=true;
+  function open(){{fonts();d.classList.add('open');d.setAttribute('aria-hidden','false');bg.hidden=false;b.setAttribute('aria-expanded','true');var a=d.querySelector('a');if(a)a.focus();}}
   function close(){{d.classList.remove('open');d.setAttribute('aria-hidden','true');bg.hidden=true;b.setAttribute('aria-expanded','false');}}
   b.addEventListener('click',function(){{d.classList.contains('open')?close():open();}});
   x.addEventListener('click',function(){{close();b.focus();}}); bg.addEventListener('click',close);
@@ -1759,6 +1764,18 @@ footer.site{font-size:13px}
 .drawer h3,.days .today,.tag,.card .pr small,.catrow button small{font-size:12px}
 @media(max-width:639px){.tile .tt i{font-size:12px;padding:8px 14px}}
 """
+# 2026-12-11 サイドメニュー（ハンバーガーで開く一覧）だけの書体：細くて読みにくい → MoMA のサイトの雰囲気に寄せる（MoMA Sans は専用で使えないので代わりに英字 Libre Franklin・日本語 Noto Sans JP）。
+# 項目＝太さ500・字間.02em・#111／見出し＝太さ700・#555（大きさは上の A11Y_CSS の12px＝12px 未満にしない決まりのまま）／件数＝太さ500・#666。SALE 枠＝黒地・白文字・太さ700（赤は使わない）。
+# サイトのほかの部分（--gothic など）は変えない。フォントの読み込みは drawer_html の中（開こうとした時だけ）。
+DRAWER_CSS = """
+.drawer{font-family:"Libre Franklin","Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
+.drawer h3{font-weight:700;letter-spacing:.04em;color:#555}
+.drawer li a{font-weight:500;letter-spacing:.02em;color:#111}
+.drawer li a small{font-weight:500;letter-spacing:.02em;color:#666}
+.drawer li a.dsale{background:#111;color:#fff;font-weight:700;letter-spacing:.08em;padding:12px 14px;border-bottom:0;margin-bottom:6px}
+.drawer li a.dsale small{color:#fff;font-weight:700}
+.drawer li a.dsale:hover{color:#fff;opacity:.85}
+"""
 # 2026-10-21 お知らせ欄（トップの営業日の下・/news/）。見出しは既存の .sec-head h2 と同じ見た目にそろえる
 # 2026-10-23 メニューを分かりやすく（スマホの文字タブ・3列のフッター・トップのブログ欄・ブログ一覧の見出し・WSの準備中）
 NAV_CSS = """
@@ -1846,7 +1863,7 @@ ZOOM_CSS = """
 """
 import site_extras as KX   # 2026-10-31 お気に入り＋比較・店頭で見たい・手持ちの服と比べる（中身は tools/site_extras.py）
 KX.TR = tr   # 2026-12-05 足した言語（/th/・/zh-tw/）で、site_extras の中の英語の文も訳す
-write('/assets/site.css', CSS.strip() + '\n' + A11Y_CSS.strip() + '\n' + NEWS_CSS.strip() + '\n' + BLOG_CSS.strip() + '\n' + NAV_CSS.strip() + '\n' + ZOOM_CSS.strip() + '\n' + KX.EXTRAS_CSS.strip() + '\n' + I18N.EXTRA_CSS)
+write('/assets/site.css', CSS.strip() + '\n' + A11Y_CSS.strip() + '\n' + NEWS_CSS.strip() + '\n' + BLOG_CSS.strip() + '\n' + NAV_CSS.strip() + '\n' + DRAWER_CSS.strip() + '\n' + ZOOM_CSS.strip() + '\n' + KX.EXTRAS_CSS.strip() + '\n' + I18N.EXTRA_CSS)
 
 # 2026-10-23 龍さん決定：トップにブログの新着3本を写真つきで出す（日本語だけ。ブログは日本語のみのため）
 def blog_top_html(lang, n=3):
@@ -1877,6 +1894,13 @@ def blog_top_html(lang, n=3):
 BLOG_SLUGS = {os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(ROOT, 'data/blog/posts/*.json'))}
 live = sorted([p for p in products if release(p) == 'live'], key=lambda p: str(p.get('published_date', '')), reverse=True)
 avail_live = [p for p in live if not is_sold(p)]
+# 2026-12-11 歳末セールの対象（/sale/ に並べる品）。サイドメニューの SALE 枠（drawer_html）がページを書く前に件数を知る必要があるので、ここで数える。
+# 「セール対象」の決め方は1つだけ：YE_SKU_RATES に載っていて・売れていない公開中の品で・値段が YE_PRICE_TABLE と合い・割引がつく品（tools/sale_page.py の collect）。
+import sale_page
+_ye = BF_SALES[-1]
+SALE_ITEMS = sale_page.collect(avail_live, YE_SKU_RATES, YE_PRICE_TABLE, is_sold, site_price)
+SALE_MENU_COUNT = sale_page.menu_count(SALE_ITEMS, TODAY, _ye['to'])            # 期間が過ぎたら 0
+SALE_MENU_LI = sale_page.menu_li(SALE_MENU_COUNT, _bf_ms(_ye['to']))            # 0 件なら空（枠を出さない）
 # 2026-12-02 S-1201-03：売れた商品の扱い（tools/sold_policy.py）。売れた日は data/sold_dates.json（ビルドが初めて sold を見た日を記録＝次の自動再生成のコミットに入る）。
 #   売れてから30日は一覧に SOLD のまま残す（1ページの30%まで・在庫ありの後ろ）。過ぎた物は /sold/ に移す（商品ページはそのまま・SoldOut）
 import sold_policy
@@ -2731,13 +2755,11 @@ hako_page.build(write, head, foot, SHOP['name'], HAKO_CFG)
 # ---------- 歳末セールの一覧 /sale/（2026-12-11・tools/sale_page.py）----------
 # 対象＝YE_SKU_RATES の品で売れていない物。割引後の値段は YE_PRICE_TABLE（カート 63c と同じ額）。期間は BF_SALES の歳末セールと同じ。
 # 12/31 23:59 を過ぎると、トップへ移すだけのページになる（ページ内の日付判定＋ビルド）。
-import sale_page
-_ye = BF_SALES[-1]
-SALE_ITEMS = sale_page.collect(avail_live, YE_SKU_RATES, YE_PRICE_TABLE, is_sold, site_price)
 SALE_COUNT = sale_page.build(write, head, foot, SALE_ITEMS, lambda p: card_image(thumb_src(p)), lambda p: disp_name(p, 'ja'),
                              lambda p: brand_disp(p, 'ja'), esc, SHOP['name'], org_node, BASE, TODAY, _ye['from'], _ye['to'],
                              'オンラインのご注文は、' + YE_SHIP_START + 'から順に発送します。')
-print('[sale] /sale/ に並べた点数: %d' % SALE_COUNT)
+print('[sale] /sale/ に並べた点数: %d（サイドメニューの SALE 枠: %s）' % (SALE_COUNT, ('%d 件で表示' % SALE_MENU_COUNT) if SALE_MENU_LI else '0 件なので出さない'))
+assert SALE_COUNT == SALE_MENU_COUNT, 'サイドメニューの SALE の件数と /sale/ の点数が食い違っています'
 
 # ---------- 川越で古着屋を探している人向けの案内ページ（AI検索・検索エンジン対策 2026-10-06） ----------
 # AIや検索で「川越 古着屋」と聞かれたときに、そのまま答えになる文章を1ページにまとめる。
@@ -3399,6 +3421,7 @@ def _refresh_stale_drawer_counts():
                     _d2 = re.sub(r'<li><a href="[^"]*" data-cat="new">(?:(?!</li>).)*</li>', '', _d2, flags=re.S)   # 新着が0点なら、メニューの「新着」を消す（作り直したページと同じ）
                     continue
                 _d2 = re.sub(r'(data-cat="' + re.escape(_cat) + r'">(?:(?!</a>).)*?<small>)\d+(</small>)', lambda m: m.group(1) + str(_cnt) + m.group(2), _d2, flags=re.S)
+            _d2 = sale_page.put_in_drawer(_d2, SALE_MENU_LI)   # 2026-12-11 SALE 枠も、いまの状態（出す・件数・消す）に合わせる
             if _d2 != _d:
                 open(_f, 'w', encoding='utf-8').write(_t[:_a] + _d2 + _t[_b:])
                 fixed.append(os.path.relpath(_f, ROOT))

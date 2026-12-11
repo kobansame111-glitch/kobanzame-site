@@ -14,6 +14,7 @@
 import datetime
 import json
 import math
+import re
 
 _JST = datetime.timezone(datetime.timedelta(hours=9))
 
@@ -82,6 +83,35 @@ def collect(products, rates, table, is_sold, site_price, log=print):
     items.sort(key=lambda it: str(it['p'].get('published_date', '')), reverse=True)
     items.sort(key=lambda it: -it['rate'])
     return items
+
+
+def menu_count(items, today, end):
+    """サイドメニュー（ハンバーガーで開く一覧）の SALE 枠に出す件数。
+    ＝ /sale/ に並べる点数（collect の答え）。期間が過ぎたら 0（end＝'2027-01-01 00:00' の日付部分以降なら 0。build() が /sale/ をトップへ移すのと同じ判定）。
+    0 のときはメニューに枠を出さない。ビルドのたびに数え直す（売れた品は products.json が sold になり、自動再生成で減る）。"""
+    return len(items) if today < end[:10] else 0
+
+
+def menu_li(count, until_ms):
+    """SALE 枠の <li>。黒地・白文字・太さ700（赤は使わない）。count が 0 以下なら空文字（＝枠を出さない）。
+    表記は日本語・英語とも SALE。押すと /sale/（日本語だけのページ。英語ページからもここへ飛ぶ）。
+    data-until：この時刻（日本時間 12/31 の終わり）を過ぎたら、再生成を待たずにページ側の JS が枠を隠す。"""
+    if not count or int(count) <= 0:
+        return ''
+    return ('<li class="dsale-li"><a class="dsale" href="/sale/" data-until="%d">SALE<small>%d</small></a></li>'
+            % (int(until_ms), int(count)))
+
+
+_OLD_LI = re.compile(r'<li class="dsale-li">.*?</li>', re.S)
+
+
+def put_in_drawer(drawer_html, li):
+    """作り直されない古いページのメニュー（<nav class="drawer">…）の SALE 枠を、いまの状態に合わせる。
+    いまある枠を消し、li が空でなければ「ジャンルで選ぶ」の一覧（最初の <ul>）の先頭に入れる。作り直したページと同じ形になる。"""
+    out = _OLD_LI.sub('', drawer_html)
+    if li:
+        out = out.replace('<ul>', '<ul>' + li, 1)
+    return out
 
 
 def _yen(n):
