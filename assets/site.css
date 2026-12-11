@@ -7,9 +7,9 @@
   --usu:#686868;       /* 補助の文字（白地でコントラスト5.6） */
   --line:#e2e2e2;      /* 罫線 */
   --sold:#c0392b;      /* SOLD（売れた印だけに使う） */
-  --mincho:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
-  --roman:"Libre Caslon Text","Zen Kaku Gothic New",serif;
-  --gothic:"Jost","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --mincho:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;   /* 2026-12-12 龍さん＋チャッピー：日本語は Noto Sans JP（癖が少なくスマホで読みやすい） */
+  --roman:"Libre Caslon Text","Noto Sans JP",serif;
+  --gothic:"Libre Franklin","Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;   /* 2026-12-12 英字の小見出し・ボタン・値段は Libre Franklin（古いアメリカの看板・印刷物の無骨さ。Jost は幾何学的で現代寄りだった） */
   --gutter:16px; color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -108,6 +108,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 @media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 20px}}
 .card{display:flex;flex-direction:column;gap:6px;min-width:0;text-decoration:none}
 .card .ph{position:relative;background:var(--susu);aspect-ratio:4/5;overflow:hidden}
+.pr,.price,.bar b,.sl-pr,#carttotal{font-variant-numeric:lining-nums tabular-nums}   /* 2026-12-12 値段の数字の幅をそろえる（チャッピー案） */
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,opacity .3s}
 .card:hover .ph img{transform:scale(1.025)}
 .tag{position:absolute;right:0;top:0;background:var(--sumi);color:var(--kin);font-size:11px;letter-spacing:.12em;padding:4px 10px;border-left:1px solid var(--kin);border-bottom:1px solid var(--kin)}
@@ -389,17 +390,17 @@ footer.site{font-size:13px}
 .newslist p{margin:0;overflow-wrap:anywhere}
 .newsnone{font-size:14px;color:var(--usu);padding:14px 0}
 .util .nb b{font-weight:600}
-.newtag{position:absolute;left:8px;top:8px;background:var(--kin);color:#fff;font-family:var(--gothic);font-size:10.5px;font-weight:600;letter-spacing:.14em;padding:3px 8px}
+.newtag{position:absolute;right:6px;top:6px;background:var(--kin);color:#fff;font-family:var(--gothic);font-size:10.5px;font-weight:600;letter-spacing:.08em;padding:3px 6px}
 /* ---------- ブログ ---------- */
 .blog-main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
 .blog-article{margin-top:24px}
 .blog-header{margin-bottom:32px}
-.blog-header time{font-family:'Jost',sans-serif;font-size:.85rem;color:var(--usu);letter-spacing:.04em}
-.blog-header h1{font-family:'Libre Caslon Text','Zen Kaku Gothic New',serif;font-size:1.6rem;line-height:1.5;margin:.4em 0 .3em;color:var(--kinari)}
+.blog-header time{font-family:'Libre Franklin',sans-serif;font-size:.85rem;color:var(--usu);letter-spacing:.04em}
+.blog-header h1{font-family:'Libre Caslon Text','Noto Sans JP',serif;font-size:1.6rem;line-height:1.5;margin:.4em 0 .3em;color:var(--kinari)}
 .blog-header .blog-author{font-size:.85rem;color:var(--usu)}
 .blog-teaser,.blog-body{font-size:1rem;line-height:1.85;color:var(--kinari)}
 .blog-teaser p,.blog-body p{margin:1.2em 0}
-.blog-teaser h2,.blog-body h2{font-family:'Libre Caslon Text','Zen Kaku Gothic New',serif;font-size:1.25rem;margin:2em 0 .6em;border-bottom:1px solid var(--line);padding-bottom:.3em}
+.blog-teaser h2,.blog-body h2{font-family:'Libre Caslon Text','Noto Sans JP',serif;font-size:1.25rem;margin:2em 0 .6em;border-bottom:1px solid var(--line);padding-bottom:.3em}
 .blog-teaser h3,.blog-body h3{font-size:1.1rem;margin:1.6em 0 .4em}
 .blog-paywall{background:var(--susu);border-radius:8px;padding:24px;margin:2em 0;text-align:center;color:var(--usu)}
 .blog-photo{margin:1.5em 0}
@@ -421,7 +422,7 @@ footer.site{font-size:13px}
 .blog-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.06)}
 .blog-card-img img{width:100%;height:200px;object-fit:cover;display:block}
 .blog-card-body{padding:16px}
-.blog-card-body time{font-family:'Jost',sans-serif;font-size:.78rem;color:var(--usu)}
+.blog-card-body time{font-family:'Libre Franklin',sans-serif;font-size:.78rem;color:var(--usu)}
 .blog-card-body h2{font-size:1.05rem;line-height:1.4;margin:.3em 0;color:var(--kinari)}
 .blog-card-body p{font-size:.85rem;color:var(--usu);line-height:1.5;margin:.3em 0 0}
 .blog-card-tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
@@ -533,7 +534,7 @@ table.cmp th:first-child{color:var(--usu);font-weight:500;white-space:nowrap;wid
 #cmphint.warn{color:var(--kin)}
 .favgone{font-size:13px;color:var(--usu);margin:0 0 8px}
 .favcell.gone{border:1px dashed var(--line);padding:12px;justify-content:space-between}
-html:lang(th){--mincho:"Noto Sans Thai","Sarabun","Leelawadee UI","Thonburi",system-ui,sans-serif;--gothic:"Jost","Noto Sans Thai","Sarabun","Leelawadee UI","Thonburi",system-ui,sans-serif}
-html:lang(zh-TW){--mincho:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--gothic:"Jost","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+html:lang(th){--mincho:"Noto Sans Thai","Sarabun","Leelawadee UI","Thonburi",system-ui,sans-serif;--gothic:"Libre Franklin","Noto Sans Thai","Sarabun","Leelawadee UI","Thonburi",system-ui,sans-serif}
+html:lang(zh-TW){--mincho:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--gothic:"Libre Franklin","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 @media(max-width:760px){html:lang(th) .hnav .lang a,html:lang(zh-TW) .hnav .lang a{padding:4px 5px;font-size:11px;letter-spacing:0}}
 @media(max-width:370px){html:lang(th) .logo .wm,html:lang(zh-TW) .logo .wm{display:none}}
