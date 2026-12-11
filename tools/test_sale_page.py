@@ -107,7 +107,7 @@ d2 = sp.put_in_drawer(d1, sp.menu_li(3, UNTIL))
 check('差し替え：すでに枠があれば件数だけ直る（二重にならない）', [d2.count('dsale-li'), '<small>3</small></a></li><li><a href="/#list"' in d2], [1, True])
 check('差し替え：0 件なら枠が消えて、元の形に戻る', sp.put_in_drawer(d2, ''), DR)
 # build_site.py 側のつなぎ（ソースの文字列で確かめる）：メニューに枠を入れる・CSS・件数の突き合わせ
-check('build_site.py：メニューの先頭に SALE 枠・/sale/ の点数と件数を突き合わせる', ['<ul>{SALE_MENU_LI}<li>' in src, 'assert SALE_COUNT == SALE_MENU_COUNT' in src], [True, True])
+check('build_site.py：メニューの先頭に SALE 枠・/sale/ の点数と件数を突き合わせる', ['<ul>{SALE_MENU_LI}<li>' in src, 'SALE_COUNT != SALE_MENU_COUNT' in src and 'assert SALE_COUNT' not in src], [True, True])
 m = re.search(r'DRAWER_CSS = """(.*?)"""', src, re.S).group(1)
 check('CSS：項目 500・字間 .02em・#111／見出し 700・#555／件数 500・#666', ['li a{font-weight:500;letter-spacing:.02em;color:#111}' in m, 'h3{font-weight:700;letter-spacing:.04em;color:#555}' in m, 'small{font-weight:500;letter-spacing:.02em;color:#666}' in m], [True, True, True])
 check('CSS：SALE は黒地・白文字・700で、赤を使わない', ['background:#111;color:#fff;font-weight:700' in m, 'red' in m.lower(), 'b3261e' in m.lower()], [True, False, False])

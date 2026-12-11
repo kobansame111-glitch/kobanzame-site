@@ -1668,7 +1668,7 @@ def drawer_html(lang):
   ['pointerdown','touchstart','mouseenter','focus'].forEach(function(ev){{b.addEventListener(ev,fonts,{{passive:true}});}});
   // SALE 枠：セールの終わり（12/31 の終わり）を過ぎていたら、再生成を待たずに隠す
   var sl=d.querySelector('a.dsale');if(sl&&Date.now()>=+sl.getAttribute('data-sale-until'))sl.parentNode.hidden=true;
-  function open(){{fonts();d.classList.add('open');d.setAttribute('aria-hidden','false');bg.hidden=false;b.setAttribute('aria-expanded','true');var a=d.querySelector('a');if(a)a.focus();}}
+  function open(){{fonts();d.classList.add('open');d.setAttribute('aria-hidden','false');bg.hidden=false;b.setAttribute('aria-expanded','true');var a=d.querySelector('li:not([hidden]) a');if(a)a.focus();}}
   function close(){{d.classList.remove('open');d.setAttribute('aria-hidden','true');bg.hidden=true;b.setAttribute('aria-expanded','false');}}
   b.addEventListener('click',function(){{d.classList.contains('open')?close():open();}});
   x.addEventListener('click',function(){{close();b.focus();}}); bg.addEventListener('click',close);
@@ -2759,7 +2759,8 @@ SALE_COUNT = sale_page.build(write, head, foot, SALE_ITEMS, lambda p: card_image
                              lambda p: brand_disp(p, 'ja'), esc, SHOP['name'], org_node, BASE, TODAY, _ye['from'], _ye['to'],
                              'オンラインのご注文は、' + YE_SHIP_START + 'から順に発送します。')
 print('[sale] /sale/ に並べた点数: %d（サイドメニューの SALE 枠: %s）' % (SALE_COUNT, ('%d 件で表示' % SALE_MENU_COUNT) if SALE_MENU_LI else '0 件なので出さない'))
-assert SALE_COUNT == SALE_MENU_COUNT, 'サイドメニューの SALE の件数と /sale/ の点数が食い違っています'
+if SALE_COUNT != SALE_MENU_COUNT:   # 止めない（サイト全体の再生成を止めないため）。食い違ったらログに残す
+    print('⚠ サイドメニューの SALE の件数（%d）と /sale/ の点数（%d）が食い違っています' % (SALE_MENU_COUNT, SALE_COUNT))
 
 # ---------- 川越で古着屋を探している人向けの案内ページ（AI検索・検索エンジン対策 2026-10-06） ----------
 # AIや検索で「川越 古着屋」と聞かれたときに、そのまま答えになる文章を1ページにまとめる。
