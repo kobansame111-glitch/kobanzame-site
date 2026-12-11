@@ -79,6 +79,7 @@ COMPOSED = (
     'Domestic shipping included. Dispatched from our Kawagoe shop within 3 days of payment (closed Mondays). As these are one-of-a-kind vintage items, we do not accept returns for change of mind. If the item differs significantly from the description or we sent the wrong item, email us within 4 days of arrival.',
     'Shown on each item page including tax. Online prices may differ from the price tags in the shop. We sell at the price shown on the item page at the time of your order.',
     'Workshops (booking soon) (English)',
+    'Workshops (English)',   # 2026-12-12 予約の受付が始まった後のメニューの文字（WS_BOOKING が True のとき）
 )
 for L in I.EXTRA_LANGS:
     print('\n[%s]' % L)
