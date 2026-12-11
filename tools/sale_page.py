@@ -113,6 +113,14 @@ STYLE = ('<style>'
          '.sl-now{color:#b3261e;font-weight:700}'
          '.sl-off{display:inline-block;background:#b3261e;color:#fff;border-radius:3px;padding:1px 6px;font-size:11px;margin-left:6px;font-weight:700;vertical-align:middle}'
          '.sl-reg{display:none}'
+         '.sl-hd{color:#b3261e}'
+         '.sl-jumps{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 18px}'
+         '.sl-jump{display:inline-flex;align-items:baseline;gap:6px;background:#b3261e;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.06em;padding:8px 14px;border-radius:4px;font-size:14px}'
+         '.sl-jump small{font-weight:600;font-size:11px;opacity:.9}'
+         '.sl-sec{margin:0 0 26px;scroll-margin-top:80px}'
+         '.sl-h2{display:flex;align-items:baseline;gap:10px;margin:8px 0 12px;padding:0 0 6px;border-bottom:2px solid #b3261e;color:#b3261e;font-size:20px;letter-spacing:.08em;font-family:var(--roman,"Libre Caslon Text",serif)}'
+         '.sl-h2 small{font-size:12px;color:#6b5847;font-weight:600;letter-spacing:.04em}'
+         '.sl-sec[hidden],.sl-jump[hidden]{display:none}'
          # 始まる前（JS が body に sl-pre を付ける）：割引後の値段・印・取り消し線は隠し、今の値段だけを普通に出す
          'body.sl-pre .sl-pre-note{display:block}'
          'body.sl-pre .sl-was,body.sl-pre .sl-now,body.sl-pre .sl-off{display:none}'
@@ -133,6 +141,9 @@ def script(start_ms, end_ms):
             'var cs=document.querySelectorAll(".sl-card"),left=0;'
             'for(var i=0;i<cs.length;i++){if(sold[cs[i].getAttribute("data-sku")]){cs[i].remove();}else{left++;}}'
             'var c=document.getElementById("sl-count");if(c)c.textContent=left+"点";'
+            'var ss=document.querySelectorAll(".sl-sec");for(var k=0;k<ss.length;k++){var m=ss[k].querySelectorAll(".sl-card").length,r=ss[k].getAttribute("data-rate"),'
+            'h=ss[k].querySelector(".sl-n"),jb=document.querySelector(\'.sl-jump[href="#off\'+r+\'"]\');if(h)h.textContent=m+"点";'
+            'if(jb){var js=jb.querySelector("small");if(js)js.textContent=m+"点";jb.hidden=!m;}ss[k].hidden=!m;}'
             'var e=document.getElementById("sl-empty");if(e&&!left)e.hidden=false;'
             '}).catch(function(){});})();</script>') % (start_ms, end_ms)
 
@@ -161,7 +172,18 @@ def build(write, head, foot, items, thumb, name_of, brand_of, esc, shop_name, or
     ld = {'@context': 'https://schema.org', '@graph': [org_node(), {
         '@type': 'CollectionPage', 'name': 'YEAR END SALE', 'url': base + path, 'inLanguage': 'ja',
         'mainEntity': {'@type': 'ItemList', 'itemListElement': elems}}]}
-    cards = '\n'.join(card(it, thumb, name_of, brand_of, esc) for it in items)
+    # 2026-12-12 龍さん：パーセンテージごとに分ける（30%OFF の棚・15%OFF の棚）。棚の頭に見出しと点数、ページの上に棚へ飛ぶボタン
+    rates = []
+    for it in items:
+        if it['rate'] not in rates:
+            rates.append(it['rate'])
+    jump = ''.join('<a class="sl-jump" href="#off%d">%d%%OFF<small>%d点</small></a>' % (r, r, len([1 for it in items if it['rate'] == r])) for r in rates)
+    cards = '\n'.join(
+        '  <section class="sl-sec" id="off%d" data-rate="%d"><h2 class="sl-h2">%d%%OFF<small class="sl-n">%d点</small></h2>\n'
+        '  <div class="grid">\n%s\n  </div></section>' % (
+            r, r, r, len([1 for it in items if it['rate'] == r]),
+            '\n'.join(card(it, thumb, name_of, brand_of, esc) for it in items if it['rate'] == r))
+        for r in rates)
     title = 'YEAR END SALE｜セール品の一覧｜' + shop_name
     desc = '小判鮫のオンラインストア YEAR END SALE。12/12〜12/31、対象の一点ものが最大30%OFF。割引率の大きい順に並べています。'
     body = (STYLE + '<main class="wrap">\n'
@@ -170,10 +192,11 @@ def build(write, head, foot, items, thumb, name_of, brand_of, esc, shop_name, or
             '  <p class="sl-lead"><b>12/12（土）〜12/31（木）</b>　対象の一点ものが最大30%%OFF（割引率の大きい順）。</p>\n'
             '  <p class="sl-ship">%s</p>\n'
             '  <p class="sl-pre-note">12/12（土）0:00 からセール価格になります。いまは通常の値段で表示しています。</p>\n'
-            '  <div class="grid" id="grid">\n%s\n  </div>\n'
+            '  <nav class="sl-jumps" aria-label="割引率">%s</nav>\n'
+            '  <div id="grid">\n%s\n  </div>\n'
             '  <p id="sl-empty" class="sl-lead" hidden>セール品はすべて売れました。新しい入荷は<a href="/journal/">商品一覧</a>をご覧ください。</p>\n'
             '  <p class="sl-note">表示の値段は税込・送料込みです。割引後の金額は、お支払い画面（Square）の金額と同じです。100円単位の切り上げやお店の下限があるため、割引率は品ごとに少し異なります。'
             'すべて一点ものです。売れた品は自動で消えます。</p>\n'
-            '  <div style="height:72px"></div>\n</main>\n') % (len(items), ship_line, cards)
+            '  <div style="height:72px"></div>\n</main>\n') % (len(items), ship_line, jump, cards)
     write(path + 'index.html', head('ja', title, desc, path, extra_ld=ld) + body + script(jst_ms(start), jst_ms(end)) + foot('ja'))
     return len(items)
