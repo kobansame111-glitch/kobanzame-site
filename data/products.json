@@ -777,7 +777,7 @@
   "published_date": "2026-10-04",
   "prices": {
    "store": 54800,
-   "site": 44500,
+   "site": 43900,
    "mercari": 62800
   },
   "price_rule": "店頭（Square登録価格）を正。2026-10-04 下書き作成時点",
@@ -842,9 +842,9 @@
   "genre": "acc",
   "genre_by": "manual-photo-2026-10-08",
   "price_ai": {
-   "at": "2026-11-27",
-   "from": 49400,
-   "to": 44500,
+   "at": "2026-12-12",
+   "from": 44500,
+   "to": 43900,
    "by": "pl_76"
   }
  },
@@ -1268,7 +1268,7 @@
   "published_date": "2026-10-04",
   "prices": {
    "store": 2000,
-   "site": 1700,
+   "site": 1600,
    "mercari": 2480
   },
   "price_rule": "店頭（Square登録価格）を正。2026-10-04 下書き作成時点",
@@ -1332,9 +1332,9 @@
   "genre": "other",
   "genre_by": "manual-photo-2026-10-08",
   "price_ai": {
-   "at": "2026-11-27",
-   "from": 1800,
-   "to": 1700,
+   "at": "2026-12-12",
+   "from": 1700,
+   "to": 1600,
    "by": "pl_76"
   }
  },
@@ -1434,7 +1434,7 @@
   "published_date": "2026-10-04",
   "prices": {
    "store": 12800,
-   "site": 10500,
+   "site": 10300,
    "mercari": 14880
   },
   "price_rule": "店頭（Square登録価格）を正。2026-10-04 下書き作成時点",
@@ -1502,9 +1502,9 @@
   "genre": "tops",
   "genre_by": "manual-photo-2026-10-08",
   "price_ai": {
-   "at": "2026-11-27",
-   "from": 11600,
-   "to": 10500,
+   "at": "2026-12-12",
+   "from": 10500,
+   "to": 10300,
    "by": "pl_76"
   }
  },
@@ -2380,7 +2380,7 @@
   "published_date": "2026-10-04",
   "prices": {
    "store": 16800,
-   "site": 13700,
+   "site": 13500,
    "mercari": 14800
   },
   "price_rule": "店頭（Square登録価格）を正。2026-10-04 下書き作成時点",
@@ -2450,9 +2450,9 @@
   "genre": "tops",
   "genre_by": "manual-photo-2026-10-08",
   "price_ai": {
-   "at": "2026-11-27",
-   "from": 15200,
-   "to": 13700,
+   "at": "2026-12-12",
+   "from": 13700,
+   "to": 13500,
    "by": "pl_76"
   }
  },
@@ -2470,7 +2470,7 @@
   "published_date": "2026-10-04",
   "prices": {
    "store": 12800,
-   "site": 10500,
+   "site": 10300,
    "mercari": 14200
   },
   "price_rule": "店頭（Square登録価格）を正。2026-10-04 下書き作成時点",
@@ -2539,9 +2539,9 @@
   "genre": "tops",
   "genre_by": "manual-photo-2026-10-08",
   "price_ai": {
-   "at": "2026-11-27",
-   "from": 11600,
-   "to": 10500,
+   "at": "2026-12-12",
+   "from": 10500,
+   "to": 10300,
    "by": "pl_76"
   }
  },
@@ -2887,7 +2887,7 @@
   "published_date": "2026-10-04",
   "prices": {
    "store": 62800,
-   "site": 51000,
+   "site": 50300,
    "mercari": 69980
   },
   "price_rule": "店頭（Square登録価格）を正。2026-10-04",
@@ -2950,9 +2950,9 @@
   "genre": "acc",
   "genre_by": "manual-photo-2026-10-08",
   "price_ai": {
-   "at": "2026-11-27",
-   "from": 56600,
-   "to": 51000,
+   "at": "2026-12-12",
+   "from": 51000,
+   "to": 50300,
    "by": "pl_76"
   }
  },
@@ -14037,13 +14037,13 @@
    "back_i": 1,
    "front_url": "/assets/products/k11501/v2_front.jpg",
    "front_check": {
-    "brighten": 0.0,
+    "brighten": 0,
     "garment_l": 67.9,
     "bg": "normal"
    },
    "back_url": "/assets/products/k11501/v2_back.jpg",
    "back_check": {
-    "brighten": 0.0,
+    "brighten": 0,
     "garment_l": 67.1,
     "bg": "normal"
    }
@@ -14248,13 +14248,13 @@
    "back_i": 1,
    "front_url": "/assets/products/k11504/v2_front.jpg",
    "front_check": {
-    "brighten": 0.0,
+    "brighten": 0,
     "garment_l": 66.6,
     "bg": "normal"
    },
    "back_url": "/assets/products/k11504/v2_back.jpg",
    "back_check": {
-    "brighten": 0.0,
+    "brighten": 0,
     "garment_l": 65.9,
     "bg": "normal"
    }
@@ -14464,7 +14464,7 @@
    },
    "back_url": "/assets/products/k11175/v2_back.jpg",
    "back_check": {
-    "brighten": 0.0,
+    "brighten": 0,
     "garment_l": 73.3,
     "bg": "normal"
    }
