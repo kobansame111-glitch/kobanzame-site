@@ -13617,10 +13617,10 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-11",
   "links": {},
   "images": [
-   "/assets/products/k11590/01.jpg",
-   "/assets/products/k11590/02.jpg",
    "/assets/products/k11590/03.jpg",
    "/assets/products/k11590/04.jpg",
+   "/assets/products/k11590/01.jpg",
+   "/assets/products/k11590/02.jpg",
    "/assets/products/k11590/05.jpg",
    "/assets/products/k11590/06.jpg",
    "/assets/products/k11590/07.jpg",
@@ -13688,7 +13688,29 @@
    ],
    "approved_at": "2026-12-11"
   },
-  "gender_by": "写真の見立て：メンズ（サイズ10 1/2、ブーツのボリューム・木型からの判断）"
+  "gender_by": "写真の見立て：メンズ（サイズ10 1/2、ブーツのボリューム・木型からの判断）",
+  "images_orig": [
+   "/assets/products/k11590/01.jpg",
+   "/assets/products/k11590/02.jpg",
+   "/assets/products/k11590/03.jpg",
+   "/assets/products/k11590/04.jpg",
+   "/assets/products/k11590/05.jpg",
+   "/assets/products/k11590/06.jpg",
+   "/assets/products/k11590/07.jpg",
+   "/assets/products/k11590/08.jpg",
+   "/assets/products/k11590/09.jpg",
+   "/assets/products/k11590/10.jpg",
+   "/assets/products/k11590/11.jpg",
+   "/assets/products/k11590/12.jpg",
+   "/assets/products/k11590/13.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-11",
+   "front_i": 2,
+   "back_i": 3,
+   "front_error": "RuntimeError('仕上がり確認で不合格：背後に衣服や棚の表面が見えている')",
+   "back_error": "RuntimeError('仕上がり確認で不合格：部分的に背景の白塗りが残っており、靴の形状が欠損している。')"
+  }
  },
  {
   "sku": "K11599",
@@ -13710,12 +13732,12 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-11",
   "links": {},
   "images": [
+   "/assets/products/k11599/03.jpg",
+   "/assets/products/k11599/06.jpg",
    "/assets/products/k11599/01.jpg",
    "/assets/products/k11599/02.jpg",
-   "/assets/products/k11599/03.jpg",
    "/assets/products/k11599/04.jpg",
    "/assets/products/k11599/05.jpg",
-   "/assets/products/k11599/06.jpg",
    "/assets/products/k11599/07.jpg",
    "/assets/products/k11599/08.jpg",
    "/assets/products/k11599/09.jpg"
@@ -13776,7 +13798,25 @@
    ],
    "approved_at": "2026-12-11"
   },
-  "gender_by": "写真の見立て：メンズ（全体的なボリューム・サイズ感から）"
+  "gender_by": "写真の見立て：メンズ（全体的なボリューム・サイズ感から）",
+  "images_orig": [
+   "/assets/products/k11599/01.jpg",
+   "/assets/products/k11599/02.jpg",
+   "/assets/products/k11599/03.jpg",
+   "/assets/products/k11599/04.jpg",
+   "/assets/products/k11599/05.jpg",
+   "/assets/products/k11599/06.jpg",
+   "/assets/products/k11599/07.jpg",
+   "/assets/products/k11599/08.jpg",
+   "/assets/products/k11599/09.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-11",
+   "front_i": 2,
+   "back_i": 5,
+   "front_error": "RuntimeError('仕上がり確認で不合格：上部に切り取られたような不自然な背景が残っており、靴の履き口も欠損しています。')",
+   "back_error": "RuntimeError('仕上がり確認で不合格：確認の返事が読めない：{\"clean\": false, \"problem\": \"\\\\u80cc\\\\u666f\\\\u306e\\\\u524a\\\\u9664\\\\u30e1\\\\u30b3\\\\u30cb\\\\u3')"
+  }
  },
  {
   "sku": "K11613",
@@ -13798,14 +13838,14 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-11",
   "links": {},
   "images": [
-   "/assets/products/k11613/01.jpg",
    "/assets/products/k11613/02.jpg",
+   "/assets/products/k11613/08.jpg",
+   "/assets/products/k11613/01.jpg",
    "/assets/products/k11613/03.jpg",
    "/assets/products/k11613/04.jpg",
    "/assets/products/k11613/05.jpg",
    "/assets/products/k11613/06.jpg",
    "/assets/products/k11613/07.jpg",
-   "/assets/products/k11613/08.jpg",
    "/assets/products/k11613/09.jpg",
    "/assets/products/k11613/10.jpg",
    "/assets/products/k11613/11.jpg"
@@ -13867,6 +13907,26 @@
   "gender_by": "表記にメンズ・写真の見立て：メンズ（全体のボリューム・シルエット・サイズ感から判断）",
   "photo_rotate": {
    "11.jpg": 270
+  },
+  "images_orig": [
+   "/assets/products/k11613/01.jpg",
+   "/assets/products/k11613/02.jpg",
+   "/assets/products/k11613/03.jpg",
+   "/assets/products/k11613/04.jpg",
+   "/assets/products/k11613/05.jpg",
+   "/assets/products/k11613/06.jpg",
+   "/assets/products/k11613/07.jpg",
+   "/assets/products/k11613/08.jpg",
+   "/assets/products/k11613/09.jpg",
+   "/assets/products/k11613/10.jpg",
+   "/assets/products/k11613/11.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-11",
+   "front_i": 1,
+   "back_i": 7,
+   "front_error": "RuntimeError('仕上がり確認で不合格：確認の返事が読めない：{\"clean\": false, \"problem\": \"\\\\u80cc\\\\u666f\\\\u306e\\\\u5199\\\\u308a\\\\u8fbc\\\\u307f\\\\u3084\\\\u7')",
+   "back_error": "RuntimeError('仕上がり確認で不合格：上部の背景が切り抜かれており、ブーツの一部が欠損しています。')"
   }
  }
 ]
