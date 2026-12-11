@@ -220,9 +220,10 @@ BF_STYLE = ('<style>'
   '.bfpill[hidden]{display:none}'  # hidden 属性が効くように（author CSS の display が UA の [hidden] を上書きしてしまうため）
   '.bar .bfpill{display:block;margin:2px 0 0;padding:0;font-size:10px;width:max-content;max-width:100%;color:#b3261e;opacity:1}'   # 2026-11-20 画面下の購入バーでは値段の下に小さく
   '.bar .bfpill[hidden]{display:none}'
-  # 2026-12-12 龍さん：対象商品に分かりやすいラベル＝一覧の写真の左下に赤い「SALE ◯%OFF」（期間中・率のある品だけ。中身は JS が data-t の {r} を率に置き換える）
-  '.card .ph .bfbadge{position:absolute;left:8px;bottom:8px;margin:0;display:inline-block;width:auto;max-width:calc(100% - 16px);background:#b3261e;color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:2px;line-height:1.3;z-index:2}'
+  # 2026-12-12 龍さん：対象商品に分かりやすいラベル＝一覧の写真の左上（8:28 に左下から移動）に赤い「SALE ◯%OFF」（期間中・率のある品だけ。中身は JS が data-t の {r} を率に置き換える）
+  '.card .ph .bfbadge{position:absolute;left:6px;top:6px;margin:0;display:inline-block;width:auto;max-width:calc(100% - 64px);white-space:nowrap;background:#b3261e;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:3px 6px;border-radius:2px;line-height:1.3;z-index:2}'
   '.card .ph .bfbadge[hidden]{display:none}'
+  '.card .ph:has(.bfbadge:not([hidden])) .newtag{top:auto;bottom:6px}'   # SALE と NEW が両方ある品は、NEW を右下へ（狭いスマホで重ならない）
   '.bfred{color:#b3261e!important}'   # 上の指定と同じ強さで後ろの display:block が勝ち、割引が無い期間にも空の札が出るのを防ぐ（Codex P3）
   '.bfnote{margin:0 0 12px;padding:10px 12px;border:1px solid #b3261e;border-radius:8px;font-size:13px;line-height:1.7;font-weight:600;color:#b3261e}'
   '.bfnote[hidden]{display:none}'
@@ -1842,7 +1843,7 @@ NEWS_CSS = """
 .newslist p{margin:0;overflow-wrap:anywhere}
 .newsnone{font-size:14px;color:var(--usu);padding:14px 0}
 .util .nb b{font-weight:600}
-.newtag{position:absolute;left:8px;top:8px;background:var(--kin);color:#fff;font-family:var(--gothic);font-size:10.5px;font-weight:600;letter-spacing:.14em;padding:3px 8px}
+.newtag{position:absolute;right:6px;top:6px;background:var(--kin);color:#fff;font-family:var(--gothic);font-size:10.5px;font-weight:600;letter-spacing:.08em;padding:3px 6px}
 """
 # ブログのCSSを先に読み込む（build_blog.py は ROOT, BASE 等を参照するので、ここで import できる）
 from build_blog import BLOG_CSS
@@ -1949,7 +1950,7 @@ def card_html(p, lang, lazy=True, findable=False):
     w = body_width(p)
     sold = is_sold(p)
     lz = ' loading="lazy"' if lazy else ''
-    tag = '' if sold else f'<span class="tag">{t["one"]}</span>'
+    tag = ''   # 2026-12-12 龍さん：「1点限り」の札は出さない（今後も。古着はもともと一点物なので言わなくてよい）
     if not sold and is_new(p):   # 2026-10-22 龍さん：新着が分かるように（公開から NEW_DAYS 日以内）
         tag += '<span class="newtag">NEW</span>'
     wv = '' if w is None else f'{w:g}'
