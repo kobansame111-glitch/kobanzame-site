@@ -1099,9 +1099,9 @@ CSS = r'''
   --usu:#686868;       /* 補助の文字（白地でコントラスト5.6） */
   --line:#e2e2e2;      /* 罫線 */
   --sold:#c0392b;      /* SOLD（売れた印だけに使う） */
-  --mincho:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
-  --roman:"Libre Caslon Text","Zen Kaku Gothic New",serif;
-  --gothic:"Jost","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --mincho:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;   /* 2026-12-12 龍さん＋チャッピー：日本語は Noto Sans JP（癖が少なくスマホで読みやすい） */
+  --roman:"Libre Caslon Text","Noto Sans JP",serif;
+  --gothic:"Libre Franklin","Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;   /* 2026-12-12 英字の小見出し・ボタン・値段は Libre Franklin（古いアメリカの看板・印刷物の無骨さ。Jost は幾何学的で現代寄りだった） */
   --gutter:16px; color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -1200,6 +1200,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 @media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 20px}}
 .card{display:flex;flex-direction:column;gap:6px;min-width:0;text-decoration:none}
 .card .ph{position:relative;background:var(--susu);aspect-ratio:4/5;overflow:hidden}
+.pr,.price,.bar b,.sl-pr,#carttotal{font-variant-numeric:lining-nums tabular-nums}   /* 2026-12-12 値段の数字の幅をそろえる（チャッピー案） */
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,opacity .3s}
 .card:hover .ph img{transform:scale(1.025)}
 .tag{position:absolute;right:0;top:0;background:var(--sumi);color:var(--kin);font-size:11px;letter-spacing:.12em;padding:4px 10px;border-left:1px solid var(--kin);border-bottom:1px solid var(--kin)}
@@ -1601,7 +1602,7 @@ def head(lang, title, desc, path, og_type='website', image=None, extra_ld=None, 
 <link rel="canonical" href="{url}">
 {hreflang}<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{pc}
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Libre+Franklin:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="/assets/favicon-48.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 {jld(add_crumb_ld(ld, lang, title, path))}

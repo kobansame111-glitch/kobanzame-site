@@ -30,9 +30,9 @@ PRODUCT_KEYS = ('title', 'product_name', 'summary_points', 'lead', 'body_html', 
 # 足した言語の書体（そのスマホ・PC に入っている書体を使う。新しい書体は読み込まない）。日本語・英語のページには効かない
 EXTRA_CSS = (
     'html:lang(th){--mincho:"Noto Sans Thai","Sarabun","Leelawadee UI","Thonburi",system-ui,sans-serif;'
-    '--gothic:"Jost","Noto Sans Thai","Sarabun","Leelawadee UI","Thonburi",system-ui,sans-serif}\n'
+    '--gothic:"Libre Franklin","Noto Sans Thai","Sarabun","Leelawadee UI","Thonburi",system-ui,sans-serif}\n'
     'html:lang(zh-TW){--mincho:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;'
-    '--gothic:"Jost","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}\n'
+    '--gothic:"Libre Franklin","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}\n'
     # 2026-12-07 スマホ幅で言語ボタン4つが画面の右にはみ出し（横に約25px揺れる・「繁中」が切れる）たので、足した言語のページだけ詰める。
     # 幅370px以下（小さい Android）では、ロゴの文字（KOBANZAME）を隠して印だけにする。日本語・英語のページには効かない
     '@media(max-width:760px){html:lang(th) .hnav .lang a,html:lang(zh-TW) .hnav .lang a{padding:4px 5px;font-size:11px;letter-spacing:0}}\n'
