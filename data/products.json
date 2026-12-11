@@ -13593,5 +13593,274 @@
     "bg": "normal"
    }
   }
+ },
+ {
+  "sku": "K11590",
+  "slug": "k11590-baxter",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "1990〜2000年代頃 BAXTER レザー タン ウエスタンブーツ メンズ",
+  "product_name": "1990〜2000年代頃 BAXTER レザー タン ウエスタンブーツ メンズ",
+  "brand": "BAXTER",
+  "category": "メンズ／靴／ブーツ",
+  "material": "GAUCHO 380 LEATHER UPPER SYNTHETIC OUTSOLE",
+  "published_date": "2026-12-11",
+  "prices": {
+   "store": 22800,
+   "site": 22800,
+   "mercari": 25080
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-11",
+  "links": {},
+  "images": [
+   "/assets/products/k11590/01.jpg",
+   "/assets/products/k11590/02.jpg",
+   "/assets/products/k11590/03.jpg",
+   "/assets/products/k11590/04.jpg",
+   "/assets/products/k11590/05.jpg",
+   "/assets/products/k11590/06.jpg",
+   "/assets/products/k11590/07.jpg",
+   "/assets/products/k11590/08.jpg",
+   "/assets/products/k11590/09.jpg",
+   "/assets/products/k11590/10.jpg",
+   "/assets/products/k11590/11.jpg",
+   "/assets/products/k11590/12.jpg",
+   "/assets/products/k11590/13.jpg"
+  ],
+  "thumb": "/assets/products/k11590/thumb.jpg",
+  "summary_text": "BAXTERのペコスブーツ。タン／キャメルブラウンのレザーアッパーに、使い込まれた風合いがしっかり乗った一足です。",
+  "summary_points": [
+   "タン／キャメルブラウン（無地）のウエスタンブーツ（ペコスブーツ）（ブランド：BAXTER）",
+   "素材：GAUCHO 380 LEATHER UPPER SYNTHETIC OUTSOLE"
+  ],
+  "lead": "",
+  "body_html": "<p>- 1990〜2000年代頃 BAXTER ウエスタンブーツ<br>- Quality：GAUCHO 380 LEATHER UPPER SYNTHETIC OUTSOLE<br>- Color：タン／キャメルブラウン（無地）</p><p>BAXTERのウエスタンブーツです。</p><h2>状態</h2><p>状態：全体的に使用感あり。アッパー各所に細かいスクラッチ・擦れ・シワ多数。つま先周辺に汚れ・傷あり。ソール摩耗は軽度〜中程度。。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "BAXTER"
+   ],
+   [
+    "タグの表記",
+    "BAXTER（バックストラップ内側タグ・インソール刻印）"
+   ],
+   [
+    "店頭での名前",
+    "Baxter Pecos Boots"
+   ],
+   [
+    "素材",
+    "GAUCHO 380 LEATHER UPPER SYNTHETIC OUTSOLE"
+   ],
+   [
+    "色",
+    "タン／キャメルブラウン（無地）"
+   ],
+   [
+    "原産国",
+    "MADE IN CHINA"
+   ],
+   [
+    "状態",
+    "全体的に使用感あり。アッパー各所に細かいスクラッチ・擦れ・シワ多数。つま先周辺に汚れ・傷あり。ソール摩耗は軽度〜中程度。"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "shoes",
+  "genre_by": "auto-keyword-2026-12-11",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-11",
+   "needs": [
+    "性別は自動判定：メンズ（写真の見立て：メンズ（サイズ10 1/2、ブーツのボリューム・木型からの判断））→ 違えばClaudeへ",
+    "ブランド欄は短い名前（BAXTER）にした。タグの表記の全文は仕様表「タグの表記」",
+    "実寸が無い（採寸の紙が読めていない）→ 仕様表のサイズ欄なし",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（shoes）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "写真の見立て：メンズ（サイズ10 1/2、ブーツのボリューム・木型からの判断）"
+ },
+ {
+  "sku": "K11599",
+  "slug": "k11599-toro-d-martinez",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "1990〜2000年代頃 TORO D Martinez ウエスタンブーツ",
+  "product_name": "1990〜2000年代頃 TORO D Martinez ウエスタンブーツ",
+  "brand": "TORO D Martinez",
+  "category": "メンズ／靴／ブーツ",
+  "material": "CORTE: VACUNO FORRO: CARNAZA SUELA: SINTETICA",
+  "published_date": "2026-12-11",
+  "prices": {
+   "store": 19800,
+   "site": 19800,
+   "mercari": 21780
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-11",
+  "links": {},
+  "images": [
+   "/assets/products/k11599/01.jpg",
+   "/assets/products/k11599/02.jpg",
+   "/assets/products/k11599/03.jpg",
+   "/assets/products/k11599/04.jpg",
+   "/assets/products/k11599/05.jpg",
+   "/assets/products/k11599/06.jpg",
+   "/assets/products/k11599/07.jpg",
+   "/assets/products/k11599/08.jpg",
+   "/assets/products/k11599/09.jpg"
+  ],
+  "thumb": "/assets/products/k11599/thumb.jpg",
+  "summary_text": "TORO D Martinezの刻印入り、牛革アッパーのブラックペコスブーツ。メキシコ・レオンで作られたことが素材表記から確認できます。使用感のある風合いがそのまま持ち味になっています。",
+  "summary_points": [
+   "ブラック無地のウエスタンブーツ（ペコスブーツ／ワークブーツ）（ブランド：TORO D Martinez）",
+   "素材：CORTE: VACUNO FORRO: CARNAZA SUELA: SINTETICA",
+   "実寸 全長31.5cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- 1990〜2000年代頃 TORO D Martinez ウエスタンブーツ<br>- Quality：CORTE: VACUNO FORRO: CARNAZA SUELA: SINTETICA<br>- Color：ブラック無地<br>- Size：全長31.5cm</p><p>TORO D Martinezのウエスタンブーツです。</p><h2>状態</h2><p>状態：ヒール部分のソールに若干の剥離・擦れあり。シャフト（筒部分）上端の内側ライニング素材がほつれ・破れあり。アッパー全体に使用感による細かいシワ・擦れあり。全体的には着用可能なコンディション。。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "TORO D Martinez"
+   ],
+   [
+    "店頭での名前",
+    "Toro D'Martinez Pecos Boots Made in Mexico"
+   ],
+   [
+    "素材",
+    "CORTE: VACUNO FORRO: CARNAZA SUELA: SINTETICA"
+   ],
+   [
+    "色",
+    "ブラック無地"
+   ],
+   [
+    "サイズ",
+    "実寸 全長31.5cm"
+   ],
+   [
+    "原産国",
+    "HECHO EN LEON, GTO. MEXICO"
+   ],
+   [
+    "状態",
+    "ヒール部分のソールに若干の剥離・擦れあり。シャフト（筒部分）上端の内側ライニング素材がほつれ・破れあり。アッパー全体に使用感による細かいシワ・擦れあり。全体的には着用可能なコンディション。"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "shoes",
+  "genre_by": "auto-keyword-2026-12-11",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-11",
+   "needs": [
+    "性別は自動判定：メンズ（写真の見立て：メンズ（全体的なボリューム・サイズ感から））→ 違えばClaudeへ",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（shoes）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "写真の見立て：メンズ（全体的なボリューム・サイズ感から）"
+ },
+ {
+  "sku": "K11613",
+  "slug": "k11613-frye",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "1970〜80年代頃 FRYE ブラック ハーネスブーツ メンズ",
+  "product_name": "1970〜80年代頃 FRYE ブラック ハーネスブーツ メンズ",
+  "brand": "FRYE",
+  "category": "メンズ／靴／ブーツ",
+  "material": "",
+  "published_date": "2026-12-11",
+  "prices": {
+   "store": 17800,
+   "site": 17800,
+   "mercari": 19580
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-11",
+  "links": {},
+  "images": [
+   "/assets/products/k11613/01.jpg",
+   "/assets/products/k11613/02.jpg",
+   "/assets/products/k11613/03.jpg",
+   "/assets/products/k11613/04.jpg",
+   "/assets/products/k11613/05.jpg",
+   "/assets/products/k11613/06.jpg",
+   "/assets/products/k11613/07.jpg",
+   "/assets/products/k11613/08.jpg",
+   "/assets/products/k11613/09.jpg",
+   "/assets/products/k11613/10.jpg",
+   "/assets/products/k11613/11.jpg"
+  ],
+  "thumb": "/assets/products/k11613/thumb.jpg",
+  "summary_text": "FRYEのヴィンテージハーネスブーツ。",
+  "summary_points": [
+   "ブラック（無地）のハーネスブーツ（バイカーブーツ）（ブランド：FRYE）",
+   "実寸 全長28cm・高さ35cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- 1970〜80年代頃 FRYE ハーネスブーツ<br>- Color：ブラック（無地）<br>- Size：全長28cm・高さ35cm（11くらいのサイズ感）</p><p>FRYEのハーネスブーツです。</p><h2>状態</h2><p>状態：全体的に使用感・経年のシワあり、つま先部分に色褪せ・擦れ、ソールに磨耗あり（左右とも）、ハーネスストラップのリベット周辺に錆び・くすみあり。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "FRYE"
+   ],
+   [
+    "タグの表記",
+    "FRYE（ハーネスストラップに刻印確認）"
+   ],
+   [
+    "店頭での名前",
+    "Go West Long Work Boots"
+   ],
+   [
+    "色",
+    "ブラック（無地）"
+   ],
+   [
+    "サイズ",
+    "実寸 全長28cm・高さ35cm"
+   ],
+   [
+    "状態",
+    "全体的に使用感・経年のシワあり、つま先部分に色褪せ・擦れ、ソールに磨耗あり（左右とも）、ハーネスストラップのリベット周辺に錆び・くすみあり"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "shoes",
+  "genre_by": "auto-keyword-2026-12-11",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-11",
+   "needs": [
+    "性別は自動判定：メンズ（表記にメンズ・写真の見立て：メンズ（全体のボリューム・シルエット・サイズ感から判断））→ 違えばClaudeへ",
+    "値札の価格が読めない → KMS の 17,800 円（税別）で作った",
+    "ブランド欄は短い名前（FRYE）にした。タグの表記の全文は仕様表「タグの表記」",
+    "素材が確定していない（推定のまま or 不明）→ 仕様表に載せていない",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（shoes）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "表記にメンズ・写真の見立て：メンズ（全体のボリューム・シルエット・サイズ感から判断）",
+  "photo_rotate": {
+   "11.jpg": 270
+  }
  }
 ]
