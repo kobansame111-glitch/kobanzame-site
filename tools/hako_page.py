@@ -2,7 +2,10 @@
 """レンタルスペース「ハコ」の1枚ページ /hako/（2026-12-04 新規・仕様書08「ハコの1枚サイト」）
 
 材料：受付デスク「ハコ_インスタベース掲載文_下書きv1_2026-12-01」。中身は全部 data/hako.json。
-- ここ（コード）には、料金・設備・定員などの中身を書かない。data/hako.json に無い節は出さない。
+- ここ（コード）には、料金・設備などの中身を書かない。data/hako.json に無い節は出さない。
+- 定員は出さない（2026-12-04 オーナー「定員っていうのはなんだ…よくわかんない」→ 表示を外す。2026-12-07）。
+  data/hako.json に capacity が残っていても、ページには出さない。
+- 「ご利用について」（booking_notes・今は「1日1組」）と「運営」（operator・株式会社プラグ）を出す（2026-12-07）。
 - enabled が true でない間は、ページを作らない（公開はオーナーの OK のあと）。
 - 予約は、このページでは受けない。booking_url（https で始まる予約ページ）があれば、そこへのボタンを出す。
   無ければ「ご予約のページは準備中です。」と出す。支払い・個人情報の入力はこのページに無い。
@@ -72,7 +75,7 @@ def main_html(cfg):
     title = str(cfg.get('title') or '').strip()
     catch = str(cfg.get('catch') or '').strip()
     intro = ''.join(f'<p>{_esc(x)}</p>' for x in _texts(cfg.get('intro')))
-    cap = _texts(cfg.get('capacity'))
+    op = cfg.get('operator').strip() if isinstance(cfg.get('operator'), str) else ''
     url = booking_url(cfg)
     book = (f'<a class="btn kin hk-book" href="{_esc(url)}" target="_blank" rel="noopener">予約ページを開く</a>' if url
             else '<p class="hk-prep">ご予約のページは準備中です。</p>')
@@ -81,11 +84,12 @@ def main_html(cfg):
             + (f'<p class="hk-catch">{_esc(catch)}</p>' if catch else '')
             + intro
             + _list('料金', _texts(cfg.get('prices')))
+            + _list('ご利用について', _texts(cfg.get('booking_notes')))
             + _list('設備', _texts(cfg.get('equipment')))
-            + _list('定員', cap)
             + _list('使い方の例', _texts(cfg.get('uses')))
             + _list('アクセス・入り方', _texts(cfg.get('access')))
             + _list('ご利用のルール', _texts(cfg.get('rules')))
+            + (f'<h2>運営</h2><p class="hk-op">{_esc(op)}</p>' if op else '')
             + book + '</main>')
 
 
