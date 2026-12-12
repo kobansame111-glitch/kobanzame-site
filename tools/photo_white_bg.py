@@ -10,7 +10,7 @@
 使い方：
   python3 tools/photo_white_bg.py                 … products.json で使っている v2_ 写真を全部
   python3 tools/photo_white_bg.py --dry K11395    … 書き換えずに、見比べ画像だけ作る
-直した写真の一覧小さい版（thumb/v2_*.webp）は消す → 次のサイトづくりで白い背景で作り直される。
+直した写真の一覧小さい版（thumb/v2_*.webp）は消す → 作り直す（写真だけの変更ではサイトづくりが動かないので、12/12 は手で作り直して同じPRに入れた）。
 """
 import json, os, sys
 import numpy as np
