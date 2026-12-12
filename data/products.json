@@ -14987,6 +14987,22 @@
    ]
   },
   "gender_by": "アクセサリー・小物は性別なし",
-  "square_item_name": "Baroque/change bezel watch/quartz/7 bezels"
+  "square_item_name": "Baroque/change bezel watch/quartz/7 bezels",
+  "images_orig": [
+   "/assets/products/k11639/01.jpg",
+   "/assets/products/k11639/02.jpg",
+   "/assets/products/k11639/03.jpg",
+   "/assets/products/k11639/04.jpg",
+   "/assets/products/k11639/05.jpg",
+   "/assets/products/k11639/06.jpg",
+   "/assets/products/k11639/07.jpg",
+   "/assets/products/k11639/08.jpg",
+   "/assets/products/k11639/09.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-12",
+   "front_i": -1,
+   "back_i": -1
+  }
  }
 ]

@@ -4,9 +4,30 @@
  "site": "https://kobanzame-kawagoe.com/",
  "currency": "JPY",
  "note": "小判鮫（古着屋・埼玉県川越市）の公開中の商品の一覧です。商品はすべて一点ものです。\"availability\" が \"sold\" の品（status_label が SOLD）は売れていて買えません。価格は税込・送料込み（国内）の日本円です。",
- "count": 120,
- "in_stock_count": 93,
+ "count": 121,
+ "in_stock_count": 94,
  "items": [
+  {
+   "sku": "K11639",
+   "name": "【アクセサリー向け・不動】Baroque チェンジベゼル バングルウォッチ ゴールド（ベゼル7色付き）",
+   "brand": "Baroque",
+   "size": "",
+   "price_jpy_tax_incl": 7480,
+   "availability": "in_stock",
+   "status_label": "在庫あり（1点）",
+   "url": "https://kobanzame-kawagoe.com/journal/k11639-baroque-watch/",
+   "images": [
+    "https://kobanzame-kawagoe.com/assets/products/k11639/01.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11639/02.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11639/03.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11639/04.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11639/05.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11639/06.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11639/07.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11639/08.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11639/09.jpg"
+   ]
+  },
   {
    "sku": "K11590",
    "name": "1990〜2000年代頃 BAXTER レザー タン ウエスタンブーツ メンズ",
