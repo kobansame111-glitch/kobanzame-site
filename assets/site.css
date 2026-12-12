@@ -480,6 +480,7 @@ footer.site .fcols li a:hover{text-decoration:underline}
 .jhead h1 small{display:block;font-family:var(--mincho);font-size:14px;margin-top:10px;color:var(--usu);letter-spacing:.06em;text-transform:none}
 .toblog{margin-top:20px}.toblog a{color:var(--kin);min-height:44px;display:inline-flex;align-items:center}
 .ws-off{margin-top:12px;padding:12px 14px;border:1px dashed var(--line);color:var(--usu);font-size:14px}
+.ws .ws-early{margin:6px 0 2px;color:var(--kin);font-size:14px;line-height:1.7}
 .gal img{cursor:zoom-in}
 .lb{position:fixed;inset:0;z-index:1000;background:#120A07;display:flex;align-items:center;justify-content:center;touch-action:none}
 .lb[hidden]{display:none}
