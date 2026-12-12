@@ -79,8 +79,9 @@ BATCH_RATE = 0.5                      # Batch（まとめて頼む）は入力�
 STOP_PER_IMAGE_YEN = 15.0             # 画像1枚を作るのにこれを超えたら止める（ふだんは約2.5円・見本だけ約5〜6円）
 MONTH_CAP_YEN = 1000.0                # この処理の1か月の上限（Googleの上限1,500円の内側。21番・ジャンル判定の分を残す）
 
-BG = (243, 241, 236)                  # サイト共通の背景色（オフホワイト）
-BG_LIGHT_ITEM = (226, 222, 214)       # 2026-10-22 龍さんA：白・生成りの服は、この少し濃いグレージュの背景にする（服のふちが溶けないように）
+BG = (255, 255, 255)                  # 商品写真の背景色。2026-12-12 龍さん「グレーちょっと汚いという評価なので白に」→ 白（前はオフホワイト 243,241,236）
+BG_LIGHT_ITEM = (255, 255, 255)       # 白・生成りの服も白（12/12 龍さん「全部白に」。10/22 のグレージュ 226,222,214 はやめた。ふちは影で見える）
+MODEL_BG = (243, 241, 236)            # 着用画像のモデルの壁と、その下の一文の帯は前のまま（モデルは作り直さない＝v1.3）
 WHITE_ITEM_L = 185                    # 服の明るさ（0〜255・中央値）がこれ以上なら「白い服」とみなす（10/22 実測：白Tシャツ K10153 が197〜199・ストライプ K10990 が166 → 185）
 MAX_BRIGHTEN = 5.0                    # 背景が透けて服が明るくなった量（平均・0〜255）がこれ以上なら白飛びとみなし、元の写真のまま使う
 CANVAS = (1200, 1500)                 # 4:5
@@ -457,7 +458,7 @@ def quality_ok(img, sku, budget):
     """できた画像をAIに見せて、服以外の物（壁の飾り・角・棚・切れ端）が残っていないか、服が欠けていないかを確かめる。
     ダメなら元の写真のまま使う（本物の写真は確認なしで自動公開するので、その安全装置）。ハンガーは残っていてよい"""
     small = img.copy(); small.thumbnail((768, 768))
-    prompt = ('This is an automatically cut-out product photo of a garment on a plain off-white background. '
+    prompt = ('This is an automatically cut-out product photo of a garment on a plain white background. '
               'Check two things: (1) Is any leftover object other than the garment visible, such as wall decorations, horns, '
               'plaques, shelves, wall pieces, floor, or blotches of the old background? A clothes hanger is acceptable. '
               '(2) Is any part of the garment visibly cut off or missing (holes, chopped hem or sleeve)? '
@@ -538,7 +539,7 @@ def mannequin_prompt(p, b, m):
               'Show the whole mannequin from head to feet. Keep the garment identical: same color, pattern, print, logos, tags, '
               'buttons (same number), stitching, fabric texture, fading, wear and proportions. Do not add, remove or redesign '
               'anything on it. Do not add other clothes except plain white simple trousers if the item is a top, no accessories, '
-              'no people, no text. Plain flat off-white background (#F3F1EC), soft even studio light. '
+              'no people, no text. Plain flat pure white background (#FFFFFF), soft even studio light. '
               # 2026-10-14 追加：K11265 で汚れが消え・値札が描かれ・脚が短くなったため
               'Keep every stain, paint mark, scratch, crack and other damage exactly where it is on the original; never clean or repair it. '
               'Do not draw price tags, paper tags, labels hanging from the garment, or hangers. '
@@ -835,7 +836,7 @@ def model_ids(text):
 def model_prompt(mid):
     """固定モデルの頼み文（純粋関数・テスト対象）"""
     _, who = MODEL_SPECS[mid]
-    r, g, b = BG
+    r, g, b = MODEL_BG
     wear = ('Wearing a plain white crew-neck T-shirt, slim plain black trousers and plain black leather shoes. ' if mid in MODEL_V2
             else 'Wearing a plain fitted light-gray crew-neck T-shirt and slim plain light-gray trousers, plain white sneakers. ')
     return (f'Full-body studio photograph of {who}. This is a fictional person; do not resemble any real or famous person. '
@@ -2383,7 +2384,7 @@ def ai_wear_caption(im):
     from PIL import Image, ImageDraw, ImageFont
     W, H = im.size
     bar = max(56, W // 16)
-    out = Image.new('RGB', (W, H + bar), BG)
+    out = Image.new('RGB', (W, H + bar), MODEL_BG)
     out.paste(im.convert('RGB'), (0, 0))
     d = ImageDraw.Draw(out)
     size = bar // 3
