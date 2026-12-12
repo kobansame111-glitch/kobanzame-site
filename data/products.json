@@ -14898,5 +14898,95 @@
     "bg": "normal"
    }
   }
+ },
+ {
+  "sku": "K11639",
+  "slug": "k11639-baroque-watch",
+  "published": true,
+  "release": "live",
+  "status": "available",
+  "title": "【アクセサリー向け・不動】Baroque チェンジベゼル バングルウォッチ ゴールド（ベゼル7色付き）",
+  "product_name": "【アクセサリー向け・不動】Baroque チェンジベゼル バングルウォッチ ゴールド（ベゼル7色付き）",
+  "brand": "Baroque",
+  "category": "アクセサリー／腕時計",
+  "material": "ゴールドカラーの金属（裏ぶた：ステンレス）",
+  "published_date": "2026-12-12",
+  "prices": {
+   "store": 6800,
+   "site": 6800,
+   "mercari": 7480
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。手作業 2026-12-12",
+  "links": {},
+  "images": [
+   "/assets/products/k11639/01.jpg",
+   "/assets/products/k11639/02.jpg",
+   "/assets/products/k11639/03.jpg",
+   "/assets/products/k11639/04.jpg",
+   "/assets/products/k11639/05.jpg",
+   "/assets/products/k11639/06.jpg",
+   "/assets/products/k11639/07.jpg",
+   "/assets/products/k11639/08.jpg",
+   "/assets/products/k11639/09.jpg"
+  ],
+  "thumb": "/assets/products/k11639/thumb.jpg",
+  "summary_text": "ベゼルを付け替えて色を変えられる、Baroque のゴールドのバングルウォッチ。時計は動かないので、アクセサリー向けです。",
+  "summary_points": [
+   "【アクセサリー向け】時計は動いていません（不動）",
+   "替えのベゼル6色（白・黒・赤・水色・オレンジ・ピンク）＋本体のゴールドで7通り",
+   "ゴールドの文字盤・つなぎ目が輪になったバングル型"
+  ],
+  "lead": "",
+  "body_html": "<p>- Baroque チェンジベゼル バングルウォッチ<br>- Color：ゴールド（替えのベゼル 白・黒・赤・水色・オレンジ・ピンク）<br>- 付属：替えのベゼル6個（本体に付いているゴールドと合わせて7色）</p><p><strong>この時計は動いていません。時計としてではなく、アクセサリー（バングル）としての販売です。</strong></p><p>Baroque のクォーツのバングルウォッチです。文字盤はゴールドで、数字の代わりに小さな丸の目盛り。文字盤の左右は、針金を輪にしたようなつなぎ目でバングルにつながっています。顔のまわりのベゼルはねじって外せて、色付きのベゼルに付け替えられます。裏ぶたには「STAINLESS STEEL BACK・BASE METAL BEZEL・ASSEMBLED IN CHINA」の刻印があります。</p><h2>状態</h2><p>時計は動いていません（不動）。電池交換・修理はしていないため、時計ではなくアクセサリー（バングル）としての販売です。裏ぶたに「Q.C PASSED」のシールが付いたまま、ふちに小さなすり傷あり</p>",
+  "spec": [
+   [
+    "ブランド",
+    "Baroque"
+   ],
+   [
+    "タグの表記",
+    "文字盤：Baroque QUARTZ J／裏ぶた：STAINLESS STEEL BACK・BASE METAL BEZEL・ASSEMBLED IN CHINA"
+   ],
+   [
+    "店頭での名前",
+    "change bezel watch/quartz/7 bezels"
+   ],
+   [
+    "色",
+    "ゴールド（替えのベゼル 白・黒・赤・水色・オレンジ・ピンク）"
+   ],
+   [
+    "付属",
+    "替えのベゼル6個"
+   ],
+   [
+    "動作",
+    "不動（アクセサリー向け）"
+   ],
+   [
+    "素材",
+    "ゴールドカラーの金属（裏ぶた：ステンレス）"
+   ],
+   [
+    "状態",
+    "時計は動いていません（不動）。電池交換・修理はしていないため、時計ではなくアクセサリー（バングル）としての販売です。裏ぶたに「Q.C PASSED」のシールが付いたまま、ふちに小さなすり傷あり"
+   ]
+  ],
+  "sku_confidence": "確定（Square K11639）",
+  "genre": "acc",
+  "genre_by": "manual-2026-12-12",
+  "draft_meta": {
+   "made_by": "claude（チャット・手作業）",
+   "version": "manual-2026-12-12",
+   "made_at": "2026-12-12",
+   "needs": [
+    "龍さん 12/12「駆動してないのでアクセサリー向けという表記に」→ 題名・本文・仕様表に不動・アクセサリー向けと書いた",
+    "写真はチャットで受け取った9枚（ほぼ同じ構図の2枚とインスタの画面写真は外した）",
+    "実寸は無い → サイズ欄なし",
+    "Square の商品名を BANOGUE → Baroque に直した（文字盤の表記どおり）"
+   ]
+  },
+  "gender_by": "アクセサリー・小物は性別なし",
+  "square_item_name": "Baroque/change bezel watch/quartz/7 bezels"
  }
 ]
