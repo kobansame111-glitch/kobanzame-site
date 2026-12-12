@@ -412,7 +412,8 @@ def tone_check(rgba):
     inner = ndi.binary_erosion(region, iterations=6)    # ふち（もともと半透明でよい所）を除いた内側
     if inner.sum() < 1000:
         inner = region
-    bg_l = BG[0] * 0.299 + BG[1] * 0.587 + BG[2] * 0.114
+    ref = MODEL_BG   # 12/12 背景を白にしても、白飛びの物差し（MAX_BRIGHTEN=5.0 は 10/22 にオフホワイトで決めた）は前と同じ色で測る
+    bg_l = ref[0] * 0.299 + ref[1] * 0.587 + ref[2] * 0.114
     brighten = float(np.mean((1 - a[inner]) * np.clip(bg_l - lum[inner], 0, None))) if inner.any() else 0.0
     garment_l = float(np.median(lum[inner])) if inner.any() else 0.0
     return round(brighten, 1), round(garment_l, 1)
