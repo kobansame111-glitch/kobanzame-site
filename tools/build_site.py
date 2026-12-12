@@ -556,9 +556,22 @@ WS_OPEN = TODAY >= WS_FROM
 # 予約の受付（2026-10-23 龍さん決定B「予約サイトはまだ準備中にしておいて」）。
 # False の間は「予約する」ボタンを出さず「予約は準備中です」と表示し、メニューも「（準備中）」付きにする。
 # 予約サイトが整ったら True に戻す（RESERVE の行き先も新しいサイトに）。
-WS_BOOKING = False
+# 2026-12-12 龍さん決定：天然石ブレスレットのワークショップは 2027-01-13 から。予約は 2027-01-08 から受ける（入口は /workshop/ → /reserve/）。
+#   WS_BOOKING はビルドの日付で決まる。サイトは毎日の商品の更新で作り直されるが、1/8 の0時ちょうどには作り直されないので、
+#   ページの中の小さなスクリプトが、見る人の日本時間の日付で「1月8日から受付」と「予約する」ボタンを切り替える（作り直しを待たない）。
+WS_BOOKING_FROM = '2027-01-08'
+WS_BOOKING = TODAY >= WS_BOOKING_FROM
+WS_EARLY_N, WS_EARLY_PRICE = 50, 1100   # 最初の50名さまに限り 1,100円（税込）。50名に届いたかどうかは予約の仕組み（GAS 65番）が数え、ページが読んで切り替える
 RESERVE = '/reserve/?c='   # 2026-11-13 自前の予約画面（tools/reserve_page.py・GAS 65番）。旧：concentsocket（友人作）は使わない
 WORKSHOPS = [
+    # 2026-12-12 天然石を革小物より上に出す（龍さんの決定）。革小物は 'soon'（準備中）のまま
+    {'id': 'stone-beads', 'reserve': RESERVE + 'stone-beads', 'price': 1200, 'minutes': 30, 'max': 2, 'early': True,
+     'ja': {'name': '天然石ビーズブレスレットワークショップ',
+            'lead': '店頭にある天然石のビーズから1種類を選んで、ブレスレットを作ります。完成品はその場でお持ち帰りいただけます。',
+            'notes': ['料金には石1種類分が含まれます', '2種類以上使いたい場合は、1種類につき＋100円（当日店頭でお支払い）', '選べる石は、その日の店頭の在庫によって変わります', 'ご予約の料金のお支払いは、当日、店頭でお願いします', '店のセール・割引の対象外です']},
+     'en': {'name': 'Natural stone bead bracelet workshop',
+            'lead': 'Choose one kind of natural stone bead from what we have in the shop that day and make your own bracelet. Take it home the same day.',
+            'notes': ['The price includes one kind of stone', 'Each additional kind is +100 yen, paid in the shop on the day', 'The stones on offer depend on what is in stock that day', 'You pay for your booking in the shop on the day', 'Not eligible for shop sales or discounts']}},
     # 2026-11-13 龍さん決定：真鍮バングルはやめる（加工に時間と手間）。革小物に移す。料金・中身が決まるまで 'soon'（予約ボタンを出さない）
     {'id': 'leather', 'reserve': RESERVE + 'leather', 'price': None, 'minutes': None, 'max': 2, 'soon': True,
      'ja': {'name': '革小物ワークショップ（準備中）',
@@ -567,17 +580,10 @@ WORKSHOPS = [
      'en': {'name': 'Leather goods workshop (coming soon)',
             'lead': 'Stamp your own marks and make a small leather piece such as a lighter case or a coin purse. Details and price will be announced here and on Instagram.',
             'notes': ['Take it home the same day']}},
-    {'id': 'stone-beads', 'reserve': RESERVE + 'stone-beads', 'price': 1200, 'minutes': 30, 'max': 2,
-     'ja': {'name': '天然石ビーズブレスレットワークショップ',
-            'lead': '店頭にある天然石のビーズから1種類を選んで、ブレスレットを作ります。完成品はその場でお持ち帰りいただけます。',
-            'notes': ['料金には石1種類分が含まれます', '2種類以上使いたい場合は、1種類につき＋100円（当日店頭でお支払い）', '選べる石は、その日の店頭の在庫によって変わります']},
-     'en': {'name': 'Natural stone bead bracelet workshop',
-            'lead': 'Choose one kind of natural stone bead from what we have in the shop that day and make your own bracelet. Take it home the same day.',
-            'notes': ['The price includes one kind of stone', 'Each additional kind is +100 yen, paid in the shop on the day', 'The stones on offer depend on what is in stock that day']}},
 ]
 if WS_OPEN:
     T_WS_NAV = ({'ja': ('/workshop/', 'ワークショップ'), 'en': ('/en/workshop/', 'Workshops')} if WS_BOOKING else
-                {'ja': ('/workshop/', 'ワークショップ（予約準備中）'), 'en': ('/en/workshop/', 'Workshops (booking soon)')})   # 2026-11-23 外のレビュー④：メニューは「予約準備中」（予約を受け付けるかどうか WS_BOOKING は変えない）
+                {'ja': ('/workshop/', 'ワークショップ（1月8日から予約）'), 'en': ('/en/workshop/', 'Workshops (booking soon)')})   # 2026-12-12：受付の開始日（1/8）を書く。1/8 を過ぎても作り直しが遅れた間は「1月8日から」のままだが、嘘にはならない
 
 CAT_EN = {'outer': 'Outer', 'tops': 'Tops', 'bottoms': 'Bottoms', 'dress': 'Dresses', 'shoes': 'Shoes', 'acc': 'Accessories', 'other': 'Goods'}
 
@@ -1841,6 +1847,7 @@ footer.site .fcols li a:hover{text-decoration:underline}
 .jhead h1 small{display:block;font-family:var(--mincho);font-size:14px;margin-top:10px;color:var(--usu);letter-spacing:.06em;text-transform:none}
 .toblog{margin-top:20px}.toblog a{color:var(--kin);min-height:44px;display:inline-flex;align-items:center}
 .ws-off{margin-top:12px;padding:12px 14px;border:1px dashed var(--line);color:var(--usu);font-size:14px}
+.ws .ws-early{margin:6px 0 2px;color:var(--kin);font-size:14px;line-height:1.7}
 """
 
 NEWS_CSS = """
@@ -2687,40 +2694,66 @@ write('/en/legal/index.html', head('en', 'Legal notice & privacy | Kobanzame', '
 ''' + foot('en'))
 
 # ---------- ワークショップのページ（WS_FROM 以降だけ作る） ----------
+# 小さなスクリプト：①見る人の日本時間の日付で「1月8日から受付」⇄「予約する」を切り替える ②1/8 以降だけ、予約の仕組み（GAS 65番）から
+#   天然石の先着の残りを読み、0名なら「最初の50名さまに限り…」を終了の文に替える（読めない・通信失敗のときは何も変えない＝予約の画面と確認の画面が正）
+WS_JS = ('<script>(function(){try{var d=new Date(Date.now()+324e5).toISOString().slice(0,10);var A=function(s){return document.querySelectorAll(s)};'
+         'A("[data-ws-pre]").forEach(function(e){e.style.display=d>=e.getAttribute("data-ws-pre")?"none":""});'
+         'A("[data-ws-book]").forEach(function(e){e.style.display=d>=e.getAttribute("data-ws-book")?"":"none"});'
+         'if(d>="' + WS_BOOKING_FROM + '"&&' + json.dumps(CART_ENDPOINT) + '){fetch(' + json.dumps(CART_ENDPOINT) + '+"?r=reserve",{cache:"no-store"}).then(function(r){return r.json()}).then(function(c){'
+         'var o=c&&c.ok&&(c.courses||[]).filter(function(x){return x.id==="stone-beads"})[0];if(!o||!o.early||o.early.left>0)return;'
+         'A("[data-ws-early]").forEach(function(e){e.style.display="none"});A("[data-ws-early-end]").forEach(function(e){e.style.display=""})}).catch(function(){})}'
+         '}catch(x){}})();</script>')
 if WS_OPEN:
     for lang in ('ja', 'en'):
         P = pre(lang)
         path = P + '/workshop/'
         if lang == 'ja':
             title = 'ワークショップ｜古着屋 小判鮫（川越・元町の古民家）'
-            desc = '川越・元町の古民家古着屋 小判鮫のワークショップ。天然石ビーズブレスレット、革小物（準備中）。完成品はその場でお持ち帰りいただけます。' + ('土日に開催。ご予約はオンラインで（開催の7日前まで）。' if WS_BOOKING else '予約の受付は準備中です。')
+            desc = '川越・元町の古民家古着屋 小判鮫のワークショップ。天然石ビーズブレスレット（約30分・1回2名まで）、革小物（準備中）。完成品はその場でお持ち帰りいただけます。ご予約はオンラインで（2027年1月8日から受付）。'
             h1, intro = 'ワークショップ', '小判鮫の店内で、ものづくりの時間を。どちらも完成品はその場でお持ち帰りいただけます。'
             limited = '税込・1人'
-            end_note = ('開催：土日 13:00／15:30／18:00。オンラインのご予約は開催日の7日前まで（それより直前のご相談は、お電話・Instagram の DM・店頭で）。' if WS_BOOKING else '開催日と予約の受付は、決まり次第このページとInstagramでお知らせします。')
+            end_note = '開催する日と時間は、店の都合で決めています。ご予約の画面に出ている日時からお選びください（日時は、決まり次第、予約の画面に足していきます）。'
             meta = '所要 約{m}分・1回 最大{n}名'
             btn = '予約する（日時を選ぶ）'
+            btn_pre = '1月8日から受付します'
             btn_off = '予約は準備中です（受付を始めたら、このページと Instagram でお知らせします）'
+            early_on = f'最初の{WS_EARLY_N}名さまに限り、{WS_EARLY_PRICE:,}円でお受けします'
+            early_end = f'最初の{WS_EARLY_N}名さまの受付は終了しました。現在の料金は上のとおりです。'
             place = f'会場：古着屋 小判鮫（{ADDR["ja"]}）／' + ('定休日 月曜（祝日は営業）' if NEWHOURS else '定休日 月曜・火曜')
         else:
             title = 'Workshops | Kobanzame, Kawagoe'
-            desc = 'Workshops at Kobanzame, a vintage shop in an old wooden house in Kawagoe: natural stone bead bracelet, leather goods (coming soon). ' + ('Weekends. Book online at least 7 days ahead.' if WS_BOOKING else 'Online booking is coming soon.')
+            desc = 'Workshops at Kobanzame, a vintage shop in an old wooden house in Kawagoe: natural stone bead bracelet (about 30 minutes, up to 2 people), leather goods (coming soon). Book online from January 8, 2027.'
             h1, intro = 'Workshops', 'Make something in our old wooden shop. You take your piece home the same day.'
             limited = 'tax incl., per person'
-            end_note = ('Sessions: weekends at 13:00, 15:30 and 18:00. Online booking closes 7 days before the session (for later requests, call us, send an Instagram DM or ask in the shop).' if WS_BOOKING else 'Dates and booking will be announced on this page and on Instagram.')
+            end_note = 'We choose the session dates and times ourselves. Please pick from the dates and times shown on the booking page (we add new ones as they are decided).'
             meta = 'About {m} min · up to {n} people per session'
             btn = 'Book a time'
+            btn_pre = 'Booking opens on January 8'
             btn_off = 'Booking is coming soon (we will announce it here and on Instagram)'
+            early_on = f'For the first {WS_EARLY_N} guests only, we offer this at ¥{WS_EARLY_PRICE:,} (tax incl.)'
+            early_end = f'The first {WS_EARLY_N} places have been taken. The price above now applies.'
             place = f'Venue: Kobanzame, {ADDR["en"]} / ' + ('closed Mondays (open on holidays)' if NEWHOURS else 'closed Mondays and Tuesdays')
         cards, svc = '', []
+        _hide = ' style="display:none"'   # [hidden] は .btn の表示指定に負けるので、style で隠す（下の小さなスクリプトが日付で切り替える）
         for w in WORKSHOPS:
             x = w[lang]
             notes = ''.join(f'<li>{esc(n)}</li>' for n in x['notes'])
             soon = w.get('soon')
+            if soon:
+                action = f'<p class="ws-off" role="note">{btn_off}</p>'
+            else:
+                # 1/8 より前は「1月8日から受付します」だけ（押せない）。1/8 から「予約する」。作り直しを待たず、見る人の日本時間の日付で切り替える
+                action = (f'<p class="ws-off" role="note" data-ws-pre="{WS_BOOKING_FROM}"' + (_hide if WS_BOOKING else '') + f'>{btn_pre}</p>'
+                          f'<a class="btn kin" href="{w["reserve"]}" rel="noopener" data-ws-book="{WS_BOOKING_FROM}"' + ('' if WS_BOOKING else _hide) + f'>{btn}</a>')
+            # 最初の50名の表示（景品表示法：数が実際と合っていること）。50名に届いたら、ページが予約の仕組みの数を読んで終了の文に切り替える。
+            # 「通常◯円のところ」「期間限定」「残りわずか」は使わない（残りの人数はこのページには出さない。予約の画面にだけ出す）
+            early = (f'<p class="ws-early" data-ws-early>{esc(early_on)}</p><p class="ws-early" data-ws-early-end style="display:none">{esc(early_end)}</p>'
+                     if w.get('early') else '')
             cards += (f'<article id="{w["id"]}"><h2>{esc(x["name"])}</h2>'
-                      + ('' if soon else f'<div class="price">{money(w["price"], lang)}<small>{limited}</small></div>'
-                                         f'<div class="meta">{meta.format(m=w["minutes"], n=w["max"])}</div>')
+                      + ('' if soon else f'<div class="price">{money(w["price"], lang)}<small>{limited}</small></div>' + early
+                                         + f'<div class="meta">{meta.format(m=w["minutes"], n=w["max"])}</div>')
                       + f'<p>{esc(x["lead"])}</p><ul>{notes}</ul>'
-                      + (f'<a class="btn kin" href="{w["reserve"]}" rel="noopener">{btn}</a>' if WS_BOOKING and not soon else f'<p class="ws-off" role="note">{btn_off}</p>')
+                      + action
                       + '</article>')
             if soon:
                 continue
@@ -2735,7 +2768,7 @@ if WS_OPEN:
   <div class="ws">{cards}</div>
   <p style="color:var(--usu);font-size:13px;margin-top:20px">{esc(end_note)}<br>{esc(place)}</p>
 </main>
-''' + foot(lang))
+''' + WS_JS + foot(lang))
 
 # ---------- 予約画面（2026-11-13・自前の予約の仕組み。中身はGAS 65番から読む。noindex・サイトマップに入れない） ----------
 import reserve_page
@@ -3348,7 +3381,7 @@ write('/llms.txt', f'''# 古着屋 小判鮫（KOBANZAME）
 - [川越で古着屋を探している方へ（案内）]({BASE}/guide/)
 - [ブログ]({BASE}/blog/)
 - [小判鮫サポート（古着屋・一点ものの店向け：撮るだけでお店のサイトに並ぶ仕組み）]({BASE}/automation/)
-{'- [ワークショップ（天然石ビーズブレスレット・革小物（準備中）・' + ('土日開催・予約は7日前まで' if WS_BOOKING else '予約は準備中') + '）](' + BASE + '/workshop/)' + chr(10) if WS_OPEN else ''}- [English]({BASE}/en/)
+{'- [ワークショップ（天然石ビーズブレスレット・革小物（準備中）・' + ('予約受付中' if WS_BOOKING else '予約は2027年1月8日から') + '）](' + BASE + '/workshop/)' + chr(10) if WS_OPEN else ''}- [English]({BASE}/en/)
 - [特定商取引法に基づく表記]({BASE}/tokushoho/)
 - [プライバシーポリシー]({BASE}/privacy/)
 
