@@ -1973,6 +1973,70 @@ def points_prompt(who):
             'Do not answer with typical positions; point to what is actually in this image.')
 
 
+# 2026-12-13：ズボン（パンツ・ショーツ）は袖が無いので袖を測らない。代わりに 裾幅・ウエスト幅・股上 を「股下の長さ＝1」とした割合で比べる
+# （着用の絵ではウエストが上着で隠れることが多いので、ウエスト・股上は両方見える時だけ比べる。股下の実寸の長さは、あとの見比べの検品が実寸で見る）
+LEG_TYPES = ('pants', 'shorts')
+LEG_TOL = 0.30             # 割合の差（元の値に対する相対）がこれより大きければ不一致
+LEG_POINT_NAMES = ('waist_left', 'waist_right', 'crotch', 'left_hem_outer', 'left_hem_inner', 'right_hem_inner', 'right_hem_outer')
+LEG_MUST = ('crotch', 'left_hem_outer', 'left_hem_inner', 'right_hem_inner', 'right_hem_outer')   # 見えないと測れない点
+LEG_POINT_SCHEMA = {'type': 'OBJECT', 'properties': {n: {'type': 'OBJECT', 'properties': {
+    'x': {'type': 'INTEGER'}, 'y': {'type': 'INTEGER'}, 'visible': {'type': 'BOOLEAN'}}, 'required': ['x', 'y', 'visible']}
+    for n in LEG_POINT_NAMES}, 'required': list(LEG_POINT_NAMES)}
+
+
+def leg_points_prompt(who):
+    return (f'This is a cropped photo of {who} (trousers / pants / shorts). Return only the positions of these points ON THE GARMENT, '
+            'as integer coordinates normalized to 0-1000 (x from the left edge, y from the top edge of THIS image): '
+            'waist_left / waist_right = the two ends of the top edge of the waistband (left/right as seen in the image); '
+            'crotch = the point where the two legs join (the bottom of the crotch seam); '
+            'left_hem_outer / left_hem_inner = the two ends of the bottom opening of the LEFT leg as seen in the image '
+            '(outer = the side away from the other leg, inner = the side toward the other leg); '
+            'right_hem_inner / right_hem_outer = the same for the RIGHT leg as seen in the image. '
+            'If a point is covered (for example the waist hidden under a shirt), folded or outside the image, set visible=false (still give your best x,y). '
+            'Do not answer with typical positions; point to what is actually in this image.')
+
+
+def leg_from_points(pts, w, h):
+    """ズボンの点（0〜1000）と画像の大きさ → ({'hem':裾幅÷股下, 'waist':ウエスト幅÷股下 or None, 'rise':股上÷股下 or None}, 理由)。
+    決められない時は (None, 理由)。純粋関数・テスト対象。ウエストは2点とも見える時だけ"""
+    pts = pts or {}
+
+    def ok(n):
+        q = pts.get(n) or {}
+        return bool(q.get('visible')) and isinstance(q.get('x'), (int, float)) and isinstance(q.get('y'), (int, float))
+    for n in LEG_MUST:
+        if not ok(n):
+            return None, f'{n} が見えない'
+    xy = {n: (pts[n]['x'] * w / 1000, pts[n]['y'] * h / 1000) for n in LEG_POINT_NAMES if ok(n)}
+    dist = lambda a, b: ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5
+    hem_mid = (sum(xy[n][0] for n in LEG_MUST[1:]) / 4, sum(xy[n][1] for n in LEG_MUST[1:]) / 4)
+    inseam = dist(xy['crotch'], hem_mid)
+    if inseam < 0.15 * h:
+        return None, '股下が短すぎる（点が怪しい）'
+    hem = (dist(xy['left_hem_outer'], xy['left_hem_inner']) + dist(xy['right_hem_inner'], xy['right_hem_outer'])) / 2 / inseam
+    out = {'hem': round(hem, 3), 'waist': None, 'rise': None}
+    if ok('waist_left') and ok('waist_right'):
+        out['waist'] = round(dist(xy['waist_left'], xy['waist_right']) / inseam, 3)
+        wm = ((xy['waist_left'][0] + xy['waist_right'][0]) / 2, (xy['waist_left'][1] + xy['waist_right'][1]) / 2)
+        out['rise'] = round(dist(wm, xy['crotch']) / inseam, 3)
+    return out, ''
+
+
+def compare_legs(s_leg, o_leg, tol=LEG_TOL):
+    """元と着用のズボンの割合を比べる → (違いの理由のリスト, 分からない理由のリスト)。純粋関数・テスト対象"""
+    diff, unsure = [], []
+    (s, sw), (o, ow) = s_leg or (None, '無い'), o_leg or (None, '無い')
+    if not s or not o:
+        return diff, [f'ズボンの裾幅・股下が測れない（元：{sw or "測れた"}・着用：{ow or "測れた"}）']
+    for key, ja, need in (('hem', '裾幅（股下に対する割合）', True), ('waist', 'ウエスト幅（股下に対する割合）', False), ('rise', '股上（股下に対する割合）', False)):
+        a, b = s.get(key), o.get(key)
+        if a is None or b is None:
+            continue   # ウエストは着用で上着に隠れることが多い。見える時だけ比べる
+        if a > 0 and abs(a - b) / a > tol:
+            diff.append(f'{ja}が違う（元={a}・着用={b}・許す差 {int(tol * 100)}％）')
+    return diff, unsure
+
+
 def sleeve_from_points(pts, w, h):
     """点の位置（0〜1000）と画像の大きさ → (袖の組, 割合, 理由)。純粋関数・テスト対象。
     組は 'short' / 'mid' / 'long'、決められない時は None と理由"""
@@ -1994,7 +2058,7 @@ def sleeve_from_points(pts, w, h):
     return cls, round(r, 2), ''
 
 
-def compare_v4(src, out, src_text, out_text, s_sleeve, o_sleeve, sleeve_tol=None):
+def compare_v4(src, out, src_text, out_text, s_sleeve, o_sleeve, sleeve_tol=None, leg=None):
     """→（状態, 理由のリスト）。状態は 合格／不一致／判定不能。純粋関数・テスト対象。
     はっきりした違いが1つでもあれば「不一致」、違いは無いが分からない所があれば「判定不能」。
     sleeve_tol（2026-12-07）：元の袖の割合が確かな元（実寸の袖丈÷着丈・袖を広げた写真）から取れた時は、組（short/mid/long）でなく
@@ -2024,7 +2088,14 @@ def compare_v4(src, out, src_text, out_text, s_sleeve, o_sleeve, sleeve_tol=None
             diff.append(f'{JA[k]}が違う（元={a}・着用={b}）')
     # 袖：点の位置から Python で測った組で比べる
     (sc, sr, sw), (oc, orr, ow) = s_sleeve or (None, None, '無い'), o_sleeve or (None, None, '無い')
-    if str(src.get('sleeve_length', '')).lower() == 'sleeveless' and str(out.get('sleeve_length', '')).lower() == 'sleeveless':
+    ga, gb = str(src.get('garment_type', '')).lower(), str(out.get('garment_type', '')).lower()
+    if ga in LEG_TYPES and gb in LEG_TYPES:
+        # 2026-12-13：ズボンは袖を測らない。裾幅・ウエスト幅・股上を、股下の長さ＝1の割合で比べる（leg＝(元の測り, 着用の測り)）
+        d2, u2 = compare_legs(*(leg or (None, None)))
+        diff += d2; unsure += u2
+    elif GARMENT_GROUP.get(ga) == 'bottom' and GARMENT_GROUP.get(gb) == 'bottom':
+        pass   # スカートも袖が無い（脚の測りは無い。丈・太さはあとの見比べの検品が実寸で見る）
+    elif str(src.get('sleeve_length', '')).lower() == 'sleeveless' and str(out.get('sleeve_length', '')).lower() == 'sleeveless':
         pass   # 2026-12-07：ベストなど袖の無い服は、両方とも「袖なし」なら袖を測らない（袖口の点が無いので、今までは必ず判定不能だった）
     elif sleeve_tol is not None and sc and oc and sr is not None and orr is not None:
         if abs(sr - orr) > sleeve_tol or {sc, oc} == {'short', 'long'}:
@@ -2109,6 +2180,18 @@ def garment_points(im, sku, budget, who, label):
     return pts, sleeve_from_points(pts, *im.size)
 
 
+def garment_leg_points(im, sku, budget, who, label):
+    big = im.copy(); big.thumbnail((1024, 1024))
+    res, _ = gemini_logged(budget, sku, f'検品v5 {label}のズボンの点', TEXT_MODEL, [img_part(big, 90), {'text': leg_points_prompt(who)}],
+                           {'temperature': 0, 'responseMimeType': 'application/json', 'responseSchema': LEG_POINT_SCHEMA,
+                            'maxOutputTokens': 1500, 'thinkingConfig': {'thinkingBudget': 512}})
+    try:
+        pts = json_of(res)
+    except Exception:
+        pts = {}
+    return pts, leg_from_points(pts, *im.size)
+
+
 def _api(fn, *a):
     try:
         return fn(*a)
@@ -2150,10 +2233,11 @@ def tryon_check_v4(src, out, sku, budget, refs=None, p=None):
     """→（状態, 理由, 書き出しの中身）。refs（2026-12-07）があれば、元の袖の割合を 実寸（袖丈÷着丈）→袖を広げた写真→正面（袖を広げた物）の順で決めて
     割合の差で比べ、ポケットは正面＋細部の写真で数え直す"""
     src_c = _api(crop_to_garment, src, sku, budget, 'the single garment for sale in this photo (the clothing item only, not hangers or background)')
-    s_attr, s_text = _api(extract_garment, src_c, sku, budget, 'a second-hand garment laid flat for sale', '元', True)
+    hint_bottom = bool(p) and p.get('genre') == 'bottoms'   # 2026-12-13：ズボンと分かっていれば、袖の点は頼まない
+    s_attr, s_text = _api(extract_garment, src_c, sku, budget, 'a second-hand garment laid flat for sale', '元', not hint_bottom)
     gtype = s_attr.get('garment_type', 'garment')
     out_c = _api(crop_to_garment, out, sku, budget, f'the {gtype} the model is wearing (only that garment, not the other clothes)')
-    o_attr, o_text = _api(extract_garment, out_c, sku, budget, f'a {gtype} worn by a model', '着用', True)
+    o_attr, o_text = _api(extract_garment, out_c, sku, budget, f'a {gtype} worn by a model', '着用', not hint_bottom)
     s_text, s_note = settle_text(s_attr, s_text, lambda: _api(reread_text, src_c, sku, budget, 'a second-hand garment for sale', '元'))
     o_text, o_note = settle_text(o_attr, o_text, lambda: _api(reread_text, out_c, sku, budget, f'a {gtype} worn by a model', '着用'))
     # v4.1：袖の点は特徴と同じ呼び出しで取る（別の呼び出しは 10点で約5円かかっていた）
@@ -2186,9 +2270,18 @@ def tryon_check_v4(src, out, sku, budget, refs=None, p=None):
             pk_note = f'細部の写真で数えた：{n}（{st}）・v2_front だけ：{s_attr.get("pocket_count")}（{s_attr.get("pocket_status")}）'
             if st == 'exact' and n is not None:
                 s_attr['pocket_count'], s_attr['pocket_status'] = n, 'exact'
-    status, why = compare_v4(s_attr, o_attr, s_text, o_text, s_sl, o_sl, tol)
+    leg, s_lp, o_lp = None, {}, {}
+    if str(s_attr.get('garment_type', '')).lower() in LEG_TYPES and str(o_attr.get('garment_type', '')).lower() in LEG_TYPES:
+        s_lp, s_leg = _api(garment_leg_points, src_c, sku, budget, 'a second-hand pair of trousers laid flat for sale', '元')
+        o_lp, o_leg = _api(garment_leg_points, out_c, sku, budget, f'a {gtype} worn by a model', '着用')
+        leg = (s_leg, o_leg)
+        s_sl = o_sl = (None, None, 'ズボンなので袖は測らない')
+    status, why = compare_v4(s_attr, o_attr, s_text, o_text, s_sl, o_sl, tol, leg)
     detail = {'元': {'特徴': s_attr, '文字': s_text, '文字のメモ': s_note, '袖の点': s_pts, '袖': s_sl, '袖の元': sl_from, 'ポケットのメモ': pk_note, 'えりのメモ': collar_note},
               '着用': {'特徴': o_attr, '文字': o_text, '文字のメモ': o_note, '袖の点': o_pts, '袖': o_sl}}
+    if leg:
+        for k, lp, (m, why_l) in (('元', s_lp, leg[0]), ('着用', o_lp, leg[1])):
+            detail[k]['ズボンの点'], detail[k]['ズボンの測り'], detail[k]['ズボンのメモ'] = lp, m, why_l
     return status, '・'.join(why)[:400], detail
 
 
