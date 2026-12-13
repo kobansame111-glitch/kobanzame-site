@@ -729,6 +729,12 @@ CART_T = {
          'sold1': 'Sorry, this piece has just sold.', 'fail1': 'Something went wrong. Please try again, or email us at ' + SHOP['email'] + '.'},
 }
 
+# 2026-12-13 英語ページ（/en/）：押す前に読める1行。決済画面（Square）は日本語で出るので、英語のお客さまに先に伝える（購入ボタンの上・カートの Checkout の上）
+PAY_NOTE_EN = 'The payment page is shown in Japanese. You can enter your card, name and address in English. Apple Pay / Google Pay also work.'
+
+def pay_note(lang):
+    return f'<p class="ship paynote" style="margin:0 0 12px">{esc(PAY_NOTE_EN)}</p>' if lang == 'en' else ''
+
 CART_JS_BODY = r'''var pv=/^[a-z0-9-]+\.kobanzame-site\.pages\.dev$/.test(location.hostname);if(!EP&&!pv)return;
 function get(){try{var a=JSON.parse(localStorage.getItem(K)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function put(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}cnt()}
@@ -2442,6 +2448,7 @@ for lang in LANGS:
         facts = f'<span class="soldf">SOLD</span>' if sold else f'<span class="one">{t["stock1"]}</span>'
         rk = cond_rank(p, lang)
         facts += (f'<span>{rk}</span>' if rk else '') + (f'<span>{t["width"].format(w=f"{w:g}")}</span>' if w is not None else '')
+        paynote = ''
         if sold:
             buy, bar, bfn = f'<span class="soldout">{t["soldout"]}</span>', '', ''   # 2026-11-20 売れた商品の枝にも bfn（割引の注記）を作る（無いと NameError で組み立てが止まる）
         elif buyable(p):
@@ -2454,6 +2461,7 @@ for lang in LANGS:
                 sq = esc(p['links']['square'])
                 buy = f'<a class="btn kin" href="{sq}" rel="noopener">{t["buy"]}</a>'
                 bar_btn = f'<a class="btn kin" href="{sq}" rel="noopener">{t["buy_s"]}</a>'
+            paynote = pay_note(lang)
             buy += cart_add_html(p, lang, name, price, path, imgs[0] if imgs else '')   # 2026-11-04 カートA（受付が動くまで hidden）
             bar = f'<div class="bar"><b>{money(price, lang)}{bf_pill(lang, p["sku"])}</b>{bar_btn}</div>'
             bfn = bf_note(lang, 'pdp', p['sku'])   # 2026-11-20 購入ボタンの上に「割引はお支払い画面で反映」（割引が始まっている間だけ表示）
@@ -2532,7 +2540,7 @@ for lang in LANGS:
       {noen}
       <div class="buybox">
         {bfn}{ye_ship_note(lang) if bfn else ''}
-        {buy}
+        {paynote}{buy}
         {assure}
         {hold}
         {KX.product_buy_html(p, lang, sold, HOURS_LINE[lang], ADDR[lang], SHOP['gmaps'])}
@@ -2897,6 +2905,7 @@ for _cl in LANGS:
     <div class="carttotal"><span>{esc(CART_T[_cl]['total'])}</span><span id="carttotal"></span></div>
     {bf_note(_cl, 'cart')}{ye_ship_note(_cl)}
     <p class="ship cartship" style="margin:0 0 12px">{wrap_ship(esc(_c['ship']))}</p>
+    {pay_note(_cl)}
     <button type="button" class="btn kin" id="cartgo" style="width:100%">{esc(_c['go'])}</button>
     <ul class="assure" style="margin-top:12px">{''.join(f'<li>{esc(x)}</li>' for x in _c['notes'])}</ul>
     <p class="cartlegal" style="margin-top:12px;font-size:12px"><a href="{pre(_cl)}/tokushoho/">{'特定商取引法に基づく表記' if _cl == 'ja' else tr(_cl, 'Specified Commercial Transactions Act notice')}</a></p>
