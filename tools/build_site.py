@@ -1739,8 +1739,9 @@ def foot(lang):
          + [(f'{P}/?cat={c}#list', t['cats'][c]) for c in CATS_PRESENT] + [(SHOP['mercari'], 'メルカリShops' if ja else X('Mercari Shops'))]
     read = [('/blog/', 'ブログ' if ja else X('Blog (Japanese)')), ('/guide/' if ja else '/en/guide/', '川越で古着屋を探している方へ' if ja else (X('Kawagoe vintage guide (English)') if I18N.is_extra(lang) else 'Kawagoe vintage guide'))] \
          + ([('/news/', 'お知らせ')] if ja and NEWS else []) \
-         + ([('/automation/', '小判鮫サポート（お店の仕組みづくり）')] if ja else [])
-    store = [(f'{P}/#store', '場所・営業時間' if ja else X('Address & hours')), (f'{P}/#faq', 'よくある質問' if ja else X('FAQ'))] \
+         + ([('/automation/', '小判鮫サポート（お店の仕組みづくり）')] if ja else []) \
+         + [('https://oldpawnnotes.com/', '英語の解説サイト Old Pawn Notes（同じ運営者）' if ja else 'Old Pawn Notes — vintage guides (same owner)')]   # 2026-12-14 龍さん OK：OPN への入り口
+    store =[(f'{P}/#store', '場所・営業時間' if ja else X('Address & hours')), (f'{P}/#faq', 'よくある質問' if ja else X('FAQ'))] \
           + ([T_WS_NAV[lang]] if WS_OPEN else []) + [(SHOP['gmaps'], t['gm']), (SHOP['instagram'], 'Instagram')]
     cols = col('お買い物' if ja else X('Shop'), shop) + col('読みもの' if ja else X('Read'), read) + col('お店' if ja else X('The shop'), store)
     legal = '　・　'.join(f'<a href="{h}">{l}</a>' for h, l in t['legal'])
@@ -2046,8 +2047,40 @@ except Exception as _e:
 def _opn_title(t):
     # 記事名の中の「1981」のような1年単位の年は、このサイトの決まり（10年単位）に合わせて「1980s」と出す（Codex P1）
     return re.sub(r'\b(19|20)(\d)\d\b', lambda m: m.group(1) + m.group(2) + '0s', str(t))
+# 2026-12-14 龍さん OK：同じ品番の記事が無い英語の商品ページには、品の種類で合う記事を1本だけ出す。表は data/opn_topic_links.json（上から順に最初に当たった1本）。
+_OPN_TOPIC_FILE = os.path.join(ROOT, 'data', 'opn_topic_links.json')
+try:
+    OPN_TOPICS = json.load(open(_OPN_TOPIC_FILE, encoding='utf-8')).get('rules', [])
+except FileNotFoundError:
+    OPN_TOPICS = []
+except Exception as _e:
+    print(f'[opn] 注意：{_OPN_TOPIC_FILE} が読めないため、種類で選ぶ解説記事リンクを出しません：{_e!r}')
+    OPN_TOPICS = []
+def opn_topic(p):
+    """品の種類で合う OPN の記事（純粋関数・テスト対象）。売れた品・当たらない品は None。"""
+    if p.get('status') != 'available':
+        return None
+    text = json.dumps([p.get('title'), p.get('product_name'), p.get('brand'), p.get('material'), p.get('spec')], ensure_ascii=False)
+    for r in OPN_TOPICS:
+        if re.search(r['match'], text, re.I) and not (r.get('unless') and re.search(r['unless'], text, re.I)):
+            return {'slug': r['slug'], 'title': r['title']}
+    return None
+# 英語トップの「Read before you buy」（表示のあった記事を3本まで）
+OPN_TOP = [('japanese-silver-hallmarks', 'Japanese silver marks: what SV925, SV950 and 純銀 mean'),
+           ('old-uniqlo-tags', 'Old Uniqlo tags: dating a Uniqlo piece by its neck tag'),
+           ('reading-us-military-clothing-labels', 'Reading a US military clothing label')]
+def opn_top_html(lang):
+    if lang != 'en':
+        return ''
+    lis = ''.join(f'<li><a href="https://oldpawnnotes.com/{s}/" rel="noopener">{esc(t)}</a></li>' for s, t in OPN_TOP)
+    return (f'<section class="opntop" aria-label="Read before you buy"><div class="wrap"><h2>Read before you buy</h2>'
+            f'<ul class="opn">{lis}</ul><p class="ship">Old Pawn Notes is run by the same people as this shop.</p></div></section>')
+
 def opn_html(p, lang):
     arts = OPN_LINKS.get(str(p.get('sku', '')).upper(), [])[:2]
+    if not arts and lang == 'en':
+        t = opn_topic(p)
+        arts = [t] if t else []
     if not arts:
         return ''
     head_t = 'この品を使った解説記事（英語・同じ運営者の Old Pawn Notes）' if lang == 'ja' else 'Read more about this piece (Old Pawn Notes — same owner)'
@@ -2251,6 +2284,7 @@ for lang in LANGS:
   {bf_hero(lang)}
   {hol_notice(lang)}
   {newtop_html(lang)}
+  {opn_top_html(lang)}
   <section class="tiles" aria-label="{'カテゴリ' if lang == 'ja' else tr(lang, 'Categories')}">
     <div class="wrap tgrid">{tiles_html(lang)}</div>
   </section>
