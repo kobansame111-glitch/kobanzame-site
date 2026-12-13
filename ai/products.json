@@ -5,7 +5,7 @@
  "currency": "JPY",
  "note": "小判鮫（古着屋・埼玉県川越市）の公開中の商品の一覧です。商品はすべて一点ものです。\"availability\" が \"sold\" の品（status_label が SOLD）は売れていて買えません。価格は税込・送料込み（国内）の日本円です。",
  "count": 121,
- "in_stock_count": 93,
+ "in_stock_count": 91,
  "items": [
   {
    "sku": "K11639",
@@ -239,27 +239,6 @@
     "https://kobanzame-kawagoe.com/assets/products/k10907/03.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k10907/04.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k10907/05.jpg"
-   ]
-  },
-  {
-   "sku": "K10594",
-   "name": "ALPEN LODEN オリーブグレー タック入り スラックス メンズ",
-   "brand": "ALPEN LODEN",
-   "size": "GR 50",
-   "price_jpy_tax_incl": 19800,
-   "availability": "in_stock",
-   "status_label": "在庫あり（1点）",
-   "url": "https://kobanzame-kawagoe.com/journal/k10594-alpen-loden/",
-   "images": [
-    "https://kobanzame-kawagoe.com/assets/products/k10594/v2_front.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10594/v2_back.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10594/03.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10594/04.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10594/05.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10594/06.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10594/07.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10594/08.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10594/09.jpg"
    ]
   },
   {
@@ -1381,30 +1360,6 @@
    ]
   },
   {
-   "sku": "K10538",
-   "name": "Made in Italy Expressly for Hess's クルーネックニットセーター",
-   "brand": "Made in Italy Expressly for Hess's",
-   "size": "身幅60cm",
-   "price_jpy_tax_incl": 7810,
-   "availability": "in_stock",
-   "status_label": "在庫あり（1点）",
-   "url": "https://kobanzame-kawagoe.com/journal/k10538-made-in-italy-expressly-for-hess-s/",
-   "images": [
-    "https://kobanzame-kawagoe.com/assets/products/k10538/01.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10538/02.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10538/03.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10538/04.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10538/05.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10538/06.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10538/07.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10538/08.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10538/09.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10538/10.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10538/11.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10538/12.jpg"
-   ]
-  },
-  {
    "sku": "K11395",
    "name": "1970年代頃 スエードレザーパンツ タンブラウン 5ポケット メンズ 古着",
    "brand": "表記なし",
@@ -2256,6 +2211,27 @@
    ]
   },
   {
+   "sku": "K10594",
+   "name": "ALPEN LODEN オリーブグレー タック入り スラックス メンズ",
+   "brand": "ALPEN LODEN",
+   "size": "GR 50",
+   "price_jpy_tax_incl": 19800,
+   "availability": "sold",
+   "status_label": "SOLD",
+   "url": "https://kobanzame-kawagoe.com/journal/k10594-alpen-loden/",
+   "images": [
+    "https://kobanzame-kawagoe.com/assets/products/k10594/v2_front.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10594/v2_back.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10594/03.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10594/04.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10594/05.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10594/06.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10594/07.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10594/08.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10594/09.jpg"
+   ]
+  },
+  {
    "sku": "K11529",
    "name": "1980〜90年代頃 「ECHT LEDER」 グレー レザージャケット メンズ",
    "brand": "「ECHT LEDER」",
@@ -2374,6 +2350,30 @@
     "https://kobanzame-kawagoe.com/assets/products/k11290/03.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11290/04.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11290/05.jpg"
+   ]
+  },
+  {
+   "sku": "K10538",
+   "name": "Made in Italy Expressly for Hess's クルーネックニットセーター",
+   "brand": "Made in Italy Expressly for Hess's",
+   "size": "身幅60cm",
+   "price_jpy_tax_incl": 7810,
+   "availability": "sold",
+   "status_label": "SOLD",
+   "url": "https://kobanzame-kawagoe.com/journal/k10538-made-in-italy-expressly-for-hess-s/",
+   "images": [
+    "https://kobanzame-kawagoe.com/assets/products/k10538/01.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10538/02.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10538/03.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10538/04.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10538/05.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10538/06.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10538/07.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10538/08.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10538/09.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10538/10.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10538/11.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10538/12.jpg"
    ]
   },
   {
