@@ -948,21 +948,36 @@ check('ズボン：裾の点が見えなければ決めない', pv.leg_from_poin
 check('ズボン：点が無ければ決めない', pv.leg_from_points({}, 1000, 1000)[0], None)
 check('ズボン：股下が短すぎる点は決めない', pv.leg_from_points(LG(left_hem_outer=(300, 500), left_hem_inner=(440, 500), right_hem_inner=(560, 500), right_hem_outer=(700, 500)), 1000, 1000)[0], None)
 check('ズボン：画像が縮んでも（縦横同じ比）割合は同じ', pv.leg_from_points(LG(), 500, 500)[0]['hem'], 0.28)
-_same = (_lg, _lg)
+check('平置き→着用の幅の係数は 2/π', round(pv.FLAT_TO_WORN, 4), 0.6366)
+# 同じズボンを着用すると、見かけの幅（裾・ウエスト）は平置きの 2/π 倍。_ok がその「同じ」着用の測り
+_ok = pv.leg_from_points(LG(left_hem_outer=(351, 950), right_hem_outer=(649, 950), waist_left=(373, 100), waist_right=(627, 100)), 1000, 1000)
+check('ズボン：同じズボンの着用（幅が 2/π 倍）の測り：裾幅0.178・ウエスト幅0.508', (_ok[0]['hem'], _ok[0]['waist']), (0.178, 0.508))
+_same = (_lg, _ok)
 PN = dict(B, garment_type='pants', collar_type='not_applicable', sleeve_length='not_applicable', front_closure='zipper', primary_color='blue', pattern_type='solid')
-check('ズボン：同じ測りなら袖が測れなくても合格（ポケットは両方 exact）', pv.compare_v4(PN, dict(PN), N, N, (None, None, 'x'), (None, None, 'x'), None, _same), ('合格', []))
-_wide = (pv.leg_from_points(LG(left_hem_outer=(200, 950), right_hem_outer=(800, 950)), 1000, 1000))
-check('ズボン：裾幅が倍になれば不一致', pv.compare_v4(PN, dict(PN), N, N, (None, None, 'x'), (None, None, 'x'), None, (_lg, _wide))[0], '不一致')
-check('ズボン：理由に裾幅が出る', any('裾幅' in r for r in pv.compare_v4(PN, dict(PN), N, N, (None, None, 'x'), (None, None, 'x'), None, (_lg, _wide))[1]), True)
-_nowaist = pv.leg_from_points(hide(LG(), 'waist_left', 'waist_right'), 1000, 1000)
-check('ズボン：着用のウエストが隠れていても、裾が同じなら合格（ウエストは比べない）', pv.compare_v4(PN, dict(PN), N, N, (None, None, 'x'), (None, None, 'x'), None, (_lg, _nowaist))[0], '合格')
-check('ズボン：ウエスト幅が倍なら不一致', pv.compare_v4(PN, dict(PN), N, N, (None, None, 'x'), (None, None, 'x'), None, (_lg, pv.leg_from_points(LG(waist_left=(100, 100), waist_right=(900, 100)), 1000, 1000)))[0], '不一致')
-check('ズボン：裾が測れなければ判定不能（袖ではなく裾の理由）', pv.compare_v4(PN, dict(PN), N, N, (None, None, 'x'), (None, None, 'x'), None, (_lg, (None, 'crotch が見えない')))[1][0].startswith('ズボンの裾幅・股下が測れない'), True)
-check('ズボン：測りを渡さなければ判定不能（合格にしない）', pv.compare_v4(PN, dict(PN), N, N, (None, None, 'x'), (None, None, 'x'))[0], '判定不能')
-check('ズボン：理由に袖が出ない', any('袖' in r for r in pv.compare_v4(PN, dict(PN), N, N, (None, None, 'x'), (None, None, 'x'), None, _same)[1]), False)
+X = (None, None, 'x')
+check('ズボン：平置きと同じズボンを着たなら、袖が測れなくても合格', pv.compare_v4(PN, dict(PN), N, N, X, X, None, _same), ('合格', []))
+check('ズボン：平置きの幅をそのまま着用と比べると4割違って見える（係数を掛けないと全部不一致になる）', abs(0.28 - 0.178) / 0.28 > pv.LEG_TOL, True)
+_wide = pv.leg_from_points(LG(left_hem_outer=(250, 950), right_hem_outer=(750, 950)), 1000, 1000)
+check('ズボン：着用の裾幅が倍近く太ければ不一致', pv.compare_v4(PN, dict(PN), N, N, X, X, None, (_lg, _wide))[0], '不一致')
+check('ズボン：理由に裾幅が出る', any('裾幅' in r for r in pv.compare_v4(PN, dict(PN), N, N, X, X, None, (_lg, _wide))[1]), True)
+_thin = pv.leg_from_points(LG(left_hem_outer=(420, 950), right_hem_outer=(580, 950)), 1000, 1000)
+check('ズボン：着用の裾幅が細すぎても不一致', pv.compare_v4(PN, dict(PN), N, N, X, X, None, (_lg, _thin))[0], '不一致')
+_nowaist = pv.leg_from_points(hide(LG(left_hem_outer=(351, 950), right_hem_outer=(649, 950)), 'waist_left', 'waist_right'), 1000, 1000)
+check('ズボン：着用のウエストが隠れていても、裾が合えば合格（ウエストは比べない）', pv.compare_v4(PN, dict(PN), N, N, X, X, None, (_lg, _nowaist))[0], '合格')
+_wbig = pv.leg_from_points(LG(left_hem_outer=(351, 950), right_hem_outer=(649, 950), waist_left=(100, 100), waist_right=(900, 100)), 1000, 1000)
+check('ズボン：ウエスト幅が倍でも、今は合否に使わない（LEG_WAIST_JUDGE＝False）', (pv.LEG_WAIST_JUDGE, pv.compare_v4(PN, dict(PN), N, N, X, X, None, (_lg, _wbig))[0]), (False, '合格'))
+pv.LEG_WAIST_JUDGE = True
+check('ズボン：スイッチを入れると、ウエスト幅が倍なら不一致', pv.compare_v4(PN, dict(PN), N, N, X, X, None, (_lg, _wbig))[0], '不一致')
+check('ズボン：スイッチを入れても、ウエストが隠れていれば比べない', pv.compare_v4(PN, dict(PN), N, N, X, X, None, (_lg, _nowaist))[0], '合格')
+pv.LEG_WAIST_JUDGE = False
+_rise = pv.leg_from_points(LG(left_hem_outer=(351, 950), right_hem_outer=(649, 950), waist_left=(373, 40), waist_right=(627, 40)), 1000, 1000)
+check('ズボン：股上だけが違っても（点が当てにならないので）比べない', pv.compare_v4(PN, dict(PN), N, N, X, X, None, (_lg, _rise))[0], '合格')
+check('ズボン：裾が測れなければ判定不能（袖ではなく裾の理由）', pv.compare_v4(PN, dict(PN), N, N, X, X, None, (_lg, (None, 'crotch が見えない')))[1][0].startswith('ズボンの裾幅・股下が測れない'), True)
+check('ズボン：測りを渡さなければ判定不能（合格にしない）', pv.compare_v4(PN, dict(PN), N, N, X, X)[0], '判定不能')
+check('ズボン：理由に袖が出ない', any('袖' in r for r in pv.compare_v4(PN, dict(PN), N, N, X, X, None, _same)[1]), False)
 _SP = dict(PN, pocket_status='exact', pocket_count=3)
-check('ズボン：ポケットの数の違いはこれまで通り不一致', pv.compare_v4(_SP, dict(_SP, pocket_count=4), N, N, (None, None, 'x'), (None, None, 'x'), None, _same)[0], '不一致')
-check('ズボン：留め方の違い（ボタン→ジッパー）はこれまで通り不一致', pv.compare_v4(dict(_SP, front_closure='buttons'), _SP, N, N, (None, None, 'x'), (None, None, 'x'), None, _same)[0], '不一致')
+check('ズボン：ポケットの数の違いはこれまで通り不一致', pv.compare_v4(_SP, dict(_SP, pocket_count=4), N, N, X, X, None, _same)[0], '不一致')
+check('ズボン：留め方の違い（ボタン→ジッパー）はこれまで通り不一致', pv.compare_v4(dict(_SP, front_closure='buttons'), _SP, N, N, X, X, None, _same)[0], '不一致')
 check('スカート：袖は測らず合格できる', pv.compare_v4(dict(PN, garment_type='skirt'), dict(PN, garment_type='skirt'), N, N, (None, None, 'x'), (None, None, 'x'))[0], '合格')
 check('上着：これまで通り袖が測れなければ判定不能', pv.compare_v4(B, dict(B), N, N, short, (None, None, 'x'), None, _same)[0], '判定不能')
 check('ズボンとシャツは服の種類が違うので不一致', pv.compare_v4(PN, dict(PN, garment_type='shirt'), N, N, (None, None, 'x'), short, None, _same)[0], '不一致')
@@ -976,7 +991,8 @@ def _leg_http(path, body=None, timeout=180):
     if 'trousers / pants / shorts' in txt:
         worn = 'worn by a model' in txt
         pts = {'waist_left': (300, 100, not worn), 'waist_right': (700, 100, not worn), 'crotch': (500, 450, True),
-               'left_hem_outer': (300, 950, True), 'left_hem_inner': (440, 950, True), 'right_hem_inner': (560, 950, True), 'right_hem_outer': (700, 950, True)}
+               'left_hem_outer': (351 if worn else 300, 950, True), 'left_hem_inner': (440, 950, True), 'right_hem_inner': (560, 950, True),
+               'right_hem_outer': (649 if worn else 700, 950, True)}
         j = {k: {'x': v[0], 'y': v[1], 'visible': v[2]} for k, v in pts.items()}
         return {'candidates': [{'content': {'parts': [{'text': json.dumps(j)}]}}], 'usageMetadata': {'promptTokenCount': 500, 'candidatesTokenCount': 50}}
     r = _v4_http(path, body, timeout)
@@ -991,7 +1007,7 @@ _stl = pv.tryon_check_v4(_im, _im, 'K30001', pv.Budget(), None, {'genre': 'botto
 check('ズボン検品の流れ：袖が測れなくても、裾幅が同じなら合格・理由に袖が無い', (_stl[0], [r for r in _stl[1].split('・') if '袖' in r]), ('合格', []))
 check('ズボン検品の流れ：ズボンの点の頼みは元・着用の2回だけ・袖の点（Return only the positions … neck_center）は頼まない',
       (sum('trousers / pants / shorts' in t for t in _legcalls), any('neck_center' in t for t in _legcalls)), (2, False))
-check('ズボン検品の流れ：中身に測り（裾幅 0.224＝縦長の模擬画像で横が縮む分）が残る', (_stl[2]['元']['ズボンの測り']['hem'], _stl[2]['着用']['ズボンの測り']['waist']), (0.224, None))
+check('ズボン検品の流れ：中身に測り（元の裾幅 0.224＝縦長の模擬画像で横が縮む分・着用の裾幅 0.142）が残る', (_stl[2]['元']['ズボンの測り']['hem'], _stl[2]['着用']['ズボンの測り']['hem'], _stl[2]['着用']['ズボンの測り']['waist']), (0.224, 0.142, None))
 pv.gemini_http = _v4_http
 
 # 見比べの検品にも参照を渡す

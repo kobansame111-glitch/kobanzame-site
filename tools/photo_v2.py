@@ -1974,9 +1974,13 @@ def points_prompt(who):
 
 
 # 2026-12-13：ズボン（パンツ・ショーツ）は袖が無いので袖を測らない。代わりに 裾幅・ウエスト幅・股上 を「股下の長さ＝1」とした割合で比べる
-# （着用の絵ではウエストが上着で隠れることが多いので、ウエスト・股上は両方見える時だけ比べる。股下の実寸の長さは、あとの見比べの検品が実寸で見る）
+# （着用の絵ではウエストが上着で隠れることが多いので、ウエストは両方見える時だけ比べる。股上は当てにならないので比べない。股下の実寸の長さは、あとの見比べの検品が実寸で見る）
 LEG_TYPES = ('pants', 'shorts')
 LEG_TOL = 0.30             # 割合の差（元の値に対する相対）がこれより大きければ不一致
+LEG_WAIST_JUDGE = False    # ウエスト幅を合否に使うか。2026-12-13：着用は白Tを外に出して着せるのでウエストが隠れ、AI が当てずっぽうの点を返す
+                           # （4枚とも着用の幅が 1.6〜2.0倍に出た。裾幅は ±5％ で合った）。測った値は記録に残し、合否には使わない
+FLAT_TO_WORN = 2 / 3.141592653589793   # 平置きの幅＝脚まわりの半分。着用を正面から見た幅＝直径＝まわり÷π。だから 平置き×2/π ≒ 0.637 が着用の見かけの幅
+                                       # （2026-12-13 実測：4枚とも 着用÷元＝0.61〜0.65 で、この値と合った）
 LEG_POINT_NAMES = ('waist_left', 'waist_right', 'crotch', 'left_hem_outer', 'left_hem_inner', 'right_hem_inner', 'right_hem_outer')
 LEG_MUST = ('crotch', 'left_hem_outer', 'left_hem_inner', 'right_hem_inner', 'right_hem_outer')   # 見えないと測れない点
 LEG_POINT_SCHEMA = {'type': 'OBJECT', 'properties': {n: {'type': 'OBJECT', 'properties': {
@@ -2023,17 +2027,22 @@ def leg_from_points(pts, w, h):
 
 
 def compare_legs(s_leg, o_leg, tol=LEG_TOL):
-    """元と着用のズボンの割合を比べる → (違いの理由のリスト, 分からない理由のリスト)。純粋関数・テスト対象"""
+    """元（平置き）と着用のズボンの割合を比べる → (違いの理由のリスト, 分からない理由のリスト)。純粋関数・テスト対象。
+    元の幅は平置きなので 2/π を掛けて、着用を正面から見た幅にそろえてから比べる。
+    比べるのは 裾幅。ウエスト幅は LEG_WAIST_JUDGE が True の時だけ（両方見える時のみ）。股上は着用でウエストが隠れると点が当てにならないので比べない（測った値は記録に残る）"""
     diff, unsure = [], []
     (s, sw), (o, ow) = s_leg or (None, '無い'), o_leg or (None, '無い')
     if not s or not o:
         return diff, [f'ズボンの裾幅・股下が測れない（元：{sw or "測れた"}・着用：{ow or "測れた"}）']
-    for key, ja, need in (('hem', '裾幅（股下に対する割合）', True), ('waist', 'ウエスト幅（股下に対する割合）', False), ('rise', '股上（股下に対する割合）', False)):
+    for key, ja in (('hem', '裾幅（股下に対する割合）'), ('waist', 'ウエスト幅（股下に対する割合）')):
+        if key == 'waist' and not LEG_WAIST_JUDGE:
+            continue
         a, b = s.get(key), o.get(key)
         if a is None or b is None:
             continue   # ウエストは着用で上着に隠れることが多い。見える時だけ比べる
+        a = a * FLAT_TO_WORN
         if a > 0 and abs(a - b) / a > tol:
-            diff.append(f'{ja}が違う（元={a}・着用={b}・許す差 {int(tol * 100)}％）')
+            diff.append(f'{ja}が違う（元={round(a, 3)}（平置き×2/π）・着用={b}・許す差 {int(tol * 100)}％）')
     return diff, unsure
 
 
