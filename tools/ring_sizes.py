@@ -99,6 +99,6 @@ def select_html(rules, sku, lang='ja'):
     t = TEXT['ja' if lang == 'ja' else 'en']
     opts = ''.join(f'<option value="{n}">{html.escape(t["opt"].format(n=n))}</option>' for n in range(rg[0], rg[1] + 1))
     return (f'<div class="sizepick"><label for="ringsize">{html.escape(t["label"])}</label>'
-            f'<select id="ringsize" class="ringsize" data-sku="{html.escape(str(sku))}" required>'
+            f'<select id="ringsize" class="ringsize" data-sku="{html.escape(str(sku))}">'
             f'<option value="">{html.escape(t["ph"])}</option>{opts}</select>'
             f'<p class="ship">{html.escape(t["note"])}</p></div>')

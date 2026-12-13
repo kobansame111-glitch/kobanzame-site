@@ -21,7 +21,7 @@ if (!bodyM) { console.log('NG CART_JS_BODY が見つからない'); process.exit
 const BODY = bodyM[1];
 
 const SITE = 'https://kobanzame-kawagoe.com';
-const T = { prep: '準備中…', waitmsg: '準備しています', fail1: 'f1', sold1: 's1', busy: 'b', fail: 'f', add: 'add', in: 'in', added: 'added', max: 'max', remove: 'rm', gone: 'g', gone2: 'g2', preview: 'pv', pick: 'PICK', sz: '{n}号' };
+const T = { prep: '準備中…', waitmsg: '準備しています', fail1: 'f1', sold1: 's1', busy: 'b', fail: 'f', add: 'add', in: 'in', added: 'added', max: 'max', remove: 'rm', gone: 'g', gone2: 'g2', preview: 'pv', pick: 'PICK', pick2: 'サイズを選んで入れ直してください', sz: '{n}号' };
 const cartJs = '<script>(function(){var EP="https://example.invalid/exec",V=true,L="ja",T=' + JSON.stringify(T) + ',K="kzcart1",MAX=10,CU="/cart/";' + BODY;
 const sel = '<select id="ringsize" class="ringsize" data-sku="K11603" required><option value="">選んでください</option>' + [10, 11, 12, 13, 14, 15].map((n) => '<option value="' + n + '">' + n + '号</option>').join('') + '</select>';
 const toastJs = '<script>window.kzToast=function(m){(window.__t=window.__t||[]).push(m)}</script>';
@@ -38,11 +38,13 @@ const CART = page('<div id="cartpage"><p id="cartempty"></p><div id="cartbox"><u
     const posts = [];
     await p.route(SITE + '/**', (r) => {
       const u = new URL(r.request().url());
-      if (u.pathname === '/data/products.json') return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ sku: 'K11603', status: 'available', prices: { site: 26800 } }]) });
+      if (u.pathname === '/data/products.json') return r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ sku: 'K11603', status: 'available', prices: { site: 26800 } }, { sku: 'K11606', status: 'available', prices: { site: 16800 } }]) });
       return r.fulfill({ contentType: 'text/html', body: /\/cart\/$/.test(u.pathname) ? CART : html });
     });
     await p.route('https://example.invalid/**', (r) => {
-      if (r.request().method() === 'POST') { try { posts.push(JSON.parse(r.request().postData())); } catch (e) { posts.push('bad'); } }
+      let bodyJ = null;
+      if (r.request().method() === 'POST') { try { bodyJ = JSON.parse(r.request().postData()); posts.push(bodyJ); } catch (e) { posts.push('bad'); } }
+      if (bodyJ && !bodyJ.sizes && (bodyJ.skus || []).includes('K11603')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: false, code: 'size', skus: ['K11603'] }) });   // 受付（63c）は号数なしの K11603 を断る
       return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: false, code: 'busy' }) });
     });
     return { p, ctx, posts };
@@ -75,6 +77,19 @@ const CART = page('<div id="cartpage"><p id="cartempty"></p><div id="cartbox"><u
   await o.p.click('#cartgo');
   await wait(o, 2);
   check('まとめて購入の依頼に sizes が入る', o.posts[1] && [o.posts[1].skus, o.posts[1].sizes], [['K11603'], { K11603: 14 }]);
+  await o.ctx.close();
+
+  console.log('[⑤ 古いカート（号数なしの K11603）で「まとめて購入」→ 受付が断る]');
+  o = await open(RING);
+  await o.p.goto(SITE + '/journal/k11603/');
+  await o.p.evaluate(() => localStorage.setItem('kzcart1', JSON.stringify([{ sku: 'K11603', name: 'rope ring', price: 26800, url: '/journal/k11603/', img: '/i.jpg' }, { sku: 'K11606', name: 'leaf', price: 16800, url: '/j/k11606/', img: '/i.jpg' }])));
+  await o.p.goto(SITE + '/cart/');
+  await o.p.waitForTimeout(200);
+  await o.p.click('#cartgo');
+  await wait(o, 1);
+  await o.p.waitForTimeout(300);
+  check('号数のない K11603 だけカートから外れ、他の品は残る', await o.p.evaluate(() => JSON.parse(localStorage.getItem('kzcart1')).map((x) => x.sku)), ['K11606']);
+  check('「サイズを選んで入れ直して」の案内が出る（失敗の文ではない）', (await o.p.textContent('#cartmsg')).includes('サイズ'), true);
   await o.ctx.close();
 
   console.log('[③ ワンサイズの品は今までどおり]');

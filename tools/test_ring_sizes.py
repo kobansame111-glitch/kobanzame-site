@@ -39,7 +39,7 @@ h = rs.select_html(rules, 'K11603', 'ja')
 check('10〜23号の14個＋「選んでください」', h.count('<option'), 15)
 check('先頭は空の値（未選択）', '<option value="">サイズを選んでください</option>' in h, True)
 check('10号と23号があり、9号・24号は無い', ['value="10"' in h, 'value="23"' in h, 'value="9"' in h, 'value="24"' in h], [True, True, False, False])
-check('required と data-sku', ['required' in h, 'data-sku="K11603"' in h], [True, True])
+check('data-sku と select', ['data-sku="K11603"' in h, '<select' in h], [True, True])
 check('ワンサイズの品・指輪以外には欄を付けない', [rs.select_html(rules, 'K11606'), rs.select_html(rules, 'K11272')], ['', ''])
 check('英語ページは英語の文', 'Choose a size' in rs.select_html(rules, 'K11603', 'en'), True)
 
