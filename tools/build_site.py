@@ -2540,7 +2540,7 @@ for lang in LANGS:
         _h1, _h1sub = name, loc(p, 'title', lang)
         if lang == 'ja' and name != loc(p, 'product_name', lang):   # 日本語の題名を見出しにした品（disp_name）は、英語名を見出しの下に小さく出す
             _h1sub = loc(p, 'product_name', lang)
-        ttl = loc(p, 'title', lang)
+        ttl = name   # 2026-12-14 龍さん：検索で探される名前（ブランド・型名・タグの言葉）が先に来るよう、ページの題名（<title>）を見出しと同じ商品名に。キャッチコピー（title）は見出しの下に残る
         _no_tr = (lang == 'en' and not has_en(p)) or (I18N.is_extra(lang) and not has_tr(p, lang) and not has_en(p))   # 英語も、その言語の訳も無い商品（説明は日本語のまま出る）
         if _no_tr:
             _b = p['brand'] if str(p.get('brand', '')).isascii() and p.get('brand') else 'Vintage'

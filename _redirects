@@ -1,3 +1,10 @@
 # 2026-12-07 前に作っていた英語のブログの住所（今は無い）を、日本語のブログの同じ記事へ移す（Search Console の 404 対策・P-1207-08）
 /en/blog/* /blog/:splat 301
 /en/blog /blog/ 301
+# 2026-12-14 品番の住所が変わった商品の古い住所を、今の商品ページへ（Search Console の 404 対策・龍さん「住所が変わった商品に 301」）
+/journal/k10917-us-army-flight-trousers/ /journal/k10917-wynn-industries-inc-dsa100-71-c-1467-general-ykk/ 301
+/journal/k10917-us-army-flight-trousers /journal/k10917-wynn-industries-inc-dsa100-71-c-1467-general-ykk/ 301
+/en/journal/k10917-us-army-flight-trousers/ /en/journal/k10917-wynn-industries-inc-dsa100-71-c-1467-general-ykk/ 301
+/journal/k10153-joes-crabshack-tee/ /journal/k10153-hanes-heavy-1996-digital-screen-inc-landry-s-corp/ 301
+/journal/k10153-joes-crabshack-tee /journal/k10153-hanes-heavy-1996-digital-screen-inc-landry-s-corp/ 301
+/en/journal/k10153-joes-crabshack-tee/ /en/journal/k10153-hanes-heavy-1996-digital-screen-inc-landry-s-corp/ 301
