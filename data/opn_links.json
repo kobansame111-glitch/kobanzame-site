@@ -1,5 +1,5 @@
 {
- "note": "Old Pawn Notes（同じ運営者の英語の解説サイト）で、その品番の実物を使って書いた記事。tools/build_site.py が商品ページに「この品の解説記事」として出す。OPN に記事が増えたら作り直す（品番 K+5桁 を記事の本文から拾う）。",
+ "note": "Old Pawn Notes（同じ運営者の英語の解説サイト）で、その品番の実物を使って書いた記事。tools/build_site.py が商品ページに「この品の解説記事」として出す。OPN に記事が増えたら作り直す（品番 K+5桁 を記事の本文から拾う）。 2026-12-14：記事の本文の商品ページへのリンク（/journal/<slug>/）からも拾って16組を足した（1ページに足すのは1本まで・表示は最大2本）。",
  "links": {
   "K10153": [
    {
@@ -29,6 +29,10 @@
    {
     "slug": "japanese-silver-hallmarks",
     "title": "Japanese Silver Marks: What SV925, SV950, 純銀 and the Mint Mark Mean"
+   },
+   {
+    "slug": "counterfeit-chrome-hearts-silver-two-fakes",
+    "title": "How to spot a counterfeit Chrome Hearts piece: two fakes we kept"
    }
   ],
   "K11314": [
@@ -45,6 +49,10 @@
    {
     "slug": "japanese-size-tags-what-m-means",
     "title": "What does the size on a Japanese tag mean? Reading \"M\", and why we still measure"
+   },
+   {
+    "slug": "old-uniqlo-tags",
+    "title": "Old Uniqlo Tags: How to Date a Uniqlo Piece by Its Neck Tag"
    }
   ],
   "K10854": [
@@ -85,18 +93,30 @@
    {
     "slug": "us-desert-night-camouflage-grid",
     "title": "Why does the US desert night parka have a grid? Reading the pattern on a 1981 parka"
+   },
+   {
+    "slug": "reading-us-military-clothing-labels",
+    "title": "Reading a US military clothing label: contract, stock number and size"
    }
   ],
   "K11411": [
    {
     "slug": "vintage-size-tags-europe-us",
     "title": "European 54, Swedish 56, US \"Small Regular\": what vintage size tags mean"
+   },
+   {
+    "slug": "unbranded-suede-a1-jacket",
+    "title": "No label, still good: reading an unbranded suede A-1 jacket"
    }
   ],
   "K11419": [
    {
     "slug": "vintage-size-tags-europe-us",
     "title": "European 54, Swedish 56, US \"Small Regular\": what vintage size tags mean"
+   },
+   {
+    "slug": "fristads-swedish-work-trousers",
+    "title": "Reading a Swedish workwear tag: old Fristads work trousers"
    }
   ],
   "K11541": [
@@ -149,6 +169,10 @@
    {
     "slug": "why-fire-resistant-flight-trousers-say-nylon",
     "title": "Why does a 1971 fire-resistant flight trouser label say \"nylon\"?"
+   },
+   {
+    "slug": "reading-us-military-clothing-labels",
+    "title": "Reading a US military clothing label: contract, stock number and size"
    }
   ],
   "K11493": [
@@ -167,6 +191,64 @@
    {
     "slug": "why-suede-changes-shade",
     "title": "Why does suede change shade when you stroke it?"
+   },
+   {
+    "slug": "unbranded-suede-jeans",
+    "title": "No label, still good: reading two pairs of unbranded suede jeans"
+   }
+  ],
+  "K10562": [
+   {
+    "slug": "reading-a-varsity-letter-jacket",
+    "title": "Reading an American \"letter\" jacket: the big initial and the little megaphone"
+   }
+  ],
+  "K10962": [
+   {
+    "slug": "silver-filigree-wire-work",
+    "title": "Silver filigree in hand: how to read wire work on two Turkish pieces"
+   }
+  ],
+  "K11265": [
+   {
+    "slug": "unbranded-leather-vest",
+    "title": "No label, still good: reading an unbranded leather vest"
+   }
+  ],
+  "K11306": [
+   {
+    "slug": "silver-filigree-wire-work",
+    "title": "Silver filigree in hand: how to read wire work on two Turkish pieces"
+   }
+  ],
+  "K11308": [
+   {
+    "slug": "unbranded-suede-jeans",
+    "title": "No label, still good: reading two pairs of unbranded suede jeans"
+   }
+  ],
+  "K11309": [
+   {
+    "slug": "why-a-coat-mixes-suede-and-smooth-leather",
+    "title": "Why would a coat mix suede and smooth leather?"
+   }
+  ],
+  "K11409": [
+   {
+    "slug": "west-german-army-wool-trousers",
+    "title": "Reading a German maker's label: West German army wool cargo trousers"
+   }
+  ],
+  "K11453": [
+   {
+    "slug": "what-is-corduroy-wale",
+    "title": "What is corduroy, and what is a \"wale\"?"
+   }
+  ],
+  "K11488": [
+   {
+    "slug": "how-a-one-colour-knit-gets-its-pattern",
+    "title": "How does a one-colour knit get its raised pattern?"
    }
   ]
  }
