@@ -14997,6 +14997,19 @@
   "gender_by": "アクセサリー・小物は性別なし",
   "photo_rotate": {
    "06.jpg": 270
+  },
+  "images_orig": [
+   "/assets/products/k11605/01.jpg",
+   "/assets/products/k11605/02.jpg",
+   "/assets/products/k11605/03.jpg",
+   "/assets/products/k11605/04.jpg",
+   "/assets/products/k11605/05.jpg",
+   "/assets/products/k11605/06.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-14",
+   "front_i": -1,
+   "back_i": -1
   }
  },
  {
@@ -15070,6 +15083,19 @@
    ],
    "approved_at": "2026-12-14"
   },
-  "gender_by": "アクセサリー・小物は性別なし"
+  "gender_by": "アクセサリー・小物は性別なし",
+  "images_orig": [
+   "/assets/products/k11604/01.jpg",
+   "/assets/products/k11604/02.jpg",
+   "/assets/products/k11604/03.jpg",
+   "/assets/products/k11604/04.jpg",
+   "/assets/products/k11604/05.jpg",
+   "/assets/products/k11604/06.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-14",
+   "front_i": -1,
+   "back_i": -1
+  }
  }
 ]
