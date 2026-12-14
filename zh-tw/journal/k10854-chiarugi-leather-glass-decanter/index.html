@@ -40,6 +40,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',k='';if(h&&typeof flush==='function')flush();
 if(a.id==='favbtn'){if(a.getAttribute('aria-pressed')!=='true')k='fav';}else if(a.id==='holdbtn')k='hold';else if(/square\.link/.test(h)||(a.classList&&a.classList.contains('buyc')))k='buy';else if(a.id==='cartgo')k='cartgo';/* S-1129-06：カートの「まとめて購入する」（#cartgo）は、既存の buy には足さず別の印 cartgo で数える（週報の「購入ボタン」の数字の意味を変えないため） */else if(/mercari/.test(h))k='mercari';else if(/instagram\.com/.test(h))k='instagram';else if(/google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/.test(h))k='map';
 if(k)send({t:'click',btn:k});},true);
+/* 2026-12-14 2枚目以降の写真が見えた印：商品ページで、2枚目以降の写真が画面に半分以上見えたら click の photo2 を1ページにつき1回だけ送る（着画が効いたかを数字で見るため）。通知は半分の線をまたぐたびに来る（少し入っただけ・半分未満へ出ていく時も）ので、送る前に intersectionRatio が0.5以上かを確かめる。
+   読み込んだ時にもう見えている写真（PC は2枚並ぶ）は数えず、そのあと見えた物だけ数える（スワイプ・スクロール）。拡大表示で2枚目以降へ進んだ時は、下の window.kzPhoto2 を呼ぶ。個人を見分ける情報は送らない */
+var p2=0;window.kzPhoto2=function(){if(p2)return;p2=1;send({t:'click',btn:'photo2'});};
+function photo2(){var g=document.getElementById('gal');if(!g||!('IntersectionObserver' in window))return;var ims=[].slice.call(g.querySelectorAll('img'));if(ims.length<2)return;var first=true;
+var io=new IntersectionObserver(function(es){var init=first;first=false;if(init)return;es.forEach(function(en){if(en.isIntersecting&&en.intersectionRatio>=0.5&&ims.indexOf(en.target)>0)window.kzPhoto2();});if(p2)io.disconnect();},{threshold:[0,0.5]});
+ims.forEach(function(im){io.observe(im);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',photo2);else photo2();
 var seen={},q=[];function flush(){while(q.length)send({t:'imp',skus:q.splice(0,40)});}
 function watch(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var s=en.target.getAttribute('data-sku');io.unobserve(en.target);if(s&&!seen[s]){seen[s]=1;q.push(s);}});if(q.length>=20)flush();},{threshold:0.5});
 document.querySelectorAll('a.card[data-sku]:not(.sold)').forEach(function(c){io.observe(c);});}
@@ -192,6 +199,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
   function show(i){
     var n=ims.length; cur=(i%n+n)%n; unzoom(); setO(50,50);
     big.src=ims[cur].currentSrc||ims[cur].src; big.alt=ims[cur].alt||''; cnt.textContent=(cur+1)+' / '+n;
+    if(cur>0&&window.kzPhoto2) window.kzPhoto2();   /* 2026-12-14 拡大表示で2枚目以降を見たら photo2（1ページ1回・計測が無い時は何もしない） */
   }
   var opener=null;
   function open(i){ if(!lb) build(); opener=document.activeElement; show(i); lb.hidden=false; document.documentElement.style.overflow='hidden'; lb.querySelector('.lbx').focus(); }
