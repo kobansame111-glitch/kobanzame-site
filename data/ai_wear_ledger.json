@@ -1,0 +1,20 @@
+{
+ "_説明": "着用画像（ai_wear_）の掲載台帳。1行＝1品番×1ファイル。first_published＝初めてサイトに載った日。ビルドが、台帳に無い組み合わせだけをその日の日付で足す（既存の行は書き換えない・消さない）。tools/ai_wear_ledger.py。",
+ "rows": [
+  {"sku": "K10824", "file": "ai_wear_M01.jpg", "first_published": "2026-11-28"},
+  {"sku": "K11165", "file": "ai_wear_M01.jpg", "first_published": "2026-11-28"},
+  {"sku": "K11191", "file": "ai_wear_M02.jpg", "first_published": "2026-11-28"},
+  {"sku": "K11197", "file": "ai_wear_M03.jpg", "first_published": "2026-11-28"},
+  {"sku": "K11265", "file": "ai_wear_M06.jpg", "first_published": "2026-12-07"},
+  {"sku": "K11309", "file": "ai_wear_M05.jpg", "first_published": "2026-12-07"},
+  {"sku": "K11438", "file": "ai_wear_M01.jpg", "first_published": "2026-11-28"},
+  {"sku": "K11450", "file": "ai_wear_F06.jpg", "first_published": "2026-12-07"},
+  {"sku": "K11453", "file": "ai_wear_M02.jpg", "first_published": "2026-11-28"},
+  {"sku": "K11459", "file": "ai_wear_M01.jpg", "first_published": "2026-11-28"},
+  {"sku": "K11474", "file": "ai_wear_M01.jpg", "first_published": "2026-11-28"},
+  {"sku": "K11537", "file": "ai_wear_F01.jpg", "first_published": "2026-11-28"},
+  {"sku": "K11541", "file": "ai_wear_F03.jpg", "first_published": "2026-11-28"},
+  {"sku": "K11550", "file": "ai_wear_M01.jpg", "first_published": "2026-11-28"},
+  {"sku": "K11560", "file": "ai_wear_F02.jpg", "first_published": "2026-11-28"}
+ ]
+}
