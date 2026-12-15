@@ -15346,7 +15346,13 @@
    "/assets/products/k11640-remake-denim-tote-eyelet/02.jpg",
    "/assets/products/k11640-remake-denim-tote-eyelet/03.jpg",
    "/assets/products/k11640-remake-denim-tote-eyelet/04.jpg"
-  ]
+  ],
+  "photo_v2": {
+   "date": "2026-12-15",
+   "front_i": 0,
+   "back_i": -1,
+   "front_error": "RuntimeError('仕上がり確認で不合格：衣服の一部が大きく裂けて破損しています')"
+  }
  },
  {
   "sku": "K11641",
@@ -15428,7 +15434,13 @@
    "/assets/products/k11641-remake-denim-tote-dark-indigo/02.jpg",
    "/assets/products/k11641-remake-denim-tote-dark-indigo/03.jpg",
    "/assets/products/k11641-remake-denim-tote-dark-indigo/04.jpg"
-  ]
+  ],
+  "photo_v2": {
+   "date": "2026-12-15",
+   "front_i": 0,
+   "back_i": -1,
+   "front_error": "RuntimeError('仕上がり確認で不合格：衣類の一部が切れています')"
+  }
  },
  {
   "sku": "K11644",
@@ -15508,7 +15520,13 @@
    "/assets/products/k11644-beaded-cross-necklace-white-stone/01.jpg",
    "/assets/products/k11644-beaded-cross-necklace-white-stone/02.jpg",
    "/assets/products/k11644-beaded-cross-necklace-white-stone/03.jpg"
-  ]
+  ],
+  "photo_v2": {
+   "date": "2026-12-15",
+   "front_i": 0,
+   "back_i": -1,
+   "front_error": "RuntimeError('仕上がり確認で不合格：背景として木目のボードが写り込んでいます。')"
+  }
  },
  {
   "sku": "K11645",
@@ -15588,7 +15606,13 @@
    "/assets/products/k11645-beaded-cross-necklace-blue-stone/01.jpg",
    "/assets/products/k11645-beaded-cross-necklace-blue-stone/02.jpg",
    "/assets/products/k11645-beaded-cross-necklace-blue-stone/03.jpg"
-  ]
+  ],
+  "photo_v2": {
+   "date": "2026-12-15",
+   "front_i": 0,
+   "back_i": -1,
+   "front_error": "RuntimeError('仕上がり確認で不合格：木目調の背景板が写り込んでいます')"
+  }
  },
  {
   "sku": "K11601",
@@ -15670,7 +15694,12 @@
   "images_orig": [
    "/assets/products/k11601-karen-silver-ring-leaf-stamp/01.jpg",
    "/assets/products/k11601-karen-silver-ring-leaf-stamp/02.jpg"
-  ]
+  ],
+  "photo_v2": {
+   "date": "2026-12-15",
+   "front_i": -1,
+   "back_i": -1
+  }
  },
  {
   "sku": "K11602",
