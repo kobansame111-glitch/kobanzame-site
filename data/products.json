@@ -5740,7 +5740,7 @@
   "slug": "k11191-peyo-2021-lic-lafig-belgium-smurf-www-smurf-com-c-life-group-ltd-c-lifegroup-com",
   "published": true,
   "release": "live",
-  "status": "available",
+  "status": "sold",
   "title": "2021年製 スマーフ タイダイ パーカー ラベンダー 公式ライセンス メンズ",
   "product_name": "2021年製 スマーフ タイダイ パーカー ラベンダー 公式ライセンス メンズ",
   "brand": "THE SMURFS",
@@ -12336,7 +12336,7 @@
   "slug": "k11580-anvil",
   "published": true,
   "release": "live",
-  "status": "available",
+  "status": "sold",
   "title": "00s スパイダーマン（2002）ムービー Tシャツ anvil ブラック メンズ",
   "product_name": "00s スパイダーマン（2002）ムービー Tシャツ anvil ブラック メンズ",
   "brand": "anvil",
@@ -15199,14 +15199,14 @@
    "back_i": 8,
    "front_url": "/assets/products/k11652/v2_front.jpg",
    "front_check": {
-    "brighten": 0.0,
+    "brighten": 0,
     "garment_l": 68.1,
     "bg": "normal"
    },
    "back_url": "/assets/products/k11652/v2_back.jpg",
    "back_check": {
-    "brighten": 0.0,
-    "garment_l": 48.0,
+    "brighten": 0,
+    "garment_l": 48,
     "bg": "normal"
    }
   }
@@ -15313,13 +15313,13 @@
    "back_i": 1,
    "front_url": "/assets/products/k11653/v2_front.jpg",
    "front_check": {
-    "brighten": 0.0,
-    "garment_l": 52.0,
+    "brighten": 0,
+    "garment_l": 52,
     "bg": "normal"
    },
    "back_url": "/assets/products/k11653/v2_back.jpg",
    "back_check": {
-    "brighten": 0.0,
+    "brighten": 0,
     "garment_l": 59.1,
     "bg": "normal"
    }
