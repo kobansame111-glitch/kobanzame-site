@@ -15265,5 +15265,739 @@
   "photo_rotate": {
    "10.jpg": 270
   }
+ },
+ {
+  "sku": "K11640",
+  "slug": "k11640-remake-denim-tote-eyelet",
+  "published": true,
+  "release": "draft",
+  "status": "available",
+  "title": "リメイクデニム トートバッグ L（アイレット・ビーズの十字架チャーム付き）",
+  "product_name": "リメイクデニム トートバッグ L（アイレット・ビーズの十字架チャーム付き）",
+  "brand": "表記なし",
+  "category": "小物／バッグ",
+  "material": "",
+  "published_date": "2026-12-15",
+  "prices": {
+   "store": 8800,
+   "site": 8800,
+   "mercari": 9680
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。水曜の新入荷係の下書き 2026-12-15",
+  "links": {},
+  "images": [
+   "/assets/products/k11640-remake-denim-tote-eyelet/01.jpg",
+   "/assets/products/k11640-remake-denim-tote-eyelet/02.jpg",
+   "/assets/products/k11640-remake-denim-tote-eyelet/03.jpg",
+   "/assets/products/k11640-remake-denim-tote-eyelet/04.jpg"
+  ],
+  "thumb": "/assets/products/k11640-remake-denim-tote-eyelet/thumb.jpg",
+  "summary_text": "古着のジーンズを解体して縫い直した、リメイクデニムのトートバッグです。ポケットのふちにアイレットが並び、両わきにジーンズの後ろポケットを外ポケットとして付けています。",
+  "summary_points": [
+   "リメイクデニムのトートバッグ L（アイレット・両わきに外ポケット）",
+   "素材：デニム（古着のジーンズ）",
+   "ビーズの十字架チャーム付き"
+  ],
+  "lead": "",
+  "body_html": "<p>- リメイクデニム トートバッグ L<br>- Color：インディゴ（中色〜色落ち）<br>- 付属：ビーズの十字架チャーム</p><p>古着のジーンズを解体して、トートバッグに縫い直した一点です。正面にはジーンズの前身ごろとベルトループをそのまま使い、ポケットのふちにはアイレット（金属の穴飾り）が並んでいます。両わきにはジーンズのポケットを外ポケットとして付けていて、スマホや鍵がすぐ取り出せます。持ち手もデニムで、天然石とビーズを敷き詰めた十字架のチャームをひもで結んでいます。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "表記なし"
+   ],
+   [
+    "店頭での名前",
+    "remake denim tote L/eyelet/beaded cross charm"
+   ],
+   [
+    "素材",
+    "デニム（古着のジーンズを解体して縫製）"
+   ],
+   [
+    "色",
+    "インディゴ（中色〜色落ち）・ヨーク部分は褪色したグレー"
+   ],
+   [
+    "付属",
+    "ビーズの十字架チャーム（ひもで持ち手に結んである）"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "other",
+  "genre_by": "wed-new-arrivals-2026-12-15",
+  "gender_by": "アクセサリー・小物は性別なし",
+  "draft_meta": {
+   "made_by": "wed_new_arrivals_task",
+   "version": "v1",
+   "made_at": "2026-12-15",
+   "needs": [
+    "2026-12-15 水曜の新入荷係（定期タスク）が下書きを作成（Square の登録価格・値札・採寸メモで照合済み）",
+    "英語の説明（products_en.json）はまだ無い → 英語ページは日本語の説明のまま",
+    "写真は品番フォルダ直下の先頭から（値札・採寸の紙は _card に分けてある）"
+   ],
+   "approved_at": "2026-12-15"
+  },
+  "images_orig": [
+   "/assets/products/k11640-remake-denim-tote-eyelet/01.jpg",
+   "/assets/products/k11640-remake-denim-tote-eyelet/02.jpg",
+   "/assets/products/k11640-remake-denim-tote-eyelet/03.jpg",
+   "/assets/products/k11640-remake-denim-tote-eyelet/04.jpg"
+  ]
+ },
+ {
+  "sku": "K11641",
+  "slug": "k11641-remake-denim-tote-dark-indigo",
+  "published": true,
+  "release": "draft",
+  "status": "available",
+  "title": "リメイクデニム トートバッグ L（濃いインディゴ・ビーズの十字架チャーム付き）",
+  "product_name": "リメイクデニム トートバッグ L（濃いインディゴ・ビーズの十字架チャーム付き）",
+  "brand": "表記なし",
+  "category": "小物／バッグ",
+  "material": "",
+  "published_date": "2026-12-15",
+  "prices": {
+   "store": 8800,
+   "site": 8800,
+   "mercari": 9680
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。水曜の新入荷係の下書き 2026-12-15",
+  "links": {},
+  "images": [
+   "/assets/products/k11641-remake-denim-tote-dark-indigo/01.jpg",
+   "/assets/products/k11641-remake-denim-tote-dark-indigo/02.jpg",
+   "/assets/products/k11641-remake-denim-tote-dark-indigo/03.jpg",
+   "/assets/products/k11641-remake-denim-tote-dark-indigo/04.jpg"
+  ],
+  "thumb": "/assets/products/k11641-remake-denim-tote-dark-indigo/thumb.jpg",
+  "summary_text": "古着のジーンズを解体して縫い直した、濃いインディゴのリメイクデニム トートバッグです。革のパッチと後ろポケットを残し、両わきに外ポケットを付けています。",
+  "summary_points": [
+   "リメイクデニムのトートバッグ L（濃いインディゴ・革パッチ・両わきに外ポケット）",
+   "素材：デニム（古着のジーンズ）",
+   "ビーズの十字架チャーム付き"
+  ],
+  "lead": "",
+  "body_html": "<p>- リメイクデニム トートバッグ L<br>- Color：濃いインディゴ<br>- 付属：ビーズの十字架チャーム</p><p>古着のジーンズを解体して、トートバッグに縫い直した一点です。ウエストの革パッチ、ドット柄のステッチが入った後ろポケット、真鍮のリベットが付いた前ポケットをそのまま残しています。両わきにはジーンズのポケットを外ポケットとして付けています。持ち手もデニムで、天然石とビーズを敷き詰めた十字架のチャームをひもで結んでいます。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "表記なし"
+   ],
+   [
+    "店頭での名前",
+    "remake denim tote L/dark indigo/beaded cross charm"
+   ],
+   [
+    "素材",
+    "デニム（古着のジーンズを解体して縫製）"
+   ],
+   [
+    "色",
+    "濃いインディゴ"
+   ],
+   [
+    "付属",
+    "ビーズの十字架チャーム（ひもで持ち手に結んである）"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "other",
+  "genre_by": "wed-new-arrivals-2026-12-15",
+  "gender_by": "アクセサリー・小物は性別なし",
+  "draft_meta": {
+   "made_by": "wed_new_arrivals_task",
+   "version": "v1",
+   "made_at": "2026-12-15",
+   "needs": [
+    "2026-12-15 水曜の新入荷係（定期タスク）が下書きを作成（Square の登録価格・値札・採寸メモで照合済み）",
+    "英語の説明（products_en.json）はまだ無い → 英語ページは日本語の説明のまま",
+    "写真は品番フォルダ直下の先頭から（値札・採寸の紙は _card に分けてある）"
+   ],
+   "approved_at": "2026-12-15"
+  },
+  "images_orig": [
+   "/assets/products/k11641-remake-denim-tote-dark-indigo/01.jpg",
+   "/assets/products/k11641-remake-denim-tote-dark-indigo/02.jpg",
+   "/assets/products/k11641-remake-denim-tote-dark-indigo/03.jpg",
+   "/assets/products/k11641-remake-denim-tote-dark-indigo/04.jpg"
+  ]
+ },
+ {
+  "sku": "K11644",
+  "slug": "k11644-beaded-cross-necklace-white-stone",
+  "published": true,
+  "release": "draft",
+  "status": "available",
+  "title": "ビーズの十字架 ネックレス（白い石が中心）",
+  "product_name": "ビーズの十字架 ネックレス（白い石が中心）",
+  "brand": "表記なし",
+  "category": "アクセサリー／ネックレス",
+  "material": "",
+  "published_date": "2026-12-15",
+  "prices": {
+   "store": 5800,
+   "site": 5800,
+   "mercari": 6380
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。水曜の新入荷係の下書き 2026-12-15",
+  "links": {},
+  "images": [
+   "/assets/products/k11644-beaded-cross-necklace-white-stone/01.jpg",
+   "/assets/products/k11644-beaded-cross-necklace-white-stone/02.jpg",
+   "/assets/products/k11644-beaded-cross-necklace-white-stone/03.jpg"
+  ],
+  "thumb": "/assets/products/k11644-beaded-cross-necklace-white-stone/thumb.jpg",
+  "summary_text": "天然石と色とりどりのビーズを十字架の形に敷き詰め、ふちを真鍮のビーズで囲んだネックレスです。バッグのチャームとしても使えます。",
+  "summary_points": [
+   "ビーズの十字架ネックレス（中心に白い石・バッグチャームにも）",
+   "素材：天然石・ワックスコード・真鍮ビーズ",
+   "トップ 縦10cm×横5.5cm／長さ58〜60cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- ビーズの十字架 ネックレス<br>- Color：マルチカラー（中心に白い石）<br>- Size：トップ 縦10cm×横5.5cm／長さ58〜60cm</p><p>天然石と色とりどりのビーズを十字架の形に敷き詰め、ふちを真鍮の小さなビーズで一周囲んでいます。中心にひび模様の白い石、下に紫の丸い石を据えています。ひもは編んだワックスコードで、ところどころに真鍮のビーズが通っています。ひもを結べば、バッグのチャームとしても使えます。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "表記なし"
+   ],
+   [
+    "店頭での名前",
+    "beaded cross charm/natural stone/bag charm & necklace"
+   ],
+   [
+    "素材",
+    "天然石・ワックスコード・真鍮ビーズ"
+   ],
+   [
+    "色",
+    "マルチカラー（中心に白い石・紫の石）"
+   ],
+   [
+    "サイズ",
+    "トップ 縦10cm×横5.5cm／ネックレスの長さ 58〜60cm"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "acc",
+  "genre_by": "wed-new-arrivals-2026-12-15",
+  "gender_by": "アクセサリー・小物は性別なし",
+  "draft_meta": {
+   "made_by": "wed_new_arrivals_task",
+   "version": "v1",
+   "made_at": "2026-12-15",
+   "needs": [
+    "2026-12-15 水曜の新入荷係（定期タスク）が下書きを作成（Square の登録価格・値札・採寸メモで照合済み）",
+    "英語の説明（products_en.json）はまだ無い → 英語ページは日本語の説明のまま",
+    "写真は品番フォルダ直下の先頭から（値札・採寸の紙は _card に分けてある）"
+   ],
+   "approved_at": "2026-12-15"
+  },
+  "images_orig": [
+   "/assets/products/k11644-beaded-cross-necklace-white-stone/01.jpg",
+   "/assets/products/k11644-beaded-cross-necklace-white-stone/02.jpg",
+   "/assets/products/k11644-beaded-cross-necklace-white-stone/03.jpg"
+  ]
+ },
+ {
+  "sku": "K11645",
+  "slug": "k11645-beaded-cross-necklace-blue-stone",
+  "published": true,
+  "release": "draft",
+  "status": "available",
+  "title": "ビーズの十字架 ネックレス（青い石が中心）",
+  "product_name": "ビーズの十字架 ネックレス（青い石が中心）",
+  "brand": "表記なし",
+  "category": "アクセサリー／ネックレス",
+  "material": "",
+  "published_date": "2026-12-15",
+  "prices": {
+   "store": 5800,
+   "site": 5800,
+   "mercari": 6380
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。水曜の新入荷係の下書き 2026-12-15",
+  "links": {},
+  "images": [
+   "/assets/products/k11645-beaded-cross-necklace-blue-stone/01.jpg",
+   "/assets/products/k11645-beaded-cross-necklace-blue-stone/02.jpg",
+   "/assets/products/k11645-beaded-cross-necklace-blue-stone/03.jpg"
+  ],
+  "thumb": "/assets/products/k11645-beaded-cross-necklace-blue-stone/thumb.jpg",
+  "summary_text": "天然石と色とりどりのビーズを十字架の形に敷き詰め、ふちを真鍮のビーズで囲んだネックレスです。バッグのチャームとしても使えます。",
+  "summary_points": [
+   "ビーズの十字架ネックレス（中心に青い石・バッグチャームにも）",
+   "素材：天然石・ワックスコード・真鍮ビーズ",
+   "トップ 縦10cm×横5.5cm／長さ58〜60cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- ビーズの十字架 ネックレス<br>- Color：マルチカラー（中心に青い石）<br>- Size：トップ 縦10cm×横5.5cm／長さ58〜60cm</p><p>天然石と色とりどりのビーズを十字架の形に敷き詰め、ふちを真鍮の小さなビーズで一周囲んでいます。中心に青い楕円の石、横には赤い石を並べ、縦にはターコイズ色の丸い石と白い貝のかけらを入れています。ひもは編んだワックスコードで、ところどころに真鍮のビーズが通っています。ひもを結べば、バッグのチャームとしても使えます。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "表記なし"
+   ],
+   [
+    "店頭での名前",
+    "beaded cross charm/natural stone/bag charm & necklace"
+   ],
+   [
+    "素材",
+    "天然石・ワックスコード・真鍮ビーズ"
+   ],
+   [
+    "色",
+    "マルチカラー（中心に青い石・赤の石）"
+   ],
+   [
+    "サイズ",
+    "トップ 縦10cm×横5.5cm／ネックレスの長さ 58〜60cm"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "acc",
+  "genre_by": "wed-new-arrivals-2026-12-15",
+  "gender_by": "アクセサリー・小物は性別なし",
+  "draft_meta": {
+   "made_by": "wed_new_arrivals_task",
+   "version": "v1",
+   "made_at": "2026-12-15",
+   "needs": [
+    "2026-12-15 水曜の新入荷係（定期タスク）が下書きを作成（Square の登録価格・値札・採寸メモで照合済み）",
+    "英語の説明（products_en.json）はまだ無い → 英語ページは日本語の説明のまま",
+    "写真は品番フォルダ直下の先頭から（値札・採寸の紙は _card に分けてある）"
+   ],
+   "approved_at": "2026-12-15"
+  },
+  "images_orig": [
+   "/assets/products/k11645-beaded-cross-necklace-blue-stone/01.jpg",
+   "/assets/products/k11645-beaded-cross-necklace-blue-stone/02.jpg",
+   "/assets/products/k11645-beaded-cross-necklace-blue-stone/03.jpg"
+  ]
+ },
+ {
+  "sku": "K11601",
+  "slug": "k11601-karen-silver-ring-leaf-stamp",
+  "published": true,
+  "release": "draft",
+  "status": "available",
+  "title": "カレンシルバー リーフスタンプ ラップリング",
+  "product_name": "カレンシルバー リーフスタンプ ラップリング",
+  "brand": "表記なし",
+  "category": "アクセサリー／リング",
+  "material": "",
+  "published_date": "2026-12-15",
+  "prices": {
+   "store": 15800,
+   "site": 15800,
+   "mercari": 17380
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。水曜の新入荷係の下書き 2026-12-15",
+  "links": {},
+  "images": [
+   "/assets/products/k11601-karen-silver-ring-leaf-stamp/01.jpg",
+   "/assets/products/k11601-karen-silver-ring-leaf-stamp/02.jpg"
+  ],
+  "thumb": "/assets/products/k11601-karen-silver-ring-leaf-stamp/thumb.jpg",
+  "summary_text": "タイ北部のカレン族の銀細工、カレンシルバーのリーフスタンプのラップリングです。16号（ワンサイズ）、重さ6.3g。",
+  "summary_points": [
+   "カレンシルバーのリーフスタンプのラップリング（タイ製）",
+   "素材：カレンシルバー",
+   "サイズ：16号（ワンサイズ）／重さ6.3g"
+  ],
+  "lead": "",
+  "body_html": "<p>- カレンシルバー リーフスタンプのラップリング<br>- Color：シルバー<br>- Size：16号（ワンサイズ）</p><p>扇のように広がる葉の形の台に、放射状の筋を打ち込んだリングです。細い腕がらせん状に指に巻き付き、両端を丸く仕上げています。サイズを変えると形が崩れるため、16号のままでお渡しします。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "表記なし"
+   ],
+   [
+    "素材",
+    "カレンシルバー"
+   ],
+   [
+    "色",
+    "シルバー"
+   ],
+   [
+    "サイズ",
+    "16号（ワンサイズ）"
+   ],
+   [
+    "重さ",
+    "6.3g"
+   ],
+   [
+    "生産",
+    "タイ（カレン族の銀細工）"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "acc",
+  "genre_by": "wed-new-arrivals-2026-12-15",
+  "gender_by": "アクセサリー・小物は性別なし",
+  "draft_meta": {
+   "made_by": "wed_new_arrivals_task",
+   "version": "v1",
+   "made_at": "2026-12-15",
+   "needs": [
+    "2026-12-15 水曜の新入荷係（定期タスク）が下書きを作成（Square の登録価格・値札・採寸メモで照合済み）",
+    "英語の説明（products_en.json）はまだ無い → 英語ページは日本語の説明のまま",
+    "写真は品番フォルダ直下の先頭から（値札・採寸の紙は _card に分けてある）"
+   ],
+   "approved_at": "2026-12-15"
+  },
+  "images_orig": [
+   "/assets/products/k11601-karen-silver-ring-leaf-stamp/01.jpg",
+   "/assets/products/k11601-karen-silver-ring-leaf-stamp/02.jpg"
+  ]
+ },
+ {
+  "sku": "K11602",
+  "slug": "k11602-karen-silver-ring-woven",
+  "published": true,
+  "release": "draft",
+  "status": "available",
+  "title": "カレンシルバー 編み込み ワイドリング",
+  "product_name": "カレンシルバー 編み込み ワイドリング",
+  "brand": "表記なし",
+  "category": "アクセサリー／リング",
+  "material": "",
+  "published_date": "2026-12-15",
+  "prices": {
+   "store": 24800,
+   "site": 24800,
+   "mercari": 27280
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。水曜の新入荷係の下書き 2026-12-15",
+  "links": {},
+  "images": [
+   "/assets/products/k11602-karen-silver-ring-woven/01.jpg",
+   "/assets/products/k11602-karen-silver-ring-woven/02.jpg"
+  ],
+  "thumb": "/assets/products/k11602-karen-silver-ring-woven/thumb.jpg",
+  "summary_text": "タイ北部のカレン族の銀細工、カレンシルバーの編み込みのワイドリングです。16号（ワンサイズ）、重さ8.1g。",
+  "summary_points": [
+   "カレンシルバーの編み込みのワイドリング（タイ製）",
+   "素材：カレンシルバー",
+   "サイズ：16号（ワンサイズ）／重さ8.1g"
+  ],
+  "lead": "",
+  "body_html": "<p>- カレンシルバー 編み込みのワイドリング<br>- Color：シルバー<br>- Size：16号（ワンサイズ）</p><p>銀の線を何段も編み込んだ帯を、ふちの平らな銀で挟んだ幅広のリングです。サイズを変えると形が崩れるため、16号のままでお渡しします。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "表記なし"
+   ],
+   [
+    "素材",
+    "カレンシルバー"
+   ],
+   [
+    "色",
+    "シルバー"
+   ],
+   [
+    "サイズ",
+    "16号（ワンサイズ）"
+   ],
+   [
+    "重さ",
+    "8.1g"
+   ],
+   [
+    "生産",
+    "タイ（カレン族の銀細工）"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "acc",
+  "genre_by": "wed-new-arrivals-2026-12-15",
+  "gender_by": "アクセサリー・小物は性別なし",
+  "draft_meta": {
+   "made_by": "wed_new_arrivals_task",
+   "version": "v1",
+   "made_at": "2026-12-15",
+   "needs": [
+    "2026-12-15 水曜の新入荷係（定期タスク）が下書きを作成（Square の登録価格・値札・採寸メモで照合済み）",
+    "英語の説明（products_en.json）はまだ無い → 英語ページは日本語の説明のまま",
+    "写真は品番フォルダ直下の先頭から（値札・採寸の紙は _card に分けてある）"
+   ],
+   "approved_at": "2026-12-15"
+  },
+  "images_orig": [
+   "/assets/products/k11602-karen-silver-ring-woven/01.jpg",
+   "/assets/products/k11602-karen-silver-ring-woven/02.jpg"
+  ]
+ },
+ {
+  "sku": "K11603",
+  "slug": "k11603-karen-silver-ring-rope",
+  "published": true,
+  "release": "draft",
+  "status": "available",
+  "title": "カレンシルバー ロープ リング",
+  "product_name": "カレンシルバー ロープ リング",
+  "brand": "表記なし",
+  "category": "アクセサリー／リング",
+  "material": "",
+  "published_date": "2026-12-15",
+  "prices": {
+   "store": 26800,
+   "site": 26800,
+   "mercari": 29480
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。水曜の新入荷係の下書き 2026-12-15",
+  "links": {},
+  "images": [
+   "/assets/products/k11603-karen-silver-ring-rope/01.jpg",
+   "/assets/products/k11603-karen-silver-ring-rope/02.jpg"
+  ],
+  "thumb": "/assets/products/k11603-karen-silver-ring-rope/thumb.jpg",
+  "summary_text": "タイ北部のカレン族の銀細工、カレンシルバーのロープリングです。フリーサイズ（10〜23号に調整できます）、重さ9.2g。",
+  "summary_points": [
+   "カレンシルバーのロープリング（タイ製）",
+   "素材：カレンシルバー",
+   "サイズ：フリーサイズ（10〜23号に調整できます）／重さ9.2g"
+  ],
+  "lead": "",
+  "body_html": "<p>- カレンシルバー ロープリング<br>- Color：シルバー<br>- Size：フリーサイズ（10〜23号に調整できます）</p><p>太い銀の粒をねじったロープのように並べ、帯の上に留めたリングです。後ろが開いたフリーサイズで、10〜23号に合わせられます。サイズの調整は、お問い合わせからご相談ください。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "表記なし"
+   ],
+   [
+    "素材",
+    "カレンシルバー"
+   ],
+   [
+    "色",
+    "シルバー"
+   ],
+   [
+    "サイズ",
+    "フリーサイズ（10〜23号に調整できます）"
+   ],
+   [
+    "重さ",
+    "9.2g"
+   ],
+   [
+    "生産",
+    "タイ（カレン族の銀細工）"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "acc",
+  "genre_by": "wed-new-arrivals-2026-12-15",
+  "gender_by": "アクセサリー・小物は性別なし",
+  "draft_meta": {
+   "made_by": "wed_new_arrivals_task",
+   "version": "v1",
+   "made_at": "2026-12-15",
+   "needs": [
+    "2026-12-15 水曜の新入荷係（定期タスク）が下書きを作成（Square の登録価格・値札・採寸メモで照合済み）",
+    "英語の説明（products_en.json）はまだ無い → 英語ページは日本語の説明のまま",
+    "写真は品番フォルダ直下の先頭から（値札・採寸の紙は _card に分けてある）"
+   ],
+   "approved_at": "2026-12-15"
+  },
+  "images_orig": [
+   "/assets/products/k11603-karen-silver-ring-rope/01.jpg",
+   "/assets/products/k11603-karen-silver-ring-rope/02.jpg"
+  ]
+ },
+ {
+  "sku": "K11606",
+  "slug": "k11606-karen-silver-ring-leaf-wrap",
+  "published": true,
+  "release": "draft",
+  "status": "available",
+  "title": "カレンシルバー 葉の刻印 ラップリング",
+  "product_name": "カレンシルバー 葉の刻印 ラップリング",
+  "brand": "表記なし",
+  "category": "アクセサリー／リング",
+  "material": "",
+  "published_date": "2026-12-15",
+  "prices": {
+   "store": 16800,
+   "site": 16800,
+   "mercari": 18480
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。水曜の新入荷係の下書き 2026-12-15",
+  "links": {},
+  "images": [
+   "/assets/products/k11606-karen-silver-ring-leaf-wrap/01.jpg",
+   "/assets/products/k11606-karen-silver-ring-leaf-wrap/02.jpg"
+  ],
+  "thumb": "/assets/products/k11606-karen-silver-ring-leaf-wrap/thumb.jpg",
+  "summary_text": "タイ北部のカレン族の銀細工、カレンシルバーの葉の刻印のラップリングです。10号（ワンサイズ）、重さ4.4g。",
+  "summary_points": [
+   "カレンシルバーの葉の刻印のラップリング（タイ製）",
+   "素材：カレンシルバー",
+   "サイズ：10号（ワンサイズ）／重さ4.4g"
+  ],
+  "lead": "",
+  "body_html": "<p>- カレンシルバー 葉の刻印のラップリング<br>- Color：シルバー<br>- Size：10号（ワンサイズ）</p><p>2周巻いた帯に、葉の模様を一枚ずつ刻んだリングです。10号のワンサイズです。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "表記なし"
+   ],
+   [
+    "素材",
+    "カレンシルバー"
+   ],
+   [
+    "色",
+    "シルバー"
+   ],
+   [
+    "サイズ",
+    "10号（ワンサイズ）"
+   ],
+   [
+    "重さ",
+    "4.4g"
+   ],
+   [
+    "生産",
+    "タイ（カレン族の銀細工）"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "acc",
+  "genre_by": "wed-new-arrivals-2026-12-15",
+  "gender_by": "アクセサリー・小物は性別なし",
+  "draft_meta": {
+   "made_by": "wed_new_arrivals_task",
+   "version": "v1",
+   "made_at": "2026-12-15",
+   "needs": [
+    "2026-12-15 水曜の新入荷係（定期タスク）が下書きを作成（Square の登録価格・値札・採寸メモで照合済み）",
+    "英語の説明（products_en.json）はまだ無い → 英語ページは日本語の説明のまま",
+    "写真は品番フォルダ直下の先頭から（値札・採寸の紙は _card に分けてある）"
+   ],
+   "approved_at": "2026-12-15"
+  },
+  "images_orig": [
+   "/assets/products/k11606-karen-silver-ring-leaf-wrap/01.jpg",
+   "/assets/products/k11606-karen-silver-ring-leaf-wrap/02.jpg"
+  ]
+ },
+ {
+  "sku": "K11611",
+  "slug": "k11611-karen-silver-ring-stamped-wrap",
+  "published": true,
+  "release": "draft",
+  "status": "available",
+  "title": "カレンシルバー スタンプ ラップリング",
+  "product_name": "カレンシルバー スタンプ ラップリング",
+  "brand": "表記なし",
+  "category": "アクセサリー／リング",
+  "material": "",
+  "published_date": "2026-12-15",
+  "prices": {
+   "store": 17800,
+   "site": 17800,
+   "mercari": 19580
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。水曜の新入荷係の下書き 2026-12-15",
+  "links": {},
+  "images": [
+   "/assets/products/k11611-karen-silver-ring-stamped-wrap/01.jpg",
+   "/assets/products/k11611-karen-silver-ring-stamped-wrap/02.jpg"
+  ],
+  "thumb": "/assets/products/k11611-karen-silver-ring-stamped-wrap/thumb.jpg",
+  "summary_text": "タイ北部のカレン族の銀細工、カレンシルバーのスタンプのラップリングです。12号（ワンサイズ）、重さ5.9g。",
+  "summary_points": [
+   "カレンシルバーのスタンプのラップリング（タイ製）",
+   "素材：カレンシルバー",
+   "サイズ：12号（ワンサイズ）／重さ5.9g"
+  ],
+  "lead": "",
+  "body_html": "<p>- カレンシルバー スタンプのラップリング<br>- Color：シルバー<br>- Size：12号（ワンサイズ）</p><p>両端が重なるように巻いた帯に、花と菱形のスタンプを打ち込んだリングです。サイズを変えると形が崩れるため、12号のままでお渡しします。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "表記なし"
+   ],
+   [
+    "素材",
+    "カレンシルバー"
+   ],
+   [
+    "色",
+    "シルバー"
+   ],
+   [
+    "サイズ",
+    "12号（ワンサイズ）"
+   ],
+   [
+    "重さ",
+    "5.9g"
+   ],
+   [
+    "生産",
+    "タイ（カレン族の銀細工）"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "acc",
+  "genre_by": "wed-new-arrivals-2026-12-15",
+  "gender_by": "アクセサリー・小物は性別なし",
+  "draft_meta": {
+   "made_by": "wed_new_arrivals_task",
+   "version": "v1",
+   "made_at": "2026-12-15",
+   "needs": [
+    "2026-12-15 水曜の新入荷係（定期タスク）が下書きを作成（Square の登録価格・値札・採寸メモで照合済み）",
+    "英語の説明（products_en.json）はまだ無い → 英語ページは日本語の説明のまま",
+    "写真は品番フォルダ直下の先頭から（値札・採寸の紙は _card に分けてある）"
+   ],
+   "approved_at": "2026-12-15"
+  },
+  "images_orig": [
+   "/assets/products/k11611-karen-silver-ring-stamped-wrap/01.jpg",
+   "/assets/products/k11611-karen-silver-ring-stamped-wrap/02.jpg"
+  ]
  }
 ]
