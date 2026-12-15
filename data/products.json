@@ -15118,17 +15118,17 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-15",
   "links": {},
   "images": [
-   "/assets/products/k11652/01.jpg",
+   "/assets/products/k11652/v2_front.jpg",
+   "/assets/products/k11652/v2_back.jpg",
    "/assets/products/k11652/02.jpg",
    "/assets/products/k11652/03.jpg",
    "/assets/products/k11652/04.jpg",
    "/assets/products/k11652/05.jpg",
    "/assets/products/k11652/06.jpg",
    "/assets/products/k11652/07.jpg",
-   "/assets/products/k11652/08.jpg",
-   "/assets/products/k11652/09.jpg"
+   "/assets/products/k11652/08.jpg"
   ],
-  "thumb": "/assets/products/k11652/thumb.jpg",
+  "thumb": "/assets/products/k11652/v2_thumb.jpg",
   "summary_text": "UNITED COLORS OF BENETTON、MADE IN ITALYタグ入りのダッフルコート。ネイビー無地、イタリアサイズ48。1980〜90年代頃のウール混と思われる一着です。",
   "summary_points": [
    "ネイビー（無地）のダッフルコート（ブランド：UNITED COLORS OF BENETTON / MADE IN ITALY / TRADE MARK）",
@@ -15181,7 +15181,35 @@
    ],
    "approved_at": "2026-12-15"
   },
-  "gender_by": "写真：メンズ（トグルボタンが着る人から見て右側に留まる構造、サイズ48のイタリア男性サイズ表記）"
+  "gender_by": "写真：メンズ（トグルボタンが着る人から見て右側に留まる構造、サイズ48のイタリア男性サイズ表記）",
+  "images_orig": [
+   "/assets/products/k11652/01.jpg",
+   "/assets/products/k11652/02.jpg",
+   "/assets/products/k11652/03.jpg",
+   "/assets/products/k11652/04.jpg",
+   "/assets/products/k11652/05.jpg",
+   "/assets/products/k11652/06.jpg",
+   "/assets/products/k11652/07.jpg",
+   "/assets/products/k11652/08.jpg",
+   "/assets/products/k11652/09.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-15",
+   "front_i": 0,
+   "back_i": 8,
+   "front_url": "/assets/products/k11652/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.0,
+    "garment_l": 68.1,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k11652/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.0,
+    "garment_l": 48.0,
+    "bg": "normal"
+   }
+  }
  },
  {
   "sku": "K11653",
@@ -15203,8 +15231,8 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-15",
   "links": {},
   "images": [
-   "/assets/products/k11653/01.jpg",
-   "/assets/products/k11653/02.jpg",
+   "/assets/products/k11653/v2_front.jpg",
+   "/assets/products/k11653/v2_back.jpg",
    "/assets/products/k11653/03.jpg",
    "/assets/products/k11653/04.jpg",
    "/assets/products/k11653/05.jpg",
@@ -15214,7 +15242,7 @@
    "/assets/products/k11653/09.jpg",
    "/assets/products/k11653/10.jpg"
   ],
-  "thumb": "/assets/products/k11653/thumb.jpg",
+  "thumb": "/assets/products/k11653/v2_thumb.jpg",
   "summary_text": "Paul Stuart、Made In England表記、ネイビーのロングダッフルコートです。1980〜1990年代頃のもので、金属製トグルとフード付きのクラシックな作りが今も揺るぎなく残っています。",
   "summary_points": [
    "ネイビー（無地）のダッフルコート（フード付き・ロング丈）（ブランド：Paul Stuart / CHICAGO・NEW YORK・TOKYO / Made In England / Size L）"
@@ -15266,6 +15294,35 @@
   "gender_by": "写真：メンズ（正面写真でボタン・トグルが着る人から見て右側に開く構造）",
   "photo_rotate": {
    "10.jpg": 270
+  },
+  "images_orig": [
+   "/assets/products/k11653/01.jpg",
+   "/assets/products/k11653/02.jpg",
+   "/assets/products/k11653/03.jpg",
+   "/assets/products/k11653/04.jpg",
+   "/assets/products/k11653/05.jpg",
+   "/assets/products/k11653/06.jpg",
+   "/assets/products/k11653/07.jpg",
+   "/assets/products/k11653/08.jpg",
+   "/assets/products/k11653/09.jpg",
+   "/assets/products/k11653/10.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-15",
+   "front_i": 0,
+   "back_i": 1,
+   "front_url": "/assets/products/k11653/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.0,
+    "garment_l": 52.0,
+    "bg": "normal"
+   },
+   "back_url": "/assets/products/k11653/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.0,
+    "garment_l": 59.1,
+    "bg": "normal"
+   }
   }
  },
  {
@@ -15783,7 +15840,12 @@
   "images_orig": [
    "/assets/products/k11602-karen-silver-ring-woven/01.jpg",
    "/assets/products/k11602-karen-silver-ring-woven/02.jpg"
-  ]
+  ],
+  "photo_v2": {
+   "date": "2026-12-15",
+   "front_i": -1,
+   "back_i": -1
+  }
  },
  {
   "sku": "K11603",
@@ -15865,7 +15927,12 @@
   "images_orig": [
    "/assets/products/k11603-karen-silver-ring-rope/01.jpg",
    "/assets/products/k11603-karen-silver-ring-rope/02.jpg"
-  ]
+  ],
+  "photo_v2": {
+   "date": "2026-12-15",
+   "front_i": -1,
+   "back_i": -1
+  }
  },
  {
   "sku": "K11606",
@@ -15947,7 +16014,12 @@
   "images_orig": [
    "/assets/products/k11606-karen-silver-ring-leaf-wrap/01.jpg",
    "/assets/products/k11606-karen-silver-ring-leaf-wrap/02.jpg"
-  ]
+  ],
+  "photo_v2": {
+   "date": "2026-12-15",
+   "front_i": -1,
+   "back_i": -1
+  }
  },
  {
   "sku": "K11611",
