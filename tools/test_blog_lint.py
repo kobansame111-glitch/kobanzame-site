@@ -152,16 +152,14 @@ p2 = {'slug': 'j1', 'description': '紹介文です。', 'teaser': '', 'body': '
 check('JSON の数を変えると点検が変わる（tone_max_per_post=0 なら1回でも注意）', 'ですね' in warns_for(p2), True)
 R.clear(); R.update(saved)
 
-# ⑤ 直した2記事は注意が出ない（実際の記事ファイルで確認）
+# ⑤ 直した記事は注意が出ない（実際の記事ファイルで確認）。2026-12-15 ブログを残す11本にしたので、消したデニム記事（k11552）の確認は外した
 import json
 bb._PRODUCTS = None
-for slug in ('k11552-wpl-11935', 'kawagoe-suede-leather'):
+for slug in ('kawagoe-suede-leather',):
     post = json.load(open(os.path.join(HERE, '..', 'data', 'blog', 'posts', slug + '.json'), encoding='utf-8'))
     check(f'直した記事 {slug} は注意が0', warns_for(post), '')
 leather = json.load(open(os.path.join(HERE, '..', 'data', 'blog', 'posts', 'kawagoe-suede-leather.json'), encoding='utf-8'))
 check('革もの記事：値段（¥）を書かず・「小判鮫にある」を使わず・営業日の案内（/guide/）へリンク', ['¥' in leather['body'], '小判鮫にある' in leather['description'] + leather['teaser'] + leather['body'], '/guide/' in leather['body']], [False, False, True])
-denim = json.load(open(os.path.join(HERE, '..', 'data', 'blog', 'posts', 'k11552-wpl-11935.json'), encoding='utf-8'))
-check('デニム記事：外のタグ（09.jpg）と内のタグ（13.jpg）を分け・紹介文は1文・実寸に単位', [denim['body'].index('photo:09.jpg') < denim['body'].index('photo:13.jpg'), denim['description'].count('。'), 'ウエスト76cm' in denim['body']], [True, 1, True])
 
 print(f'NG {ng}件／{ok + ng}' if ng else f'blog_lint：全部 OK（{ok}件）')
 sys.exit(1 if ng else 0)
