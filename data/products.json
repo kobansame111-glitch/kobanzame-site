@@ -15097,5 +15097,173 @@
    "front_i": -1,
    "back_i": -1
   }
+ },
+ {
+  "sku": "K11652",
+  "slug": "k11652-united-colors-of-benetton-made-in-italy-trade-mark",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "UNITED COLORS OF BENETTON / MADE IN ITALY / TRADE MARK ダッフルコート",
+  "product_name": "UNITED COLORS OF BENETTON / MADE IN ITALY / TRADE MARK ダッフルコート",
+  "brand": "UNITED COLORS OF BENETTON / MADE IN ITALY / TRADE MARK",
+  "category": "メンズ／ジャケット・アウター／ロングコート",
+  "material": "",
+  "published_date": "2026-12-15",
+  "prices": {
+   "store": 34800,
+   "site": 34800,
+   "mercari": 38280
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-15",
+  "links": {},
+  "images": [
+   "/assets/products/k11652/01.jpg",
+   "/assets/products/k11652/02.jpg",
+   "/assets/products/k11652/03.jpg",
+   "/assets/products/k11652/04.jpg",
+   "/assets/products/k11652/05.jpg",
+   "/assets/products/k11652/06.jpg",
+   "/assets/products/k11652/07.jpg",
+   "/assets/products/k11652/08.jpg",
+   "/assets/products/k11652/09.jpg"
+  ],
+  "thumb": "/assets/products/k11652/thumb.jpg",
+  "summary_text": "UNITED COLORS OF BENETTON、MADE IN ITALYタグ入りのダッフルコート。ネイビー無地、イタリアサイズ48。1980〜90年代頃のウール混と思われる一着です。",
+  "summary_points": [
+   "ネイビー（無地）のダッフルコート（ブランド：UNITED COLORS OF BENETTON / MADE IN ITALY / TRADE MARK）",
+   "実寸 身幅70cm・着丈85cm・肩幅56cm・袖丈58cm"
+  ],
+  "lead": "",
+  "body_html": "<p>- UNITED COLORS OF BENETTON / MADE IN ITALY / TRADE MARK ダッフルコート<br>- Color：ネイビー（無地）<br>- Size：身幅70cm（XXLくらいのサイズ感）</p><p>UNITED COLORS OF BENETTON / MADE IN ITALY / TRADE MARKのダッフルコートです。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "UNITED COLORS OF BENETTON / MADE IN ITALY / TRADE MARK"
+   ],
+   [
+    "店頭での名前",
+    "United Colors of Benetton Duffle Coat Made in Italy Size 48"
+   ],
+   [
+    "色",
+    "ネイビー（無地）"
+   ],
+   [
+    "サイズ",
+    "実寸 身幅70cm・着丈85cm・肩幅56cm・袖丈58cm"
+   ],
+   [
+    "原産国",
+    "MADE IN ITALY"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "outer",
+  "genre_by": "auto-keyword-2026-12-15",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-15",
+   "needs": [
+    "性別は自動判定：メンズ（写真：メンズ（トグルボタンが着る人から見て右側に留まる構造、サイズ48のイタリア男性サイズ表記））→ 違えばClaudeへ",
+    "素材が確定していない（推定のまま or 不明）→ 仕様表に載せていない",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（outer）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "写真：メンズ（トグルボタンが着る人から見て右側に留まる構造、サイズ48のイタリア男性サイズ表記）"
+ },
+ {
+  "sku": "K11653",
+  "slug": "k11653-paul-stuart-chicago-new-york-tokyo-made-in-england-size-l",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "Paul Stuart / CHICAGO・NEW YORK・TOKYO / Made In England / Size L ダッフルコート",
+  "product_name": "Paul Stuart / CHICAGO・NEW YORK・TOKYO / Made In England / Size L ダッフルコート",
+  "brand": "Paul Stuart / CHICAGO・NEW YORK・TOKYO / Made In England / Size L",
+  "category": "メンズ／ジャケット・アウター／ロングコート",
+  "material": "",
+  "published_date": "2026-12-15",
+  "prices": {
+   "store": 29800,
+   "site": 29800,
+   "mercari": 32780
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-15",
+  "links": {},
+  "images": [
+   "/assets/products/k11653/01.jpg",
+   "/assets/products/k11653/02.jpg",
+   "/assets/products/k11653/03.jpg",
+   "/assets/products/k11653/04.jpg",
+   "/assets/products/k11653/05.jpg",
+   "/assets/products/k11653/06.jpg",
+   "/assets/products/k11653/07.jpg",
+   "/assets/products/k11653/08.jpg",
+   "/assets/products/k11653/09.jpg",
+   "/assets/products/k11653/10.jpg"
+  ],
+  "thumb": "/assets/products/k11653/thumb.jpg",
+  "summary_text": "Paul Stuart、Made In England表記、ネイビーのロングダッフルコートです。1980〜1990年代頃のもので、金属製トグルとフード付きのクラシックな作りが今も揺るぎなく残っています。",
+  "summary_points": [
+   "ネイビー（無地）のダッフルコート（フード付き・ロング丈）（ブランド：Paul Stuart / CHICAGO・NEW YORK・TOKYO / Made In England / Size L）"
+  ],
+  "lead": "",
+  "body_html": "<p>- Paul Stuart / CHICAGO・NEW YORK・TOKYO / Made In England / Size L ダッフルコート<br>- Color：ネイビー（無地）</p><p>Paul Stuart / CHICAGO・NEW YORK・TOKYO / Made In England / Size Lのダッフルコートです。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "Paul Stuart / CHICAGO・NEW YORK・TOKYO / Made In England / Size L"
+   ],
+   [
+    "店頭での名前",
+    "Paul Stuart Long Duffle Coat Made in England"
+   ],
+   [
+    "色",
+    "ネイビー（無地）"
+   ],
+   [
+    "原産国",
+    "Made In England"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "outer",
+  "genre_by": "auto-keyword-2026-12-15",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-15",
+   "needs": [
+    "性別は自動判定：メンズ（写真：メンズ（正面写真でボタン・トグルが着る人から見て右側に開く構造））→ 違えばClaudeへ",
+    "素材が確定していない（推定のまま or 不明）→ 仕様表に載せていない",
+    "実寸が無い（採寸の紙が読めていない）→ 仕様表のサイズ欄なし",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（outer）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "写真：メンズ（正面写真でボタン・トグルが着る人から見て右側に開く構造）",
+  "photo_rotate": {
+   "10.jpg": 270
+  }
  }
 ]
