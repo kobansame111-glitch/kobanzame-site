@@ -15101,7 +15101,7 @@
  {
   "sku": "K11652",
   "slug": "k11652-united-colors-of-benetton-made-in-italy-trade-mark",
-  "published": false,
+  "published": true,
   "release": "draft",
   "status": "available",
   "title": "UNITED COLORS OF BENETTON / MADE IN ITALY / TRADE MARK ダッフルコート",
@@ -15178,14 +15178,15 @@
     "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
     "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
     "ジャンルはキーワードで自動判定（outer）→ 違えばClaudeへ"
-   ]
+   ],
+   "approved_at": "2026-12-15"
   },
   "gender_by": "写真：メンズ（トグルボタンが着る人から見て右側に留まる構造、サイズ48のイタリア男性サイズ表記）"
  },
  {
   "sku": "K11653",
   "slug": "k11653-paul-stuart-chicago-new-york-tokyo-made-in-england-size-l",
-  "published": false,
+  "published": true,
   "release": "draft",
   "status": "available",
   "title": "Paul Stuart / CHICAGO・NEW YORK・TOKYO / Made In England / Size L ダッフルコート",
@@ -15259,7 +15260,8 @@
     "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
     "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
     "ジャンルはキーワードで自動判定（outer）→ 違えばClaudeへ"
-   ]
+   ],
+   "approved_at": "2026-12-15"
   },
   "gender_by": "写真：メンズ（正面写真でボタン・トグルが着る人から見て右側に開く構造）",
   "photo_rotate": {
