@@ -1928,9 +1928,10 @@ def blog_top_html(lang, n=3):
 '''
 
 # ---------- 一覧 ----------
-# 2026-10-21 龍さん「新着が一番上に出てこない」：一覧（全部・絞り込み・ジャーナル）を公開日の新しい順に。同じ日は products.json の順
+# 2026-10-21 龍さん「新着が一番上に出てこない」：一覧（全部・絞り込み・ジャーナル）を公開日の新しい順に。
+# 2026-12-16 龍さん「リング・カバン・ネックレスが交互に並んでいる」：同じ日は、カテゴリ（種類）ごとにまとめて、同じ種類の中は品番順に。
 BLOG_SLUGS = {os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(ROOT, 'data/blog/posts/*.json'))}
-live = sorted([p for p in products if release(p) == 'live'], key=lambda p: str(p.get('published_date', '')), reverse=True)
+live = sorted(sorted([p for p in products if release(p) == 'live'], key=lambda p: (str(p.get('category', '')), str(p.get('sku', '')))), key=lambda p: str(p.get('published_date', '')), reverse=True)   # 2回に分けて並べる＝公開日の新しい順のまま、同じ日の中は種類→品番（Python の並べ替えは同じ値の順を崩さない）
 avail_live = [p for p in live if not is_sold(p)]
 # 2026-12-02 S-1201-03：売れた商品の扱い（tools/sold_policy.py）。売れた日は data/sold_dates.json（ビルドが初めて sold を見た日を記録＝次の自動再生成のコミットに入る）。
 #   売れてから30日は一覧に SOLD のまま残す（1ページの30%まで・在庫ありの後ろ）。過ぎた物は /sold/ に移す（商品ページはそのまま・SoldOut）
