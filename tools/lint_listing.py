@@ -16,6 +16,8 @@
   E 説明の決まり違反：「と思われます／思われる」で濁す・「（未確認）」・AI の飾り語（存在感・表情・映える・主役・目を引く・流通量の少ない・揺るぎ）
   F カレンシルバーの素材が「シルバー950〜980」を含まない
   G 写真の名前が値札・タグの置き場の物（card／price／tag を含む）
+  H シルバーのカフは「バングル」と書く（題名・要約・本文に「カフ」「cuff」が残っている）  ← 2026-12-16 龍さん
+  （E に追加）着こなし・合わせ方の提案（「着方は」「着こなし」）と店の雰囲気（「古民家の棚」「この空間」）  ← 2026-12-14 商品説明の決まり
 写真の中身（値札が写っている・向き）は、ここでは見ない（写真を見る点検は別の係）。
 """
 import json, os, re, sys, datetime
@@ -24,6 +26,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ERA = re.compile(r'\d{4}\s*[〜~\-]\s*\d{2,4}年代頃|\d{4}年代頃|\d{4}年代|ヴィンテージ|ビンテージ')
 HEDGE = re.compile(r'と思われ|思われる|（未確認）|\(未確認\)')
 DECOR = re.compile(r'存在感|表情|映える|映え|主役|目を引|流通量の少ない|揺るぎ')
+STYLING = re.compile(r'着方は|着こなし|合わせ方|コーディネート|古民家の|この空間')
+CUFF = re.compile(r'カフ(?![ェスィ])|[Cc]uff(?!s)')
 TAGWORDS = re.compile(r'RN\s*:?\s*\d|STYLE\s*\d|VENDOR|REG\.?\s*NO|品番\s*\d|COL-?\s*\d|DO NOT|サイズ\s*\d|\d+\s*[%％]|洗濯表示|読み取り不可|ブランドタグ不明|ブランド名タグ', re.I)
 
 def text_of(p):
@@ -66,6 +70,14 @@ def lint(p):
     m = DECOR.search(body)
     if m:
         out.append(('E', '説明の決まり違反（飾り語）：「' + m.group(0) + '」'))
+    m = STYLING.search(body)
+    if m:
+        out.append(('E', '説明の決まり違反（着こなしの提案・店の雰囲気）：「' + m.group(0) + '」'))
+    # H
+    if is_acc(p):
+        m = CUFF.search(body + ' ' + t)
+        if m:
+            out.append(('H', 'シルバーのカフは「バングル」と書く：「' + m.group(0) + '」'))
     # G
     bad = [u for u in (p.get('images') or []) if re.search(r'(^|/)(_?card|price|tag)[^/]*$', u, re.I) or '/_card/' in u]
     if bad:
