@@ -16277,5 +16277,180 @@
    ]
   },
   "gender_by": "アクセサリー・小物は性別なし"
+ },
+ {
+  "sku": "K11387",
+  "slug": "k11387-durango",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "Durango 1970〜80年代頃 タン ウエスタンブーツ メンズ",
+  "product_name": "Durango 1970〜80年代頃 タン ウエスタンブーツ メンズ",
+  "brand": "Durango",
+  "category": "メンズ／靴／ブーツ",
+  "material": "",
+  "published_date": "2026-12-16",
+  "prices": {
+   "store": 24800,
+   "site": 24800,
+   "mercari": 27280
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-16",
+  "links": {},
+  "images": [
+   "/assets/products/k11387/01.jpg",
+   "/assets/products/k11387/02.jpg",
+   "/assets/products/k11387/03.jpg",
+   "/assets/products/k11387/04.jpg",
+   "/assets/products/k11387/05.jpg",
+   "/assets/products/k11387/06.jpg",
+   "/assets/products/k11387/07.jpg",
+   "/assets/products/k11387/08.jpg",
+   "/assets/products/k11387/09.jpg",
+   "/assets/products/k11387/10.jpg",
+   "/assets/products/k11387/11.jpg",
+   "/assets/products/k11387/12.jpg",
+   "/assets/products/k11387/13.jpg",
+   "/assets/products/k11387/14.jpg",
+   "/assets/products/k11387/15.jpg"
+  ],
+  "thumb": "/assets/products/k11387/thumb.jpg",
+  "summary_text": "デュランゴのウエスタンブーツ、ショート丈にサイドジップという仕様。タン〜コニャックブラウンの牛革に、1970〜80年代頃の使用感がしっかり刻まれています。",
+  "summary_points": [
+   "タン／コニャックブラウン（無地）のウエスタンブーツ（ショート丈・サイドジップ）（ブランド：Durango）"
+  ],
+  "lead": "",
+  "body_html": "<p>- Durango 1970〜80年代頃 ウエスタンブーツ<br>- Color：タン／コニャックブラウン（無地）</p><p>Durangoのウエスタンブーツです。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "Durango"
+   ],
+   [
+    "タグの表記",
+    "Durango（デュランゴ）"
+   ],
+   [
+    "店頭での名前",
+    "タン／コニャックブラウン（無地）のウエスタンブーツ（ショート丈・サイドジップ）"
+   ],
+   [
+    "色",
+    "タン／コニャックブラウン（無地）"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "shoes",
+  "genre_by": "auto-keyword-2026-12-16",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-16",
+   "needs": [
+    "性別は自動判定：メンズ（写真の見立て：メンズ（サイズ28cm・ブーツのシルエット・ヒール形状から））→ 違えばClaudeへ",
+    "値札の価格が読めない → KMS の 24,800 円（税別）で作った",
+    "ブランド欄は短い名前（Durango）にした。タグの表記の全文は仕様表「タグの表記」",
+    "素材が確定していない（推定のまま or 不明）→ 仕様表に載せていない",
+    "実寸が無い（採寸の紙が読めていない）→ 仕様表のサイズ欄なし",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）"
+   ]
+  },
+  "gender_by": "写真の見立て：メンズ（サイズ28cm・ブーツのシルエット・ヒール形状から）"
+ },
+ {
+  "sku": "K11198",
+  "slug": "k11198",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "1970〜80年代頃 ハンティングジャケット／アウトドアパーカー メンズ 古着",
+  "product_name": "1970〜80年代頃 ハンティングジャケット／アウトドアパーカー メンズ 古着",
+  "brand": "表記なし",
+  "category": "メンズ／アウター／ジャケット",
+  "material": "",
+  "published_date": "2026-12-16",
+  "prices": {
+   "store": 15800,
+   "site": 15800,
+   "mercari": 17380
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-16",
+  "links": {},
+  "images": [
+   "/assets/products/k11198/01.jpg",
+   "/assets/products/k11198/02.jpg",
+   "/assets/products/k11198/03.jpg",
+   "/assets/products/k11198/04.jpg",
+   "/assets/products/k11198/05.jpg",
+   "/assets/products/k11198/06.jpg",
+   "/assets/products/k11198/07.jpg",
+   "/assets/products/k11198/08.jpg",
+   "/assets/products/k11198/09.jpg",
+   "/assets/products/k11198/10.jpg",
+   "/assets/products/k11198/11.jpg",
+   "/assets/products/k11198/12.jpg",
+   "/assets/products/k11198/13.jpg",
+   "/assets/products/k11198/14.jpg",
+   "/assets/products/k11198/15.jpg",
+   "/assets/products/k11198/16.jpg",
+   "/assets/products/k11198/17.jpg",
+   "/assets/products/k11198/18.jpg",
+   "/assets/products/k11198/19.jpg",
+   "/assets/products/k11198/20.jpg"
+  ],
+  "thumb": "/assets/products/k11198/thumb.jpg",
+  "summary_text": "WINCHESTERのブレイズオレンジ・ハンティングジャケット。1970〜80年代頃のヴィンテージで、このカラーとブランドの組み合わせはなかなか出会えない一着です。",
+  "summary_points": [
+   "ブレイズオレンジ（無地）のハンティングジャケット／アウトドアパーカー"
+  ],
+  "lead": "",
+  "body_html": "<p>- 1970〜80年代頃 ハンティングジャケット／アウトドアパーカー 古着<br>- Color：ブレイズオレンジ（無地）</p><p>ハンティングジャケット／アウトドアパーカーです。</p><h2>状態</h2><p>状態：右袖口付近に色褪せ・汚れあり、背面に数か所小汚れあり、全体的に経年による褪色。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "表記なし"
+   ],
+   [
+    "店頭での名前",
+    "ブレイズオレンジ（無地）のハンティングジャケット／アウトドアパーカー"
+   ],
+   [
+    "色",
+    "ブレイズオレンジ（無地）"
+   ],
+   [
+    "状態",
+    "右袖口付近に色褪せ・汚れあり、背面に数か所小汚れあり、全体的に経年による褪色"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "outer",
+  "genre_by": "auto-keyword-2026-12-16",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-16",
+   "needs": [
+    "性別は自動判定：メンズ（写真の見立て：メンズ（大きめのシルエット・ハンティングジャケットのカテゴリ・スナップボタンが着る人から見て右側））→ 違えばClaudeへ",
+    "値札の価格が読めない → KMS の 15,800 円（税別）で作った",
+    "ブランド（刻印・タグ）が確定していない → 「表記なし」にしてある",
+    "素材が確定していない（推定のまま or 不明）→ 仕様表に載せていない",
+    "実寸が無い（採寸の紙が読めていない）→ 仕様表のサイズ欄なし",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（outer）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "写真の見立て：メンズ（大きめのシルエット・ハンティングジャケットのカテゴリ・スナップボタンが着る人から見て右側）"
  }
 ]
