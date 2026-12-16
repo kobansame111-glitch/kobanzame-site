@@ -16135,8 +16135,8 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-16",
   "links": {},
   "images": [
-   "/assets/products/k11628/01.jpg",
    "/assets/products/k11628/02.jpg",
+   "/assets/products/k11628/01.jpg",
    "/assets/products/k11628/03.jpg",
    "/assets/products/k11628/04.jpg",
    "/assets/products/k11628/05.jpg"
@@ -16199,7 +16199,20 @@
    ],
    "approved_at": "2026-12-16"
   },
-  "gender_by": "アクセサリー・小物は性別なし"
+  "gender_by": "アクセサリー・小物は性別なし",
+  "images_orig": [
+   "/assets/products/k11628/01.jpg",
+   "/assets/products/k11628/02.jpg",
+   "/assets/products/k11628/03.jpg",
+   "/assets/products/k11628/04.jpg",
+   "/assets/products/k11628/05.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-16",
+   "front_i": 1,
+   "back_i": -1,
+   "front_error": "RuntimeError('仕上がり確認で不合格：背景や陳列棚の映り込みがあり、衣服以外の写り込みが見られる')"
+  }
  },
  {
   "sku": "K10963",
@@ -16284,7 +16297,22 @@
    ],
    "approved_at": "2026-12-16"
   },
-  "gender_by": "アクセサリー・小物は性別なし"
+  "gender_by": "アクセサリー・小物は性別なし",
+  "images_orig": [
+   "/assets/products/k10963/01.jpg",
+   "/assets/products/k10963/02.jpg",
+   "/assets/products/k10963/03.jpg",
+   "/assets/products/k10963/04.jpg",
+   "/assets/products/k10963/05.jpg",
+   "/assets/products/k10963/06.jpg",
+   "/assets/products/k10963/07.jpg",
+   "/assets/products/k10963/08.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-16",
+   "front_i": -1,
+   "back_i": -1
+  }
  },
  {
   "sku": "K11387",
@@ -16306,11 +16334,11 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-16",
   "links": {},
   "images": [
+   "/assets/products/k11387/03.jpg",
+   "/assets/products/k11387/05.jpg",
    "/assets/products/k11387/01.jpg",
    "/assets/products/k11387/02.jpg",
-   "/assets/products/k11387/03.jpg",
    "/assets/products/k11387/04.jpg",
-   "/assets/products/k11387/05.jpg",
    "/assets/products/k11387/06.jpg",
    "/assets/products/k11387/07.jpg",
    "/assets/products/k11387/08.jpg",
@@ -16373,7 +16401,31 @@
    "approved_at": "2026-12-16"
   },
   "gender_by": "写真の見立て：メンズ（サイズ28cm・ブーツのシルエット・ヒール形状から）",
-  "photo_checked": "2026-12-16"
+  "photo_checked": "2026-12-16",
+  "images_orig": [
+   "/assets/products/k11387/01.jpg",
+   "/assets/products/k11387/02.jpg",
+   "/assets/products/k11387/03.jpg",
+   "/assets/products/k11387/04.jpg",
+   "/assets/products/k11387/05.jpg",
+   "/assets/products/k11387/06.jpg",
+   "/assets/products/k11387/07.jpg",
+   "/assets/products/k11387/08.jpg",
+   "/assets/products/k11387/09.jpg",
+   "/assets/products/k11387/10.jpg",
+   "/assets/products/k11387/11.jpg",
+   "/assets/products/k11387/12.jpg",
+   "/assets/products/k11387/13.jpg",
+   "/assets/products/k11387/14.jpg",
+   "/assets/products/k11387/15.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-16",
+   "front_i": 2,
+   "back_i": 4,
+   "front_error": "RuntimeError('仕上がり確認で不合格：確認の返事が読めない：{\"clean\": false, \"problem\": \"\\\\u80cc\\\\u666f\\\\u306e\\\\u5207\\\\u308a\\\\u53d6\\\\u308a\\\\u304c\\\\u4')",
+   "back_error": "RuntimeError('仕上がり確認で不合格：部分的に背景の削り残しがあり、ブーツの上部や側面が不自然に切り取られています。')"
+  }
  },
  {
   "sku": "K11198",
@@ -16395,7 +16447,7 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-16",
   "links": {},
   "images": [
-   "/assets/products/k11198/01.jpg",
+   "/assets/products/k11198/v2_front.jpg",
    "/assets/products/k11198/02.jpg",
    "/assets/products/k11198/03.jpg",
    "/assets/products/k11198/04.jpg",
@@ -16416,7 +16468,7 @@
    "/assets/products/k11198/19.jpg",
    "/assets/products/k11198/20.jpg"
   ],
-  "thumb": "/assets/products/k11198/thumb.jpg",
+  "thumb": "/assets/products/k11198/v2_thumb.jpg",
   "summary_text": "WINCHESTERのブレイズオレンジ・ハンティングジャケット。1970〜80年代頃のヴィンテージで、このカラーとブランドの組み合わせはなかなか出会えない一着です。",
   "summary_points": [
    "ブレイズオレンジ（無地）のハンティングジャケット／アウトドアパーカー"
@@ -16462,7 +16514,40 @@
    ],
    "approved_at": "2026-12-16"
   },
-  "gender_by": "写真の見立て：メンズ（大きめのシルエット・ハンティングジャケットのカテゴリ・スナップボタンが着る人から見て右側）"
+  "gender_by": "写真の見立て：メンズ（大きめのシルエット・ハンティングジャケットのカテゴリ・スナップボタンが着る人から見て右側）",
+  "images_orig": [
+   "/assets/products/k11198/01.jpg",
+   "/assets/products/k11198/02.jpg",
+   "/assets/products/k11198/03.jpg",
+   "/assets/products/k11198/04.jpg",
+   "/assets/products/k11198/05.jpg",
+   "/assets/products/k11198/06.jpg",
+   "/assets/products/k11198/07.jpg",
+   "/assets/products/k11198/08.jpg",
+   "/assets/products/k11198/09.jpg",
+   "/assets/products/k11198/10.jpg",
+   "/assets/products/k11198/11.jpg",
+   "/assets/products/k11198/12.jpg",
+   "/assets/products/k11198/13.jpg",
+   "/assets/products/k11198/14.jpg",
+   "/assets/products/k11198/15.jpg",
+   "/assets/products/k11198/16.jpg",
+   "/assets/products/k11198/17.jpg",
+   "/assets/products/k11198/18.jpg",
+   "/assets/products/k11198/19.jpg",
+   "/assets/products/k11198/20.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-16",
+   "front_i": 0,
+   "back_i": -1,
+   "front_url": "/assets/products/k11198/v2_front.jpg",
+   "front_check": {
+    "brighten": 0.0,
+    "garment_l": 116.3,
+    "bg": "normal"
+   }
+  }
  },
  {
   "sku": "K11486",
@@ -16484,15 +16569,15 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-16",
   "links": {},
   "images": [
-   "/assets/products/k11486/01.jpg",
    "/assets/products/k11486/02.jpg",
+   "/assets/products/k11486/v2_back.jpg",
+   "/assets/products/k11486/01.jpg",
    "/assets/products/k11486/03.jpg",
    "/assets/products/k11486/04.jpg",
    "/assets/products/k11486/05.jpg",
    "/assets/products/k11486/06.jpg",
    "/assets/products/k11486/07.jpg",
    "/assets/products/k11486/08.jpg",
-   "/assets/products/k11486/09.jpg",
    "/assets/products/k11486/10.jpg",
    "/assets/products/k11486/11.jpg"
   ],
@@ -16551,7 +16636,32 @@
    "approved_at": "2026-12-16"
   },
   "gender_by": "写真：メンズ（タグに『monsieur』＝フランス語で紳士・男性の意味の表記あり）",
-  "photo_checked": "2026-12-16"
+  "photo_checked": "2026-12-16",
+  "images_orig": [
+   "/assets/products/k11486/01.jpg",
+   "/assets/products/k11486/02.jpg",
+   "/assets/products/k11486/03.jpg",
+   "/assets/products/k11486/04.jpg",
+   "/assets/products/k11486/05.jpg",
+   "/assets/products/k11486/06.jpg",
+   "/assets/products/k11486/07.jpg",
+   "/assets/products/k11486/08.jpg",
+   "/assets/products/k11486/09.jpg",
+   "/assets/products/k11486/10.jpg",
+   "/assets/products/k11486/11.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-16",
+   "front_i": 1,
+   "back_i": 8,
+   "front_error": "RuntimeError('仕上がり確認で不合格：ニットの首元にハンガーが残っています')",
+   "back_url": "/assets/products/k11486/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.5,
+    "garment_l": 136.0,
+    "bg": "normal"
+   }
+  }
  },
  {
   "sku": "K11643",
