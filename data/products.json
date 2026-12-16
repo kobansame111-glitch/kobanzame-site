@@ -16452,5 +16452,180 @@
    ]
   },
   "gender_by": "写真の見立て：メンズ（大きめのシルエット・ハンティングジャケットのカテゴリ・スナップボタンが着る人から見て右側）"
+ },
+ {
+  "sku": "K11486",
+  "slug": "k11486-charles-jourdan-paris-monsieur-made-in-italy",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "CHARLES JOURDAN Paris monsieur MADE IN ITALY ウールニットセーター",
+  "product_name": "CHARLES JOURDAN Paris monsieur MADE IN ITALY ウールニットセーター",
+  "brand": "CHARLES JOURDAN Paris monsieur MADE IN ITALY",
+  "category": "メンズ／トップス／ニット",
+  "material": "ウール（洗濯タグにWOOL表記あり）",
+  "published_date": "2026-12-16",
+  "prices": {
+   "store": 9800,
+   "site": 9800,
+   "mercari": 10780
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-16",
+  "links": {},
+  "images": [
+   "/assets/products/k11486/01.jpg",
+   "/assets/products/k11486/02.jpg",
+   "/assets/products/k11486/03.jpg",
+   "/assets/products/k11486/04.jpg",
+   "/assets/products/k11486/05.jpg",
+   "/assets/products/k11486/06.jpg",
+   "/assets/products/k11486/07.jpg",
+   "/assets/products/k11486/08.jpg",
+   "/assets/products/k11486/09.jpg",
+   "/assets/products/k11486/10.jpg",
+   "/assets/products/k11486/11.jpg"
+  ],
+  "thumb": "/assets/products/k11486/thumb.jpg",
+  "summary_text": "CHARLES JOURDAN Parisのアパレルライン『monsieur』、ウールのノルディックセーター。1970年代後半〜1980年代頃のヴィンテージで、流通量の少ない一着です。",
+  "summary_points": [
+   "ネイビー・ライトブルー・グレー・オフホワイト・ダークグレーの幾何学ノルディック柄（フェアアイル風ボーダー）のウールニットセーター（クルーネック）（ブランド：CHARLES JOURDAN Paris monsieur MADE IN ITALY）",
+   "素材：ウール（洗濯タグにWOOL表記あり）"
+  ],
+  "lead": "",
+  "body_html": "<p>- CHARLES JOURDAN Paris monsieur MADE IN ITALY ウールニットセーター<br>- Quality：ウール（洗濯タグにWOOL表記あり）<br>- Color：ネイビー・ライトブルー・グレー・オフホワイト・ダークグレーの幾何学ノルディック柄（フェアアイル風ボーダー）</p><p>CHARLES JOURDAN Paris monsieur MADE IN ITALYのウールニットセーターです。</p><p>ウールは、軽くて空気を含むので、あたたかい素材です。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "CHARLES JOURDAN Paris monsieur MADE IN ITALY"
+   ],
+   [
+    "店頭での名前",
+    "ネイビー・ライトブルー・グレー・オフホワイト・ダークグレーの幾何学ノルディック柄（フェアアイル風ボーダー）のウールニットセーター（クルーネック）"
+   ],
+   [
+    "素材",
+    "ウール（洗濯タグにWOOL表記あり）"
+   ],
+   [
+    "色",
+    "ネイビー・ライトブルー・グレー・オフホワイト・ダークグレーの幾何学ノルディック柄（フェアアイル風ボーダー）"
+   ],
+   [
+    "原産国",
+    "MADE IN ITALY"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "tops",
+  "genre_by": "auto-keyword-2026-12-16",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-16",
+   "needs": [
+    "性別は自動判定：メンズ（写真：メンズ（タグに『monsieur』＝フランス語で紳士・男性の意味の表記あり））→ 違えばClaudeへ",
+    "値札の価格が読めない → KMS の 9,800 円（税別）で作った",
+    "実寸が無い（採寸の紙が読めていない）→ 仕様表のサイズ欄なし",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（tops）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "写真：メンズ（タグに『monsieur』＝フランス語で紳士・男性の意味の表記あり）"
+ },
+ {
+  "sku": "K11643",
+  "slug": "k11643-nc-fire-jeans",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "NC FIRE JEANS リメイクデニム 2way ショルダートートバッグ",
+  "product_name": "NC FIRE JEANS リメイクデニム 2way ショルダートートバッグ",
+  "brand": "NC FIRE JEANS",
+  "category": "パンツ／デニム",
+  "material": "",
+  "published_date": "2026-12-16",
+  "prices": {
+   "store": 7800,
+   "site": 7800,
+   "mercari": 8580
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-16",
+  "links": {},
+  "images": [
+   "/assets/products/k11643/01.jpg",
+   "/assets/products/k11643/02.jpg",
+   "/assets/products/k11643/03.jpg",
+   "/assets/products/k11643/04.jpg",
+   "/assets/products/k11643/05.jpg",
+   "/assets/products/k11643/06.jpg",
+   "/assets/products/k11643/07.jpg",
+   "/assets/products/k11643/08.jpg",
+   "/assets/products/k11643/09.jpg",
+   "/assets/products/k11643/10.jpg",
+   "/assets/products/k11643/11.jpg",
+   "/assets/products/k11643/12.jpg",
+   "/assets/products/k11643/13.jpg",
+   "/assets/products/k11643/14.jpg",
+   "/assets/products/k11643/15.jpg",
+   "/assets/products/k11643/16.jpg"
+  ],
+  "thumb": "/assets/products/k11643/thumb.jpg",
+  "summary_text": "NC FIRE JEANSのタグが入った、ローライズデニム全盛期頃のパーツを組み合わせたリメイク一点物。ショルダーにもトートにも使えて、ビーズの十字架チャームが揺れます。",
+  "summary_points": [
+   "インディゴブルー／濃淡ウォッシュ加工デニム・パッチワーク風継ぎ合わせのリメイクデニム 2way ショルダートートバッグ（ビーズ十字架チャーム付き）（ブランド：NC FIRE JEANS）"
+  ],
+  "lead": "",
+  "body_html": "<p>- NC FIRE JEANS リメイクデニム 2way ショルダートートバッグ<br>- Color：インディゴブルー／濃淡ウォッシュ加工デニム・パッチワーク風継ぎ合わせ</p><p>NC FIRE JEANSのリメイクデニム 2way ショルダートートバッグです。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "NC FIRE JEANS"
+   ],
+   [
+    "タグの表記",
+    "NC FIRE JEANS（背面タグに確認）"
+   ],
+   [
+    "店頭での名前",
+    "インディゴブルー／濃淡ウォッシュ加工デニム・パッチワーク風継ぎ合わせのリメイクデニム 2way ショルダートートバッグ（ビーズ十字架チャーム付き）"
+   ],
+   [
+    "色",
+    "インディゴブルー／濃淡ウォッシュ加工デニム・パッチワーク風継ぎ合わせ"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "bottoms",
+  "genre_by": "auto-category-2026-12-16",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-16",
+   "needs": [
+    "性別を決められなかった（アクセサリー・小物は性別なし）→ 性別なしの分類にしてある。マネキンはメンズ、メルカリのカテゴリは空欄になる",
+    "値札の価格が読めない → KMS の 7,800 円（税別）で作った",
+    "ブランド欄は短い名前（NC FIRE JEANS）にした。タグの表記の全文は仕様表「タグの表記」",
+    "素材が確定していない（推定のまま or 不明）→ 仕様表に載せていない",
+    "実寸が無い（採寸の紙が読めていない）→ 仕様表のサイズ欄なし",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）"
+   ]
+  },
+  "gender_by": "アクセサリー・小物は性別なし"
  }
 ]
