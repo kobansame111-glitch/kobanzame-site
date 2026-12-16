@@ -59,8 +59,8 @@
 
 ## 掲載中の商品（137点・在庫あり100点）
 機械向けの一覧（JSON）: https://kobanzame-kawagoe.com/ai/products.json （名前・ブランド・サイズ・税込価格・在庫あり／SOLD・写真・ページのURL）。商品はすべて一点もの。SOLD と書いてある品は売れていて買えません。
-- [1980〜90年代頃 シルバー リング 古着](https://kobanzame-kawagoe.com/journal/k11605/): ブランド: 表記なし／税込 ¥21,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11605/01.jpg
-- [1970〜90年代頃 シルバー シルバーリング 古着](https://kobanzame-kawagoe.com/journal/k11604/): ブランド: 表記なし／税込 ¥18,480（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11604/01.jpg
+- [カレンシルバー トリプルワイヤー リング](https://kobanzame-kawagoe.com/journal/k11605/): ブランド: 表記なし／サイズ: 17号／税込 ¥21,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11605/01.jpg
+- [カレンシルバー ワイドウェーブ リング](https://kobanzame-kawagoe.com/journal/k11604/): ブランド: 表記なし／サイズ: 13号／税込 ¥18,480（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11604/01.jpg
 - [リメイクデニム トートバッグ L（アイレット・ビーズの十字架チャーム付き）](https://kobanzame-kawagoe.com/journal/k11640-remake-denim-tote-eyelet/): ブランド: 表記なし／税込 ¥9,680（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11640-remake-denim-tote-eyelet/01.jpg
 - [リメイクデニム トートバッグ L（濃いインディゴ・ビーズの十字架チャーム付き）](https://kobanzame-kawagoe.com/journal/k11641-remake-denim-tote-dark-indigo/): ブランド: 表記なし／税込 ¥9,680（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11641-remake-denim-tote-dark-indigo/01.jpg
 - [ビーズの十字架 ネックレス（白い石が中心）](https://kobanzame-kawagoe.com/journal/k11644-beaded-cross-necklace-white-stone/): ブランド: 表記なし／サイズ: トップ 縦10cm×横5.5cm／税込 ¥6,380（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11644-beaded-cross-necklace-white-stone/01.jpg
@@ -71,7 +71,7 @@
 - [カレンシルバー 葉の刻印 ラップリング](https://kobanzame-kawagoe.com/journal/k11606-karen-silver-ring-leaf-wrap/): ブランド: 表記なし／サイズ: 10号／税込 ¥18,480（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11606-karen-silver-ring-leaf-wrap/01.jpg
 - [カレンシルバー スタンプ ラップリング](https://kobanzame-kawagoe.com/journal/k11611-karen-silver-ring-stamped-wrap/): ブランド: 表記なし／サイズ: 12号／税込 ¥19,580（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11611-karen-silver-ring-stamped-wrap/01.jpg
 - [835 1950〜70年代頃 シルバー シルバーチェーンネックレス](https://kobanzame-kawagoe.com/journal/k11628-835/): ブランド: 835／サイズ: Length60cm／税込 ¥16,280（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11628/02.jpg
-- [925 1970〜90年代頃 シルバー シルバーカフブレスレット](https://kobanzame-kawagoe.com/journal/k10963-925/): ブランド: 925／税込 ¥12,980（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k10963/01.jpg
+- [925 トルコ製 ターコイズ シルバーバングル](https://kobanzame-kawagoe.com/journal/k10963-925/): ブランド: 925／税込 ¥12,980（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k10963/01.jpg
 - [Durango 1970〜80年代頃 タン ウエスタンブーツ メンズ](https://kobanzame-kawagoe.com/journal/k11387-durango/): ブランド: Durango／税込 ¥27,280（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11387/03.jpg
 - [1970〜80年代頃 ハンティングジャケット／アウトドアパーカー メンズ 古着](https://kobanzame-kawagoe.com/journal/k11198/): ブランド: 表記なし／税込 ¥17,380（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11198/v2_front.jpg
 - [CHARLES JOURDAN Paris monsieur MADE IN ITALY ウールニットセーター](https://kobanzame-kawagoe.com/journal/k11486-charles-jourdan-paris-monsieur-made-in-italy/): ブランド: CHARLES JOURDAN Paris monsieur MADE IN ITALY／税込 ¥10,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11486/02.jpg

@@ -9,9 +9,9 @@
  "items": [
   {
    "sku": "K11605",
-   "name": "1980〜90年代頃 シルバー リング 古着",
+   "name": "カレンシルバー トリプルワイヤー リング",
    "brand": "表記なし",
-   "size": "",
+   "size": "17号",
    "price_jpy_tax_incl": 21780,
    "availability": "in_stock",
    "status_label": "在庫あり（1点）",
@@ -27,9 +27,9 @@
   },
   {
    "sku": "K11604",
-   "name": "1970〜90年代頃 シルバー シルバーリング 古着",
+   "name": "カレンシルバー ワイドウェーブ リング",
    "brand": "表記なし",
-   "size": "",
+   "size": "13号",
    "price_jpy_tax_incl": 18480,
    "availability": "in_stock",
    "status_label": "在庫あり（1点）",
@@ -194,7 +194,7 @@
   },
   {
    "sku": "K10963",
-   "name": "925 1970〜90年代頃 シルバー シルバーカフブレスレット",
+   "name": "925 トルコ製 ターコイズ シルバーバングル",
    "brand": "925",
    "size": "",
    "price_jpy_tax_incl": 12980,
@@ -283,7 +283,6 @@
    "images": [
     "https://kobanzame-kawagoe.com/assets/products/k11486/02.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11486/v2_back.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11486/01.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11486/03.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11486/04.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11486/05.jpg",
