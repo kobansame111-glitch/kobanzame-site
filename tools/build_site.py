@@ -2596,7 +2596,7 @@ for lang in LANGS:
       <ul class="points">{points}</ul>
       <details open><summary>{t['story']}</summary><div class="story">{('<p>' + esc(loc(p, 'lead', lang)) + '</p>') if loc(p, 'lead', lang) else ''}
 {loc(p, 'body_html', lang)}</div></details>
-      <details><summary>{t['specs']}</summary><dl class="spec">{spec}</dl><p class="howto">{t['howto']}</p></details>
+      <details><summary>{t['specs']}</summary><dl class="spec">{spec}</dl>{('<p class="howto">' + t['howto'] + '</p>') if cat_of(p) in ('outer', 'tops', 'bottoms', 'dress') else ''}</details>
       {opn_html(p, lang)}
       {KX.product_fit_html(p, lang, cat_of(p))}
       <details><summary>{t['delivery']}</summary><div class="story"><p>{wrap_ship(t['delivery_p'])}</p></div></details>
