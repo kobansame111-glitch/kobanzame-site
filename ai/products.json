@@ -4,8 +4,8 @@
  "site": "https://kobanzame-kawagoe.com/",
  "currency": "JPY",
  "note": "小判鮫（古着屋・埼玉県川越市）の公開中の商品の一覧です。商品はすべて一点ものです。\"availability\" が \"sold\" の品（status_label が SOLD）は売れていて買えません。価格は税込・送料込み（国内）の日本円です。",
- "count": 137,
- "in_stock_count": 100,
+ "count": 139,
+ "in_stock_count": 102,
  "items": [
   {
    "sku": "K11605",
@@ -41,6 +41,49 @@
     "https://kobanzame-kawagoe.com/assets/products/k11604/04.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11604/05.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11604/06.jpg"
+   ]
+  },
+  {
+   "sku": "K11652",
+   "name": "UNITED COLORS OF BENETTON ダッフルコート（イタリア製・ネイビー）",
+   "brand": "UNITED COLORS OF BENETTON",
+   "size": "身幅70cm",
+   "price_jpy_tax_incl": 38280,
+   "availability": "in_stock",
+   "status_label": "在庫あり（1点）",
+   "url": "https://kobanzame-kawagoe.com/journal/k11652-united-colors-of-benetton-made-in-italy-trade-mark/",
+   "images": [
+    "https://kobanzame-kawagoe.com/assets/products/k11652/v2_front.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11652/v2_back.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11652/02.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11652/03.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11652/04.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11652/05.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11652/06.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11652/07.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11652/08.jpg"
+   ]
+  },
+  {
+   "sku": "K11653",
+   "name": "Paul Stuart ダッフルコート（イギリス製・ネイビー）",
+   "brand": "Paul Stuart",
+   "size": "",
+   "price_jpy_tax_incl": 32780,
+   "availability": "in_stock",
+   "status_label": "在庫あり（1点）",
+   "url": "https://kobanzame-kawagoe.com/journal/k11653-paul-stuart-chicago-new-york-tokyo-made-in-england-size-l/",
+   "images": [
+    "https://kobanzame-kawagoe.com/assets/products/k11653/v2_front.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11653/v2_back.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11653/03.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11653/04.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11653/05.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11653/06.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11653/07.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11653/08.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11653/09.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11653/10.jpg"
    ]
   },
   {

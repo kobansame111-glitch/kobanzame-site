@@ -57,10 +57,12 @@
 - [わらしべ長者 第2回のお知らせ（11/14・15・21・22）と、このイベントを始めた理由](https://kobanzame-kawagoe.com/blog/warashibe-choja-2/): 11/14・15・21・22は、小判鮫のわらしべ長者。着なくなった服を、店内で使えるお買物券に換えます。第1回の数字と、店主がこのイベントを始めた理由も書きました。
 - [川越でスエード・レザーの古着を探している方へ（ジャケット・パンツ・ベスト・ブーツ）](https://kobanzame-kawagoe.com/blog/kawagoe-suede-leather/): 川越の古着屋・小判鮫で扱った、1970〜90年代頃のスエードレザーのジャケットやパンツ、レザーのベストとブーツを、実寸つきでまとめて紹介します。
 
-## 掲載中の商品（137点・在庫あり100点）
+## 掲載中の商品（139点・在庫あり102点）
 機械向けの一覧（JSON）: https://kobanzame-kawagoe.com/ai/products.json （名前・ブランド・サイズ・税込価格・在庫あり／SOLD・写真・ページのURL）。商品はすべて一点もの。SOLD と書いてある品は売れていて買えません。
 - [カレンシルバー トリプルワイヤー リング](https://kobanzame-kawagoe.com/journal/k11605/): ブランド: 表記なし／サイズ: 17号／税込 ¥21,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11605/01.jpg
 - [カレンシルバー ワイドウェーブ リング](https://kobanzame-kawagoe.com/journal/k11604/): ブランド: 表記なし／サイズ: 13号／税込 ¥18,480（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11604/01.jpg
+- [UNITED COLORS OF BENETTON ダッフルコート（イタリア製・ネイビー）](https://kobanzame-kawagoe.com/journal/k11652-united-colors-of-benetton-made-in-italy-trade-mark/): ブランド: UNITED COLORS OF BENETTON／サイズ: 身幅70cm／税込 ¥38,280（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11652/v2_front.jpg
+- [Paul Stuart ダッフルコート（イギリス製・ネイビー）](https://kobanzame-kawagoe.com/journal/k11653-paul-stuart-chicago-new-york-tokyo-made-in-england-size-l/): ブランド: Paul Stuart／税込 ¥32,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11653/v2_front.jpg
 - [リメイクデニム トートバッグ L（アイレット・ビーズの十字架チャーム付き）](https://kobanzame-kawagoe.com/journal/k11640-remake-denim-tote-eyelet/): ブランド: 表記なし／税込 ¥9,680（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11640-remake-denim-tote-eyelet/01.jpg
 - [リメイクデニム トートバッグ L（濃いインディゴ・ビーズの十字架チャーム付き）](https://kobanzame-kawagoe.com/journal/k11641-remake-denim-tote-dark-indigo/): ブランド: 表記なし／税込 ¥9,680（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11641-remake-denim-tote-dark-indigo/01.jpg
 - [ビーズの十字架 ネックレス（白い石が中心）](https://kobanzame-kawagoe.com/journal/k11644-beaded-cross-necklace-white-stone/): ブランド: 表記なし／サイズ: トップ 縦10cm×横5.5cm／税込 ¥6,380（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11644-beaded-cross-necklace-white-stone/01.jpg
