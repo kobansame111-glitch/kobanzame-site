@@ -15289,6 +15289,7 @@
   "images": [
    "/assets/products/k11653/v2_front.jpg",
    "/assets/products/k11653/v2_back.jpg",
+   "/assets/products/k11653/wear_model_175.jpg",
    "/assets/products/k11653/03.jpg",
    "/assets/products/k11653/04.jpg",
    "/assets/products/k11653/05.jpg",
@@ -15380,7 +15381,14 @@
     "bg": "normal"
    }
   },
-  "photo_checked": "2026-12-16"
+  "photo_checked": "2026-12-16",
+  "model_wear": {
+   "url": "/assets/products/k11653/wear_model_175.jpg",
+   "height_cm": 175,
+   "weight_kg": 75,
+   "added": "2026-12-18",
+   "note": "実物の着用写真（AIではない）"
+  }
  },
  {
   "sku": "K11640",
