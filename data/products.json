@@ -16749,6 +16749,7 @@
   "links": {},
   "images": [
    "/assets/products/k11643/01.jpg",
+   "/assets/products/k11643/v2_back.jpg",
    "/assets/products/k11643/02.jpg",
    "/assets/products/k11643/03.jpg",
    "/assets/products/k11643/04.jpg",
@@ -16758,7 +16759,6 @@
    "/assets/products/k11643/08.jpg",
    "/assets/products/k11643/09.jpg",
    "/assets/products/k11643/10.jpg",
-   "/assets/products/k11643/11.jpg",
    "/assets/products/k11643/12.jpg",
    "/assets/products/k11643/13.jpg",
    "/assets/products/k11643/14.jpg",
@@ -16814,7 +16814,37 @@
     "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）"
    ]
   },
-  "gender_by": "アクセサリー・小物は性別なし"
+  "gender_by": "アクセサリー・小物は性別なし",
+  "images_orig": [
+   "/assets/products/k11643/01.jpg",
+   "/assets/products/k11643/02.jpg",
+   "/assets/products/k11643/03.jpg",
+   "/assets/products/k11643/04.jpg",
+   "/assets/products/k11643/05.jpg",
+   "/assets/products/k11643/06.jpg",
+   "/assets/products/k11643/07.jpg",
+   "/assets/products/k11643/08.jpg",
+   "/assets/products/k11643/09.jpg",
+   "/assets/products/k11643/10.jpg",
+   "/assets/products/k11643/11.jpg",
+   "/assets/products/k11643/12.jpg",
+   "/assets/products/k11643/13.jpg",
+   "/assets/products/k11643/14.jpg",
+   "/assets/products/k11643/15.jpg",
+   "/assets/products/k11643/16.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-18",
+   "front_i": 0,
+   "back_i": 10,
+   "front_error": "RuntimeError('仕上がり確認で不合格：背景の切り抜きが不完全で、バッグの周囲に余分な背景の破片が残っています。')",
+   "back_url": "/assets/products/k11643/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.1,
+    "garment_l": 55.9,
+    "bg": "normal"
+   }
+  }
  },
  {
   "sku": "K11642",
@@ -16837,6 +16867,7 @@
   "links": {},
   "images": [
    "/assets/products/k11642/01.jpg",
+   "/assets/products/k11642/v2_back.jpg",
    "/assets/products/k11642/02.jpg",
    "/assets/products/k11642/03.jpg",
    "/assets/products/k11642/04.jpg",
@@ -16845,7 +16876,6 @@
    "/assets/products/k11642/07.jpg",
    "/assets/products/k11642/08.jpg",
    "/assets/products/k11642/09.jpg",
-   "/assets/products/k11642/10.jpg",
    "/assets/products/k11642/11.jpg",
    "/assets/products/k11642/12.jpg",
    "/assets/products/k11642/13.jpg",
@@ -16900,7 +16930,35 @@
     "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）"
    ]
   },
-  "gender_by": "アクセサリー・小物は性別なし"
+  "gender_by": "アクセサリー・小物は性別なし",
+  "images_orig": [
+   "/assets/products/k11642/01.jpg",
+   "/assets/products/k11642/02.jpg",
+   "/assets/products/k11642/03.jpg",
+   "/assets/products/k11642/04.jpg",
+   "/assets/products/k11642/05.jpg",
+   "/assets/products/k11642/06.jpg",
+   "/assets/products/k11642/07.jpg",
+   "/assets/products/k11642/08.jpg",
+   "/assets/products/k11642/09.jpg",
+   "/assets/products/k11642/10.jpg",
+   "/assets/products/k11642/11.jpg",
+   "/assets/products/k11642/12.jpg",
+   "/assets/products/k11642/13.jpg",
+   "/assets/products/k11642/14.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-18",
+   "front_i": 0,
+   "back_i": 9,
+   "front_error": "RuntimeError('切り抜いた服が小さすぎます（失敗の可能性）')",
+   "back_url": "/assets/products/k11642/v2_back.jpg",
+   "back_check": {
+    "brighten": 0.0,
+    "garment_l": 147.2,
+    "bg": "normal"
+   }
+  }
  },
  {
   "sku": "K10961",
@@ -16976,7 +17034,23 @@
     "ジャンルはキーワードで自動判定（acc）→ 違えばClaudeへ"
    ]
   },
-  "gender_by": "アクセサリー・小物は性別なし"
+  "gender_by": "アクセサリー・小物は性別なし",
+  "images_orig": [
+   "/assets/products/k10961/01.jpg",
+   "/assets/products/k10961/02.jpg",
+   "/assets/products/k10961/03.jpg",
+   "/assets/products/k10961/04.jpg",
+   "/assets/products/k10961/05.jpg",
+   "/assets/products/k10961/06.jpg",
+   "/assets/products/k10961/07.jpg",
+   "/assets/products/k10961/08.jpg",
+   "/assets/products/k10961/09.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-18",
+   "front_i": -1,
+   "back_i": -1
+  }
  },
  {
   "sku": "K10658",
@@ -17060,7 +17134,22 @@
     "ジャンルはキーワードで自動判定（acc）→ 違えばClaudeへ"
    ]
   },
-  "gender_by": "アクセサリー・小物は性別なし"
+  "gender_by": "アクセサリー・小物は性別なし",
+  "images_orig": [
+   "/assets/products/k10658/01.jpg",
+   "/assets/products/k10658/02.jpg",
+   "/assets/products/k10658/03.jpg",
+   "/assets/products/k10658/04.jpg",
+   "/assets/products/k10658/05.jpg",
+   "/assets/products/k10658/06.jpg",
+   "/assets/products/k10658/07.jpg",
+   "/assets/products/k10658/08.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-18",
+   "front_i": -1,
+   "back_i": -1
+  }
  },
  {
   "sku": "K11235",
@@ -17133,7 +17222,20 @@
     "ジャンルはキーワードで自動判定（acc）→ 違えばClaudeへ"
    ]
   },
-  "gender_by": "アクセサリー・小物は性別なし"
+  "gender_by": "アクセサリー・小物は性別なし",
+  "images_orig": [
+   "/assets/products/k11235/01.jpg",
+   "/assets/products/k11235/02.jpg",
+   "/assets/products/k11235/03.jpg",
+   "/assets/products/k11235/04.jpg",
+   "/assets/products/k11235/05.jpg",
+   "/assets/products/k11235/06.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-18",
+   "front_i": -1,
+   "back_i": -1
+  }
  },
  {
   "sku": "K11609",
