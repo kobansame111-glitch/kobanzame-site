@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "shop": "古着屋 小判鮫（KOBANZAME）",
  "site": "https://kobanzame-kawagoe.com/",
  "currency": "JPY",
  "note": "小判鮫（古着屋・埼玉県川越市）の公開中の商品の一覧です。商品はすべて一点ものです。\"availability\" が \"sold\" の品（status_label が SOLD）は売れていて買えません。価格は税込・送料込み（国内）の日本円です。",
  "count": 145,
- "in_stock_count": 107,
+ "in_stock_count": 106,
  "items": [
   {
    "sku": "K10961",
@@ -1894,30 +1894,6 @@
    ]
   },
   {
-   "sku": "K10917",
-   "name": "1971年 U.S.アーミー ヘリクルー フライトトラウザーズ",
-   "brand": "WYNN INDUSTRIES（U.S.アーミー）",
-   "size": "ウエスト66cm",
-   "price_jpy_tax_incl": 9680,
-   "availability": "in_stock",
-   "status_label": "在庫あり（1点）",
-   "url": "https://kobanzame-kawagoe.com/journal/k10917-wynn-industries-inc-dsa100-71-c-1467-general-ykk/",
-   "images": [
-    "https://kobanzame-kawagoe.com/assets/products/k10917/v2_front.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/v2_back.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/03.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/04.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/05.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/06.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/07.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/08.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/09.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/10.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/11.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/12.jpg"
-   ]
-  },
-  {
    "sku": "K10153",
    "name": "1990〜2000年代頃 Joe's Crabshack KILLER SEAFOOD Tシャツ ホワイト",
    "brand": "HANES HEAVY",
@@ -3063,6 +3039,30 @@
     "https://kobanzame-kawagoe.com/assets/products/k11388/10.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11388/11.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11388/12.jpg"
+   ]
+  },
+  {
+   "sku": "K10917",
+   "name": "1971年 U.S.アーミー ヘリクルー フライトトラウザーズ",
+   "brand": "WYNN INDUSTRIES（U.S.アーミー）",
+   "size": "ウエスト66cm",
+   "price_jpy_tax_incl": 9680,
+   "availability": "sold",
+   "status_label": "SOLD",
+   "url": "https://kobanzame-kawagoe.com/journal/k10917-wynn-industries-inc-dsa100-71-c-1467-general-ykk/",
+   "images": [
+    "https://kobanzame-kawagoe.com/assets/products/k10917/v2_front.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/v2_back.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/03.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/04.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/05.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/06.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/07.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/08.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/09.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/10.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/11.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/12.jpg"
    ]
   },
   {
