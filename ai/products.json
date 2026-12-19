@@ -5,7 +5,7 @@
  "currency": "JPY",
  "note": "小判鮫（古着屋・埼玉県川越市）の公開中の商品の一覧です。商品はすべて一点ものです。\"availability\" が \"sold\" の品（status_label が SOLD）は売れていて買えません。価格は税込・送料込み（国内）の日本円です。",
  "count": 145,
- "in_stock_count": 103,
+ "in_stock_count": 102,
  "items": [
   {
    "sku": "K10961",
@@ -1703,30 +1703,6 @@
    ]
   },
   {
-   "sku": "K11418",
-   "name": "Levi's グラフィックプリント ブーツカットデニム ライトブルー 2000年代頃 レディース",
-   "brand": "Levi's",
-   "size": "ウエスト83cm",
-   "price_jpy_tax_incl": 6380,
-   "availability": "in_stock",
-   "status_label": "在庫あり（1点）",
-   "url": "https://kobanzame-kawagoe.com/journal/k11418-levi-s-levi-s/",
-   "images": [
-    "https://kobanzame-kawagoe.com/assets/products/k11418/01.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/v2_back.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/02.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/04.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/05.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/06.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/07.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/08.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/09.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/10.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/11.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/12.jpg"
-   ]
-  },
-  {
    "sku": "K11419",
    "name": "FRISTADS ワークパンツ（プリズナーパンツ） グレーグリーン スウェーデン メンズ",
    "brand": "FRISTADS",
@@ -2927,6 +2903,30 @@
     "https://kobanzame-kawagoe.com/assets/products/k11415/10.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11415/11.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11415/12.jpg"
+   ]
+  },
+  {
+   "sku": "K11418",
+   "name": "Levi's グラフィックプリント ブーツカットデニム ライトブルー 2000年代頃 レディース",
+   "brand": "Levi's",
+   "size": "ウエスト83cm",
+   "price_jpy_tax_incl": 6380,
+   "availability": "sold",
+   "status_label": "SOLD",
+   "url": "https://kobanzame-kawagoe.com/journal/k11418-levi-s-levi-s/",
+   "images": [
+    "https://kobanzame-kawagoe.com/assets/products/k11418/01.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/v2_back.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/02.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/04.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/05.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/06.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/07.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/08.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/09.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/10.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/11.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/12.jpg"
    ]
   },
   {
