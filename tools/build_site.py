@@ -2649,6 +2649,11 @@ for lang in LANGS:
         pdesc = loc(p, 'summary_text', lang)
         if _no_tr:   # 訳が無い商品の英語ページ（と足した言語のページ）は、日本語ページと同じ説明文にしない
             pdesc = f"{_b} {CAT_EN.get(cat_of(p), 'item')} ({p['sku']}), one of a kind, at Kobanzame vintage clothing shop in Kawagoe, Japan. Full description in Japanese."
+        # 2026-12-19 説明の重複：冒頭の1文（lead）が本文にそのまま入っている品は、冒頭を出さない（本文の最初の段落と同じ文が2回並んでいた）
+        _body = tidy_story(loc(p, 'body_html', lang))
+        _lead = loc(p, 'lead', lang)
+        if _lead and re.sub(r'\s', '', _lead) in re.sub(r'<[^>]+>|\s', '', _body):
+            _lead = ''
         page = head(lang, ttl + suf, pdesc, path, og_type='article',
                     image=imgs[0], extra_ld=ld, noindex=(p.get('noindex', False) or rel == 'draft' or (I18N.is_extra(lang) and not has_tr(p, lang))),   # 足した言語で訳がまだ無い商品のページは検索に出さない（中身が英語のため）
                     extra_preconnect=(CART_PRECONNECT if buy_via_cart() else None), xlangs=_xl) + f'''{draft_banner}
@@ -2680,8 +2685,8 @@ for lang in LANGS:
         {buy_extra}
       </div>
       <ul class="points">{points}</ul>
-      <details open><summary>{t['story']}</summary><div class="story">{('<p>' + esc(loc(p, 'lead', lang)) + '</p>') if loc(p, 'lead', lang) else ''}
-{tidy_story(loc(p, 'body_html', lang))}</div></details>
+      <details open><summary>{t['story']}</summary><div class="story">{('<p>' + esc(_lead) + '</p>') if _lead else ''}
+{_body}</div></details>
       <details><summary>{t['specs']}</summary><dl class="spec">{spec}</dl>{('<p class="howto">' + t['howto'] + '</p>') if cat_of(p) in ('outer', 'tops', 'bottoms', 'dress') else ''}</details>
       {opn_html(p, lang)}
       {KX.product_fit_html(p, lang, cat_of(p))}
