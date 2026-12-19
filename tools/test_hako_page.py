@@ -36,9 +36,20 @@ check('enabled: true で /hako/ を1枚だけ作る', [made, sorted(out)], [True
 check('予約ページが無い間は noindex', 'noindex=True' in page, True)
 check('予約ページが無い間は「準備中」', '<p class="hk-prep">ご予約のページは準備中です。</p>' in page, True)
 check('予約ページが無い間はボタンを出さない', 'hk-book"' in page, False)
-for key in ('intro', 'prices', 'equipment', 'uses', 'access', 'rules'):
+for key in ('intro', 'prices', 'booking_notes', 'equipment', 'uses', 'access', 'rules'):
     check('材料の文がそのまま出る：' + key, all(hp._esc(x) in page for x in cfg[key]), True)
-check('定員が出る', '<h2>定員</h2><ul class="hk-list"><li>4名</li></ul>' in page, True)
+# ---- 2026-12-07 オーナーの決め（2026-12-04）----
+check('置いてある設定に定員（capacity）が無い', 'capacity' in cfg, False)
+check('定員は出さない', '定員' in page, False)
+check('capacity が残っていても定員は出さない', '定員' in hp.main_html({'title': 'x', 'capacity': '4名'}), False)
+check('「1日1組」が出る', '<h2>ご利用について</h2><ul class="hk-list"><li>当面の間、ご利用は1日1組です。</li></ul>' in page, True)
+check('住所は番地まで出る', '<li>住所：埼玉県川越市末広町2-1-19</li>' in page, True)
+check('住所の「ご予約後に詳しく」の但し書きは外した', 'ご予約後に詳しく' in page, False)
+check('運営者が出る', '<h2>運営</h2><p class="hk-op">株式会社プラグ</p>' in page, True)
+check('運営者が無ければ見出しごと出さない', '<h2>運営</h2>' in hp.main_html({'title': 'x'}), False)
+check('運営者が文字でなければ出さない', '<h2>運営</h2>' in hp.main_html({'title': 'x', 'operator': ['a']}), False)
+check('写真は出さない（撮ってから入れる）', '<img' in page, False)
+check('料金は変えていない', cfg['prices'], ['1時間 1,100円（2時間から）', '1日パック 5,500円'])
 check('「敷地内」と書かない（材料の決まり）', '敷地内' in page, False)
 
 # ---- 予約ページ ----
