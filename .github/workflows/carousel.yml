@@ -1,0 +1,75 @@
+# 売れ残りカルーセル（S-1220-01・2026-12-20）の画像を作る（表紙1＋商品6・1080×1350 の JPEG）。
+# 選び方・画像の作り方は tools/carousel.py の頭を見る。出力は carousel/<日付>/ と data/carousel/ledger.json（main へ直接コミット＝build-site と同じ）。
+# 時刻（GitHub は UTC）：
+#   毎週 月・金 11:00（日本時間）… その日の分を作る（前日の見本ですでにあれば、6点とも在庫があるかだけ確かめる）。投稿は 12:30（GAS 54番）
+#   2026-12-24 17:00（日本時間）… 初回（12/25）の見本。受付デスクが見られる形で、龍さんの OK の前に本番の投稿は切り替えない
+# 止め方：data/carousel/STOP というファイルを作る（中身は何でもよい）→ 何も作らない。投稿側の停止（GAS の「止める」・KILL）とは別に効く。
+name: carousel
+on:
+  schedule:
+    - cron: '0 2 * * 1,5'
+    - cron: '0 8 24 12 *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '作る日（YYYY-MM-DD）。空なら今日（日本時間）'
+        required: false
+      force:
+        description: '作り直す（true）'
+        required: false
+        default: 'false'
+permissions:
+  contents: write
+concurrency:
+  group: carousel
+  cancel-in-progress: false
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Stop check
+        id: stop
+        run: |
+          if [ -f data/carousel/STOP ]; then echo "STOP がある＝何も作らない"; echo "stopped=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Decide date
+        id: d
+        if: steps.stop.outputs.stopped != '1'
+        env:
+          INPUT_DATE: ${{ github.event.inputs.date }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ -n "$INPUT_DATE" ]; then D="$INPUT_DATE"
+          elif [ "$SCHEDULE" = "0 8 24 12 *" ]; then D="2026-12-25"
+          else D=$(TZ=Asia/Tokyo date +%F); fi
+          echo "date=$D" >> "$GITHUB_OUTPUT"
+      - name: Install tools
+        if: steps.stop.outputs.stopped != '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+          pip install -q pillow numpy scipy opencv-python-headless "rembg[cpu]"
+      - name: Test
+        if: steps.stop.outputs.stopped != '1'
+        run: python3 tools/test_carousel.py
+      - name: Make carousel
+        if: steps.stop.outputs.stopped != '1'
+        env:
+          FORCE: ${{ github.event.inputs.force }}
+        run: |
+          ARGS="--date ${{ steps.d.outputs.date }}"
+          if [ "$FORCE" = "true" ]; then ARGS="$ARGS --force"; fi
+          python3 tools/carousel.py $ARGS
+      - name: Commit
+        if: steps.stop.outputs.stopped != '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add carousel data/carousel
+          if git diff --cached --quiet; then echo "変化なし"; exit 0; fi
+          git commit -m "$(date -u +%F) 売れ残りカルーセルの画像（${{ steps.d.outputs.date }}分）"
+          git pull --rebase origin main
+          git push origin HEAD:main
