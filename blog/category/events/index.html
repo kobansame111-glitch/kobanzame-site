@@ -229,18 +229,21 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 })();
 </script>
 
-<script>(function(){var EP="https://script.google.com/macros/s/AKfycbwqMemm4-Eq5dUa4v7sHWsgQAHxd5sLTJf_Pn50UGC5HK68hN3QoaUo5F7sd1EctPRC9w/exec",V=true,L="ja",T={"add": "カートに入れる", "in": "カートに入っています（カートを見る）", "added": "カートに入れました", "max": "カートには10点まで入れられます", "empty": "カートは空です。", "remove": "外す", "total": "合計（送料込み）", "gone": "次の商品は、先に売れたためカートから外しました：", "gone2": "この商品は今お求めいただけません（カートから外しました）：", "fail": "うまくいきませんでした。もう一度お試しいただくか、お手数ですが kobansame111@gmail.com までご連絡ください。", "busy": "少し時間をおいて、もう一度お試しください。", "prep": "準備中…", "waitmsg": "お支払い画面を準備しています。少し時間がかかります（10〜20秒ほど）。まだお支払いは完了していません。", "preview": "（確認用のページです）本番では、ここで Square の決済画面に移ります。", "sold1": "この商品は先に売れてしまいました。申し訳ありません。", "fail1": "うまくいきませんでした。もう一度お試しいただくか、お手数ですが kobansame111@gmail.com までご連絡ください。"},K="kzcart1",MAX=10,CU="/cart/";var pv=/^[a-z0-9-]+\.kobanzame-site\.pages\.dev$/.test(location.hostname);if(!EP&&!pv)return;
+<script>(function(){var EP="https://script.google.com/macros/s/AKfycbwqMemm4-Eq5dUa4v7sHWsgQAHxd5sLTJf_Pn50UGC5HK68hN3QoaUo5F7sd1EctPRC9w/exec",V=true,L="ja",T={"add": "カートに入れる", "in": "カートに入っています（カートを見る）", "added": "カートに入れました", "max": "カートには10点まで入れられます", "empty": "カートは空です。", "remove": "外す", "total": "合計（送料込み）", "gone": "次の商品は、先に売れたためカートから外しました：", "gone2": "この商品は今お求めいただけません（カートから外しました）：", "fail": "うまくいきませんでした。もう一度お試しいただくか、お手数ですが kobansame111@gmail.com までご連絡ください。", "busy": "少し時間をおいて、もう一度お試しください。", "prep": "準備中…", "waitmsg": "お支払い画面を準備しています。少し時間がかかります（10〜20秒ほど）。まだお支払いは完了していません。", "preview": "（確認用のページです）本番では、ここで Square の決済画面に移ります。", "pick": "サイズ（号）を選んでください", "pick2": "サイズ（号）が選ばれていない品をカートから外しました。商品ページでサイズを選んで、もう一度カートに入れてください。", "sz": "{n}号", "sold1": "この商品は先に売れてしまいました。申し訳ありません。", "fail1": "うまくいきませんでした。もう一度お試しいただくか、お手数ですが kobansame111@gmail.com までご連絡ください。"},K="kzcart1",MAX=10,CU="/cart/";var pv=/^[a-z0-9-]+\.kobanzame-site\.pages\.dev$/.test(location.hostname);if(!EP&&!pv)return;
 function get(){try{var a=JSON.parse(localStorage.getItem(K)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function put(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}cnt()}
 function has(s){return get().some(function(x){return x.sku===s})}
+/* 2026-12-13 指輪サイズ：号数を選ぶ欄（.ringsize）がある品だけ。欄が無い品は null、未選択は ""、選んだら "14" のような文字 */
+function rsz(s){var e=document.querySelector('.ringsize[data-sku="'+s+'"]');return e?e.value:null}
+function rpick(s){var e=document.querySelector('.ringsize[data-sku="'+s+'"]');if(e){try{e.scrollIntoView({block:"center",behavior:"smooth"});e.focus({preventScroll:true})}catch(_e){}}toast(T.pick)}
 function yen(n){return L==="ja"?Number(n).toLocaleString("ja-JP")+"円":"¥"+Number(n).toLocaleString("en-US")}
 function toast(m){if(window.kzToast)kzToast(m)}
 var pg=document.getElementById("cartpage");
 function cnt(){var n=get().length;document.querySelectorAll(".cartlink").forEach(function(a){a.hidden=!n&&!pg;var c=a.querySelector(".cartn");if(c)c.textContent=n?String(n):""})}
 document.querySelectorAll(".cartadd").forEach(function(b){var s=b.getAttribute("data-sku");b.hidden=false;
 function st(){var on=has(s);b.classList.toggle("in",on);b.textContent=on?T["in"]:T.add}st();
-b.addEventListener("click",function(){if(has(s)){location.href=CU;return}var a=get();if(a.length>=MAX){toast(T.max);return}
-a.push({sku:s,name:b.getAttribute("data-name"),price:Number(b.getAttribute("data-price"))||0,url:b.getAttribute("data-url"),img:b.getAttribute("data-img")});put(a);st();toast(T.added)})});
+b.addEventListener("click",function(){if(has(s)){location.href=CU;return}var a=get();if(a.length>=MAX){toast(T.max);return}var rz=rsz(s);if(rz===""){rpick(s);return}
+var it={sku:s,name:b.getAttribute("data-name"),price:Number(b.getAttribute("data-price"))||0,url:b.getAttribute("data-url"),img:b.getAttribute("data-img")};if(rz)it.size=Number(rz);a.push(it);put(a);st();toast(T.added)})});
 cnt();
 /* 2026-11-13 購入ボタンが重い：購入ボタンのあるページ・カートを開いたら、先にGASを起こして商品の一覧を読ませておく（何も売らない・1回のセッションで90秒に1回まで）。S-1129-05：5分→90秒。受付の商品一覧の覚えは120秒（63c の QC.PRODUCTS_CACHE_SEC）なので、それより短い間隔で温めて、覚えが切れたまま押される時間をなくす */
 /* S-1130-05・S-1130-06：ページを開いている間（見えている間）は90秒ごとにくり返す。見えなくなったら止め、戻ったらすぐ1回。同じタブで重ねないため、sessionStorage の90秒の間隔はそのまま使う。
@@ -278,17 +281,19 @@ function lock(on){BUSY=on;document.querySelectorAll("a.buyc[data-sku]").forEach(
 window.addEventListener("pageshow",function(ev){if(ev.persisted&&(BUSY||(typeof go!=="undefined"&&go&&go.disabled)))location.reload()});
 document.querySelectorAll("a.buyc[data-sku]").forEach(function(b){b.addEventListener("mousedown",function(){warms(b.getAttribute("data-sku"))});b.addEventListener("touchstart",function(){warms(b.getAttribute("data-sku"))},{passive:true});b.addEventListener("click",function(e){if(!EP||!V)return;e.preventDefault();if(BUSY)return;
 var s=b.getAttribute("data-sku"),m=document.querySelector(".buymsg");function say1(x){near(x);if(x===T.waitmsg){if(m)m.hidden=true;return}if(m){m.textContent=x;m.hidden=!x;if(x&&m.scrollIntoView&&!b.closest(".bar"))m.scrollIntoView({block:"center",behavior:"smooth"})}else if(x)toast(x)}   /* 待ちの長い文は黒い案内の1か所だけ（ボタンの近くの文には出さない）。失敗の文は黒い案内にも、上のボタンの近くの文にも出す（上のボタンから押した時は文の所へ動かす） */
+var rz=rsz(s);if(rz===""){rpick(s);return}
 lock(true);say1(T.waitmsg);var t0=Date.now(),id=rid();mark("push:"+id);
-post({skus:[s],lang:L,n:id,land:land()}).then(function(j){mark("jr:"+ms(t0)+":"+id);
+var bd={skus:[s],lang:L,n:id,land:land()};if(rz){bd.sizes={};bd.sizes[s]=Number(rz)}
+post(bd).then(function(j){mark("jr:"+ms(t0)+":"+id);
 if(j&&j.ok&&j.url){mark("go:"+ms(t0)+":"+id);location.href=j.url;return}lock(false);mark("err:"+ecode(j)+":"+id);
 /* S-1129-04 K：売れた時（reason が sold・または reason が無い古い受付）だけ「売れました」。商品が無い・非公開・値段が無効など（reason=other）は失敗の文 */
-if(j&&j.code==="unavailable"&&j.reason!=="other"){say1(T.sold1)}else if(j&&j.code==="busy"){say1(T.busy)}else{say1(T.fail1)}}).catch(function(e){lock(false);mark("err:"+fcode(e)+":"+id);say1(T.fail1)})})});
+if(j&&j.code==="unavailable"&&j.reason!=="other"){say1(T.sold1)}else if(j&&j.code==="busy"){say1(T.busy)}else if(j&&j.code==="size"){rpick(s);say1(T.pick)}else{say1(T.fail1)}}).catch(function(e){lock(false);mark("err:"+fcode(e)+":"+id);say1(T.fail1)})})});
 if(!pg)return;
 var ul=document.getElementById("cartlist"),tot=document.getElementById("carttotal"),go=document.getElementById("cartgo"),box=document.getElementById("cartbox"),em=document.getElementById("cartempty"),msg=document.getElementById("cartmsg");
 function say(m){msg.textContent=m;msg.hidden=!m}
 function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function draw(){var a=get();em.hidden=!!a.length;box.hidden=!a.length;var sum=0;
-ul.innerHTML=a.map(function(x,i){sum+=x.price;return '<li><a href="'+esc(x.url)+'"><img src="'+esc(x.img)+'" alt=""></a><div class="nm"><a href="'+esc(x.url)+'">'+esc(x.name)+'</a><small>ITEM NO. '+esc(x.sku)+'</small><b>'+yen(x.price)+'</b></div><button type="button" data-i="'+i+'">'+T.remove+'</button></li>'}).join("");
+ul.innerHTML=a.map(function(x,i){sum+=x.price;return '<li><a href="'+esc(x.url)+'"><img src="'+esc(x.img)+'" alt=""></a><div class="nm"><a href="'+esc(x.url)+'">'+esc(x.name)+'</a><small>ITEM NO. '+esc(x.sku)+(x.size?' ／ '+esc(T.sz.replace("{n}",x.size)):'')+'</small><b>'+yen(x.price)+'</b></div><button type="button" data-i="'+i+'">'+T.remove+'</button></li>'}).join("");
 tot.textContent=yen(sum);ul.querySelectorAll("button[data-i]").forEach(function(b){b.addEventListener("click",function(){var a=get();a.splice(Number(b.getAttribute("data-i")),1);put(a);draw()})})}
 /* S-1129-06：取り除いた理由で文を分ける。soldMap（品番→売れた）があれば、売れた品だけ「売れたため」、それ以外（商品データに無い・非公開・値段が無効など）は「今お求めいただけません」。soldMap が無い時（受付が売り切れと返した時）は、全部「売れたため」 */
 function drop(skus,soldMap){if(!skus||!skus.length)return;var gone=get().filter(function(x){return skus.indexOf(x.sku)>=0});put(get().filter(function(x){return skus.indexOf(x.sku)<0}));draw();
@@ -299,9 +304,10 @@ fetch("/data/products.json",{cache:"no-store"}).then(function(r){return r.json()
 drop(get().map(function(x){return x.sku}).filter(function(s){return !ok[s]}),sold)}).catch(function(){});
 go.addEventListener("click",function(){var a=get();if(!a.length)return;if(!EP){say(T.preview);return}
 go.disabled=true;var g0=go.textContent;go.textContent=T.prep;say(T.waitmsg);var t0=Date.now(),id=rid();mark("push:"+id);
-post({skus:a.map(function(x){return x.sku}),lang:L,n:id,land:land()}).then(function(j){mark("jr:"+ms(t0)+":"+id);
+var bd={skus:a.map(function(x){return x.sku}),lang:L,n:id,land:land()},sz={},hs=false;a.forEach(function(x){if(x.size){sz[x.sku]=x.size;hs=true}});if(hs)bd.sizes=sz;
+post(bd).then(function(j){mark("jr:"+ms(t0)+":"+id);
 if(j&&j.ok&&j.url){mark("go:"+ms(t0)+":"+id);location.href=j.url;return}go.disabled=false;go.textContent=g0;mark("err:"+ecode(j)+":"+id);
-if(j&&j.code==="unavailable"&&j.reason!=="other"){drop(j.skus)}else if(j&&j.code==="busy"){say(T.busy)}else{say(T.fail)}}).catch(function(e){go.disabled=false;go.textContent=g0;mark("err:"+fcode(e)+":"+id);say(T.fail)})})
+if(j&&j.code==="unavailable"&&j.reason!=="other"){drop(j.skus)}else if(j&&j.code==="busy"){say(T.busy)}else if(j&&j.code==="size"){var bs=j.skus||[];put(get().filter(function(x){return bs.indexOf(x.sku)<0}));draw();say(T.pick2)}else{say(T.fail)}}).catch(function(e){go.disabled=false;go.textContent=g0;mark("err:"+fcode(e)+":"+id);say(T.fail)})})
 })();</script>
 </body>
 </html>
