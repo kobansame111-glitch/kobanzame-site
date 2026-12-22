@@ -357,7 +357,7 @@ check('v4.2：生成りと黄色は同じとみなす', pv.compare_v4(dict(B, pr
 check('v4.2：灰色と青は違う', pv.compare_v4(dict(B, primary_color='gray'), dict(B, primary_color='blue'), N, N, short, short)[0], '不一致')
 check('v4：状態は4つ', pv.V4_STATUS, ('合格', '不一致', '判定不能', 'システム障害'))
 # 着用画像をサイトに載せる（合格だけ・載せてよい商品だけ）
-prods = [{'sku': 'K10001', 'status': 'available', 'images': ['/assets/products/k10001/v2_front.jpg'], 'photo_v2': {'front': 'ok'}, 'published_date': '2026-11-01'},
+prods = [{'sku': 'K10001', 'status': 'available', 'images': ['/assets/products/k10001/v2_front.jpg', '/assets/products/k10001/v2_back.jpg'], 'photo_v2': {'front': 'ok'}, 'published_date': '2026-11-01'},
          {'sku': 'K10002', 'status': 'sold', 'images': ['/a.jpg'], 'photo_v2': {'front': 'ok'}},
          {'sku': 'K10003', 'status': 'available', 'images': ['/a.jpg'], 'photo_v2': {'front': 'ok'}, 'ai_wear': {'url': '/x.jpg'}},
          {'sku': 'K10004', 'status': 'available', 'images': ['/a.jpg'], 'photo_v2': {'front': 'ok'}, 'published': False}]
@@ -589,7 +589,7 @@ check('模擬12/7：合格の絵は <品番>_<モデル>.jpg（_cheap は残ら�
       (os.path.exists(os.path.join(_od, 'K20101_M05.jpg')), os.path.exists(os.path.join(_od, 'K20101_M05_cheap.jpg'))), (True, False))
 _det = json.load(open(os.path.join(_od, 'CHECK_detail.json'), encoding='utf-8'))
 check('模擬12/7：CHECK_detail に合格と型（安い型）', (_det['K20101_M05.jpg']['状態'], _det['K20101_M05.jpg']['型']), ('合格', pv.IMAGE_MODEL))
-check('模擬12/7：掲載の計画にそのまま乗る', pv.publish_plan([dict(_fp[0], images=['/assets/products/k20101/01.jpg'])], _det, 'x'), [('K20101', 'M05', 'K20101_M05.jpg')])
+check('模擬12/7：掲載の計画にそのまま乗る', pv.publish_plan([dict(_fp[0], images=['/assets/products/k20101/01.jpg', '/assets/products/k20101/02.jpg'])], _det, 'x'), [('K20101', 'M05', 'K20101_M05.jpg')])
 _res = [r for r in csv.DictReader(open(pv.COST_CSV, encoding='utf-8')) if r['品番'] == 'K20101' and '着用画像の結果' in r['処理']]
 check('模擬12/7：台帳に結果の行（型・合格・0円）', [(r['処理'], r['モデル'], r['概算円'], r['作った画像']) for r in _res],
       [('着用画像の結果 M05 front cheap：合格', pv.IMAGE_MODEL, '0.00', '1')])
@@ -782,15 +782,22 @@ check('着用画像：場所（images にある時だけ）', (pv.ai_wear_url({'
       pv.ai_wear_url({'ai_wear': {'url': '/a/ai_wear_M06.jpg'}, 'images': ['/a/01.jpg']})), ('/a/ai_wear_M06.jpg', None))
 check('並び（12/9）：正面が失敗して背面だけできた時も、1枚目は元の正面', pv.new_image_list(['/a/01.jpg', '/a/02.jpg', '/a/03.jpg'], 0, 1, None, '/a/v2_back.jpg'),
       ['/a/01.jpg', '/a/v2_back.jpg', '/a/03.jpg'])
-check('並び（12/9）：正面も背面もできた時は今までどおり', pv.new_image_list(['/a/01.jpg', '/a/02.jpg', '/a/03.jpg'], 0, 1, '/a/v2_front.jpg', '/a/v2_back.jpg', '/a/v2_mannequin.jpg'),
-      ['/a/v2_front.jpg', '/a/v2_mannequin.jpg', '/a/v2_back.jpg', '/a/03.jpg'])
-check('着用画像：並べ直したあと2枚目に戻す', pv.keep_ai_wear(['/a/v2_front.jpg', '/a/v2_back.jpg', '/a/ai_wear_M06.jpg', '/a/03.jpg'], '/a/ai_wear_M06.jpg'),
-      ['/a/v2_front.jpg', '/a/ai_wear_M06.jpg', '/a/v2_back.jpg', '/a/03.jpg'])
+check('並び（12/9）：正面・背面を最初の2枚に固定', pv.new_image_list(['/a/01.jpg', '/a/02.jpg', '/a/03.jpg'], 0, 1, '/a/v2_front.jpg', '/a/v2_back.jpg', '/a/v2_mannequin.jpg'),
+      ['/a/v2_front.jpg', '/a/v2_back.jpg', '/a/v2_mannequin.jpg', '/a/03.jpg'])
+check('着用画像：並べ直したあと3枚目以降に戻す', pv.keep_ai_wear(['/a/v2_front.jpg', '/a/v2_back.jpg', '/a/ai_wear_M06.jpg', '/a/03.jpg'], '/a/ai_wear_M06.jpg'),
+      ['/a/v2_front.jpg', '/a/v2_back.jpg', '/a/ai_wear_M06.jpg', '/a/03.jpg'])
+check('マネキン承認：正面と背面を維持', (lambda p: (pv.apply_approvals([p]), p['images']))({'images': ['front', 'back', 'detail'], 'photo_v2': {'mannequin': 'ok', 'mannequin_url': 'mannequin'}}), (1, ['front', 'back', 'mannequin', 'detail']))
+check('背面を特定できない場合も実物2枚を先に置く', pv.new_image_list(['front', 'detail'], 0, -1, 'white-front', None, 'mannequin'), ['white-front', 'detail', 'mannequin'])
+check('実物が1枚しかない時はAI画像を自動掲載しない', pv.insert_ai_after_real_pair(['front'], 'ai'), ['front'])
+check('実物が2枚あればAI画像は3枚目', pv.insert_ai_after_real_pair(['front', 'back', 'detail'], 'ai'), ['front', 'back', 'ai', 'detail'])
+check('マネキン承認：実物が1枚だけなら掲載を見送る', (lambda p: (pv.apply_approvals([p]), p['images']))({'images': ['front'], 'photo_v2': {'mannequin': 'ok', 'mannequin_url': 'mannequin'}}), (0, ['front']))
 check('着用画像：無ければそのまま', pv.keep_ai_wear(['/a/1.jpg', '/a/2.jpg'], None), ['/a/1.jpg', '/a/2.jpg'])
 _pub_p = [dict(_dr, sku='K30002', status='available', published_date='2026-11-20'),
           {'sku': 'K30003', 'status': 'available', 'published': False, 'images': ['/a/1.jpg'], 'published_date': '2026-11-20'}]
 check('着用画像：水曜の下書き（release=draft）には入れる・隠れた商品（draft でない非公開）には入れない',
       pv.publish_plan(_pub_p, {'K30002_M06.jpg': {'状態': '合格'}, 'K30003_M06.jpg': {'状態': '合格'}}, '20261207'), [('K30002', 'M06', 'K30002_M06.jpg')])
+check('着用画像：実物が1枚しかない下書きには入れない',
+      pv.publish_plan([dict(_dr, sku='K30004', release='draft', published=False, images=['/a/1.jpg'])], {'K30004_M06.jpg': {'状態': '合格'}}, '20261207'), [])
 
 # 袖：確かな元があれば割合の差で比べる（K11450：元 0.46〜0.50 の short と 着用 0.55〜0.57 の mid は、組では不一致・割合では許す）
 _sa = {k: 'x' for k in pv.V4_KEYS}; _sa.update(pocket_status='exact', pocket_count=2)
