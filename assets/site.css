@@ -181,6 +181,7 @@ footer.site a{color:var(--kinari)}
 .assure li{padding-left:1.4em;position:relative}
 .assure li::before{content:"✓";position:absolute;left:0;color:var(--kin)}
 .cartadd{width:100%}
+.sizepick{margin:0 0 12px}.sizepick label{display:block;font-size:13px;margin-bottom:4px}.sizepick select{width:100%;font:inherit;font-size:16px;padding:10px 12px;background:var(--susu,#EAE4D8);color:inherit;border:1px solid var(--line,#DCD3C3);border-radius:6px}.sizepick .ship{margin:6px 0 0}
 .cartadd.in{border-color:var(--kin);color:var(--kin)}
 .cartlink{text-decoration:none;display:inline-flex;align-items:center;gap:4px;font-size:13px;letter-spacing:.06em;margin-right:12px;white-space:nowrap}
 .cartlink[hidden]{display:none}

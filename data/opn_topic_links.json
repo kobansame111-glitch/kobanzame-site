@@ -1,0 +1,46 @@
+{
+ "note": "2026-12-14 龍さん OK。同じ品番の Old Pawn Notes 記事が無い英語の商品ページに、品の種類で合う記事を1本だけ出す（tools/build_site.py の opn_topic）。上から順に最初に当たった1本。match／unless は正規表現（大文字小文字は区別しない）。売れた品には出さない。 革のベストの行は、K11265 の背中が布か龍さんに確かめてから足す。 2026-12-14：VERA PELLE／ECHT LEDER と スタジャン の2行を足した（龍さん「表示が出ている英語の商品ページから関係する記事へ・1ページ1本まで」）。",
+ "rules": [
+  {
+   "match": "VERA ?PELLE|ECHT(ES)? ?LEDER",
+   "slug": "what-does-vera-pelle-mean",
+   "title": "What does \"vera pelle\" mean on a leather tag?"
+  },
+  {
+   "match": "日本製.*(SV ?9\\d\\d|純銀|シルバー ?9\\d\\d)|(SV ?9\\d\\d|純銀|シルバー ?9\\d\\d).*日本製",
+   "slug": "japanese-silver-hallmarks",
+   "title": "Japanese silver marks: what SV925, SV950 and 純銀 mean"
+  },
+  {
+   "match": "SV ?9\\d\\d|シルバー ?9\\d\\d|SILVER ?9\\d\\d|\\b925\\b|\\b950\\b|純銀|銀製|Sterling",
+   "unless": "シルバー(グレー|金具|ボタン|カラー)",
+   "slug": "how-to-read-silver-hallmarks",
+   "title": "How to read hallmarks on vintage silver"
+  },
+  {
+   "match": "UNIQLO|ユニクロ",
+   "slug": "old-uniqlo-tags",
+   "title": "Old Uniqlo tags: dating a Uniqlo piece by its neck tag"
+  },
+  {
+   "match": "DLA ?100|DSA ?100|NSN|\\b8415-",
+   "slug": "reading-us-military-clothing-labels",
+   "title": "Reading a US military clothing label"
+  },
+  {
+   "match": "ROTHCO|\\bB\\.?D\\.?U\\b",
+   "slug": "rothco-bdu-issue-or-commercial",
+   "title": "Military issue or commercial? Reading Rothco BDU labels"
+  },
+  {
+   "match": "FRISTADS",
+   "slug": "fristads-swedish-work-trousers",
+   "title": "Reading a Swedish workwear tag: old Fristads work trousers"
+  },
+  {
+   "match": "スタジャン|varsity|letter jacket",
+   "slug": "reading-a-varsity-letter-jacket",
+   "title": "Reading an American \"letter\" jacket: the big initial and the little megaphone"
+  }
+ ]
+}
