@@ -85,6 +85,13 @@ check('1/1 以降：セール品は並べず、トップへ移すだけのペー
 written.clear()
 sp.build(write, head, foot, items, today='2026-12-31', start='2026-12-12 00:00', end='2027-01-01 00:00', ship_line='', **args)
 check('12/31 はまだセール中（ページを作る）', 'sl-card' in written['/sale/index.html'], True)
+# 2026-12-22 初売りまで延長（終わり＝2027-01-12 0:00）：1/11 は期間中・1/12 はトップへ移すだけ
+written.clear()
+sp.build(write, head, foot, items, today='2027-01-11', start='2026-12-12 00:00', end='2027-01-12 00:00', ship_line='', **args)
+check('延長後：1/11 はまだセール中', 'sl-card' in written['/sale/index.html'], True)
+written.clear()
+sp.build(write, head, foot, items, today='2027-01-12', start='2026-12-12 00:00', end='2027-01-12 00:00', ship_line='', **args)
+check('延長後：1/12 はトップへ移すだけ', 'content="0;url=/"' in written['/sale/index.html'], True)
 
 # ---- ⑦ 2026-12-12 割引率ごとの棚（30%OFF・15%OFF）と、色・ラベル・サイドメニュー ----
 _bs = open(os.path.join(HERE, 'build_site.py'), encoding='utf-8').read()
