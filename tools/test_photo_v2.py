@@ -357,7 +357,7 @@ check('v4.2：生成りと黄色は同じとみなす', pv.compare_v4(dict(B, pr
 check('v4.2：灰色と青は違う', pv.compare_v4(dict(B, primary_color='gray'), dict(B, primary_color='blue'), N, N, short, short)[0], '不一致')
 check('v4：状態は4つ', pv.V4_STATUS, ('合格', '不一致', '判定不能', 'システム障害'))
 # 着用画像をサイトに載せる（合格だけ・載せてよい商品だけ）
-prods = [{'sku': 'K10001', 'status': 'available', 'images': ['/assets/products/k10001/v2_front.jpg', '/assets/products/k10001/v2_back.jpg'], 'photo_v2': {'front': 'ok'}, 'published_date': '2026-11-01'},
+prods = [{'sku': 'K10001', 'genre': 'tops', 'status': 'available', 'images': ['/assets/products/k10001/v2_front.jpg', '/assets/products/k10001/v2_back.jpg'], 'photo_v2': {'front': 'ok'}, 'published_date': '2026-11-01'},
          {'sku': 'K10002', 'status': 'sold', 'images': ['/a.jpg'], 'photo_v2': {'front': 'ok'}},
          {'sku': 'K10003', 'status': 'available', 'images': ['/a.jpg'], 'photo_v2': {'front': 'ok'}, 'ai_wear': {'url': '/x.jpg'}},
          {'sku': 'K10004', 'status': 'available', 'images': ['/a.jpg'], 'photo_v2': {'front': 'ok'}, 'published': False}]
@@ -589,7 +589,7 @@ check('模擬12/7：合格の絵は <品番>_<モデル>.jpg（_cheap は残ら�
       (os.path.exists(os.path.join(_od, 'K20101_M05.jpg')), os.path.exists(os.path.join(_od, 'K20101_M05_cheap.jpg'))), (True, False))
 _det = json.load(open(os.path.join(_od, 'CHECK_detail.json'), encoding='utf-8'))
 check('模擬12/7：CHECK_detail に合格と型（安い型）', (_det['K20101_M05.jpg']['状態'], _det['K20101_M05.jpg']['型']), ('合格', pv.IMAGE_MODEL))
-check('模擬12/7：掲載の計画にそのまま乗る', pv.publish_plan([dict(_fp[0], images=['/assets/products/k20101/01.jpg', '/assets/products/k20101/02.jpg'])], _det, 'x'), [('K20101', 'M05', 'K20101_M05.jpg')])
+check('模擬12/7：掲載の計画にそのまま乗る', pv.publish_plan([dict(_fp[0], images=['/assets/products/k20101/01.jpg', '/assets/products/k20101/02.jpg'])], _det, 'x', {'K20101': {'/assets/products/k20101/01.jpg': {'kind': 'front_full'}, '/assets/products/k20101/02.jpg': {'kind': 'back_full'}}}), [('K20101', 'M05', 'K20101_M05.jpg')])
 _res = [r for r in csv.DictReader(open(pv.COST_CSV, encoding='utf-8')) if r['品番'] == 'K20101' and '着用画像の結果' in r['処理']]
 check('模擬12/7：台帳に結果の行（型・合格・0円）', [(r['処理'], r['モデル'], r['概算円'], r['作った画像']) for r in _res],
       [('着用画像の結果 M05 front cheap：合格', pv.IMAGE_MODEL, '0.00', '1')])
@@ -786,10 +786,10 @@ check('並び（12/9）：正面・背面を最初の2枚に固定', pv.new_imag
       ['/a/v2_front.jpg', '/a/v2_back.jpg', '/a/v2_mannequin.jpg', '/a/03.jpg'])
 check('着用画像：並べ直したあと3枚目以降に戻す', pv.keep_ai_wear(['/a/v2_front.jpg', '/a/v2_back.jpg', '/a/ai_wear_M06.jpg', '/a/03.jpg'], '/a/ai_wear_M06.jpg'),
       ['/a/v2_front.jpg', '/a/v2_back.jpg', '/a/ai_wear_M06.jpg', '/a/03.jpg'])
-check('マネキン承認：正面と背面を維持', (lambda p: (pv.apply_approvals([p]), p['images']))({'images': ['front', 'back', 'detail'], 'photo_v2': {'mannequin': 'ok', 'mannequin_url': 'mannequin'}}), (1, ['front', 'back', 'mannequin', 'detail']))
-check('背面を特定できない場合も実物2枚を先に置く', pv.new_image_list(['front', 'detail'], 0, -1, 'white-front', None, 'mannequin'), ['white-front', 'detail', 'mannequin'])
+check('マネキン承認：正面と背面を維持', (lambda p: (pv.apply_approvals([p]), p['images']))({'genre': 'tops', 'images': ['v2_front.jpg', 'v2_back.jpg', 'detail'], 'photo_v2': {'mannequin': 'ok', 'mannequin_url': 'mannequin'}}), (1, ['v2_front.jpg', 'v2_back.jpg', 'mannequin', 'detail']))
+check('背面不明：元の正面とタグを残しAI追加なし', pv.new_image_list(['front', 'tag'], 0, -1, 'white-front', None, 'mannequin'), ['front', 'tag'])
 check('実物が1枚しかない時はAI画像を自動掲載しない', pv.insert_ai_after_real_pair(['front'], 'ai'), ['front'])
-check('実物が2枚あればAI画像は3枚目', pv.insert_ai_after_real_pair(['front', 'back', 'detail'], 'ai'), ['front', 'back', 'ai', 'detail'])
+check('実物が2枚あればAI画像は3枚目', pv.insert_ai_after_real_pair(['v2_front.jpg', 'v2_back.jpg', 'detail'], 'ai'), ['v2_front.jpg', 'v2_back.jpg', 'ai', 'detail'])
 check('マネキン承認：実物が1枚だけなら掲載を見送る', (lambda p: (pv.apply_approvals([p]), p['images']))({'images': ['front'], 'photo_v2': {'mannequin': 'ok', 'mannequin_url': 'mannequin'}}), (0, ['front']))
 check('着用画像：無ければそのまま', pv.keep_ai_wear(['/a/1.jpg', '/a/2.jpg'], None), ['/a/1.jpg', '/a/2.jpg'])
 _photo_target = {'status': 'available', 'published_date': '2026-11-20', 'images': ['/a/1.jpg']}
@@ -803,9 +803,42 @@ check('背景抜きやり直し：アクセサリーは指定が残っていて�
 _pub_p = [dict(_dr, sku='K30002', status='available', published_date='2026-11-20'),
           {'sku': 'K30003', 'status': 'available', 'published': False, 'images': ['/a/1.jpg'], 'published_date': '2026-11-20'}]
 check('着用画像：水曜の下書き（release=draft）には入れる・隠れた商品（draft でない非公開）には入れない',
-      pv.publish_plan(_pub_p, {'K30002_M06.jpg': {'状態': '合格'}, 'K30003_M06.jpg': {'状態': '合格'}}, '20261207'), [('K30002', 'M06', 'K30002_M06.jpg')])
+      pv.publish_plan([dict(_pub_p[0], images=[_u(13), _u(1), _u(3)]), _pub_p[1]], {'K30002_M06.jpg': {'状態': '合格'}, 'K30003_M06.jpg': {'状態': '合格'}}, '20261207', {'K30002': _kdr}), [('K30002', 'M06', 'K30002_M06.jpg')])
 check('着用画像：実物が1枚しかない下書きには入れない',
       pv.publish_plan([dict(_dr, sku='K30004', release='draft', published=False, images=['/a/1.jpg'])], {'K30004_M06.jpg': {'状態': '合格'}}, '20261207'), [])
+
+# 背面判定なしの回帰ケース（12/22）。既存生成画像・タグ・非衣類を数えない。
+check('正面＋タグ：マネキンを追加しない', pv.insert_ai_after_real_pair(['v2_front.jpg','tag.jpg'], 'ai_wear_M01.jpg'), ['v2_front.jpg','tag.jpg'])
+check('正面＋過去の生成画像：新規AIを追加しない', pv.insert_ai_after_real_pair(['v2_front.jpg','ai_wear_M02.jpg'], 'ai_wear_M01.jpg'), ['v2_front.jpg','ai_wear_M02.jpg'])
+check('正面＋既存AI：背面の番号として認めない', pv.new_image_list(['front.jpg','ai_wear_M02.jpg'], 0, 1, 'v2_front.jpg', None, 'v2_mannequin.jpg'), ['front.jpg','ai_wear_M02.jpg'])
+check('同じ画像は表裏として認めない', pv.valid_pair_indices(['same','same'],0,1), False)
+check('承認済み非衣類も写真順を維持', (lambda p:(pv.apply_approvals([p]),p['images']))({'genre':'acc','images':['v2_front.jpg','v2_back.jpg'],'photo_v2':{'mannequin':'ok','mannequin_url':'v2_mannequin.jpg'}}), (0,['v2_front.jpg','v2_back.jpg']))
+check('確認済み元写真の番号は背景抜き失敗時も使える', pv.verified_real_pair({'images':['front.jpg','v2_back.jpg','tag.jpg'],'images_orig':['front.jpg','back.jpg'],'photo_v2':{'front_i':0,'back_i':1,'back_url':'v2_back.jpg'}}), ('front.jpg','v2_back.jpg'))
+check('下書き正面＋タグは合格着用でも掲載しない', pv.publish_plan([dict(_dr,images=[_u(13),_u(3)])], {'K30002_M06.jpg': {'状態':'合格'}}, 'x', {'K30002':_kdr}), [])
+check('下書き背面が先でも自動でAIを入れない', pv.publish_plan([dict(_dr,images=[_u(1),_u(13)])], {'K30002_M06.jpg': {'状態':'合格'}}, 'x', {'K30002':_kdr}), [])
+check('明示された過去の判定保留は解除しない', pv.verified_real_pair({'images':['v2_front.jpg','v2_back.jpg'],'photo_v2':{'review':'front_back_unconfirmed'}}), None)
+
+check('保留の旧エラーは自動で再処理しない', pv.is_target(dict(_photo_target, genre='tops', photo_v2={'review':'front_back_unconfirmed','error':'old','tries':1})), False)
+check('保留中の承認済みマネキンも入れない', (lambda p:(pv.apply_approvals([p]),p['images']))({'genre':'tops','images':['v2_front.jpg','v2_back.jpg'],'photo_v2':{'review':'front_back_unconfirmed','mannequin':'ok','mannequin_url':'v2_mannequin.jpg'}}), (0,['v2_front.jpg','v2_back.jpg']))
+
+# 実際の処理入口：背景処理とAPIを偽にし、保留が先に効くかを見る。
+_pair_load, _pair_pick, _pair_make = pv.load_image, pv.pick_full_shots, pv.make_v2
+_pair_calls = []
+pv.load_image = lambda u: (_pair_calls.append(('load',u)), object())[1]
+pv.pick_full_shots = lambda *args: (_pair_calls.append(('pick',len(args[0]))),(0,-1))[1]
+pv.make_v2 = lambda *args: (_ for _ in ()).throw(AssertionError('背景加工は呼ばない'))
+_pair_tag = dict(_photo_target, sku='K39991', genre='tops', images=['front.jpg','tag.jpg'])
+pv.process(_pair_tag, None)
+check('処理入口：正面＋タグは加工なし・元順のまま保留', (_pair_tag['images'],_pair_tag['photo_v2']['review'],_pair_calls), (['front.jpg','tag.jpg'],'front_back_unconfirmed',[('load','front.jpg'),('load','tag.jpg'),('pick',2)]))
+_pair_calls.clear()
+_pair_ai = dict(_photo_target, sku='K39992', genre='tops', images=['front.jpg','ai_wear_M02.jpg'])
+pv.process(_pair_ai, None)
+check('処理入口：生成画像を背面の候補にしない', (_pair_ai['images'],_pair_ai['photo_v2']['review'],_pair_calls), (['front.jpg','ai_wear_M02.jpg'],'front_back_unconfirmed',[('load','front.jpg')]))
+_pair_calls.clear()
+_pair_redo = dict(_photo_target, sku='K39993', genre='tops', images=['front.jpg','tag.jpg'],images_orig=['front.jpg','tag.jpg'],photo_v2={'front_i':0,'back_i':-1,'redo_cutout':True})
+pv.redo_cutout(_pair_redo,None)
+check('背景やり直し入口：背面未確定なら既存写真を変更しない', (_pair_redo['images'],_pair_redo['photo_v2']['review'],_pair_calls), (['front.jpg','tag.jpg'],'front_back_unconfirmed',[]))
+pv.load_image, pv.pick_full_shots, pv.make_v2 = _pair_load, _pair_pick, _pair_make
 
 # 袖：確かな元があれば割合の差で比べる（K11450：元 0.46〜0.50 の short と 着用 0.55〜0.57 の mid は、組では不一致・割合では許す）
 _sa = {k: 'x' for k in pv.V4_KEYS}; _sa.update(pocket_status='exact', pocket_count=2)

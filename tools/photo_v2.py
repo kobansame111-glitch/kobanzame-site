@@ -2362,7 +2362,7 @@ TRYPUB_FILE = os.path.join(COST_DIR, 'TRYPUBLISH_REQUEST')
 AI_WEAR_NOTE = 'AIで作成した着用イメージです（実物は1枚目の写真）  AI-generated try-on image'
 
 
-def publish_plan(products, details, folder):
+def publish_plan(products, details, folder, kinds=None):
     """→［(品番, モデル, 着用画像のファイル名)］（純粋関数・テスト対象）。合格だけ・載せてよい商品だけ"""
     by = {str(p.get('sku', '')).upper(): p for p in products}
     out = []
@@ -2375,7 +2375,8 @@ def publish_plan(products, details, folder):
         # 公開のとき背景をそろえる処理（process）は ai_wear を写真として扱わず、3枚目以降に残す（keep_ai_wear）
         hidden = p.get('published') is False and p.get('release') != 'draft' if p else True
         if (not p or p.get('status') != 'available' or hidden or p.get('noindex')
-                or p.get('ai_wear') or len(p.get('images') or []) < 2 or is_target(p) or m.group(1) in [o[0] for o in out]):
+                or p.get('genre') not in CLOTHES or p.get('ai_wear') or not verified_real_pair(p, (kinds or {}).get(m.group(1)))
+                or is_target(p) or m.group(1) in [o[0] for o in out]):
             continue
         out.append((m.group(1), m.group(2), name))
     return out
@@ -2401,6 +2402,7 @@ def publish_tryon(products):
     """→ 載せた件数。products をその場で書き換える（保存は呼び出し側）"""
     from PIL import Image
     n = 0
+    kinds = load_kinds()
     for folder in re.findall(r'\b(\d{8})\b', open(TRYPUB_FILE, encoding='utf-8').read()):
         od = os.path.join(TRYON_DIR, folder)
         dp = os.path.join(od, 'CHECK_detail.json')
@@ -2408,13 +2410,13 @@ def publish_tryon(products):
             log(f'載せる：{dp} が無い（先に検品を）'); continue
         lines = [f'サイトに載せた（{now_jst():%Y-%m-%d %H:%M}）']
         by = {str(p.get('sku', '')).upper(): p for p in products}
-        for sku, mid, name in publish_plan(products, json.load(open(dp, encoding='utf-8')), folder):
+        for sku, mid, name in publish_plan(products, json.load(open(dp, encoding='utf-8')), folder, kinds):
             p = by[sku]
             rel_dir = os.path.dirname(p['images'][0]) if str(p['images'][0]).startswith('/assets/products/') else f'/assets/products/{sku.lower()}'
             url = f'{rel_dir}/ai_wear_{mid}.jpg'
             os.makedirs(os.path.join(ROOT, rel_dir.lstrip('/')), exist_ok=True)
             ai_wear_caption(Image.open(os.path.join(od, name))).save(os.path.join(ROOT, url.lstrip('/')), quality=88, optimize=True)
-            p['images'] = insert_ai_after_real_pair(p['images'], url)
+            p['images'] = insert_ai_after_real_pair(p['images'], url, verified_real_pair(p, kinds.get(sku)))
             p['ai_wear'] = {'url': url, 'model': mid, 'checked': folder, 'check': 'v5'}
             n += 1
             lines.append(f'{sku}：{url}'); log(lines[-1])
@@ -2446,40 +2448,86 @@ def is_target(p, start=None):
     return (p.get('genre') in CLOTHES
             and p.get('status') == 'available' and p.get('published') is not False and not p.get('noindex')
             and d >= start and bool(p.get('images'))
+            and (p.get('photo_v2') or {}).get('review') != 'front_back_unconfirmed'
             and (not p.get('photo_v2') or (p['photo_v2'].get('error') and p['photo_v2'].get('tries', 0) < 2)))   # 失敗は2回まで
 
 
+def photo_basename(url):
+    return str(url).split('?', 1)[0].split('#', 1)[0].rsplit('/', 1)[-1].lower()
+
+
+def real_photo(url, excluded=()):
+    name = photo_basename(url)
+    return bool(url and url not in excluded and
+                not name.startswith(('ai_wear_', 'v2_mannequin', 'mannequin', 'tryon_')) and
+                (not name.startswith('v2_') or name in ('v2_front.jpg', 'v2_back.jpg')))
+
+
+def valid_pair_indices(images, front_i, back_i):
+    return (type(front_i) is int and type(back_i) is int and
+            0 <= front_i < len(images) and 0 <= back_i < len(images) and front_i != back_i and
+            images[front_i] != images[back_i] and real_photo(images[front_i]) and real_photo(images[back_i]))
+
+
+def verified_real_pair(p, kinds=None):
+    """先頭2枚が実物全体の正面・背面だと裏付けられる時だけ返す。枚数だけでは判定しない。"""
+    images = p.get('images') or []
+    v = p.get('photo_v2') or {}
+    exclude = ((p.get('ai_wear') or {}).get('url'), v.get('mannequin_url'))
+    if len(images) < 2 or images[0] == images[1] or not all(real_photo(u, exclude) for u in images[:2]):
+        return None
+    if v.get('review') == 'front_back_unconfirmed':
+        return None
+    f, b = images[:2]
+    if photo_basename(f) == 'v2_front.jpg' and photo_basename(b) == 'v2_back.jpg':
+        return f, b
+    src = p.get('images_orig') or []
+    fi, bi = v.get('front_i'), v.get('back_i')
+    if valid_pair_indices(src, fi, bi) and real_photo(src[fi], exclude) and real_photo(src[bi], exclude):
+        if f in (src[fi], v.get('front_url')) and b in (src[bi], v.get('back_url')):
+            return f, b
+    fs, bs = (kinds or {}).get(f, {}), (kinds or {}).get(b, {})
+    if not fs.get('error') and not bs.get('error') and fs.get('kind') == 'front_full' and bs.get('kind') == 'back_full':
+        return f, b
+    return None
+
+
 def new_image_list(images, front_i, back_i, front_url, back_url, mannequin_url=None):
-    """並び：1 正面（白背景）／2 背面（白背景）／3 マネキン（OKの時だけ）／4〜 残りの本物の写真（元のまま）。全体写真を特定できない場合は別途検品。"""
+    """実物正面・背面が確定していない場合は元の順のまま。AI画像は追加しない。"""
+    if not valid_pair_indices(images, front_i, back_i):
+        return list(images)
+    head = [front_url or images[front_i], back_url or images[back_i]]
     rest = [u for k, u in enumerate(images) if k not in (front_i, back_i)]
-    # 2026-12-09 オーナー「1枚目が裏」：正面が失敗して背面だけできた時も、1枚目は元の正面の写真にする（背面は正面の後ろ）。
-    # 10-22 の「背面を1枚目に」はやめた（背景はそろっても、裏が1枚目だと何の服か分からないため）
-    head = [front_url] if front_url else ([images[front_i]] if front_i >= 0 else [])
-    if back_url:
-        head.append(back_url)
-    elif back_i >= 0:
-        head.append(images[back_i])
     ordered = head + rest
-    if mannequin_url and len(ordered) >= 2:
-        ordered = ordered[:2] + [mannequin_url] + ordered[2:]
+    if mannequin_url:
+        ordered = insert_ai_after_real_pair(ordered, mannequin_url, tuple(head))
     return ordered
 
 
-def insert_ai_after_real_pair(images, url):
-    """実物写真2枚の後ろにAI画像を1枚だけ入れる。実物が2枚未満なら自動掲載しない。"""
-    rest = [u for u in (images or []) if u != url]
-    if not url or len(rest) < 2:
-        return rest
+def insert_ai_after_real_pair(images, url, pair=None):
+    """実物正面・背面の証拠がある場合だけ3枚目に入れる。判定できなければ元のまま。"""
+    original = list(images or [])
+    if not url:
+        return original
+    rest = [u for u in original if u != url]
+    pair = pair or verified_real_pair({'images': rest})
+    if len(rest) < 2 or not pair or tuple(rest[:2]) != tuple(pair) or not all(real_photo(u, (url,)) for u in rest[:2]):
+        return original
     return rest[:2] + [url] + rest[2:]
 
 
 def apply_approvals(products):
-    """photo_v2.mannequin が "ok" になった商品は、マネキン画像を3枚目以降に入れる（人の確認が済んだもの）"""
+    """衣類のみ・実物正面背面の確認済み商品にだけ新しい承認済みマネキンを入れる。"""
     n = 0
     for p in products:
         v = p.get('photo_v2') or {}
+        if p.get('genre') not in CLOTHES:
+            continue
         if v.get('mannequin') == 'ok' and v.get('mannequin_url') and v['mannequin_url'] not in p['images']:
-            new_images = insert_ai_after_real_pair(p['images'], v['mannequin_url'])
+            pair = verified_real_pair(p)
+            if not pair:
+                continue
+            new_images = insert_ai_after_real_pair(p['images'], v['mannequin_url'], pair)
             if new_images != p['images']:
                 p['images'] = new_images
                 n += 1
@@ -2630,11 +2678,11 @@ def ai_wear_url(p):
     return u if u and u in (p.get('images') or []) else None
 
 
-def keep_ai_wear(images, url):
+def keep_ai_wear(images, url, pair=None):
     """並べ直した実物写真2枚の後ろに着用画像を戻す（純粋関数・テスト対象）"""
     if not url:
         return images
-    return insert_ai_after_real_pair(images, url)
+    return insert_ai_after_real_pair(images, url, pair)
 
 
 def process(p, budget):
@@ -2643,12 +2691,16 @@ def process(p, budget):
     od = os.path.join(ROOT, rel.lstrip('/')); os.makedirs(od, exist_ok=True)
     # 2026-12-07：水曜の下書きに先に入れた着用画像（ai_wear_）は実物の写真ではないので、正面・背面を選ぶ写真から外し、並べ直したあと3枚目以降に戻す
     aw = ai_wear_url(p)
-    if aw:
-        p['images'] = [u for u in p['images'] if u != aw]
-    images = [load_image(u) for u in p['images'][:16]]
-    orient = fix_orientation(p, images, budget)   # 2026-11-29 横向きの写真を先に直す（背景をそろえた写真も正しい向きになる）
-    front_i, back_i = pick_full_shots(images, sku, budget)
+    # 画像生成済みのファイルを実物の候補に混ぜず、正面・背面不明なら元の並びを一切書き換えない。
+    source = list(dict.fromkeys(u for u in p['images'] if real_photo(u, (aw, (p.get('photo_v2') or {}).get('mannequin_url'))) and not photo_basename(u).startswith('v2_')))
+    images = [load_image(u) for u in source[:16]]
+    front_i, back_i = pick_full_shots(images, sku, budget) if len(images) >= 2 else (-1, -1)
     log(f'{sku}: 全体の写真 正面={front_i} 背面={back_i}（0から数える）')
+    if not valid_pair_indices(source[:16], front_i, back_i):
+        p['photo_v2'] = {**(p.get('photo_v2') or {}), 'date': now_jst().strftime('%Y-%m-%d'), 'review': 'front_back_unconfirmed', 'front_i': front_i, 'back_i': back_i}
+        log(f'{sku}: 要目視確認（正面・背面未確定）・写真順やAI画像への変更なし')
+        return
+    orient = fix_orientation(dict(p, images=source), images, budget)   # ORIENT_ON は従来どおり False
     urls = {}
     for key, idx in (('front', front_i), ('back', back_i)):
         if idx < 0:
@@ -2677,8 +2729,9 @@ def process(p, budget):
             mark_queued(v, p, b, m)
             budget.reserved += image_yen_estimate(IMAGE_MODEL, batch=True)
             log(f'{sku}: マネキン画像はまとめて頼みます（受け取りは次の回）実寸 {m}')
-    p['images_orig'] = list(p['images'])
-    p['images'] = keep_ai_wear(new_image_list(p['images'], front_i, back_i, urls.get('front'), urls.get('back')), aw)   # *_error は並びに使わない
+    p['images_orig'] = list(source)
+    ordered = new_image_list(source, front_i, back_i, urls.get('front'), urls.get('back'))
+    p['images'] = keep_ai_wear(ordered, aw, tuple(ordered[:2]))   # *_error は並びに使わない
     if urls.get('front'):   # 2026-12-09：一覧の小さい画像は正面だけ。正面が失敗した時は元の thumb.jpg（正面）のまま
         p['thumb'] = f'{rel}/v2_thumb.jpg'
     p['photo_v2'] = v
@@ -2688,7 +2741,7 @@ def is_mannequin_retry(p):
     """photo_v2.mannequin が "retry" の商品は、マネキン画像だけを1回作り直す（2026-10-14 追加・人がNGにした時用）"""
     v = p.get('photo_v2') or {}
     return (not mannequin_off() and p.get('status') == 'available' and v.get('mannequin') == 'retry' and v.get('mannequin_retries', 0) < 1
-            and p.get('genre') in CLOTHES and bool(p.get('images_orig') or p.get('images')))
+            and p.get('genre') in CLOTHES and v.get('review') != 'front_back_unconfirmed' and bool(p.get('images_orig') or p.get('images')))
 
 
 def is_cutout_redo(p):
@@ -2712,6 +2765,11 @@ def redo_cutout(p, budget):
     rel = f'/assets/products/{sku.lower()}'
     od = os.path.join(ROOT, rel.lstrip('/')); os.makedirs(od, exist_ok=True)
     src = p['images_orig']
+    if not valid_pair_indices(src, v.get('front_i'), v.get('back_i')):
+        v['review'] = 'front_back_unconfirmed'
+        log(f'{sku}: 正面・背面未確定のため背景や並びのやり直しを保留')
+        return
+    v.pop('review', None)
     urls = {}
     for key in ('front', 'back'):
         idx = v.get(key + '_i', -1)
@@ -2730,7 +2788,8 @@ def redo_cutout(p, budget):
             v.pop(key + '_url', None); v[key + '_error'] = repr(e)[:300]
             log(f'{sku} {key}: 作り直し失敗 → 元の写真のまま：{e!r}')
     mq = v.get('mannequin_url') if v.get('mannequin') == 'ok' else None
-    p['images'] = keep_ai_wear(new_image_list(src, v.get('front_i', -1), v.get('back_i', -1), urls.get('front'), urls.get('back'), mq), ai_wear_url(p))   # 12/7 着用画像を落とさない
+    ordered = new_image_list(src, v['front_i'], v['back_i'], urls.get('front'), urls.get('back'), mq)
+    p['images'] = keep_ai_wear(ordered, ai_wear_url(p), tuple(ordered[:2]))
     p['thumb'] = f'{rel}/v2_thumb.jpg' if urls.get('front') else (f'{rel}/thumb.jpg' if os.path.exists(os.path.join(od, 'thumb.jpg')) else p.get('thumb'))
     v['redone'] = now_jst().strftime('%Y-%m-%d')
 
