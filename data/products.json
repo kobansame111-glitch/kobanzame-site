@@ -17451,7 +17451,21 @@
    ],
    "approved_at": "2026-12-22"
   },
-  "gender_by": "アクセサリー・小物は性別なし"
+  "gender_by": "アクセサリー・小物は性別なし",
+  "images_orig": [
+   "/assets/products/k11234/01.jpg",
+   "/assets/products/k11234/02.jpg",
+   "/assets/products/k11234/03.jpg",
+   "/assets/products/k11234/04.jpg",
+   "/assets/products/k11234/05.jpg",
+   "/assets/products/k11234/06.jpg",
+   "/assets/products/k11234/07.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-22",
+   "front_i": -1,
+   "back_i": -1
+  }
  },
  {
   "sku": "K11600",
@@ -17533,7 +17547,20 @@
    ],
    "approved_at": "2026-12-22"
   },
-  "gender_by": "アクセサリー・小物は性別なし"
+  "gender_by": "アクセサリー・小物は性別なし",
+  "images_orig": [
+   "/assets/products/k11600/01.jpg",
+   "/assets/products/k11600/02.jpg",
+   "/assets/products/k11600/03.jpg",
+   "/assets/products/k11600/04.jpg",
+   "/assets/products/k11600/05.jpg",
+   "/assets/products/k11600/06.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-22",
+   "front_i": -1,
+   "back_i": -1
+  }
  },
  {
   "sku": "K11470",
@@ -17555,6 +17582,7 @@
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-22",
   "links": {},
   "images": [
+   "/assets/products/k11470/09.jpg",
    "/assets/products/k11470/01.jpg",
    "/assets/products/k11470/02.jpg",
    "/assets/products/k11470/03.jpg",
@@ -17562,8 +17590,7 @@
    "/assets/products/k11470/05.jpg",
    "/assets/products/k11470/06.jpg",
    "/assets/products/k11470/07.jpg",
-   "/assets/products/k11470/08.jpg",
-   "/assets/products/k11470/09.jpg"
+   "/assets/products/k11470/08.jpg"
   ],
   "thumb": "/assets/products/k11470/thumb.jpg",
   "summary_text": "1970〜1980年代頃のシルバー×ターコイズのペンダント。小ぶりなオーバルストーンをベゼルで留めた、手仕事感のある一本です。",
@@ -17609,6 +17636,23 @@
    ],
    "approved_at": "2026-12-22"
   },
-  "gender_by": "アクセサリー・小物は性別なし"
+  "gender_by": "アクセサリー・小物は性別なし",
+  "images_orig": [
+   "/assets/products/k11470/01.jpg",
+   "/assets/products/k11470/02.jpg",
+   "/assets/products/k11470/03.jpg",
+   "/assets/products/k11470/04.jpg",
+   "/assets/products/k11470/05.jpg",
+   "/assets/products/k11470/06.jpg",
+   "/assets/products/k11470/07.jpg",
+   "/assets/products/k11470/08.jpg",
+   "/assets/products/k11470/09.jpg"
+  ],
+  "photo_v2": {
+   "date": "2026-12-22",
+   "front_i": 8,
+   "back_i": -1,
+   "front_error": "RuntimeError('切り抜いた服が小さすぎます（失敗の可能性）')"
+  }
  }
 ]
