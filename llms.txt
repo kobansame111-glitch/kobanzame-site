@@ -59,10 +59,10 @@
 
 ## 掲載中の商品（145点・在庫あり102点）
 機械向けの一覧（JSON）: https://kobanzame-kawagoe.com/ai/products.json （名前・ブランド・サイズ・税込価格・在庫あり／SOLD・写真・ページのURL）。商品はすべて一点もの。SOLD と書いてある品は売れていて買えません。
-- [1960〜80年代頃 シルバー シルバーカフブレスレット 古着](https://kobanzame-kawagoe.com/journal/k10961/): ブランド: 表記なし／税込 ¥96,800（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k10961/01.jpg
-- [STERLING 1960〜80年代頃 酸化シルバー シルバーカフブレスレット](https://kobanzame-kawagoe.com/journal/k10658-sterling/): ブランド: STERLING／税込 ¥63,800（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k10658/01.jpg
-- [1970〜90年代頃 シルバー シルバーリング 古着](https://kobanzame-kawagoe.com/journal/k11235/): ブランド: 表記なし／税込 ¥32,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11235/01.jpg
-- [1980〜2000年代頃 シルバー シルバーリング 古着](https://kobanzame-kawagoe.com/journal/k11609/): ブランド: 表記なし／税込 ¥21,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11609/01.jpg
+- [トルコ製 シルバー ターコイズ ハンドメイド バングル](https://kobanzame-kawagoe.com/journal/k10961/): ブランド: 表記なし／サイズ: 内周14.5cm／税込 ¥96,800（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k10961/01.jpg
+- [STERLING 1960〜80年代頃 酸化シルバー バングル](https://kobanzame-kawagoe.com/journal/k10658-sterling/): ブランド: STERLING／サイズ: 内周13.5cm／税込 ¥63,800（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k10658/01.jpg
+- [GAW ドッキングリング カレンシルバー ワイドバンドリング](https://kobanzame-kawagoe.com/journal/k11235/): ブランド: GAW／サイズ: 16号／税込 ¥32,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11235/01.jpg
+- [カレンシルバー 渦巻き シルバーリング](https://kobanzame-kawagoe.com/journal/k11609/): ブランド: 表記なし／サイズ: 15号／税込 ¥21,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11609/01.jpg
 - [カレンシルバー トリプルワイヤー リング](https://kobanzame-kawagoe.com/journal/k11605/): ブランド: 表記なし／サイズ: 17号／税込 ¥21,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11605/01.jpg
 - [カレンシルバー ワイドウェーブ リング](https://kobanzame-kawagoe.com/journal/k11604/): ブランド: 表記なし／サイズ: 13号／税込 ¥18,480（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11604/01.jpg
 - [UNITED COLORS OF BENETTON ダッフルコート（イタリア製・ネイビー）](https://kobanzame-kawagoe.com/journal/k11652-united-colors-of-benetton-made-in-italy-trade-mark/): ブランド: UNITED COLORS OF BENETTON／サイズ: 身幅70cm／税込 ¥38,280（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11652/v2_front.jpg

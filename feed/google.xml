@@ -6,8 +6,8 @@
     <description>古着屋 小判鮫の一点もの（税込・送料込み）</description>
     <item>
       <g:id>K10658</g:id>
-      <title>STERLING 1960〜80年代頃 酸化シルバー シルバーカフブレスレット</title>
-      <description>シルバー925刻印入りのホワイトバッファロー バングル。トップに白い石を据えた、ハンドワークのシルバーカフです。</description>
+      <title>STERLING 1960〜80年代頃 酸化シルバー バングル</title>
+      <description>シルバー925刻印入りのホワイトバッファロー バングル。トップに白い石を据えた、ハンドワークのシルバーバングルです。</description>
       <link>https://kobanzame-kawagoe.com/journal/k10658-sterling/</link>
       <g:image_link>https://kobanzame-kawagoe.com/assets/products/k10658/01.jpg</g:image_link>
       <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k10658/02.jpg</g:additional_image_link>
@@ -26,11 +26,12 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>酸化シルバー/ホワイト系ストーン</g:color>
+      <g:size>内周13.5cm</g:size>
       <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
     </item>
     <item>
       <g:id>K10961</g:id>
-      <title>1960〜80年代頃 シルバー シルバーカフブレスレット 古着</title>
+      <title>トルコ製 シルバー ターコイズ ハンドメイド バングル</title>
       <description>トルコで買い付けたターコイズのバングル。現地の職人のハンドメイドで、石もシルバーもトルコ製です。</description>
       <link>https://kobanzame-kawagoe.com/journal/k10961/</link>
       <g:image_link>https://kobanzame-kawagoe.com/assets/products/k10961/01.jpg</g:image_link>
@@ -50,12 +51,13 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>シルバー/ターコイズブルー／スタンプワーク・スカラップ模様・シルバーボール装飾</g:color>
+      <g:size>内周14.5cm</g:size>
       <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
     </item>
     <item>
       <g:id>K11235</g:id>
-      <title>1970〜90年代頃 シルバー シルバーリング 古着</title>
-      <description>幅広のバンドに網目・蔓草状のオープンワークを施した、1970〜1990年代頃のシルバーリングです。酸化による黒ずみが模様の陰影を深め、立体的な彫りをいっそう際立たせています。</description>
+      <title>GAW ドッキングリング カレンシルバー ワイドバンドリング</title>
+      <description>カレンシルバーのリング2つを組み合わせた、小判鮫オリジナルのGAWラインのドッキングリングです。幅広のバンドに網目・蔓草状のオープンワークが入り、2つをドッキングしているため表と裏で柄が違います。16号。</description>
       <link>https://kobanzame-kawagoe.com/journal/k11235/</link>
       <g:image_link>https://kobanzame-kawagoe.com/assets/products/k11235/01.jpg</g:image_link>
       <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11235/02.jpg</g:additional_image_link>
@@ -66,17 +68,19 @@
       <g:availability>in_stock</g:availability>
       <g:price>32780 JPY</g:price>
       <g:condition>used</g:condition>
+      <g:brand>GAW</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>アクセサリー &gt; リング</g:product_type>
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>シルバー、網目・蔓草状のオープンワーク模様</g:color>
+      <g:size>16号</g:size>
       <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
     </item>
     <item>
       <g:id>K11609</g:id>
-      <title>1980〜2000年代頃 シルバー シルバーリング 古着</title>
-      <description>全周に渦巻き模様が並ぶシルバーバンドリング。</description>
+      <title>カレンシルバー 渦巻き シルバーリング</title>
+      <description>全周に渦巻き模様が並ぶカレンシルバーのバンドリング。15号。</description>
       <link>https://kobanzame-kawagoe.com/journal/k11609/</link>
       <g:image_link>https://kobanzame-kawagoe.com/assets/products/k11609/01.jpg</g:image_link>
       <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11609/02.jpg</g:additional_image_link>
@@ -93,6 +97,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>シルバー/ゴールド、渦巻き模様が全周に並ぶデザイン</g:color>
+      <g:size>15号</g:size>
       <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
     </item>
     <item>
