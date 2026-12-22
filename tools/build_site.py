@@ -162,10 +162,11 @@ BF_SALES = [
     # 2026-12-10 ブラックフライデー（11/12〜11/15・11/27〜11/29）は終わったので、この表から外した（商品ページ・帯に古いBFの文を残さない。履歴は git）
     # 2026-12-10 歳末セール（龍さん決定）：店頭とサイト同時・12/12 0:00〜12/31 23:59・品番ごとに 30%／15%／なし（YE_SKU_RATES）。
     # カートの割引（63c の QC_YE_RATES）と同じ表・同じ日付。100円単位の切り上げと原価の下限で率が少し小さくなる品があるので「最大」と書く（景表法・BFと同じ）。
-    {'from': '2026-12-12 00:00', 'to': '2027-01-01 00:00', 'tease_from': '2026-12-11 00:00', 'by_sku': True,
-     'ja': 'YEAR END SALE｜対象商品が最大30%OFF（12/31まで）', 'en': 'YEAR END SALE | Up to 30% off selected items (until Dec 31)',
-     'hero_ja': 'YEAR END SALE ｜ 対象商品が最大30%OFF（12月31日まで）', 'hero_en': 'YEAR END SALE — up to 30% off selected items (until Dec 31)',
-     'pill_ja': '歳末セール 最大{r}%OFF', 'pill_en': 'Year-end sale: up to {r}% off',
+    # 2026-12-22 セールの係（定期タスク・龍さん 12/14 12:05 の任せ＋セールの決まり v2）：初売りは歳末の続き＝同じ品番・同じ率のまま 2027-01-11 23:59 まで延ばした（終わり＝1/12 0:00）。
+    {'from': '2026-12-12 00:00', 'to': '2027-01-12 00:00', 'tease_from': '2026-12-11 00:00', 'by_sku': True,
+     'ja': 'YEAR END SALE｜対象商品が最大30%OFF（1/11まで・初売りも続けます）', 'en': 'YEAR END SALE | Up to 30% off selected items (until Jan 11)',
+     'hero_ja': 'YEAR END SALE ｜ 対象商品が最大30%OFF（1月11日まで）', 'hero_en': 'YEAR END SALE — up to 30% off selected items (until Jan 11)',
+     'pill_ja': '歳末・初売りセール 最大{r}%OFF', 'pill_en': 'Year-end sale: up to {r}% off',
      'tease_ja': 'YEAR END SALE｜12/12（土）から 対象商品が最大30%OFF', 'tease_en': 'YEAR END SALE | From Dec 12: up to 30% off selected items',
      'tease_hero_ja': 'YEAR END SALE ｜ 12/12（土）から 対象商品が最大30%OFF', 'tease_hero_en': 'YEAR END SALE — from Dec 12: up to 30% off selected items',
      'tease_pill_ja': '12/12から最大{r}%OFF', 'tease_pill_en': 'Up to {r}% off from Dec 12'},
@@ -328,9 +329,9 @@ def bf_pill(lang, sku=''):
 # 割引が始まっている間だけ、購入ボタンの上・カートの合計の下に「割引はお支払い画面で反映される」と書く。取り消し線・元の値段・通常価格は出さない（二重価格表示を避ける）。
 # 2026-12-10 歳末セール（品番ごとの率）の注記。{r} は商品の率（15 か 30）に JS が置き換える。
 YE_NOTE = {
-  'pdp':  {'ja': '歳末セール：この商品は最大{r}%OFF（12/31まで）。表示の値段は割引前です。割引後の金額は、お支払い画面（Square）に表示されます。',
-           'en': 'Year-end sale: up to {r}% off this item (until Dec 31). The price shown is before the discount; the discounted amount appears on the checkout screen (Square).'},
-  'cart': {'ja': '歳末セール中は、対象商品が最大15%または30%OFF（品によって異なり、割引のない品もあります）。この合計は割引前です。割引後の金額は、お支払い画面（Square）に表示されます。',
+  'pdp':  {'ja': '歳末・初売りセール：この商品は最大{r}%OFF（1/11まで）。表示の値段は割引前です。割引後の金額は、お支払い画面（Square）に表示されます。',
+           'en': 'Year-end sale: up to {r}% off this item (until Jan 11). The price shown is before the discount; the discounted amount appears on the checkout screen (Square).'},
+  'cart': {'ja': '歳末・初売りセール中は、対象商品が最大15%または30%OFF（品によって異なり、割引のない品もあります）。この合計は割引前です。割引後の金額は、お支払い画面（Square）に表示されます。',
            'en': 'Year-end sale: selected items are up to 15% or 30% off (varies by item; some items are not discounted). This total is before the discount; the discounted amount appears on the checkout screen (Square).'},
 }
 def bf_note(lang, kind, sku=''):
@@ -396,8 +397,12 @@ NEWS_AUTO = [
      # 2026-11-28 告知の整理：1件・短く（割引の細かい説明は商品ページとカートの注記 bf_note にある）
      'text': 'ブラックフライデー：11月29日（日）までオンラインストアがカートで最大20%引き。クーポン不要で、割引後の金額はお支払い画面に出ます。'},
     # 2026-12-10 歳末セール（龍さん決定）：店頭とオンライン同時。店は 12/28〜31 休み＝店頭は 12/27 まで。
-    {'id': 'B4', 'date': '2026-12-11', 'from': '2026-12-11', 'until': '2026-12-31', 'band': False,
+    # 2026-12-22 B4 は延長前の文（オンライン 12/31 まで）なので 12/21 で下ろし、延長後の文 B5 に差し替えた。
+    {'id': 'B4', 'date': '2026-12-11', 'from': '2026-12-11', 'until': '2026-12-21', 'band': False,
      'link': '/sale/', 'text': 'YEAR END SALE：12月12日（土）から、対象商品が最大30%OFF（品によって15%または30%）。オンラインストアは12月31日（木）まで、店頭は年内最終営業の12月27日（日）まで。オンラインはクーポン不要で、割引後の金額はお支払い画面に出ます。'},
+    # 2026-12-22 初売り＝歳末セールの続き（同じ品番・同じ率）。オンラインは 1/11 まで続けて割引。店は 12/28〜31 休み・1/1 から初売り。
+    {'id': 'B5', 'date': '2026-12-22', 'from': '2026-12-22', 'until': '2027-01-11', 'band': False,
+     'link': '/sale/', 'text': 'YEAR END SALE を初売りまで延長します：対象商品が最大30%OFF（品によって15%または30%）のまま、オンラインストアは1月11日（月・祝）まで。店頭は12月27日（日）まで、年明けは1月1日（金・元日）の初売りから1月11日（月・祝）まで。オンラインはクーポン不要で、割引後の金額はお支払い画面に出ます。12月26日以降のオンラインのご注文は、1月6日から順に発送します。'},
 ]
 NEWS = sorted(NEWS + [n for n in NEWS_AUTO if not n['until'] or n['until'] >= TODAY], key=lambda n: (n['date'], int(n['id'][1:])), reverse=True)
 HOL_STYLE = ('<style>'
@@ -1696,7 +1701,7 @@ def drawer_sale(lang):
         return ''
     f, e = _bf_ms(YE_SALE['from']), _bf_ms(YE_SALE['to'])
     return (f'<ul class="dsale" id="dsale"><li><a href="/sale/" class="bfred" style="font-weight:700;letter-spacing:.12em">SALE'
-            f'<small class="bfred">歳末セール 最大30%OFF</small></a></li></ul>'
+            f'<small class="bfred">歳末・初売りセール 最大30%OFF</small></a></li></ul>'
             f'<script>(function(){{var n=Date.now(),u=document.getElementById("dsale");if(u&&(n>={e}||n<{_bf_ms(YE_SALE["tease_from"])}))u.hidden=true;}})();</script>')
 def drawer_html(lang):
     t = T[lang]
@@ -2852,7 +2857,7 @@ hako_page.build(write, head, foot, SHOP['name'], HAKO_CFG)
 
 # ---------- 歳末セールの一覧 /sale/（2026-12-11・tools/sale_page.py）----------
 # 対象＝YE_SKU_RATES の品で売れていない物。割引後の値段は YE_PRICE_TABLE（カート 63c と同じ額）。期間は BF_SALES の歳末セールと同じ。
-# 12/31 23:59 を過ぎると、トップへ移すだけのページになる（ページ内の日付判定＋ビルド）。
+# 1/11 23:59 を過ぎると、トップへ移すだけのページになる（ページ内の日付判定＋ビルド）。2026-12-22 初売りまで延長（前は 12/31）。
 import sale_page
 _ye = BF_SALES[-1]
 SALE_ITEMS = sale_page.collect(avail_live, YE_SKU_RATES, YE_PRICE_TABLE, is_sold, site_price)

@@ -74,7 +74,7 @@ html = written['/sale/index.html']
 check('点数', n, 4)
 check('カードは4枚・商品ページへのリンク', [html.count('class="card sl-card"'), '/journal/c/' in html], [4, True])
 check('取り消し線の元の値段・割引後・印', ['<span class="sl-was">5,500円</span>' in html, '<span class="sl-now">3,900円</span>' in html, '29%OFF' in html], [True, True, True])
-check('上の一言：YEAR END SALE・12/12〜12/31・発送は1/6から', ['YEAR END SALE' in html, '12/12（土）〜12/31（木）' in html, '1月6日（水）から' in html], [True, True, True])
+check('上の一言：YEAR END SALE・12/12〜1/11・発送は1/6から', ['YEAR END SALE' in html, '12/12（土）〜1/11（月・祝）' in html, '1月6日（水）から' in html], [True, True, True])
 check('日付の判定（始まる前は隠す・終わったらトップへ）', ['sl-pre' in html, 'location.replace("/")' in html, str(sp.jst_ms('2027-01-01 00:00')) in html], [True, True, True])
 check('売れた品を消す処理（products.json を見る）', '/data/products.json' in html, True)
 check('日本時間の12/12 0:00 と 1/1 0:00', [sp.jst_ms('2026-12-12 00:00'), sp.jst_ms('2027-01-01 00:00')], [1797001200000, 1798729200000])
