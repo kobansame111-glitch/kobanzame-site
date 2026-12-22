@@ -4,7 +4,8 @@
   2026-10-08 ①A：着用イメージはサイズを決めた全身マネキン（男物 身長175cm・胸囲90cm／女物 身長165cm・バスト83cm）。
                実寸（spec「サイズ」）からマネキンのどこまで来るかを計算してAIに伝え、画像の下に「○○のマネキン着用イメージ
                （AI作成／サイズ感は実寸からの推定）」と入れる。
-             ②B：本物の写真は背景だけ同じオフホワイトに差し替える。服の画素は元の写真のまま（描き直さない）。
+             ②B：衣類の本物写真だけ、背景を同じ白に差し替える。服の画素は元の写真のまま（描き直さない）。
+                  アクセサリー・靴・バッグなど衣類以外は、撮影した背景をそのまま残す。
                寄りで撮った写真でも、服が同じ大きさ・同じ余白で真ん中に来るように置き直す。
   2026-10-09 A：背景を揃えた本物の写真は自動でサイトに入れる。マネキン画像は「確認待ち」にし、OKが出たら3枚目以降に入れる。
              過去の商品は今のまま。PHOTO_V2_FROM 以降に公開された商品だけ。
@@ -93,7 +94,7 @@ BODY = {  # マネキンの寸法（床からの高さ cm）
     'men': dict(label='身長175cm・胸囲90cm', height=175, chest=90, shoulder=42, hps=144, waist=106, crotch=82, knee=48),
     'women': dict(label='身長165cm・バスト83cm', height=165, chest=83, shoulder=38, hps=135, waist=102, crotch=76, knee=45),
 }
-CLOTHES = ('outer', 'tops', 'bottoms', 'dress')   # マネキンに着せるジャンル（靴・アクセ・小物は着せない）
+CLOTHES = ('outer', 'tops', 'bottoms', 'dress')   # 背景抜き・マネキンの対象。靴・アクセ・バッグ・小物は撮影背景を残す
 
 LOG_LINES = []
 
@@ -2442,7 +2443,8 @@ def is_target(p, start=None):
     d = str(p.get('published_date', ''))
     if not re.match(r'^\d{4}-\d{2}-\d{2}', d):   # 「2026/10/01」などの形は比べられないので対象にしない
         return False
-    return (p.get('status') == 'available' and p.get('published') is not False and not p.get('noindex')
+    return (p.get('genre') in CLOTHES
+            and p.get('status') == 'available' and p.get('published') is not False and not p.get('noindex')
             and d >= start and bool(p.get('images'))
             and (not p.get('photo_v2') or (p['photo_v2'].get('error') and p['photo_v2'].get('tries', 0) < 2)))   # 失敗は2回まで
 
@@ -2693,7 +2695,8 @@ def is_cutout_redo(p):
     """photo_v2.redo_cutout が true の商品は、背景を揃えた正面・背面の写真だけを作り直す（2026-10-21 追加・切り抜きの直し用）。
     マネキン画像と、その確認の状態（pending/ok/ng）は変えない。1回だけ（終わったら redo_cutout を消す）"""
     v = p.get('photo_v2') or {}
-    return (p.get('status') == 'available' and v.get('redo_cutout') is True and bool(p.get('images_orig')))
+    return (p.get('genre') in CLOTHES and p.get('status') == 'available'
+            and v.get('redo_cutout') is True and bool(p.get('images_orig')))
 
 
 def targets(products):
