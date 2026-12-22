@@ -17335,5 +17335,163 @@
    "front_i": -1,
    "back_i": -1
   }
+ },
+ {
+  "sku": "K11234",
+  "slug": "k11234-gtw-docking",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "GTW / Docking 1990〜2000年代頃 シルバー シルバーリング",
+  "product_name": "GTW / Docking 1990〜2000年代頃 シルバー シルバーリング",
+  "brand": "GTW / Docking",
+  "category": "アクセサリー／リング",
+  "material": "",
+  "published_date": "2026-12-22",
+  "prices": {
+   "store": 29800,
+   "site": 29800,
+   "mercari": 32780
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-22",
+  "links": {},
+  "images": [
+   "/assets/products/k11234/01.jpg",
+   "/assets/products/k11234/02.jpg",
+   "/assets/products/k11234/03.jpg",
+   "/assets/products/k11234/04.jpg",
+   "/assets/products/k11234/05.jpg",
+   "/assets/products/k11234/06.jpg",
+   "/assets/products/k11234/07.jpg"
+  ],
+  "thumb": "/assets/products/k11234/thumb.jpg",
+  "summary_text": "GTW / Docking刻印入り、幅広の編み込みデザインが目を引くシルバーリング。",
+  "summary_points": [
+   "シルバー×ブラック（酸化による黒味あり）、編み込み・組紐模様のシルバーリング（幅広編み込みデザイン）（ブランド：GTW / Docking）"
+  ],
+  "lead": "",
+  "body_html": "<p>- GTW / Docking 1990〜2000年代頃 シルバーリング<br>- Color：シルバー×ブラック（酸化による黒味あり）、編み込み・組紐模様</p><p>GTW / Dockingのシルバーリングです。</p><h2>状態</h2><p>状態：全体的に酸化による黒ずみあり、目立つ傷・破損は確認されず概ね良好。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "GTW / Docking"
+   ],
+   [
+    "タグの表記",
+    "GTW / Docking（タグ記載）"
+   ],
+   [
+    "店頭での名前",
+    "GAW / Docking Ring"
+   ],
+   [
+    "色",
+    "シルバー×ブラック（酸化による黒味あり）、編み込み・組紐模様"
+   ],
+   [
+    "状態",
+    "全体的に酸化による黒ずみあり、目立つ傷・破損は確認されず概ね良好"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "acc",
+  "genre_by": "auto-keyword-2026-12-22",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-22",
+   "needs": [
+    "ブランド欄は短い名前（GTW / Docking）にした。タグの表記の全文は仕様表「タグの表記」",
+    "素材が確定していない（推定のまま or 不明）→ 仕様表に載せていない",
+    "実寸が無い（採寸の紙が読めていない）→ 仕様表のサイズ欄なし",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（acc）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "アクセサリー・小物は性別なし"
+ },
+ {
+  "sku": "K11600",
+  "slug": "k11600-kobanzame",
+  "published": false,
+  "release": "draft",
+  "status": "available",
+  "title": "KOBANZAME シルバー シルバーリング",
+  "product_name": "KOBANZAME シルバー シルバーリング",
+  "brand": "KOBANZAME",
+  "category": "アクセサリー／リング",
+  "material": "カレンシルバー（高純度銀）",
+  "published_date": "2026-12-22",
+  "prices": {
+   "store": 24800,
+   "site": 24800,
+   "mercari": 27280
+  },
+  "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-22",
+  "links": {},
+  "images": [
+   "/assets/products/k11600/01.jpg",
+   "/assets/products/k11600/02.jpg",
+   "/assets/products/k11600/03.jpg",
+   "/assets/products/k11600/04.jpg",
+   "/assets/products/k11600/05.jpg",
+   "/assets/products/k11600/06.jpg"
+  ],
+  "thumb": "/assets/products/k11600/thumb.jpg",
+  "summary_text": "カレンシルバーと思われる高純度銀のフェザーリング。燻しと経年の黒ずみが重なり、幅広のドーム型に羽根模様が刻まれた一点です。",
+  "summary_points": [
+   "シルバー（燻し仕上げ・経年による黒ずみあり）、フェザー（羽根）モチーフの重ね模様のシルバーリング（指輪）（ブランド：KOBANZAME）",
+   "素材：カレンシルバー（高純度銀）"
+  ],
+  "lead": "",
+  "body_html": "<p>- KOBANZAME シルバーリング<br>- Quality：カレンシルバー（高純度銀）<br>- Color：シルバー（燻し仕上げ・経年による黒ずみあり）、フェザー（羽根）モチーフの重ね模様</p><p>KOBANZAMEのシルバーリングです。</p><p>シルバーは、白く強いツヤのある金属です。</p><h2>状態</h2><p>状態は写真でご確認ください。気になる点は、お問い合わせからお尋ねください。</p>",
+  "spec": [
+   [
+    "ブランド",
+    "KOBANZAME"
+   ],
+   [
+    "タグの表記",
+    "KOBANZAME（タグ記載）"
+   ],
+   [
+    "店頭での名前",
+    "Karen Silver Ring Feather"
+   ],
+   [
+    "素材",
+    "カレンシルバー（高純度銀）"
+   ],
+   [
+    "色",
+    "シルバー（燻し仕上げ・経年による黒ずみあり）、フェザー（羽根）モチーフの重ね模様"
+   ],
+   [
+    "状態",
+    "写真でご確認ください"
+   ]
+  ],
+  "sku_confidence": "確定",
+  "genre": "acc",
+  "genre_by": "auto-keyword-2026-12-22",
+  "draft_meta": {
+   "made_by": "67_draft_maker_v1",
+   "version": "v2.2",
+   "made_at": "2026-12-22",
+   "needs": [
+    "ブランド欄は短い名前（KOBANZAME）にした。タグの表記の全文は仕様表「タグの表記」",
+    "実寸が無い（採寸の紙が読めていない）→ 仕様表のサイズ欄なし",
+    "状態（傷・汚れ）が確定していない → 「写真でご確認ください」としてある",
+    "写真は品番フォルダ直下の先頭から名前順に自動採用（先頭がトップ画像）→ 値札や採寸の紙が混ざっていないか確認",
+    "商品名・見出しは決まった並び（年代・ブランド・素材・色・品目・性別）で自動作成 → 気に入らなければClaudeへ",
+    "商品説明は「インスタと同じ形」で自動作成（v2.1）：言葉の説明・素材の説明・合わせ方は辞書の文。辞書に無いものは書いていない → 読んで確かめる",
+    "色・生地・首元などの特徴が写真どおりか確かめる（決まり6・7）",
+    "ジャンルはキーワードで自動判定（acc）→ 違えばClaudeへ"
+   ]
+  },
+  "gender_by": "アクセサリー・小物は性別なし"
  }
 ]
