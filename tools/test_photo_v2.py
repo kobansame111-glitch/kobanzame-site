@@ -194,7 +194,7 @@ check('OFF：submit_batch は Batch で頼まない（0件・queued のまま）
 offb = [prod('K90012', 'batch')]; offb[0]['photo_v2']['mannequin_batch'] = 'batches/zzz'
 check('OFF：collect_batches も受け取らない（0件・batch のまま）',
       (pv.collect_batches(offb, pv.Budget(offb)), offb[0]['photo_v2']['mannequin']), (0, 'batch'))
-check('OFF：背景を揃える処理（make_v2）は止めない＝関数はそのまま使える', callable(getattr(pv, 'make_v2', None)), True)
+check('OFF：衣類の背景を揃える処理（make_v2）は止めない＝関数はそのまま使える', callable(getattr(pv, 'make_v2', None)), True)
 os.remove(pv.MANNEQUIN_OFF_FILE)
 os.environ['PHOTO_V2_MANNEQUIN'] = '0'
 check('OFF：環境変数 PHOTO_V2_MANNEQUIN=0 でも止める', pv.mannequin_off(), True)
@@ -792,6 +792,14 @@ check('実物が1枚しかない時はAI画像を自動掲載しない', pv.inse
 check('実物が2枚あればAI画像は3枚目', pv.insert_ai_after_real_pair(['front', 'back', 'detail'], 'ai'), ['front', 'back', 'ai', 'detail'])
 check('マネキン承認：実物が1枚だけなら掲載を見送る', (lambda p: (pv.apply_approvals([p]), p['images']))({'images': ['front'], 'photo_v2': {'mannequin': 'ok', 'mannequin_url': 'mannequin'}}), (0, ['front']))
 check('着用画像：無ければそのまま', pv.keep_ai_wear(['/a/1.jpg', '/a/2.jpg'], None), ['/a/1.jpg', '/a/2.jpg'])
+_photo_target = {'status': 'available', 'published_date': '2026-11-20', 'images': ['/a/1.jpg']}
+check('背景抜き：衣類だけ対象',
+      [pv.is_target(dict(_photo_target, genre=g)) for g in ('outer', 'tops', 'bottoms', 'dress', 'acc', 'shoes', 'bag')],
+      [True, True, True, True, False, False, False])
+check('背景抜きやり直し：アクセサリーは指定が残っていても対象外',
+      [pv.is_cutout_redo(dict(_photo_target, genre=g, images_orig=['/a/1.jpg'], photo_v2={'redo_cutout': True}))
+       for g in ('tops', 'acc')],
+      [True, False])
 _pub_p = [dict(_dr, sku='K30002', status='available', published_date='2026-11-20'),
           {'sku': 'K30003', 'status': 'available', 'published': False, 'images': ['/a/1.jpg'], 'published_date': '2026-11-20'}]
 check('着用画像：水曜の下書き（release=draft）には入れる・隠れた商品（draft でない非公開）には入れない',
