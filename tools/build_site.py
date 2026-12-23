@@ -357,18 +357,17 @@ def bf_note(lang, kind, sku=''):
     tx = YE_NOTE[kind][bl].replace('{r}', str(r))
     return '<p class="bfnote"' + (f' data-bfr="{r}"' if r else '') + f' data-k1="{esc(YE_NOTE[kind][bl])}" hidden>' + esc(tx) + '</p>'
 
+# 2026-12-10 龍さん：年末年始は発送開始を 1/6 に。店は 12/28〜31 休み・年内の最終営業は 12/27（日）＝12/26 以降のご注文は 1/6 から順に発送（前の窓 11/24〜12/3 は終わった）
+SHIPWIN = {'from': '2026-12-26 00:00', 'to': '2027-01-06 00:00',
+           'ja': '12月26日以降のご注文は、1月6日から順に発送します',
+           'en': 'Orders placed on or after Dec 26 will be dispatched from Jan 6, in order.'}
 # 2026-12-10 年末の発送のお休み（龍さん決定）：12/28〜12/31 は発送なし。この間のご注文は年明けから順に発送。商品ページ・カートに出す。
-# 年明けの発送開始日は YE_SHIP_START（空にすると日にちを書かない文になる）
-YE_SHIP_START = '1月6日（水）'   # 2026-12-10 龍さん：年明けの発送開始は1/6（SHIPWIN と同じ日）
-YE_SHIP_START_EN = 'Jan 6'
-YE_SHIP_WIN = {'from': '2026-12-12 00:00', 'to': '2027-01-06 00:00'}   # 出す期間（セール開始〜発送再開日の前まで）
+# 2026-12-23 発送案内の食い違いを直した：商品ページ・カートの年末の案内も SHIPWIN（12/26 0:00〜1/6 0:00・日本時間）と同じ期間・同じ文にした。
+# 12/25 までは通常の発送（決済確認後3日以内・定休日を除く）。12/28〜31 は店頭の休業で、発送の案内とは別。
+YE_SHIP_WIN = {'from': SHIPWIN['from'], 'to': SHIPWIN['to']}   # 出す期間＝SHIPWIN と同じ
 def ye_ship_text(lang):
     bl = I18N.base_lang(lang)
-    if bl == 'en':
-        st = ('ship from ' + YE_SHIP_START_EN + ', in order.') if YE_SHIP_START else 'ship in order after the New Year (the start date will be announced).'
-        return 'Year-end: no shipments from Dec 28 to Dec 31. Orders placed during this time ' + st
-    st = (YE_SHIP_START + 'から順に発送します。') if YE_SHIP_START else '年明けに順次発送します（発送を始める日は決まり次第お知らせします）。'
-    return '年末のお知らせ：12月28日（月）〜12月31日（木）は発送をお休みします。この間のご注文は、' + st
+    return SHIPWIN['en'] + '.' if bl == 'en' else SHIPWIN['ja'] + '。'
 def ye_ship_note(lang):
     """商品ページ・カートに出す年末の発送のお休み（期間は YE_SHIP_WIN・日本時間。bf_band の script が #hidden を外す）。"""
     if not BF_PERIODS:
@@ -386,10 +385,6 @@ HOLIDAY = {
   'full_ja': '店舗は12月4日（金）までお休みし、12月5日（土）13:00に再開します。オンラインのご注文は受付中で、12月3日から順に発送します。',
   'full_en': 'The shop is closed until Dec 4 (Fri) and reopens Dec 5 (Sat) at 13:00. Online orders are open and ship from Dec 3, in order.',
 }
-# 2026-12-10 龍さん：年末年始は発送開始を 1/6 に。店は 12/28〜31 休み・年内の最終営業は 12/27（日）＝12/26 以降のご注文は 1/6 から順に発送（前の窓 11/24〜12/3 は終わった）
-SHIPWIN = {'from': '2026-12-26 00:00', 'to': '2027-01-06 00:00',
-           'ja': '12月26日以降のご注文は、1月6日から順に発送します',
-           'en': 'Orders placed on or after Dec 26 will be dispatched from Jan 6, in order.'}
 _HOL_F, _HOL_T = _bf_ms(HOLIDAY['from']), _bf_ms(HOLIDAY['to'])
 _SHIP_F, _SHIP_T = _bf_ms(SHIPWIN['from']), _bf_ms(SHIPWIN['to'])
 SHIPWIN['en'] = SHIPWIN['en'].rstrip('.')   # 2026-11-23 英語の文の後ろにすでに「.」が続く所（お届けの欄など）で「..」にならないよう、差し替える文の最後の「.」は付けない
@@ -415,7 +410,7 @@ NEWS_AUTO = [
      'link': '/sale/', 'text': 'YEAR END SALE：12月12日（土）から、対象商品が最大30%OFF（品によって15%または30%）。オンラインストアは12月31日（木）まで、店頭は年内最終営業の12月27日（日）まで。オンラインはクーポン不要で、割引後の金額はお支払い画面に出ます。'},
     # 2026-12-22 初売り＝歳末セールの続き（同じ品番・同じ率）。オンラインは 1/11 まで続けて割引。店は 12/28〜31 休み・1/1 から初売り。
     {'id': 'B5', 'date': '2026-12-22', 'from': '2026-12-22', 'until': '2027-01-11', 'band': False,
-     'link': '/sale/', 'text': 'YEAR END SALE を初売りまで延長します：対象商品が最大30%OFF（品によって15%または30%）のまま、オンラインストアは1月11日（月・祝）まで。店頭は12月27日（日）まで、年明けは1月1日（金・元日）の初売りから1月11日（月・祝）まで。オンラインはクーポン不要で、割引後の金額はお支払い画面に出ます。12月26日以降のオンラインのご注文は、1月6日から順に発送します。'},
+     'link': '/sale/', 'text': 'YEAR END SALE を初売りまで延長します：対象商品が最大30%OFF（品によって15%または30%）のまま、オンラインストアは1月11日（月・祝）まで。店頭は12月27日（日）まで、年明けは1月1日（金・元日）の初売りから1月11日（月・祝）まで。オンラインはクーポン不要で、割引後の金額はお支払い画面に出ます。12月26日〜1月5日のオンラインのご注文は、1月6日から順に発送します。'},
 ]
 NEWS = sorted(NEWS + [n for n in NEWS_AUTO if not n['until'] or n['until'] >= TODAY], key=lambda n: (n['date'], int(n['id'][1:])), reverse=True)
 HOL_STYLE = ('<style>'
@@ -2894,7 +2889,7 @@ _ye = BF_SALES[-1]
 SALE_ITEMS = sale_page.collect(avail_live, YE_SKU_RATES, YE_PRICE_TABLE, is_sold, site_price)
 SALE_COUNT = sale_page.build(write, head, foot, SALE_ITEMS, lambda p: card_image(thumb_src(p)), lambda p: disp_name(p, 'ja'),
                              lambda p: brand_disp(p, 'ja'), esc, SHOP['name'], org_node, BASE, TODAY, _ye['from'], _ye['to'],
-                             'オンラインのご注文は、' + YE_SHIP_START + 'から順に発送します。')
+                             '<span class="shipwhen">オンラインのご注文は、決済確認後3日以内（定休日を除く）に発送します。</span>')   # 12/26〜1/6 は site_notice_js が SHIPWIN の文に差し替える
 print('[sale] /sale/ に並べた点数: %d' % SALE_COUNT)
 
 # ---------- 川越で古着屋を探している人向けの案内ページ（AI検索・検索エンジン対策 2026-10-06） ----------
