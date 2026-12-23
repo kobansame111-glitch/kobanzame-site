@@ -840,6 +840,52 @@ pv.redo_cutout(_pair_redo,None)
 check('背景やり直し入口：背面未確定なら既存写真を変更しない', (_pair_redo['images'],_pair_redo['photo_v2']['review'],_pair_calls), (['front.jpg','tag.jpg'],'front_back_unconfirmed',[]))
 pv.load_image, pv.pick_full_shots, pv.make_v2 = _pair_load, _pair_pick, _pair_make
 
+# 2026-12-23 #304 独立レビューの2件＋Codex P1 を実関数で再現（AI・ネットは呼ばない。書き出しは一時フォルダ）
+_fx_keep = (pv.load_image, pv.pick_full_shots, pv.make_v2, pv.ROOT, pv.mannequin_off)
+_fx_calls = []
+_fx_tmp = tempfile.mkdtemp()
+pv.ROOT = _fx_tmp
+pv.load_image = lambda u: (_fx_calls.append(('load', u)), u)[1]
+def _fx_pick(images, sku, budget):
+    _fx_calls.append(('pick', tuple(images)))
+    return (images.index('front.jpg'), images.index('back.jpg')) if 'front.jpg' in images and 'back.jpg' in images else (0, -1)
+pv.pick_full_shots = _fx_pick
+pv.make_v2 = lambda img, *a, **k: (_fx_calls.append(('make', img)), (Image.new('RGB', (8, 10), (250, 250, 250)), {}))[1]
+pv.mannequin_off = lambda: True
+_fx_hold = dict(_photo_target, sku='K39994', genre='tops', images=['front.jpg', 'tag.jpg'], images_orig=['front.jpg', 'tag.jpg'],
+                photo_v2={'review': 'front_back_unconfirmed', 'redo_cutout': True, 'front_i': 0, 'back_i': 1})
+check('①保留＋やり直し指定＋有効な旧番号：やり直しの対象にしない', pv.is_cutout_redo(_fx_hold), False)
+pv.redo_cutout(_fx_hold, None)
+check('①保留＋やり直し指定：保留・指定・写真順そのまま、加工なし',
+      (_fx_hold['images'], _fx_hold['photo_v2'].get('review'), _fx_hold['photo_v2'].get('redo_cutout'), _fx_calls), (['front.jpg', 'tag.jpg'], 'front_back_unconfirmed', True, []))
+_fx_hold2 = dict(_fx_hold, photo_v2={'review': 'front_back_unconfirmed', 'redo_cutout': True, 'front_i': 0, 'back_i': 1, 'mannequin': 'ok', 'mannequin_url': 'v2_mannequin.jpg'})
+check('①保留中は targets にも入らない（承認済みマネキンがあっても）', pv.targets([_fx_hold2]), [])
+_fx_retry = dict(_photo_target, sku='K39995', genre='tops', images=['v2_front.jpg', 'v2_back.jpg', 'tag.jpg', 'detail.jpg'],
+                 images_orig=['front.jpg', 'back.jpg', 'tag.jpg', 'detail.jpg'], photo_v2={'error': 'old', 'tries': 1})
+check('②旧エラーの再試行は対象', pv.is_target(_fx_retry), True)
+pv.process(_fx_retry, None)
+check('②再試行：元の正面・背面を候補に残し、元写真を上書きで失わない',
+      (_fx_calls[4], _fx_retry['images_orig'], _fx_retry['photo_v2'].get('front_i'), _fx_retry['photo_v2'].get('back_i'), [c for c in _fx_calls if c[0] == 'make']),
+      (('pick', ('front.jpg', 'back.jpg', 'tag.jpg', 'detail.jpg')), ['front.jpg', 'back.jpg', 'tag.jpg', 'detail.jpg'], 0, 1, [('make', 'front.jpg'), ('make', 'back.jpg')]))
+check('②再試行：並びは加工済み正面・背面→細部（タグ・細部を表裏にしない）',
+      _fx_retry['images'], ['/assets/products/k39995/v2_front.jpg', '/assets/products/k39995/v2_back.jpg', 'tag.jpg', 'detail.jpg'])
+_fx_calls.clear()
+_fx_noorig = dict(_photo_target, sku='K39996', genre='tops', images=['v2_front.jpg', 'v2_back.jpg', 'tag.jpg', 'detail.jpg'], photo_v2={'error': 'old', 'tries': 1})
+pv.process(_fx_noorig, None)
+check('②元写真の根拠なし：保留・写真順と元写真を変えず、選び直しも加工もしない',
+      (_fx_noorig['images'], 'images_orig' in _fx_noorig, _fx_noorig['photo_v2'].get('review'), _fx_calls),
+      (['v2_front.jpg', 'v2_back.jpg', 'tag.jpg', 'detail.jpg'], False, 'front_back_unconfirmed', []))
+_fx_calls.clear()
+_fx_mq = dict(_photo_target, sku='K39997', genre='tops', images=['v2_front.jpg', 'v2_back.jpg', 'v2_mannequin.jpg', 'tag.jpg'],
+              images_orig=['front.jpg', 'back.jpg', 'tag.jpg'], photo_v2={'error': 'old', 'tries': 1})
+pv.mannequin_off = lambda: False
+pv.process(_fx_mq, None)
+check('Codex P1：再試行でも掲載中の承認済みマネキンを3枚目に戻し、承認を残す（新しく頼まない）',
+      (_fx_mq['images'], _fx_mq['photo_v2'].get('mannequin'), _fx_mq['photo_v2'].get('mannequin_url'), 'v2_mannequin.jpg' in [c[1] for c in _fx_calls if c[0] == 'load']),
+      (['/assets/products/k39997/v2_front.jpg', '/assets/products/k39997/v2_back.jpg', 'v2_mannequin.jpg', 'tag.jpg'], 'ok', 'v2_mannequin.jpg', False))
+check('書き出しは一時フォルダだけ（商品フォルダに作らない）', os.path.exists(os.path.join(HERE, '..', 'assets', 'products', 'k39995')), False)
+pv.load_image, pv.pick_full_shots, pv.make_v2, pv.ROOT, pv.mannequin_off = _fx_keep
+
 # 袖：確かな元があれば割合の差で比べる（K11450：元 0.46〜0.50 の short と 着用 0.55〜0.57 の mid は、組では不一致・割合では許す）
 _sa = {k: 'x' for k in pv.V4_KEYS}; _sa.update(pocket_status='exact', pocket_count=2)
 _tx = {'text_presence': 'absent'}

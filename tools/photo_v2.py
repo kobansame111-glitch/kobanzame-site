@@ -2691,8 +2691,19 @@ def process(p, budget):
     od = os.path.join(ROOT, rel.lstrip('/')); os.makedirs(od, exist_ok=True)
     # 2026-12-07：水曜の下書きに先に入れた着用画像（ai_wear_）は実物の写真ではないので、正面・背面を選ぶ写真から外し、並べ直したあと3枚目以降に戻す
     aw = ai_wear_url(p)
-    # 画像生成済みのファイルを実物の候補に混ぜず、正面・背面不明なら元の並びを一切書き換えない。
-    source = list(dict.fromkeys(u for u in p['images'] if real_photo(u, (aw, (p.get('photo_v2') or {}).get('mannequin_url'))) and not photo_basename(u).startswith('v2_')))
+    old_v = p.get('photo_v2') or {}
+    # 2026-12-23 #304：再試行（旧 error）でも元の実写真を失わない。images_orig があれば最優先で候補にし、
+    # 掲載中の写真のうち元写真に無い実物だけを後ろに足す。v2_（加工済み）しか無く元写真の根拠が無ければ保留。
+    excl = (aw, old_v.get('mannequin_url'))
+    plain = lambda u: real_photo(u, excl) and not photo_basename(u).startswith('v2_')
+    orig = [u for u in (p.get('images_orig') or []) if plain(u)]
+    source = list(dict.fromkeys(orig + [u for u in p['images'] if plain(u)]))
+    if not orig and any(photo_basename(u) in ('v2_front.jpg', 'v2_back.jpg') for u in p['images']):
+        p['photo_v2'] = {**old_v, 'date': now_jst().strftime('%Y-%m-%d'), 'review': 'front_back_unconfirmed'}
+        log(f'{sku}: 加工済みの写真しか無く元の実写真が分からないため保留・写真順の変更なし')
+        return
+    # 掲載中の承認済みマネキン（人が OK した物）は実物の候補から外すが、並べ直したあと3枚目以降に戻す（Codex P1）
+    mq_keep = next((u for u in p['images'] if u != aw and (u == old_v.get('mannequin_url') or photo_basename(u).startswith(('v2_mannequin', 'mannequin')))), None)
     images = [load_image(u) for u in source[:16]]
     front_i, back_i = pick_full_shots(images, sku, budget) if len(images) >= 2 else (-1, -1)
     log(f'{sku}: 全体の写真 正面={front_i} 背面={back_i}（0から数える）')
@@ -2719,8 +2730,11 @@ def process(p, budget):
     v = {'date': now_jst().strftime('%Y-%m-%d'), 'front_i': front_i, 'back_i': back_i,
          **{(k if k.endswith(('_error', '_check')) else k + '_url'): u for k, u in urls.items()},
          **({'orient': {str(i + 1): d for i, d in orient.items()}} if orient else {})}
+    if mq_keep:   # 承認済みマネキンが掲載中なら、承認を残して新しく頼まない
+        v.update({k: x for k, x in old_v.items() if k.startswith('mannequin')})
+        v.update(mannequin='ok', mannequin_url=mq_keep)
     # マネキン（服のジャンルだけ）。2026-11-09：この回は「頼む予定」にするだけ。回の最後に Batch でまとめて頼み、次の回で受け取る
-    if p.get('genre') in CLOTHES and front_i >= 0 and not os.path.exists(STOP_FILE) and not mannequin_off():
+    elif p.get('genre') in CLOTHES and front_i >= 0 and not os.path.exists(STOP_FILE) and not mannequin_off():
         if not budget.can_spend(image_yen_estimate(IMAGE_MODEL, batch=True)):
             v['mannequin'] = 'skipped-budget'
             Budget.stop(f'この月の写真v2のAI代が上限 {MONTH_CAP_YEN:.0f}円 に届きました（使用 {budget.spent:.0f}円）')
@@ -2730,7 +2744,7 @@ def process(p, budget):
             budget.reserved += image_yen_estimate(IMAGE_MODEL, batch=True)
             log(f'{sku}: マネキン画像はまとめて頼みます（受け取りは次の回）実寸 {m}')
     p['images_orig'] = list(source)
-    ordered = new_image_list(source, front_i, back_i, urls.get('front'), urls.get('back'))
+    ordered = new_image_list(source, front_i, back_i, urls.get('front'), urls.get('back'), mq_keep)
     p['images'] = keep_ai_wear(ordered, aw, tuple(ordered[:2]))   # *_error は並びに使わない
     if urls.get('front'):   # 2026-12-09：一覧の小さい画像は正面だけ。正面が失敗した時は元の thumb.jpg（正面）のまま
         p['thumb'] = f'{rel}/v2_thumb.jpg'
@@ -2748,7 +2762,7 @@ def is_cutout_redo(p):
     """photo_v2.redo_cutout が true の商品は、背景を揃えた正面・背面の写真だけを作り直す（2026-10-21 追加・切り抜きの直し用）。
     マネキン画像と、その確認の状態（pending/ok/ng）は変えない。1回だけ（終わったら redo_cutout を消す）"""
     v = p.get('photo_v2') or {}
-    return (p.get('genre') in CLOTHES and p.get('status') == 'available'
+    return (p.get('genre') in CLOTHES and p.get('status') == 'available' and v.get('review') != 'front_back_unconfirmed'
             and v.get('redo_cutout') is True and bool(p.get('images_orig')))
 
 
@@ -2760,8 +2774,11 @@ def targets(products):
 def redo_cutout(p, budget):
     """背景を揃えた写真（正面・背面）だけを、元の写真から作り直す。並びは「正面／背面／（OKならマネキン）／残り」に組み直す"""
     v = p['photo_v2']
-    v.pop('redo_cutout', None)
     sku = p['sku']
+    if v.get('review') == 'front_back_unconfirmed':   # 2026-12-23 #304：明示の保留は人が確かめるまで解除しない（番号が残っていても加工・並べ替えをしない）
+        log(f'{sku}: 正面・背面の確認待ちのため背景のやり直しを保留（保留とやり直しの指定はそのまま）')
+        return
+    v.pop('redo_cutout', None)
     rel = f'/assets/products/{sku.lower()}'
     od = os.path.join(ROOT, rel.lstrip('/')); os.makedirs(od, exist_ok=True)
     src = p['images_orig']
@@ -2769,7 +2786,6 @@ def redo_cutout(p, budget):
         v['review'] = 'front_back_unconfirmed'
         log(f'{sku}: 正面・背面未確定のため背景や並びのやり直しを保留')
         return
-    v.pop('review', None)
     urls = {}
     for key in ('front', 'back'):
         idx = v.get(key + '_i', -1)
