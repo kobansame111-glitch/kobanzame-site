@@ -3525,6 +3525,29 @@ if _ts['made'] or _ts['reused'] or _ts['failed']:
           f" / サムネ合計 {_ts['bytes_out']/1e6:.2f}MB（元の該当写真 {_ts['bytes_src']/1e6:.2f}MB → {_save/1e6:.2f}MB 軽量化）"
           f" / リモート画像はそのまま {_ts['remote']}参照")
 
+# ---------- 公開を取りやめた下書きの古い商品ページを消す（2026-12-23）----------
+# 下書き（release が draft/live）を published:false に戻した品は、上でページを作らない（hidden）。ところが、前の回に作った
+# 日本語・英語・足した言語のページが残り、購入ボタン・カートが出たままになっていた（K11234）。この回に作らなかった
+# その品番のページだけを消す（404 にする）。release が無い昔からの非公開の品（在庫見張りのテスト用など）のページは触らない。写真は消さない。
+def _remove_hidden_draft_pages():
+    gone = []
+    for _p in products:
+        if release(_p) != 'hidden' or _p.get('release') not in ('live', 'draft') or not _p.get('slug'):
+            continue
+        for _lang in LANGS:
+            _dir = os.path.join(ROOT, 'journal') if _lang == 'ja' else os.path.join(ROOT, _lang, 'journal')
+            _f = os.path.normpath(os.path.join(_dir, _p['slug'], 'index.html'))
+            if os.path.isfile(_f) and _f not in _WRITTEN:
+                os.remove(_f)
+                try:
+                    os.rmdir(os.path.dirname(_f))   # 空になったフォルダだけ消す（ほかのファイルがあれば残す）
+                except OSError:
+                    pass
+                gone.append(os.path.relpath(_f, ROOT))
+    if gone:
+        print(f'[hidden] 公開をやめた下書きの古い商品ページ {len(gone)} 枚を消しました: ' + ', '.join(gone))
+_remove_hidden_draft_pages()
+
 # ---------- 作り直されない古い商品ページのメニューの数（2026-11-23 外のレビュー③）----------
 # 商品データに無くなった品番のページ（SOLD 表示で残してあるもの）は、作り直しで書き直されないため、メニューの「すべての商品」「アウター」などの数が
 # 古いまま（54ではなく55など）になっていた。ここで、この回に作らなかった商品ページのメニューの数を、いまの数に合わせる（ページのほかの所は触らない）。
