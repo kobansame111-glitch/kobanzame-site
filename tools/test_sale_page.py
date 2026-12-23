@@ -111,5 +111,11 @@ _nodisc = sorted(k for k, (b, pr) in TABLE.items() if pr >= sp.tax_price(b))
 check('割引がつかない品は表示の率が0（ラベルを出さない）', [(_k, _g['ye_rate'](_k)) for _k in _nodisc], [(_k, 0) for _k in _nodisc])
 check('割引がつく品はそのままの率', _g['ye_rate']('K10015'), 30)
 
+# 2026-12-23 K11175・K11176 は店頭の30%に合わせる（カート #443）。K11021・K11165 は15%のまま
+check('K11175・K11176 は30%', [RATES['K11175'], RATES['K11176']], [30, 30])
+check('K11021・K11165 は15%のまま', [RATES['K11021'], RATES['K11165']], [15, 15])
+check('K11175・K11176 の割引後（税込）', [TABLE['K11175'], TABLE['K11176']], [[22800, 17600], [17800, 13800]])
+check('K11175・K11176 の表示の率も30', [_g['ye_rate']('K11175'), _g['ye_rate']('K11176')], [30, 30])
+
 print('\n%d OK / %d NG' % (ok, ng))
 sys.exit(1 if ng else 0)
