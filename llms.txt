@@ -15,8 +15,8 @@
 - お問い合わせ: kobansame111@gmail.com
 - Instagram: https://www.instagram.com/remora__used372/
 
-## お知らせ（2026-12-19 時点）
-- 2026-12-11: YEAR END SALE：12月12日（土）から、対象商品が最大30%OFF（品によって15%または30%）。オンラインストアは12月31日（木）まで、店頭は年内最終営業の12月27日（日）まで。オンラインはクーポン不要で、割引後の金額はお支払い画面に出ます。（2026-12-31まで）
+## お知らせ（2026-12-23 時点）
+- 2026-12-22: YEAR END SALE を初売りまで延長します：対象商品が最大30%OFF（品によって15%または30%）のまま、オンラインストアは1月11日（月・祝）まで。店頭は12月27日（日）まで、年明けは1月1日（金・元日）の初売りから1月11日（月・祝）まで。オンラインはクーポン不要で、割引後の金額はお支払い画面に出ます。12月26日〜1月5日のオンラインのご注文は、1月6日から順に発送します。（2027-01-11まで）
 
 ## ページ
 - [トップ・よくある質問](https://kobanzame-kawagoe.com/)
@@ -59,21 +59,21 @@
 
 ## 掲載中の商品（145点・在庫あり102点）
 機械向けの一覧（JSON）: https://kobanzame-kawagoe.com/ai/products.json （名前・ブランド・サイズ・税込価格・在庫あり／SOLD・写真・ページのURL）。商品はすべて一点もの。SOLD と書いてある品は売れていて買えません。
-- [1960〜80年代頃 シルバー シルバーカフブレスレット 古着](https://kobanzame-kawagoe.com/journal/k10961/): ブランド: 表記なし／税込 ¥96,800（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k10961/01.jpg
-- [STERLING 1960〜80年代頃 酸化シルバー シルバーカフブレスレット](https://kobanzame-kawagoe.com/journal/k10658-sterling/): ブランド: STERLING／税込 ¥63,800（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k10658/01.jpg
-- [1970〜90年代頃 シルバー シルバーリング 古着](https://kobanzame-kawagoe.com/journal/k11235/): ブランド: 表記なし／税込 ¥32,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11235/01.jpg
-- [1980〜2000年代頃 シルバー シルバーリング 古着](https://kobanzame-kawagoe.com/journal/k11609/): ブランド: 表記なし／税込 ¥21,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11609/01.jpg
+- [トルコ製 シルバー ターコイズ ハンドメイド バングル](https://kobanzame-kawagoe.com/journal/k10961/): ブランド: 表記なし／サイズ: 内周14.5cm／税込 ¥96,800（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k10961/01.jpg
+- [STERLING 1960〜80年代頃 酸化シルバー バングル](https://kobanzame-kawagoe.com/journal/k10658-sterling/): ブランド: STERLING／サイズ: 内周13.5cm／税込 ¥63,800（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k10658/01.jpg
+- [GAW ドッキングリング カレンシルバー ワイドバンドリング](https://kobanzame-kawagoe.com/journal/k11235/): ブランド: GAW／サイズ: 16号／税込 ¥32,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11235/01.jpg
+- [カレンシルバー 渦巻き シルバーリング](https://kobanzame-kawagoe.com/journal/k11609/): ブランド: 表記なし／サイズ: 15号／税込 ¥21,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11609/01.jpg
 - [カレンシルバー トリプルワイヤー リング](https://kobanzame-kawagoe.com/journal/k11605/): ブランド: 表記なし／サイズ: 17号／税込 ¥21,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11605/01.jpg
 - [カレンシルバー ワイドウェーブ リング](https://kobanzame-kawagoe.com/journal/k11604/): ブランド: 表記なし／サイズ: 13号／税込 ¥18,480（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11604/01.jpg
 - [UNITED COLORS OF BENETTON ダッフルコート（イタリア製・ネイビー）](https://kobanzame-kawagoe.com/journal/k11652-united-colors-of-benetton-made-in-italy-trade-mark/): ブランド: UNITED COLORS OF BENETTON／サイズ: 身幅70cm／税込 ¥38,280（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11652/v2_front.jpg
-- [Paul Stuart ダッフルコート（イギリス製・ネイビー）](https://kobanzame-kawagoe.com/journal/k11653-paul-stuart-chicago-new-york-tokyo-made-in-england-size-l/): ブランド: Paul Stuart／税込 ¥32,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11653/v2_front.jpg
+- [Paul Stuart ダッフルコート（イギリス製・ネイビー）](https://kobanzame-kawagoe.com/journal/k11653-paul-stuart-chicago-new-york-tokyo-made-in-england-size-l/): ブランド: Paul Stuart／サイズ: 肩幅57cm／税込 ¥32,780（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11653/v2_front.jpg
 - [リメイクデニム トートバッグ L（アイレット・ビーズの十字架チャーム付き）](https://kobanzame-kawagoe.com/journal/k11640-remake-denim-tote-eyelet/): ブランド: 表記なし／税込 ¥9,680（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11640-remake-denim-tote-eyelet/01.jpg
 - [リメイクデニム トートバッグ L（濃いインディゴ・ビーズの十字架チャーム付き）](https://kobanzame-kawagoe.com/journal/k11641-remake-denim-tote-dark-indigo/): ブランド: 表記なし／税込 ¥9,680（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11641-remake-denim-tote-dark-indigo/01.jpg
 - [ビーズの十字架 ネックレス（白い石が中心）](https://kobanzame-kawagoe.com/journal/k11644-beaded-cross-necklace-white-stone/): ブランド: 表記なし／サイズ: トップ 縦10cm×横5.5cm／税込 ¥6,380（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11644-beaded-cross-necklace-white-stone/01.jpg
 - [ビーズの十字架 ネックレス（青い石が中心）](https://kobanzame-kawagoe.com/journal/k11645-beaded-cross-necklace-blue-stone/): ブランド: 表記なし／サイズ: トップ 縦10cm×横5.5cm／税込 ¥6,380（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11645-beaded-cross-necklace-blue-stone/01.jpg
 - [カレンシルバー リーフスタンプ ラップリング](https://kobanzame-kawagoe.com/journal/k11601-karen-silver-ring-leaf-stamp/): ブランド: 表記なし／サイズ: 16号／税込 ¥17,380（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11601-karen-silver-ring-leaf-stamp/01.jpg
 - [カレンシルバー 編み込み ワイドリング](https://kobanzame-kawagoe.com/journal/k11602-karen-silver-ring-woven/): ブランド: 表記なし／サイズ: 16号／税込 ¥27,280（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11602-karen-silver-ring-woven/01.jpg
-- [カレンシルバー ロープ リング](https://kobanzame-kawagoe.com/journal/k11603-karen-silver-ring-rope/): ブランド: 表記なし／サイズ: フリーサイズ／税込 ¥29,480（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11603-karen-silver-ring-rope/01.jpg
+- [カレンシルバー ロープ リング](https://kobanzame-kawagoe.com/journal/k11603-karen-silver-ring-rope/): ブランド: 表記なし／税込 ¥29,480（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11603-karen-silver-ring-rope/01.jpg
 - [カレンシルバー 葉の刻印 ラップリング](https://kobanzame-kawagoe.com/journal/k11606-karen-silver-ring-leaf-wrap/): ブランド: 表記なし／サイズ: 10号／税込 ¥18,480（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11606-karen-silver-ring-leaf-wrap/01.jpg
 - [カレンシルバー スタンプ ラップリング](https://kobanzame-kawagoe.com/journal/k11611-karen-silver-ring-stamped-wrap/): ブランド: 表記なし／サイズ: 12号／税込 ¥19,580（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11611-karen-silver-ring-stamped-wrap/01.jpg
 - [835 1950〜70年代頃 シルバー シルバーチェーンネックレス](https://kobanzame-kawagoe.com/journal/k11628-835/): ブランド: 835／サイズ: Length60cm／税込 ¥16,280（送料込み）／在庫あり（1点）。写真: https://kobanzame-kawagoe.com/assets/products/k11628/02.jpg

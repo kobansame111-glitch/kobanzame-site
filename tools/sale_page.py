@@ -8,7 +8,7 @@
   カートは「税込×(1−率) を100円単位に切り上げ → 原価の下限（76番）より下がらない」で決めるので、原価の無いサイト側では
   同じ答えを出せない。表の「その時のサイトの値段」と今の値段が違う品は、割引後の額を保証できないので一覧に出さない（ビルドのログに残す）。
 - 割引がつかない品（下限で割引後が元の値段以上になる品）は一覧に出さない。
-- 期間：12/12 0:00〜12/31 23:59（日本時間）。始まる前は割引後の値段を隠し「12/12から」と出す。終わったらトップへ移す（ページ内の日付判定＋ビルドが期間を過ぎたら案内だけのページに差し替え）。
+- 期間：12/12 0:00〜2027-01-11 23:59（日本時間。2026-12-22 に初売りまで延長・前は 12/31 まで）。始まる前は割引後の値段を隠し「12/12から」と出す。終わったらトップへ移す（ページ内の日付判定＋ビルドが期間を過ぎたら案内だけのページに差し替え）。
 - 売れた品は、売れたら商品データ（products.json）が sold になり自動再生成で消える。再生成までのあいだは、開いたページが products.json を見て消す。
 """
 import datetime
@@ -185,11 +185,11 @@ def build(write, head, foot, items, thumb, name_of, brand_of, esc, shop_name, or
             '\n'.join(card(it, thumb, name_of, brand_of, esc) for it in items if it['rate'] == r))
         for r in rates)
     title = 'YEAR END SALE｜セール品の一覧｜' + shop_name
-    desc = '小判鮫のオンラインストア YEAR END SALE。12/12〜12/31、対象の一点ものが最大30%OFF。割引率の大きい順に並べています。'
+    desc = '小判鮫のオンラインストア YEAR END SALE。12/12〜1/11（初売りまで）、対象の一点ものが最大30%OFF。割引率の大きい順に並べています。'
     body = (STYLE + '<main class="wrap">\n'
             '  <div class="crumb"><a href="/">HOME</a><span>／</span><span>SALE</span></div>\n'
             '  <div class="sec-head jhead"><h1><span class="sl-hd">YEAR END SALE</span><small>セール品の一覧</small></h1><span class="count" id="sl-count">%d点</span></div>\n'
-            '  <p class="sl-lead"><b>12/12（土）〜12/31（木）</b>　対象の一点ものが最大30%%OFF（割引率の大きい順）。</p>\n'
+            '  <p class="sl-lead"><b>12/12（土）〜1/11（月・祝）</b>　対象の一点ものが最大30%%OFF（割引率の大きい順）。</p>\n'
             '  <p class="sl-ship">%s</p>\n'
             '  <p class="sl-pre-note">12/12（土）0:00 からセール価格になります。いまは通常の値段で表示しています。</p>\n'
             '  <nav class="sl-jumps" aria-label="割引率">%s</nav>\n'
