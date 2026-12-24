@@ -74,7 +74,7 @@ html = written['/sale/index.html']
 check('点数', n, 4)
 check('カードは4枚・商品ページへのリンク', [html.count('class="card sl-card"'), '/journal/c/' in html], [4, True])
 check('取り消し線の元の値段・割引後・印', ['<span class="sl-was">5,500円</span>' in html, '<span class="sl-now">3,900円</span>' in html, '29%OFF' in html], [True, True, True])
-check('上の一言：YEAR END SALE・12/12〜12/31・発送は1/6から', ['YEAR END SALE' in html, '12/12（土）〜12/31（木）' in html, '1月6日（水）から' in html], [True, True, True])
+check('上の一言：YEAR END SALE・12/12〜1/11・発送は1/6から', ['YEAR END SALE' in html, '12/12（土）〜1/11（月・祝）' in html, '1月6日（水）から' in html], [True, True, True])
 check('日付の判定（始まる前は隠す・終わったらトップへ）', ['sl-pre' in html, 'location.replace("/")' in html, str(sp.jst_ms('2027-01-01 00:00')) in html], [True, True, True])
 check('売れた品を消す処理（products.json を見る）', '/data/products.json' in html, True)
 check('日本時間の12/12 0:00 と 1/1 0:00', [sp.jst_ms('2026-12-12 00:00'), sp.jst_ms('2027-01-01 00:00')], [1797001200000, 1798729200000])
@@ -85,6 +85,13 @@ check('1/1 以降：セール品は並べず、トップへ移すだけのペー
 written.clear()
 sp.build(write, head, foot, items, today='2026-12-31', start='2026-12-12 00:00', end='2027-01-01 00:00', ship_line='', **args)
 check('12/31 はまだセール中（ページを作る）', 'sl-card' in written['/sale/index.html'], True)
+# 2026-12-22 初売りまで延長（終わり＝2027-01-12 0:00）：1/11 は期間中・1/12 はトップへ移すだけ
+written.clear()
+sp.build(write, head, foot, items, today='2027-01-11', start='2026-12-12 00:00', end='2027-01-12 00:00', ship_line='', **args)
+check('延長後：1/11 はまだセール中', 'sl-card' in written['/sale/index.html'], True)
+written.clear()
+sp.build(write, head, foot, items, today='2027-01-12', start='2026-12-12 00:00', end='2027-01-12 00:00', ship_line='', **args)
+check('延長後：1/12 はトップへ移すだけ', 'content="0;url=/"' in written['/sale/index.html'], True)
 
 # ---- ⑦ 2026-12-12 割引率ごとの棚（30%OFF・15%OFF）と、色・ラベル・サイドメニュー ----
 _bs = open(os.path.join(HERE, 'build_site.py'), encoding='utf-8').read()
@@ -103,6 +110,23 @@ _g = {'YE_SKU_RATES': RATES, 'YE_PRICE_TABLE': TABLE}; exec(re.search(r'def ye_r
 _nodisc = sorted(k for k, (b, pr) in TABLE.items() if pr >= sp.tax_price(b))
 check('割引がつかない品は表示の率が0（ラベルを出さない）', [(_k, _g['ye_rate'](_k)) for _k in _nodisc], [(_k, 0) for _k in _nodisc])
 check('割引がつく品はそのままの率', _g['ye_rate']('K10015'), 30)
+
+# 2026-12-23 K11175・K11176 は店頭の30%に合わせる（カート #443）。K11021・K11165 は15%のまま
+check('K11175・K11176 は30%', [RATES['K11175'], RATES['K11176']], [30, 30])
+check('K11021・K11165 は15%のまま', [RATES['K11021'], RATES['K11165']], [15, 15])
+check('K11175・K11176 の割引後（税込）', [TABLE['K11175'], TABLE['K11176']], [[22800, 17600], [17800, 13800]])
+check('K11175・K11176 の表示の率も30', [_g['ye_rate']('K11175'), _g['ye_rate']('K11176')], [30, 30])
+
+# 2026-12-23 年末年始の発送案内：SHIPWIN（12/26 0:00〜1/6 0:00・日本時間）に一本化。境界の回帰テスト
+_sw = re.search(r"SHIPWIN = \{'from': '([^']+)', 'to': '([^']+)'", _bs)
+_in = lambda t: sp.jst_ms(_sw.group(1)) <= sp.jst_ms(t) < sp.jst_ms(_sw.group(2))
+check('SHIPWIN の期間は 12/26 0:00〜1/6 0:00', [_sw.group(1), _sw.group(2)], ['2026-12-26 00:00', '2027-01-06 00:00'])
+check('年末の案内（商品ページ・カート）も SHIPWIN と同じ期間', 'YE_SHIP_WIN = {\'from\': SHIPWIN[\'from\'], \'to\': SHIPWIN[\'to\']}' in _bs, True)
+check('境界：12/25 23:59・12/26 0:00・1/1・1/5 23:59・1/6 0:00・1/11 12:00 が期間内か',
+      [_in(t) for t in ('2026-12-25 23:59', '2026-12-26 00:00', '2027-01-01 12:00', '2027-01-05 23:59', '2027-01-06 00:00', '2027-01-11 12:00')],
+      [False, True, True, True, False, False])
+check('/sale/ の発送の一文は .shipwhen（期間内だけ SHIPWIN の文に差し替わる）', 'class=\"shipwhen\">オンラインのご注文は、決済確認後3日以内（定休日を除く）に発送します。' in _bs, True)
+check('お知らせ B5 は「12/26〜1/5のご注文」と期間を明記（1/6以降に誤読させない）', ['12月26日〜1月5日のオンラインのご注文は、1月6日から順に発送します。' in _bs, '12月26日以降のオンラインのご注文' in _bs], [True, False])
 
 print('\n%d OK / %d NG' % (ok, ng))
 sys.exit(1 if ng else 0)

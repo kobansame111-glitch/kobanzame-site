@@ -1,6 +1,7 @@
 {
  "_note": "英語の文 → タイ語の訳（機械の訳・ネイティブの確認はまだ）。見出し（左）は tools/build_site.py・tools/site_extras.py の英語の文と1字も変えない。",
  "strings": {
+  "When you buy on this site": "เมื่อซื้อผ่านเว็บไซต์นี้",
   "<b>New arrivals every Wednesday</b>　Shipping included · Dispatched within 3 days of payment (closed Mondays)": "<b>สินค้าใหม่เข้าทุกวันพุธ</b>　รวมค่าจัดส่งแล้ว · จัดส่งภายใน 3 วันหลังชำระเงิน (หยุดวันจันทร์)",
   "Shop": "เลือกซื้อ",
   "Blog": "บล็อก",

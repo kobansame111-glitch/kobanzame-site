@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-24",
  "shop": "古着屋 小判鮫（KOBANZAME）",
  "site": "https://kobanzame-kawagoe.com/",
  "currency": "JPY",
  "note": "小判鮫（古着屋・埼玉県川越市）の公開中の商品の一覧です。商品はすべて一点ものです。\"availability\" が \"sold\" の品（status_label が SOLD）は売れていて買えません。価格は税込・送料込み（国内）の日本円です。",
  "count": 145,
- "in_stock_count": 107,
+ "in_stock_count": 102,
  "items": [
   {
    "sku": "K10961",
-   "name": "1960〜80年代頃 シルバー シルバーカフブレスレット 古着",
+   "name": "トルコ製 シルバー ターコイズ ハンドメイド バングル",
    "brand": "表記なし",
-   "size": "",
+   "size": "内周14.5cm",
    "price_jpy_tax_incl": 96800,
    "availability": "in_stock",
    "status_label": "在庫あり（1点）",
@@ -30,9 +30,9 @@
   },
   {
    "sku": "K10658",
-   "name": "STERLING 1960〜80年代頃 酸化シルバー シルバーカフブレスレット",
+   "name": "STERLING 1960〜80年代頃 酸化シルバー バングル",
    "brand": "STERLING",
-   "size": "",
+   "size": "内周13.5cm",
    "price_jpy_tax_incl": 63800,
    "availability": "in_stock",
    "status_label": "在庫あり（1点）",
@@ -50,9 +50,9 @@
   },
   {
    "sku": "K11235",
-   "name": "1970〜90年代頃 シルバー シルバーリング 古着",
-   "brand": "表記なし",
-   "size": "",
+   "name": "GAW ドッキングリング カレンシルバー ワイドバンドリング",
+   "brand": "GAW",
+   "size": "16号",
    "price_jpy_tax_incl": 32780,
    "availability": "in_stock",
    "status_label": "在庫あり（1点）",
@@ -68,9 +68,9 @@
   },
   {
    "sku": "K11609",
-   "name": "1980〜2000年代頃 シルバー シルバーリング 古着",
+   "name": "カレンシルバー 渦巻き シルバーリング",
    "brand": "表記なし",
-   "size": "",
+   "size": "15号",
    "price_jpy_tax_incl": 21780,
    "availability": "in_stock",
    "status_label": "在庫あり（1点）",
@@ -146,7 +146,7 @@
    "sku": "K11653",
    "name": "Paul Stuart ダッフルコート（イギリス製・ネイビー）",
    "brand": "Paul Stuart",
-   "size": "",
+   "size": "肩幅57cm",
    "price_jpy_tax_incl": 32780,
    "availability": "in_stock",
    "status_label": "在庫あり（1点）",
@@ -259,7 +259,7 @@
    "sku": "K11603",
    "name": "カレンシルバー ロープ リング",
    "brand": "表記なし",
-   "size": "フリーサイズ",
+   "size": "",
    "price_jpy_tax_incl": 29480,
    "availability": "in_stock",
    "status_label": "在庫あり（1点）",
@@ -355,10 +355,7 @@
     "https://kobanzame-kawagoe.com/assets/products/k11387/09.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11387/10.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11387/11.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11387/12.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11387/13.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11387/14.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11387/15.jpg"
+    "https://kobanzame-kawagoe.com/assets/products/k11387/12.jpg"
    ]
   },
   {
@@ -439,7 +436,6 @@
     "https://kobanzame-kawagoe.com/assets/products/k11643/12.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11643/13.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11643/14.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11643/15.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11643/16.jpg"
    ]
   },
@@ -465,29 +461,7 @@
     "https://kobanzame-kawagoe.com/assets/products/k11642/09.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11642/11.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11642/12.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11642/13.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11642/14.jpg"
-   ]
-  },
-  {
-   "sku": "K11639",
-   "name": "【アクセサリー向け・不動】Baroque チェンジベゼル バングルウォッチ ゴールド（ベゼル7色付き）",
-   "brand": "Baroque",
-   "size": "",
-   "price_jpy_tax_incl": 7480,
-   "availability": "in_stock",
-   "status_label": "在庫あり（1点）",
-   "url": "https://kobanzame-kawagoe.com/journal/k11639-baroque-watch/",
-   "images": [
-    "https://kobanzame-kawagoe.com/assets/products/k11639/01.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11639/02.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11639/03.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11639/04.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11639/05.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11639/06.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11639/07.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11639/08.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11639/09.jpg"
    ]
   },
   {
@@ -1170,38 +1144,6 @@
    ]
   },
   {
-   "sku": "K11546",
-   "name": "NANUK ネイビー ニットカーディガン メンズ",
-   "brand": "NANUK",
-   "size": "身幅58cm",
-   "price_jpy_tax_incl": 8580,
-   "availability": "in_stock",
-   "status_label": "在庫あり（1点）",
-   "url": "https://kobanzame-kawagoe.com/journal/k11546-nanuk/",
-   "images": [
-    "https://kobanzame-kawagoe.com/assets/products/k11546/v2_front.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/v2_back.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/02.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/03.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/04.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/05.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/06.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/07.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/08.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/09.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/10.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/12.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/13.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/14.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/15.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/16.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/17.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/18.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/19.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11546/20.jpg"
-   ]
-  },
-  {
    "sku": "K11538",
    "name": "1990〜2000年代頃 ellesse リバーシブルフリースジャケット メンズ",
    "brand": "ellesse",
@@ -1732,26 +1674,6 @@
    ]
   },
   {
-   "sku": "K11438",
-   "name": "オールドユニクロ コットン Vネックカーディガン バターイエロー 旧タグ メンズ",
-   "brand": "UNIQLO",
-   "size": "身幅55cm",
-   "price_jpy_tax_incl": 7480,
-   "availability": "in_stock",
-   "status_label": "在庫あり（1点）",
-   "url": "https://kobanzame-kawagoe.com/journal/k11438-uniqlo-504-0403/",
-   "images": [
-    "https://kobanzame-kawagoe.com/assets/products/k11438/v2_front.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11438/v2_back.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11438/02.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11438/03.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11438/04.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11438/05.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11438/06.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11438/08.jpg"
-   ]
-  },
-  {
    "sku": "K11201",
    "name": "ROTHCO BDU カーゴパンツ オレンジカモ スモールレギュラー メンズ",
    "brand": "ROTHCO",
@@ -1773,30 +1695,6 @@
     "https://kobanzame-kawagoe.com/assets/products/k11201/10.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11201/11.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11201/12.jpg"
-   ]
-  },
-  {
-   "sku": "K11418",
-   "name": "Levi's グラフィックプリント ブーツカットデニム ライトブルー 2000年代頃 レディース",
-   "brand": "Levi's",
-   "size": "ウエスト83cm",
-   "price_jpy_tax_incl": 6380,
-   "availability": "in_stock",
-   "status_label": "在庫あり（1点）",
-   "url": "https://kobanzame-kawagoe.com/journal/k11418-levi-s-levi-s/",
-   "images": [
-    "https://kobanzame-kawagoe.com/assets/products/k11418/01.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/v2_back.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/02.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/04.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/05.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/06.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/07.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/08.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/09.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/10.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/11.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11418/12.jpg"
    ]
   },
   {
@@ -1891,30 +1789,6 @@
     "https://kobanzame-kawagoe.com/assets/products/k10614/08.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k10614/09.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k10614/10.jpg"
-   ]
-  },
-  {
-   "sku": "K10917",
-   "name": "1971年 U.S.アーミー ヘリクルー フライトトラウザーズ",
-   "brand": "WYNN INDUSTRIES（U.S.アーミー）",
-   "size": "ウエスト66cm",
-   "price_jpy_tax_incl": 9680,
-   "availability": "in_stock",
-   "status_label": "在庫あり（1点）",
-   "url": "https://kobanzame-kawagoe.com/journal/k10917-wynn-industries-inc-dsa100-71-c-1467-general-ykk/",
-   "images": [
-    "https://kobanzame-kawagoe.com/assets/products/k10917/v2_front.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/v2_back.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/03.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/04.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/05.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/06.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/07.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/08.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/09.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/10.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/11.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k10917/12.jpg"
    ]
   },
   {
@@ -2488,6 +2362,27 @@
    ]
   },
   {
+   "sku": "K11639",
+   "name": "【アクセサリー向け・不動】Baroque チェンジベゼル バングルウォッチ ゴールド（ベゼル7色付き）",
+   "brand": "Baroque",
+   "size": "",
+   "price_jpy_tax_incl": 7480,
+   "availability": "sold",
+   "status_label": "SOLD",
+   "url": "https://kobanzame-kawagoe.com/journal/k11639-baroque-watch/",
+   "images": [
+    "https://kobanzame-kawagoe.com/assets/products/k11639/01.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11639/02.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11639/03.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11639/04.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11639/05.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11639/06.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11639/07.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11639/08.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11639/09.jpg"
+   ]
+  },
+  {
    "sku": "K11501",
    "name": "SWS ネイビー ウィンドウペンチェック スラックス メンズ",
    "brand": "SWS",
@@ -2667,6 +2562,38 @@
     "https://kobanzame-kawagoe.com/assets/products/k11530/18.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11530/19.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11530/20.jpg"
+   ]
+  },
+  {
+   "sku": "K11546",
+   "name": "NANUK ネイビー ニットカーディガン メンズ",
+   "brand": "NANUK",
+   "size": "身幅58cm",
+   "price_jpy_tax_incl": 8580,
+   "availability": "sold",
+   "status_label": "SOLD",
+   "url": "https://kobanzame-kawagoe.com/journal/k11546-nanuk/",
+   "images": [
+    "https://kobanzame-kawagoe.com/assets/products/k11546/v2_front.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/v2_back.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/02.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/03.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/04.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/05.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/06.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/07.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/08.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/09.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/10.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/12.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/13.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/14.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/15.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/16.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/17.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/18.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/19.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11546/20.jpg"
    ]
   },
   {
@@ -2884,6 +2811,26 @@
    ]
   },
   {
+   "sku": "K11438",
+   "name": "オールドユニクロ コットン Vネックカーディガン バターイエロー 旧タグ メンズ",
+   "brand": "UNIQLO",
+   "size": "身幅55cm",
+   "price_jpy_tax_incl": 7480,
+   "availability": "sold",
+   "status_label": "SOLD",
+   "url": "https://kobanzame-kawagoe.com/journal/k11438-uniqlo-504-0403/",
+   "images": [
+    "https://kobanzame-kawagoe.com/assets/products/k11438/v2_front.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11438/v2_back.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11438/02.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11438/03.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11438/04.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11438/05.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11438/06.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11438/08.jpg"
+   ]
+  },
+  {
    "sku": "K11409",
    "name": "1950〜60年代頃 西ドイツ軍 ウールカーゴパンツ オリーブドラブ ミリタリー メンズ",
    "brand": "HCH. MUERMANN K.-G.",
@@ -2951,6 +2898,30 @@
     "https://kobanzame-kawagoe.com/assets/products/k11415/10.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11415/11.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11415/12.jpg"
+   ]
+  },
+  {
+   "sku": "K11418",
+   "name": "Levi's グラフィックプリント ブーツカットデニム ライトブルー 2000年代頃 レディース",
+   "brand": "Levi's",
+   "size": "ウエスト83cm",
+   "price_jpy_tax_incl": 6380,
+   "availability": "sold",
+   "status_label": "SOLD",
+   "url": "https://kobanzame-kawagoe.com/journal/k11418-levi-s-levi-s/",
+   "images": [
+    "https://kobanzame-kawagoe.com/assets/products/k11418/01.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/v2_back.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/02.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/04.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/05.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/06.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/07.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/08.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/09.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/10.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/11.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11418/12.jpg"
    ]
   },
   {
@@ -3063,6 +3034,30 @@
     "https://kobanzame-kawagoe.com/assets/products/k11388/10.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11388/11.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11388/12.jpg"
+   ]
+  },
+  {
+   "sku": "K10917",
+   "name": "1971年 U.S.アーミー ヘリクルー フライトトラウザーズ",
+   "brand": "WYNN INDUSTRIES（U.S.アーミー）",
+   "size": "ウエスト66cm",
+   "price_jpy_tax_incl": 9680,
+   "availability": "sold",
+   "status_label": "SOLD",
+   "url": "https://kobanzame-kawagoe.com/journal/k10917-wynn-industries-inc-dsa100-71-c-1467-general-ykk/",
+   "images": [
+    "https://kobanzame-kawagoe.com/assets/products/k10917/v2_front.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/v2_back.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/03.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/04.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/05.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/06.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/07.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/08.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/09.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/10.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/11.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k10917/12.jpg"
    ]
   },
   {

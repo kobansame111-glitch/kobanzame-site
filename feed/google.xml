@@ -6,8 +6,8 @@
     <description>古着屋 小判鮫の一点もの（税込・送料込み）</description>
     <item>
       <g:id>K10658</g:id>
-      <title>STERLING 1960〜80年代頃 酸化シルバー シルバーカフブレスレット</title>
-      <description>シルバー925刻印入りのホワイトバッファロー バングル。トップに白い石を据えた、ハンドワークのシルバーカフです。</description>
+      <title>STERLING 1960〜80年代頃 酸化シルバー バングル</title>
+      <description>シルバー925刻印入りのホワイトバッファロー バングル。トップに白い石を据えた、ハンドワークのシルバーバングルです。</description>
       <link>https://kobanzame-kawagoe.com/journal/k10658-sterling/</link>
       <g:image_link>https://kobanzame-kawagoe.com/assets/products/k10658/01.jpg</g:image_link>
       <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k10658/02.jpg</g:additional_image_link>
@@ -26,11 +26,12 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>酸化シルバー/ホワイト系ストーン</g:color>
+      <g:size>内周13.5cm</g:size>
       <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
     </item>
     <item>
       <g:id>K10961</g:id>
-      <title>1960〜80年代頃 シルバー シルバーカフブレスレット 古着</title>
+      <title>トルコ製 シルバー ターコイズ ハンドメイド バングル</title>
       <description>トルコで買い付けたターコイズのバングル。現地の職人のハンドメイドで、石もシルバーもトルコ製です。</description>
       <link>https://kobanzame-kawagoe.com/journal/k10961/</link>
       <g:image_link>https://kobanzame-kawagoe.com/assets/products/k10961/01.jpg</g:image_link>
@@ -50,12 +51,13 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>シルバー/ターコイズブルー／スタンプワーク・スカラップ模様・シルバーボール装飾</g:color>
+      <g:size>内周14.5cm</g:size>
       <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
     </item>
     <item>
       <g:id>K11235</g:id>
-      <title>1970〜90年代頃 シルバー シルバーリング 古着</title>
-      <description>幅広のバンドに網目・蔓草状のオープンワークを施した、1970〜1990年代頃のシルバーリングです。酸化による黒ずみが模様の陰影を深め、立体的な彫りをいっそう際立たせています。</description>
+      <title>GAW ドッキングリング カレンシルバー ワイドバンドリング</title>
+      <description>カレンシルバーのリング2つを組み合わせた、小判鮫オリジナルのGAWラインのドッキングリングです。幅広のバンドに網目・蔓草状のオープンワークが入り、2つをドッキングしているため表と裏で柄が違います。16号。</description>
       <link>https://kobanzame-kawagoe.com/journal/k11235/</link>
       <g:image_link>https://kobanzame-kawagoe.com/assets/products/k11235/01.jpg</g:image_link>
       <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11235/02.jpg</g:additional_image_link>
@@ -66,17 +68,19 @@
       <g:availability>in_stock</g:availability>
       <g:price>32780 JPY</g:price>
       <g:condition>used</g:condition>
+      <g:brand>GAW</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>アクセサリー &gt; リング</g:product_type>
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>シルバー、網目・蔓草状のオープンワーク模様</g:color>
+      <g:size>16号</g:size>
       <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
     </item>
     <item>
       <g:id>K11609</g:id>
-      <title>1980〜2000年代頃 シルバー シルバーリング 古着</title>
-      <description>全周に渦巻き模様が並ぶシルバーバンドリング。</description>
+      <title>カレンシルバー 渦巻き シルバーリング</title>
+      <description>全周に渦巻き模様が並ぶカレンシルバーのバンドリング。15号。</description>
       <link>https://kobanzame-kawagoe.com/journal/k11609/</link>
       <g:image_link>https://kobanzame-kawagoe.com/assets/products/k11609/01.jpg</g:image_link>
       <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11609/02.jpg</g:additional_image_link>
@@ -93,6 +97,7 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>シルバー/ゴールド、渦巻き模様が全周に並ぶデザイン</g:color>
+      <g:size>15号</g:size>
       <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
     </item>
     <item>
@@ -230,7 +235,6 @@
       <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>シルバー</g:color>
-      <g:size>フリーサイズ</g:size>
       <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
     </item>
     <item>
@@ -444,6 +448,7 @@
       <g:gender>male</g:gender>
       <g:age_group>adult</g:age_group>
       <g:color>ネイビー</g:color>
+      <g:size>肩幅57cm</g:size>
       <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
     </item>
     <item>
@@ -531,31 +536,6 @@
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>小物 &gt; バッグ</g:product_type>
       <g:color>濃いインディゴ</g:color>
-      <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
-    </item>
-    <item>
-      <g:id>K11639</g:id>
-      <title>【アクセサリー向け・不動】Baroque チェンジベゼル バングルウォッチ ゴールド（ベゼル7色付き）</title>
-      <description>ベゼルを付け替えて色を変えられる、Baroque のゴールドのバングルウォッチ。時計は動かないので、アクセサリー向けです。</description>
-      <link>https://kobanzame-kawagoe.com/journal/k11639-baroque-watch/</link>
-      <g:image_link>https://kobanzame-kawagoe.com/assets/products/k11639/01.jpg</g:image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11639/02.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11639/03.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11639/04.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11639/05.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11639/06.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11639/07.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11639/08.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11639/09.jpg</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>7480 JPY</g:price>
-      <g:condition>used</g:condition>
-      <g:brand>Baroque</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>アクセサリー &gt; 腕時計</g:product_type>
-      <g:gender>unisex</g:gender>
-      <g:age_group>adult</g:age_group>
-      <g:color>ゴールド</g:color>
       <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
     </item>
     <item>
@@ -1275,34 +1255,6 @@
       <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
     </item>
     <item>
-      <g:id>K11546</g:id>
-      <title>NANUK ネイビー ニットカーディガン メンズ</title>
-      <description>ネイビー地にフェアアイル調の幾何学柄が入った、NANUKのヴィンテージVネックカーディガンです。ネックタグの表記はXL、メンズ仕様。</description>
-      <link>https://kobanzame-kawagoe.com/journal/k11546-nanuk/</link>
-      <g:image_link>https://kobanzame-kawagoe.com/assets/products/k11546/v2_front.jpg</g:image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11546/v2_back.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11546/02.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11546/03.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11546/04.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11546/05.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11546/06.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11546/07.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11546/08.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11546/09.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11546/10.jpg</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>8580 JPY</g:price>
-      <g:condition>used</g:condition>
-      <g:brand>NANUK</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>メンズ &gt; トップス &gt; ニット</g:product_type>
-      <g:gender>male</g:gender>
-      <g:age_group>adult</g:age_group>
-      <g:color>ネイビー地・フェアアイル調マルチカラー幾何学柄</g:color>
-      <g:size>身幅58cm</g:size>
-      <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
-    </item>
-    <item>
       <g:id>K11560</g:id>
       <title>L.L.Bean ラムズウール バーントオレンジ Vネックニットセーター メンズ</title>
       <description>L.L.Beanのラムズウール100%・VネックニットセーターをVintageで。錆橙の杢調が落ち着いていて、一枚でそのまま着られる厚みと色があります。</description>
@@ -1846,31 +1798,6 @@
       <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
     </item>
     <item>
-      <g:id>K11438</g:id>
-      <title>オールドユニクロ コットン Vネックカーディガン バターイエロー 旧タグ メンズ</title>
-      <description>UNIQLOのコットンVネックカーディガンです。バターイエローの無地で、ネイビー地に白文字の旧ロゴタグが付いています。綿100%、身幅55cm・着丈62.5cm。</description>
-      <link>https://kobanzame-kawagoe.com/journal/k11438-uniqlo-504-0403/</link>
-      <g:image_link>https://kobanzame-kawagoe.com/assets/products/k11438/v2_front.jpg</g:image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11438/v2_back.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11438/02.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11438/03.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11438/04.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11438/05.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11438/06.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11438/08.jpg</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>7480 JPY</g:price>
-      <g:condition>used</g:condition>
-      <g:brand>UNIQLO</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>メンズ &gt; トップス &gt; ニット</g:product_type>
-      <g:gender>male</g:gender>
-      <g:age_group>adult</g:age_group>
-      <g:color>淡イエロー無地</g:color>
-      <g:size>身幅55cm</g:size>
-      <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
-    </item>
-    <item>
       <g:id>K11420</g:id>
       <title>Levi&#x27;s 517 ブーツカット カスタムプリントデニム ライトインディゴ W32 メンズ</title>
       <description>Levi&#x27;s 517のブーツカットデニムです。ライトインディゴの左脚前面に、ライオンと「birth new moon gathering」の黒いプリントが入っています。</description>
@@ -2009,34 +1936,6 @@
       <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
     </item>
     <item>
-      <g:id>K11418</g:id>
-      <title>Levi&#x27;s グラフィックプリント ブーツカットデニム ライトブルー 2000年代頃 レディース</title>
-      <description>Levi&#x27;sのブーツカットデニムです。ライトブルーの地に、人物と「moon gathering」の文字を組み合わせた大きなプリントが入っています。</description>
-      <link>https://kobanzame-kawagoe.com/journal/k11418-levi-s-levi-s/</link>
-      <g:image_link>https://kobanzame-kawagoe.com/assets/products/k11418/01.jpg</g:image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11418/v2_back.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11418/02.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11418/04.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11418/05.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11418/06.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11418/07.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11418/08.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11418/09.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11418/10.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k11418/11.jpg</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>6380 JPY</g:price>
-      <g:condition>used</g:condition>
-      <g:brand>Levi&#x27;s</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>レディース &gt; パンツ &gt; デニム</g:product_type>
-      <g:gender>female</g:gender>
-      <g:age_group>adult</g:age_group>
-      <g:color>ライトブルーウォッシュ地／フロントに大判ブラック/ホワイトグラフィックプリント</g:color>
-      <g:size>ウエスト83cm</g:size>
-      <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
-    </item>
-    <item>
       <g:id>K10153</g:id>
       <title>1990〜2000年代頃 Joe&#x27;s Crabshack KILLER SEAFOOD Tシャツ ホワイト</title>
       <description>Joe&#x27;s CrabshackのKILLER SEAFOOD Tシャツです。白地の背中いっぱいに、サメと「KILLER SEAFOOD」のプリントが入っています。</description>
@@ -2062,34 +1961,6 @@
       <g:age_group>adult</g:age_group>
       <g:color>ホワイト地／バックプリント：シャーク＋「KILLER SEAFOOD」グラフィック、フロント左胸：Joe&#x27;s Crabshackロゴ</g:color>
       <g:size>身幅57cm</g:size>
-      <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
-    </item>
-    <item>
-      <g:id>K10917</g:id>
-      <title>1971年 U.S.アーミー ヘリクルー フライトトラウザーズ</title>
-      <description>U.S.アーミーのヘリクルー用フライトトラウザーズです。オリーブの高耐熱ナイロンで、脚の両側にジップポケットが並びます。</description>
-      <link>https://kobanzame-kawagoe.com/journal/k10917-wynn-industries-inc-dsa100-71-c-1467-general-ykk/</link>
-      <g:image_link>https://kobanzame-kawagoe.com/assets/products/k10917/v2_front.jpg</g:image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k10917/v2_back.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k10917/03.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k10917/04.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k10917/05.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k10917/06.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k10917/07.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k10917/08.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k10917/09.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k10917/10.jpg</g:additional_image_link>
-      <g:additional_image_link>https://kobanzame-kawagoe.com/assets/products/k10917/11.jpg</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>9680 JPY</g:price>
-      <g:condition>used</g:condition>
-      <g:brand>WYNN INDUSTRIES（U.S.アーミー）</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>メンズ &gt; パンツ &gt; パンツ</g:product_type>
-      <g:gender>male</g:gender>
-      <g:age_group>adult</g:age_group>
-      <g:color>オリーブグリーン 106</g:color>
-      <g:size>ウエスト66cm</g:size>
       <g:shipping><g:country>JP</g:country><g:price>0 JPY</g:price></g:shipping>
     </item>
     <item>

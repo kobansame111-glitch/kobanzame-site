@@ -88,6 +88,18 @@ try:
         print(f'  [写真を外す] 値札・メモの写真を {_n_hidden}枚、表示から外しました')
 except Exception as _e:   # 失敗してもサイトづくりは止めない
     print(f'  [写真を外す] 外す処理を飛ばしました: {_e!r}')
+# 2026-12-13 指輪のサイズ表示（data/ring_sizes.json・tools/ring_sizes.py）。ワンサイズ＝仕様表に「◯号（ワンサイズのみ）」、K11603＝号数を選ぶ欄。
+#   products.json は GAS が書き直すので、サイズは別ファイルから重ねる。失敗してもサイトづくりは止めない
+RING_SIZES = {}
+try:
+    import ring_sizes as _ring_sizes
+    RING_SIZES = _ring_sizes.load(ROOT)
+    _n_ring = _ring_sizes.apply_specs(products, RING_SIZES)
+    if _n_ring:
+        print(f'  [指輪サイズ] {_n_ring}点の仕様表にサイズを重ねました')
+except Exception as _e:
+    print(f'  [指輪サイズ] 重ねる処理を飛ばしました: {_e!r}')
+    RING_SIZES = {}
 _en_path = os.path.join(ROOT, 'data/products_en.json')
 EN = json.load(open(_en_path, encoding='utf-8')) if os.path.exists(_en_path) else {}
 # 2026-12-05 龍さん「タイ語と台湾にも対応」：日本語・英語のほかの言語（/th/・/zh-tw/）。中身と止め方は tools/site_i18n.py。
@@ -160,23 +172,25 @@ NEWS_BAND = [n for n in NEWS if n['band']][:NEWS_BAND_MAX]
 # 終わりは「翌0:00・含まない」＝前日の 23:59 まで。商品ごとの値段に取り消し線・通常価格は出さない（二重価格表示を避ける）。
 BF_SALES = [
     # 2026-12-10 ブラックフライデー（11/12〜11/15・11/27〜11/29）は終わったので、この表から外した（商品ページ・帯に古いBFの文を残さない。履歴は git）
-    # 2026-12-10 歳末セール（龍さん決定）：店頭とサイト同時・12/12 0:00〜12/31 23:59・品番ごとに 30%／15%／なし（YE_SKU_RATES）。
+    # 2026-12-10 歳末セール（龍さん決定）：店頭とサイト同時・12/12 0:00〜（2026-12-22 に 1/11 23:59 まで延長）・品番ごとに 30%／15%／なし（YE_SKU_RATES）。
     # カートの割引（63c の QC_YE_RATES）と同じ表・同じ日付。100円単位の切り上げと原価の下限で率が少し小さくなる品があるので「最大」と書く（景表法・BFと同じ）。
-    {'from': '2026-12-12 00:00', 'to': '2027-01-01 00:00', 'tease_from': '2026-12-11 00:00', 'by_sku': True,
-     'ja': 'YEAR END SALE｜対象商品が最大30%OFF（12/31まで）', 'en': 'YEAR END SALE | Up to 30% off selected items (until Dec 31)',
-     'hero_ja': 'YEAR END SALE ｜ 対象商品が最大30%OFF（12月31日まで）', 'hero_en': 'YEAR END SALE — up to 30% off selected items (until Dec 31)',
-     'pill_ja': '歳末セール 最大{r}%OFF', 'pill_en': 'Year-end sale: up to {r}% off',
+    # 2026-12-22 セールの係（定期タスク・龍さん 12/14 12:05 の任せ＋セールの決まり v2）：初売りは歳末の続き＝同じ品番・同じ率のまま 2027-01-11 23:59 まで延ばした（終わり＝1/12 0:00）。
+    {'from': '2026-12-12 00:00', 'to': '2027-01-12 00:00', 'tease_from': '2026-12-11 00:00', 'by_sku': True,
+     'ja': 'YEAR END SALE｜対象商品が最大30%OFF（1/11まで・初売りも続けます）', 'en': 'YEAR END SALE | Up to 30% off selected items (until Jan 11)',
+     'hero_ja': 'YEAR END SALE ｜ 対象商品が最大30%OFF（1月11日まで）', 'hero_en': 'YEAR END SALE — up to 30% off selected items (until Jan 11)',
+     'pill_ja': '歳末・初売りセール 最大{r}%OFF', 'pill_en': 'Year-end sale: up to {r}% off',
      'tease_ja': 'YEAR END SALE｜12/12（土）から 対象商品が最大30%OFF', 'tease_en': 'YEAR END SALE | From Dec 12: up to 30% off selected items',
      'tease_hero_ja': 'YEAR END SALE ｜ 12/12（土）から 対象商品が最大30%OFF', 'tease_hero_en': 'YEAR END SALE — from Dec 12: up to 30% off selected items',
      'tease_pill_ja': '12/12から最大{r}%OFF', 'tease_pill_en': 'Up to {r}% off from Dec 12'},
 ]
 # 歳末セールの品番ごとの率（％）。出どころ：Project の「小判鮫_歳末セール_ラック品番リスト_確定案_2026-12-10」。63c の QC_YE_RATES と同じ表にする。
 YE_SKU_RATES = {**{k: 30 for k in ('K10015 K10153 K10159 K10471 K10538 K10562 K10614 K10715 K10743 K10780 K10824 K10835 K10837 K10846 K10854 K10856 K10857 K10889 K10909 K10917 K10951 '
-                                   'K10594 K10762 K10907').split()},  # 2行目＝12/11 追加分（2026-12-12）
+                                   'K10594 K10762 K10907 '  # 12/11 追加分（2026-12-12）
+                                   'K11175 K11176').split()},  # 12/12 龍さん：K11175・K11176 を15%→30%（カート #443 と同じ）
                 **{k: 15 for k in ('K10962 K10990 K11021 K11054 K11060 K11165 K11181 K11190 K11191 K11197 K11201 K11263 K11265 K11286 K11288 K11306 K11308 K11309 K11314 K11395 '
                                    'K11418 K11419 K11420 K11438 K11449 K11450 K11453 K11454 K11455 K11459 K11472 K11474 K11488 K11492 K11493 K11494 K11509 K11512 K11517 K11523 '
                                    'K11524 K11525 K11526 K11530 K11533 K11535 K11537 K11538 '
-                                   'K11175 K11176 K11501 K11502 K11504 K11505').split()}}  # 最後の行＝12/11 追加分（2026-12-12）
+                                   'K11501 K11502 K11504 K11505').split()}}  # 最後の行＝12/11 追加分（2026-12-12）
 def ye_rate(sku):
     """表示に使う率（SALE のラベル・値段の下の札・商品ページの注記）。2026-12-12：原価の下限で割引がつかない品（YE_PRICE_TABLE の割引後が元の値段以上）は 0
     ＝「SALE」と出しておいて決済では割引されない、を防ぐ（K11453・K11454 が当たっていた）。"""
@@ -211,7 +225,7 @@ YE_PRICE_TABLE = {   # 2026-12-14 AI値付けで変わっていた18点を龍さ
     'K11530': [32800, 30700], 'K11533': [7500, 7100], 'K11535': [5800, 5500], 'K11537': [4100, 3900],
     'K11538': [7200, 6800],
     # 2026-12-12 12/11 追加の9点（#265）：今の値段と KMS の原価で、カート（63c）と同じ計算
-    'K10594': [18000, 13900], 'K10762': [12800, 9900], 'K10907': [8800, 6800], 'K11175': [22800, 21400], 'K11176': [17800, 16700], 'K11501': [7200, 6800], 'K11502': [8800, 8300], 'K11504': [13800, 13000], 'K11505': [12800, 12000],
+    'K10594': [18000, 13900], 'K10762': [12800, 9900], 'K10907': [8800, 6800], 'K11175': [22800, 17600], 'K11176': [17800, 13800], 'K11501': [7200, 6800], 'K11502': [8800, 8300], 'K11504': [13800, 13000], 'K11505': [12800, 12000],
 }
 _JST = datetime.timezone(datetime.timedelta(hours=9))
 def _bf_ms(s):
@@ -228,10 +242,6 @@ BF_STYLE = ('<style>'
   '.bfhero-k{font-family:var(--roman,"Libre Caslon Text",serif);font-weight:700;letter-spacing:.16em;font-size:clamp(32px,10vw,64px);color:var(--kin,#d4af37)}'
   '.bfhero-t{font-size:clamp(14px,4.2vw,20px);letter-spacing:.03em;font-weight:700}'
   # 2026-11-28 一覧のカードで黒い札が隣の値段に重なっていた → 値段の下に、小さな落ち着いた文字で1行（帯・重ね置きにしない・はみ出しは折り返す）
-  '.yeprice{margin:6px 0 0;line-height:1.3}.yeprice[hidden],[data-yeoff][hidden]{display:none!important}'
-  '.yeprice .yep-was{text-decoration:line-through;color:#8a7f70;font-size:15px;margin-right:8px}.yeprice .yep-now{color:#b3261e;font-weight:700;font-size:28px;letter-spacing:.02em}'
-  '.yeprice .yep-off{display:inline-block;background:#b3261e;color:#fff;border-radius:3px;padding:2px 8px;font-size:12px;margin-left:8px;font-weight:700;vertical-align:middle}'
-  '.yeprice small{display:block;margin-top:4px;color:var(--usu);font-size:12px}.yeprice.yeb{display:inline;margin:0}.yeb i{font-style:normal;color:#b3261e;font-size:11px;margin-left:4px}'
   '.bfpill{display:block;margin:4px 0 0;color:#b3261e;font-size:11px;font-weight:700;letter-spacing:.02em;line-height:1.4;white-space:normal;overflow-wrap:anywhere;max-width:100%}'
   '.bfpill[hidden]{display:none}'  # hidden 属性が効くように（author CSS の display が UA の [hidden] を上書きしてしまうため）
   '.bar .bfpill{display:block;margin:2px 0 0;padding:0;font-size:10px;width:max-content;max-width:100%;color:#b3261e;opacity:1}'   # 2026-11-20 画面下の購入バーでは値段の下に小さく
@@ -267,12 +277,11 @@ def bf_band(lang):
       # 2026-11-20 割引の注記は、割引の期間（開始〜終了）かどうかを30秒ごとに見直す＝ページを開いたまま開始・終了をまたいでも表示が合う（Codex P2）。期間外のページでも見直す（開く時に期間外でも、開いたまま始まる場合のため）
       # 2026-12-10 歳末セール：品番ごとの率のセール（k=1）では、率のある商品（data-bfr）にだけ注記を出し、{r} を率に置き換える。カートの注記（data-bfr="c"）は出す。
       # 注記の文は期間の種類で切り替える（data-k0＝一律のセール用・data-k1＝品番ごとのセール用）
-      'var ns=document.querySelectorAll(".bfnote"),yp=document.querySelectorAll(".yeprice,[data-yeoff]");function nt(){var t=Date.now(),a=null;for(var u=0;u<P.length;u++){if(t>=P[u].f&&t<P[u].t){a=P[u];break;}}'
-        'var on=!!(a&&a.k);for(var q=0;q<yp.length;q++){var y=yp[q];y.hidden=y.hasAttribute("data-yeoff")?on:!on;}'
+      'var ns=document.querySelectorAll(".bfnote");function nt(){var t=Date.now(),a=null;for(var u=0;u<P.length;u++){if(t>=P[u].f&&t<P[u].t){a=P[u];break;}}'
         'var YF=' + str(_bf_ms(YE_SHIP_WIN['from'])) + ',YT=' + str(_bf_ms(YE_SHIP_WIN['to'])) + ';'
         'for(var j=0;j<ns.length;j++){var e=ns[j];if(e.classList.contains("yeship")){e.hidden=!(t>=YF&&t<YT);continue;}var r=e.getAttribute("data-bfr")||"",k=a?a.k:0,sh=!!a&&(!k||r==="c"||+r>0),tx=e.getAttribute(k?"data-k1":"data-k0");'
           'if(sh&&tx!==null)e.textContent=tx.replace("{r}",r);e.hidden=!sh;}}'
-      'if(ns.length||yp.length){nt();setInterval(nt,30000);}'
+      'if(ns.length){nt();setInterval(nt,30000);}'
       'if(!st)return;'
       'var band=document.getElementById("bfband"),hero=document.getElementById("bfhero"),'
         'ht=hero?hero.querySelector("[data-bfhero-text]"):null,cnt=document.getElementById("bfcount"),'
@@ -333,64 +342,32 @@ def bf_pill(lang, sku=''):
 # 割引が始まっている間だけ、購入ボタンの上・カートの合計の下に「割引はお支払い画面で反映される」と書く。取り消し線・元の値段・通常価格は出さない（二重価格表示を避ける）。
 # 2026-12-10 歳末セール（品番ごとの率）の注記。{r} は商品の率（15 か 30）に JS が置き換える。
 YE_NOTE = {
-  # 2026-12-19 割引後の値段を商品ページに出す品（/sale/ の一覧と同じ額が保証できる品）の注記。{r} は実際の割引率
-  'pdpx': {'ja': '歳末セール：この商品は{r}%OFF（12/31まで）。上の割引後の価格でご購入いただけます。',
-           'en': 'Year-end sale: {r}% off this item (until Dec 31). You pay the discounted price shown above.'},
-  'pdp':  {'ja': '歳末セール：この商品は最大{r}%OFF（12/31まで）。表示の値段は割引前です。割引後の金額は、お支払い画面（Square）に表示されます。',
-           'en': 'Year-end sale: up to {r}% off this item (until Dec 31). The price shown is before the discount; the discounted amount appears on the checkout screen (Square).'},
-  'cart': {'ja': '歳末セール中は、対象商品が最大15%または30%OFF（品によって異なり、割引のない品もあります）。この合計は割引前です。割引後の金額は、お支払い画面（Square）に表示されます。',
+  'pdp':  {'ja': '歳末・初売りセール：この商品は最大{r}%OFF（1/11まで）。表示の値段は割引前です。割引後の金額は、お支払い画面（Square）に表示されます。',
+           'en': 'Year-end sale: up to {r}% off this item (until Jan 11). The price shown is before the discount; the discounted amount appears on the checkout screen (Square).'},
+  'cart': {'ja': '歳末・初売りセール中は、対象商品が最大15%または30%OFF（品によって異なり、割引のない品もあります）。この合計は割引前です。割引後の金額は、お支払い画面（Square）に表示されます。',
            'en': 'Year-end sale: selected items are up to 15% or 30% off (varies by item; some items are not discounted). This total is before the discount; the discounted amount appears on the checkout screen (Square).'},
 }
-def bf_note(lang, kind, sku='', pct=None):
+def bf_note(lang, kind, sku=''):
     """購入ボタンの上・カートの合計の下に出す説明（割引が始まっている間だけ・bf_band の script が #hidden を外す）。
     data-k0＝一律のセール（BF）の文・data-k1＝品番ごとのセール（歳末）の文。data-bfr＝商品の率（カートは "c"）。"""
     if not BF_PERIODS:
         return ''
     bl = I18N.base_lang(lang)
-    r = 'c' if kind == 'cart' else (pct or ye_rate(sku) or '')
+    r = 'c' if kind == 'cart' else (ye_rate(sku) or '')
     tx = YE_NOTE[kind][bl].replace('{r}', str(r))
     return '<p class="bfnote"' + (f' data-bfr="{r}"' if r else '') + f' data-k1="{esc(YE_NOTE[kind][bl])}" hidden>' + esc(tx) + '</p>'
 
-# 2026-12-19 龍さん：商品ページに「割引後の価格」と「割引率」を出す（一覧 /sale/ との差をなくす）。Square の販売価格（税抜 prices.site ＝ 63c カートの元値）が正。
-# 一覧（sale_page.collect）と同じ条件・同じ表（YE_PRICE_TABLE）から出すので、一覧と商品ページ・カートの額は必ず一致する。出せない品（率なし・表に無い・値段が表と違う・割引がつかない）は今までどおり割引前の値段だけ。
-def ye_exact(p, full):
-    """(割引後の税込額, 割引率%) または None"""
-    sku = p.get('sku') or ''
-    if not ye_rate(sku):
-        return None
-    ent = YE_PRICE_TABLE.get(sku)
-    try:
-        base = int(p['prices']['site'])
-    except (KeyError, TypeError, ValueError):
-        return None
-    if not ent or int(ent[0]) != base:
-        return None
-    now = int(ent[1])
-    if not (0 < now < full):
-        return None
-    return now, int((full - now) * 100 / full + 0.5)
-YE_PRICE_LBL = 'Year-end sale price (tax and shipping included, until Dec 31)'
-def ye_price_html(lang, full, ex, bar=False):
-    """割引後の価格（期間中だけ JS が出す＝ bf_band の nt()）。bar=True は画面下の購入バー用の短い形。"""
-    now, pct = ex
-    if bar:
-        return f'<span class="yeprice yeb" hidden>{money(now, lang)}<i>{pct}%OFF</i></span>'
-    lbl = '歳末セール価格（税込・送料込み・12/31まで）' if I18N.base_lang(lang) == 'ja' else tr(lang, YE_PRICE_LBL)
-    return (f'<div class="yeprice" hidden><span class="yep-was">{money(full, lang)}</span><span class="yep-now">{money(now, lang)}</span>'
-            f'<span class="yep-off">{pct}%OFF</span><small>{esc(lbl)}</small></div>')
-
+# 2026-12-10 龍さん：年末年始は発送開始を 1/6 に。店は 12/28〜31 休み・年内の最終営業は 12/27（日）＝12/26 以降のご注文は 1/6 から順に発送（前の窓 11/24〜12/3 は終わった）
+SHIPWIN = {'from': '2026-12-26 00:00', 'to': '2027-01-06 00:00',
+           'ja': '12月26日以降のご注文は、1月6日から順に発送します',
+           'en': 'Orders placed on or after Dec 26 will be dispatched from Jan 6, in order.'}
 # 2026-12-10 年末の発送のお休み（龍さん決定）：12/28〜12/31 は発送なし。この間のご注文は年明けから順に発送。商品ページ・カートに出す。
-# 年明けの発送開始日は YE_SHIP_START（空にすると日にちを書かない文になる）
-YE_SHIP_START = '1月6日（水）'   # 2026-12-10 龍さん：年明けの発送開始は1/6（SHIPWIN と同じ日）
-YE_SHIP_START_EN = 'Jan 6'
-YE_SHIP_WIN = {'from': '2026-12-12 00:00', 'to': '2027-01-06 00:00'}   # 出す期間（セール開始〜発送再開日の前まで）
+# 2026-12-23 発送案内の食い違いを直した：商品ページ・カートの年末の案内も SHIPWIN（12/26 0:00〜1/6 0:00・日本時間）と同じ期間・同じ文にした。
+# 12/25 までは通常の発送（決済確認後3日以内・定休日を除く）。12/28〜31 は店頭の休業で、発送の案内とは別。
+YE_SHIP_WIN = {'from': SHIPWIN['from'], 'to': SHIPWIN['to']}   # 出す期間＝SHIPWIN と同じ
 def ye_ship_text(lang):
     bl = I18N.base_lang(lang)
-    if bl == 'en':
-        st = ('ship from ' + YE_SHIP_START_EN + ', in order.') if YE_SHIP_START else 'ship in order after the New Year (the start date will be announced).'
-        return 'Year-end: no shipments from Dec 28 to Dec 31. Orders placed during this time ' + st
-    st = (YE_SHIP_START + 'から順に発送します。') if YE_SHIP_START else '年明けに順次発送します（発送を始める日は決まり次第お知らせします）。'
-    return '年末のお知らせ：12月28日（月）〜12月31日（木）は発送をお休みします。この間のご注文は、' + st
+    return SHIPWIN['en'] + '.' if bl == 'en' else SHIPWIN['ja'] + '。'
 def ye_ship_note(lang):
     """商品ページ・カートに出す年末の発送のお休み（期間は YE_SHIP_WIN・日本時間。bf_band の script が #hidden を外す）。"""
     if not BF_PERIODS:
@@ -408,10 +385,6 @@ HOLIDAY = {
   'full_ja': '店舗は12月4日（金）までお休みし、12月5日（土）13:00に再開します。オンラインのご注文は受付中で、12月3日から順に発送します。',
   'full_en': 'The shop is closed until Dec 4 (Fri) and reopens Dec 5 (Sat) at 13:00. Online orders are open and ship from Dec 3, in order.',
 }
-# 2026-12-10 龍さん：年末年始は発送開始を 1/6 に。店は 12/28〜31 休み・年内の最終営業は 12/27（日）＝12/26 以降のご注文は 1/6 から順に発送（前の窓 11/24〜12/3 は終わった）
-SHIPWIN = {'from': '2026-12-26 00:00', 'to': '2027-01-06 00:00',
-           'ja': '12月26日以降のご注文は、1月6日から順に発送します',
-           'en': 'Orders placed on or after Dec 26 will be dispatched from Jan 6, in order.'}
 _HOL_F, _HOL_T = _bf_ms(HOLIDAY['from']), _bf_ms(HOLIDAY['to'])
 _SHIP_F, _SHIP_T = _bf_ms(SHIPWIN['from']), _bf_ms(SHIPWIN['to'])
 SHIPWIN['en'] = SHIPWIN['en'].rstrip('.')   # 2026-11-23 英語の文の後ろにすでに「.」が続く所（お届けの欄など）で「..」にならないよう、差し替える文の最後の「.」は付けない
@@ -432,8 +405,12 @@ NEWS_AUTO = [
      # 2026-11-28 告知の整理：1件・短く（割引の細かい説明は商品ページとカートの注記 bf_note にある）
      'text': 'ブラックフライデー：11月29日（日）までオンラインストアがカートで最大20%引き。クーポン不要で、割引後の金額はお支払い画面に出ます。'},
     # 2026-12-10 歳末セール（龍さん決定）：店頭とオンライン同時。店は 12/28〜31 休み＝店頭は 12/27 まで。
-    {'id': 'B4', 'date': '2026-12-11', 'from': '2026-12-11', 'until': '2026-12-31', 'band': False,
+    # 2026-12-22 B4 は延長前の文（オンライン 12/31 まで）なので 12/21 で下ろし、延長後の文 B5 に差し替えた。
+    {'id': 'B4', 'date': '2026-12-11', 'from': '2026-12-11', 'until': '2026-12-21', 'band': False,
      'link': '/sale/', 'text': 'YEAR END SALE：12月12日（土）から、対象商品が最大30%OFF（品によって15%または30%）。オンラインストアは12月31日（木）まで、店頭は年内最終営業の12月27日（日）まで。オンラインはクーポン不要で、割引後の金額はお支払い画面に出ます。'},
+    # 2026-12-22 初売り＝歳末セールの続き（同じ品番・同じ率）。オンラインは 1/11 まで続けて割引。店は 12/28〜31 休み・1/1 から初売り。
+    {'id': 'B5', 'date': '2026-12-22', 'from': '2026-12-22', 'until': '2027-01-11', 'band': False,
+     'link': '/sale/', 'text': 'YEAR END SALE を初売りまで延長します：対象商品が最大30%OFF（品によって15%または30%）のまま、オンラインストアは1月11日（月・祝）まで。店頭は12月27日（日）まで、年明けは1月1日（金・元日）の初売りから1月11日（月・祝）まで。1月1日（金）から3日（日）までは、店頭は10時開店です。オンラインはクーポン不要で、割引後の金額はお支払い画面に出ます。12月26日〜1月5日のオンラインのご注文は、1月6日から順に発送します。'},
 ]
 NEWS = sorted(NEWS + [n for n in NEWS_AUTO if not n['until'] or n['until'] >= TODAY], key=lambda n: (n['date'], int(n['id'][1:])), reverse=True)
 HOL_STYLE = ('<style>'
@@ -483,30 +460,6 @@ def site_notice_js(lang):
             'var ts=document.querySelectorAll(".shiptile");for(var k=0;k<ts.length;k++){var tb=ts[k].querySelector("b"),tp=ts[k].querySelector("span");if(tb)tb.textContent=' + json.dumps(SHIPTILE_TXT[lang][0], ensure_ascii=False) + ';if(tp)tp.textContent=' + json.dumps(SHIPTILE_TXT[lang][1], ensure_ascii=False) + ';}}'
             '}if(document.readyState!=="loading"){go();}else{document.addEventListener("DOMContentLoaded",go);}})();</script>')
 
-# ---------- 返品の文言（2026-12-19 龍さん決定：商品到着後3日以内・着払いのみ・返金額は「商品代金から決済手数料など店の費用を引いた額」） ----------
-# 商品ページ・よくある質問・特定商取引法の表記・llms.txt・ボットの答えは、すべてここから作る（文言を1か所にして、表記どうしが食い違わないようにする）。
-RET = {
-    'ja': ['返品は、商品到着後3日以内にメールでご連絡のうえ、着払いでお送りください（着払い以外の方法での返送はお受けできません）。',
-           '返金額は、商品代金から決済手数料など当店の費用を差し引いた額です。',
-           '商品説明と著しく異なる場合や当店の発送間違いの場合は、差し引きなしで全額返金します。'],
-    'en': ['Returns: please email us within 3 days of the item arriving, and send it back by cash-on-delivery (collect) shipping only; returns sent any other way cannot be accepted.',
-           'The refund is the item price minus our costs, such as the payment processing fee.',
-           'If the item differs significantly from the description, or we sent the wrong item, we refund in full with no deductions.'],
-}
-RET_JA = ''.join(RET['ja'])
-RET_JA_BR = '<br>'.join(RET['ja'])
-RET_EN = ' '.join(RET['en'])
-# ---------- 支払い方法（2026-12-19 龍さん決定：Square で使える方法を足す。申込み・契約は龍さんが行う） ----------
-# 契約が済んだら、その方法の3つ目を True にするだけで、商品ページ・特定商取引法の表記に出る（コードの他の場所は触らない）。契約前は False のまま（出さない）。
-PAY_METHODS = [   # (日本語, 英語, 使える)
-    ('クレジットカード', 'Credit card', True),
-    ('Apple Pay・Google Pay', 'Apple Pay / Google Pay', True),   # 2026-12-19 龍さんが Square オンラインストアの「お会計」でオンにする（オンにしてから公開する＝Merge の前に確認）
-    ('PayPay', 'PayPay', False),   # オンライン対応は確認してから判断（2026-12-19 龍さん）
-]
-def pay_names(lang):
-    ja = I18N.base_lang(lang) == 'ja'
-    return [(a if ja else b) for a, b, on in PAY_METHODS if on]
-
 # ---------- 文言（日本語／英語） ----------
 T = {
  'ja': {
@@ -542,7 +495,7 @@ T = {
   'mercari_buy': 'メルカリで買う', 'ask_ig': 'サイズや状態を質問する（Instagram）',
   'story': 'この一着の話', 'specs': '仕様・サイズ', 'delivery': '配送・返品',
   'howto': '実寸は平置きで測っています。身幅＝脇の下から脇の下、着丈＝襟のつけ根から裾まで。お手持ちの服を同じように測って比べると、サイズの失敗が減ります。',
-  'delivery_p': '送料込み。<br>決済確認後3日以内（月・火定休を除く）に、川越の店舗から発送します。<br>' + RET_JA_BR,   # 2026-11-04 龍さん：文ごとに改行
+  'delivery_p': '送料込み。<br>決済確認後3日以内（月・火定休を除く）に、川越の店舗から発送します。<br>古着・一点ものの性質上、お客様都合の返品はお受けしていません。<br>商品説明と著しく異なる場合や発送間違いの場合は、到着後4日以内にメールでご連絡ください。',   # 2026-11-04 龍さん：文ごとに改行
   'byline': '文：小判鮫オーナー・専属バイヤー 龍',
   'related': 'こういうのもおすすめです', 'draft': '下書き（まだ公開していません）｜毎週水曜の夜（20時台）に公開されます',
   'journal_h': 'Journal', 'journal_s': '一点ものの、成り立ちの記録',
@@ -592,7 +545,7 @@ T = {
   'intl_no': 'This piece cannot be shipped outside Japan (export rules for the material).',
   'story': 'The story', 'specs': 'Details & size', 'delivery': 'Shipping & returns',
   'howto': 'Measured flat. Chest = armpit to armpit; length = base of collar to hem. Measure a piece you own the same way to compare.',
-  'delivery_p': 'Domestic shipping included. Dispatched from our Kawagoe shop within 3 days of payment (closed Mon & Tue). ' + RET_EN,
+  'delivery_p': 'Domestic shipping included. Dispatched from our Kawagoe shop within 3 days of payment (closed Mon & Tue). As these are one-of-a-kind vintage items, we do not accept returns for change of mind. If the item differs significantly from the description or we sent the wrong item, email us within 4 days of arrival.',
   'byline': 'Words: Ryu, owner & buyer at Kobanzame',
   'related': 'You might also like these', 'draft': 'Draft (not yet published) | goes live on Wednesday evening (around 8 pm, Japan time)',
   'journal_h': 'Journal', 'journal_s': 'Where each piece comes from',
@@ -669,7 +622,7 @@ FAQ = {
     ('通販で買えますか？', 'はい。このサイトに載っている商品は、クレジットカード（Square決済）でそのまま購入できます。メルカリShopsでも販売しています。'),
     ('送料はかかりますか？', 'このサイトで購入した場合、表示価格は税込・送料込みです。'),
     ('いつ届きますか？', 'ご注文（決済）の確認後、3日以内（定休日を除く）に発送します。'),
-    ('返品はできますか？', RET_JA),
+    ('返品はできますか？', '古着・一点ものの性質上、お客様都合による返品はお受けしていません。商品説明と著しく異なる場合や発送間違いの場合は、到着後4日以内にメールでご連絡ください。'),
     ('取り置きはできますか？', '一点ものなので、サイト・店頭ともお取り置きはしていません。先着順でのご案内です。'),
     ('店頭とネットの在庫は同じですか？', 'はい。このサイト・店頭・メルカリShopsで同じ一点を販売しています（在庫を共有しています）。売れた時点でほかの販路は止まりますが、ごくまれに同時に売れた場合は、先に決済が完了したご注文を優先し、もう一方のお客様にはご連絡のうえ全額返金いたします。'),
     ('ネットの価格は店頭と同じですか？', '異なることがあります。オンラインの価格と店頭の値札は別に管理しているため、違う場合があります。ご注文時点で商品ページに表示している価格で販売します。値引きのご相談はお受けしていません。'),
@@ -682,7 +635,7 @@ FAQ = {
     ('Can I buy online?', 'Yes. Pieces on this site can be bought by credit card through Square. Online checkout ships within Japan; for overseas shipping, contact us first. Overseas delivery can take 1–2 weeks, and import duties and taxes are paid by the recipient on delivery.'),
     ('Is shipping included?', 'Yes. Prices on this site include tax and domestic shipping.'),
     ('When will it arrive?', 'We dispatch within 3 days of payment (excluding our closed days).'),
-    ('Can I return it?', RET_EN),
+    ('Can I return it?', 'As these are one-of-a-kind vintage items, we do not accept returns for change of mind. If the item differs significantly from the description or we sent the wrong item, email us within 4 days of arrival.'),
     ('Can you hold a piece for me?', 'Every piece is one of a kind, so we do not hold items, online or in the shop. First come, first served.'),
     ('Is online stock the same as in the shop?', 'Yes. The same one-of-a-kind pieces are sold on this site, in the shop and on Mercari Shops (shared stock). Other channels are stopped once a piece sells; in the rare case that it sells in two places at once, the order paid first is honoured and the other customer is contacted and fully refunded.'),
     ('Are online prices the same as in the shop?', 'They may differ. Online prices and the in-shop price tags are managed separately. We sell at the price shown on the item page at the time of your order. We do not accept requests for discounts.'),
@@ -759,8 +712,14 @@ def buy_via_cart():
     """2026-11-06 決定A：1点の購入もカートの受付（63c番）を通すか。受付の URL が無いあいだは必ず False（63番のリンクのまま）"""
     return bool(BUY_VIA_CART and CART_ENDPOINT)
 
+def _ring_select(sku):
+    """号数を選ぶ欄を付ける品か（data/ring_sizes.json の select）"""
+    return bool(RING_SIZES.get(str(sku).upper(), {}).get('select'))
+
 def buyable(p):
     """購入ボタンを出してよいか（売れたかどうかは呼ぶ側で見る）。決定Aの後は「サイトの値段がある」こと、それまでは63番のリンクがあること"""
+    if not buy_via_cart() and p.get('sku') and _ring_select(p['sku']):
+        return False   # 号数を選ぶ品は、受付（63c番）を通さない古いリンクでは売らない（号数が注文に残らないため）
     if buy_via_cart():
         try:
             return site_price(p) > 0
@@ -780,12 +739,14 @@ CART_T = {
          'fail': 'うまくいきませんでした。もう一度お試しいただくか、お手数ですが ' + SHOP['email'] + ' までご連絡ください。',   # S-1129-03 P3：通信の一時的な失敗のこともあるので、メールだけを案内せず、まず「もう一度」
          'busy': '少し時間をおいて、もう一度お試しください。', 'prep': '準備中…', 'waitmsg': 'お支払い画面を準備しています。少し時間がかかります（10〜20秒ほど）。まだお支払いは完了していません。',   # S-1129-05：実測（約15秒）に合わせた
          'preview': '（確認用のページです）本番では、ここで Square の決済画面に移ります。',
+         'pick': 'サイズ（号）を選んでください', 'pick2': 'サイズ（号）が選ばれていない品をカートから外しました。商品ページでサイズを選んで、もう一度カートに入れてください。', 'sz': '{n}号',
          'sold1': 'この商品は先に売れてしまいました。申し訳ありません。', 'fail1': 'うまくいきませんでした。もう一度お試しいただくか、お手数ですが ' + SHOP['email'] + ' までご連絡ください。'},
   'en': {'add': 'Add to cart', 'in': 'In your cart (view cart)', 'added': 'Added to your cart', 'max': 'You can put up to 10 items in the cart',
          'empty': 'Your cart is empty.', 'remove': 'Remove', 'total': 'Total (shipping within Japan included)', 'gone': 'These items sold before checkout and were removed:', 'gone2': 'These items are not available right now and were removed from your cart:',
          'fail': 'Something went wrong. Please try again, or email us at ' + SHOP['email'] + '.',
          'busy': 'Please wait a moment and try again.', 'prep': 'Preparing…', 'waitmsg': 'Preparing the payment screen. This may take a little while (about 10–20 seconds). You have not been charged yet.',
          'preview': '(Preview page) On the live site this button opens the Square checkout.',
+         'pick': 'Please choose a ring size', 'pick2': 'An item without a chosen size was removed from your cart. Please choose a size on the product page and add it again.', 'sz': 'Size {n}',
          'sold1': 'Sorry, this piece has just sold.', 'fail1': 'Something went wrong. Please try again, or email us at ' + SHOP['email'] + '.'},
 }
 
@@ -799,14 +760,17 @@ CART_JS_BODY = r'''var pv=/^[a-z0-9-]+\.kobanzame-site\.pages\.dev$/.test(locati
 function get(){try{var a=JSON.parse(localStorage.getItem(K)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function put(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}cnt()}
 function has(s){return get().some(function(x){return x.sku===s})}
+/* 2026-12-13 指輪サイズ：号数を選ぶ欄（.ringsize）がある品だけ。欄が無い品は null、未選択は ""、選んだら "14" のような文字 */
+function rsz(s){var e=document.querySelector('.ringsize[data-sku="'+s+'"]');return e?e.value:null}
+function rpick(s){var e=document.querySelector('.ringsize[data-sku="'+s+'"]');if(e){try{e.scrollIntoView({block:"center",behavior:"smooth"});e.focus({preventScroll:true})}catch(_e){}}toast(T.pick)}
 function yen(n){return L==="ja"?Number(n).toLocaleString("ja-JP")+"円":"¥"+Number(n).toLocaleString("en-US")}
 function toast(m){if(window.kzToast)kzToast(m)}
 var pg=document.getElementById("cartpage");
 function cnt(){var n=get().length;document.querySelectorAll(".cartlink").forEach(function(a){a.hidden=!n&&!pg;var c=a.querySelector(".cartn");if(c)c.textContent=n?String(n):""})}
 document.querySelectorAll(".cartadd").forEach(function(b){var s=b.getAttribute("data-sku");b.hidden=false;
 function st(){var on=has(s);b.classList.toggle("in",on);b.textContent=on?T["in"]:T.add}st();
-b.addEventListener("click",function(){if(has(s)){location.href=CU;return}var a=get();if(a.length>=MAX){toast(T.max);return}
-a.push({sku:s,name:b.getAttribute("data-name"),price:Number(b.getAttribute("data-price"))||0,url:b.getAttribute("data-url"),img:b.getAttribute("data-img")});put(a);st();toast(T.added)})});
+b.addEventListener("click",function(){if(has(s)){location.href=CU;return}var a=get();if(a.length>=MAX){toast(T.max);return}var rz=rsz(s);if(rz===""){rpick(s);return}
+var it={sku:s,name:b.getAttribute("data-name"),price:Number(b.getAttribute("data-price"))||0,url:b.getAttribute("data-url"),img:b.getAttribute("data-img")};if(rz)it.size=Number(rz);a.push(it);put(a);st();toast(T.added)})});
 cnt();
 /* 2026-11-13 購入ボタンが重い：購入ボタンのあるページ・カートを開いたら、先にGASを起こして商品の一覧を読ませておく（何も売らない・1回のセッションで90秒に1回まで）。S-1129-05：5分→90秒。受付の商品一覧の覚えは120秒（63c の QC.PRODUCTS_CACHE_SEC）なので、それより短い間隔で温めて、覚えが切れたまま押される時間をなくす */
 /* S-1130-05・S-1130-06：ページを開いている間（見えている間）は90秒ごとにくり返す。見えなくなったら止め、戻ったらすぐ1回。同じタブで重ねないため、sessionStorage の90秒の間隔はそのまま使う。
@@ -844,17 +808,19 @@ function lock(on){BUSY=on;document.querySelectorAll("a.buyc[data-sku]").forEach(
 window.addEventListener("pageshow",function(ev){if(ev.persisted&&(BUSY||(typeof go!=="undefined"&&go&&go.disabled)))location.reload()});
 document.querySelectorAll("a.buyc[data-sku]").forEach(function(b){b.addEventListener("mousedown",function(){warms(b.getAttribute("data-sku"))});b.addEventListener("touchstart",function(){warms(b.getAttribute("data-sku"))},{passive:true});b.addEventListener("click",function(e){if(!EP||!V)return;e.preventDefault();if(BUSY)return;
 var s=b.getAttribute("data-sku"),m=document.querySelector(".buymsg");function say1(x){near(x);if(x===T.waitmsg){if(m)m.hidden=true;return}if(m){m.textContent=x;m.hidden=!x;if(x&&m.scrollIntoView&&!b.closest(".bar"))m.scrollIntoView({block:"center",behavior:"smooth"})}else if(x)toast(x)}   /* 待ちの長い文は黒い案内の1か所だけ（ボタンの近くの文には出さない）。失敗の文は黒い案内にも、上のボタンの近くの文にも出す（上のボタンから押した時は文の所へ動かす） */
+var rz=rsz(s);if(rz===""){rpick(s);return}
 lock(true);say1(T.waitmsg);var t0=Date.now(),id=rid();mark("push:"+id);
-post({skus:[s],lang:L,n:id,land:land()}).then(function(j){mark("jr:"+ms(t0)+":"+id);
+var bd={skus:[s],lang:L,n:id,land:land()};if(rz){bd.sizes={};bd.sizes[s]=Number(rz)}
+post(bd).then(function(j){mark("jr:"+ms(t0)+":"+id);
 if(j&&j.ok&&j.url){mark("go:"+ms(t0)+":"+id);location.href=j.url;return}lock(false);mark("err:"+ecode(j)+":"+id);
 /* S-1129-04 K：売れた時（reason が sold・または reason が無い古い受付）だけ「売れました」。商品が無い・非公開・値段が無効など（reason=other）は失敗の文 */
-if(j&&j.code==="unavailable"&&j.reason!=="other"){say1(T.sold1)}else if(j&&j.code==="busy"){say1(T.busy)}else{say1(T.fail1)}}).catch(function(e){lock(false);mark("err:"+fcode(e)+":"+id);say1(T.fail1)})})});
+if(j&&j.code==="unavailable"&&j.reason!=="other"){say1(T.sold1)}else if(j&&j.code==="busy"){say1(T.busy)}else if(j&&j.code==="size"){rpick(s);say1(T.pick)}else{say1(T.fail1)}}).catch(function(e){lock(false);mark("err:"+fcode(e)+":"+id);say1(T.fail1)})})});
 if(!pg)return;
 var ul=document.getElementById("cartlist"),tot=document.getElementById("carttotal"),go=document.getElementById("cartgo"),box=document.getElementById("cartbox"),em=document.getElementById("cartempty"),msg=document.getElementById("cartmsg");
 function say(m){msg.textContent=m;msg.hidden=!m}
 function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function draw(){var a=get();em.hidden=!!a.length;box.hidden=!a.length;var sum=0;
-ul.innerHTML=a.map(function(x,i){sum+=x.price;return '<li><a href="'+esc(x.url)+'"><img src="'+esc(x.img)+'" alt=""></a><div class="nm"><a href="'+esc(x.url)+'">'+esc(x.name)+'</a><small>ITEM NO. '+esc(x.sku)+'</small><b>'+yen(x.price)+'</b></div><button type="button" data-i="'+i+'">'+T.remove+'</button></li>'}).join("");
+ul.innerHTML=a.map(function(x,i){sum+=x.price;return '<li><a href="'+esc(x.url)+'"><img src="'+esc(x.img)+'" alt=""></a><div class="nm"><a href="'+esc(x.url)+'">'+esc(x.name)+'</a><small>ITEM NO. '+esc(x.sku)+(x.size?' ／ '+esc(T.sz.replace("{n}",x.size)):'')+'</small><b>'+yen(x.price)+'</b></div><button type="button" data-i="'+i+'">'+T.remove+'</button></li>'}).join("");
 tot.textContent=yen(sum);ul.querySelectorAll("button[data-i]").forEach(function(b){b.addEventListener("click",function(){var a=get();a.splice(Number(b.getAttribute("data-i")),1);put(a);draw()})})}
 /* S-1129-06：取り除いた理由で文を分ける。soldMap（品番→売れた）があれば、売れた品だけ「売れたため」、それ以外（商品データに無い・非公開・値段が無効など）は「今お求めいただけません」。soldMap が無い時（受付が売り切れと返した時）は、全部「売れたため」 */
 function drop(skus,soldMap){if(!skus||!skus.length)return;var gone=get().filter(function(x){return skus.indexOf(x.sku)>=0});put(get().filter(function(x){return skus.indexOf(x.sku)<0}));draw();
@@ -865,9 +831,10 @@ fetch("/data/products.json",{cache:"no-store"}).then(function(r){return r.json()
 drop(get().map(function(x){return x.sku}).filter(function(s){return !ok[s]}),sold)}).catch(function(){});
 go.addEventListener("click",function(){var a=get();if(!a.length)return;if(!EP){say(T.preview);return}
 go.disabled=true;var g0=go.textContent;go.textContent=T.prep;say(T.waitmsg);var t0=Date.now(),id=rid();mark("push:"+id);
-post({skus:a.map(function(x){return x.sku}),lang:L,n:id,land:land()}).then(function(j){mark("jr:"+ms(t0)+":"+id);
+var bd={skus:a.map(function(x){return x.sku}),lang:L,n:id,land:land()},sz={},hs=false;a.forEach(function(x){if(x.size){sz[x.sku]=x.size;hs=true}});if(hs)bd.sizes=sz;
+post(bd).then(function(j){mark("jr:"+ms(t0)+":"+id);
 if(j&&j.ok&&j.url){mark("go:"+ms(t0)+":"+id);location.href=j.url;return}go.disabled=false;go.textContent=g0;mark("err:"+ecode(j)+":"+id);
-if(j&&j.code==="unavailable"&&j.reason!=="other"){drop(j.skus)}else if(j&&j.code==="busy"){say(T.busy)}else{say(T.fail)}}).catch(function(e){go.disabled=false;go.textContent=g0;mark("err:"+fcode(e)+":"+id);say(T.fail)})})
+if(j&&j.code==="unavailable"&&j.reason!=="other"){drop(j.skus)}else if(j&&j.code==="busy"){say(T.busy)}else if(j&&j.code==="size"){var bs=j.skus||[];put(get().filter(function(x){return bs.indexOf(x.sku)<0}));draw();say(T.pick2)}else{say(T.fail)}}).catch(function(e){go.disabled=false;go.textContent=g0;mark("err:"+fcode(e)+":"+id);say(T.fail)})})
 })();</script>'''
 
 def cart_js(lang):
@@ -1047,6 +1014,8 @@ def color_of(p):
 
 def size_of(p):
     """サイズ：表記サイズ（L・US 8.5 D など）を優先。表記が無ければ最初の実寸（身幅55.5cm など）"""
+    if _ring_select(p.get('sku', '')):
+        return ''   # 2026-12-13 号数を選べる指輪（範囲「10〜23号」）は、Google のフィード・一覧に1つのサイズとして出さない
     s = spec_of(p).get('サイズ', '').strip()
     if not s:
         return ''
@@ -1346,8 +1315,8 @@ footer.site a{color:var(--kinari)}
 .noen{font-size:12px;color:var(--usu);border-left:2px solid var(--kin);padding-left:10px;margin-top:12px}
 .buybox{margin-top:20px;display:grid;gap:10px}
 .buybox .btn.kin{min-height:62px;font-size:16px;letter-spacing:.14em}
-.assure-h{margin:6px 0 0;font-size:13px;font-weight:700}.paym{margin:0;font-size:12px;color:var(--usu)}
-.mercari-s{display:block;text-align:center;font-size:12px;color:var(--usu);text-decoration:underline;margin:2px 0 0;padding:6px 0}
+.assure-h{margin:6px 0 0;font-size:13px;font-weight:700}
+.buybox .btn.mercari-s{min-height:44px;border:0;text-decoration:underline;font-size:12px;letter-spacing:normal;color:var(--usu)}
 .usd{display:block;font-size:12.5px;color:var(--usu);font-weight:400;margin-top:2px}
 .price .usd{font-size:14px}
 .usdnote{font-size:11.5px;color:var(--usu);margin:2px 0 0}
@@ -1361,6 +1330,7 @@ footer.site a{color:var(--kinari)}
 .assure li{padding-left:1.4em;position:relative}
 .assure li::before{content:"✓";position:absolute;left:0;color:var(--kin)}
 .cartadd{width:100%}
+.sizepick{margin:0 0 12px}.sizepick label{display:block;font-size:13px;margin-bottom:4px}.sizepick select{width:100%;font:inherit;font-size:16px;padding:10px 12px;background:var(--susu,#EAE4D8);color:inherit;border:1px solid var(--line,#DCD3C3);border-radius:6px}.sizepick .ship{margin:6px 0 0}
 .cartadd.in{border-color:var(--kin);color:var(--kin)}
 .cartlink{text-decoration:none;display:inline-flex;align-items:center;gap:4px;font-size:13px;letter-spacing:.06em;margin-right:12px;white-space:nowrap}
 .cartlink[hidden]{display:none}
@@ -1759,7 +1729,7 @@ def drawer_sale(lang):
         return ''
     f, e = _bf_ms(YE_SALE['from']), _bf_ms(YE_SALE['to'])
     return (f'<ul class="dsale" id="dsale"><li><a href="/sale/" class="bfred" style="font-weight:700;letter-spacing:.12em">SALE'
-            f'<small class="bfred">歳末セール 最大30%OFF</small></a></li></ul>'
+            f'<small class="bfred">歳末・初売りセール 最大30%OFF</small></a></li></ul>'
             f'<script>(function(){{var n=Date.now(),u=document.getElementById("dsale");if(u&&(n>={e}||n<{_bf_ms(YE_SALE["tease_from"])}))u.hidden=true;}})();</script>')
 def drawer_html(lang):
     t = T[lang]
@@ -2074,19 +2044,6 @@ INFO_KEYS = {
     'en': [('Brand', 'Brand'), ('Size', 'Size'), ('Condition', 'Condition'), ('Materials', 'Materials'), ('Colour', 'Colour'), ('Era', 'Era'), ('Made', 'Made')],
 }
 
-# 2026-12-19 状態の説明は「上の表の状態」の1か所に集める（以前は上の札・上の表・本文の「状態」の節・仕様欄の4か所に同じことが出ていた）。
-# 本文の「状態」の節が仕様欄の状態より詳しい品（7点）は、その詳しい文を上の表に移す＝情報は消さない。見出し「この一着のこと」（「この一着の話」の中の2重の見出し）も出さない。
-COND_KEYS = ('状態', 'Condition')
-_RE_COND_SEC = re.compile(r'<h2>(?:状態|Condition)</h2>(.*?)(?=<h2>|$)', re.S)
-_RE_DUP_H = re.compile(r'<h2>(?:この一着のこと|この一点のこと)</h2>')
-def tidy_story(body):
-    return _RE_DUP_H.sub('', _RE_COND_SEC.sub('', body or ''), count=1)
-def body_cond_text(p):
-    m = _RE_COND_SEC.search(p.get('body_html') or '')
-    if not m:
-        return ''
-    t = re.sub(r'<[^>]+>', '', m.group(1)).strip()
-    return re.sub(r'^状態は[ABC]です。', '', t).strip()
 def info_rows(p, lang):
     spec = {k: v for k, v in loc(p, 'spec', lang)}
     rows = [('商品名' if lang == 'ja' else tr(lang, 'Item'), disp_name(p, lang))]
@@ -2099,9 +2056,6 @@ def info_rows(p, lang):
             m = re.match(r'^([ABC])[：:]\s*(.*)$', v)
             if m:
                 rest = m.group(2).strip()
-                bt = body_cond_text(p)
-                if bt and len(bt) > len(rest) + 40:   # 本文の状態の節のほうが詳しい品は、その文を使う（本文の節は出さないので、情報は消えない）
-                    rest = bt
                 v = f'{m.group(1)}（{COND_MEAN[m.group(1)]}）' + ('' if (not rest or rest.startswith('写真')) else f'　{rest}')
         rows.append((label, v))
         seen.add(label)
@@ -2536,13 +2490,12 @@ for lang in LANGS:
         _xl = tuple(_L for _L in _xl_ok if p['sku'] in XP[_L])   # この商品の訳がある、足した言語（hreflang に入れるのはこれだけ）
         price = site_price(p)
         sold = is_sold(p)
-        ex = None if (sold or not buyable(p)) else ye_exact(p, price)   # 2026-12-19 割引後の値段を出せる品
         name = disp_name(p, lang)   # 2026-11-23 日本語ページで product_name が英語だけの品は、日本語の題名（見出し・カート・構造化データも）
         offer = {'@type': 'Offer', 'price': str(price), 'priceCurrency': 'JPY',
                  'availability': 'https://schema.org/SoldOut' if sold else 'https://schema.org/InStock',
                  'itemCondition': 'https://schema.org/' + p.get('item_condition', 'UsedCondition'), 'url': BASE + path,
                  'seller': {'@id': BASE + '/#store'},
-                 'hasMerchantReturnPolicy': {'@type': 'MerchantReturnPolicy', 'applicableCountry': 'JP', 'returnPolicyCategory': 'https://schema.org/MerchantReturnFiniteReturnWindow', 'merchantReturnDays': 3, 'returnMethod': 'https://schema.org/ReturnByMail'},
+                 'hasMerchantReturnPolicy': {'@type': 'MerchantReturnPolicy', 'applicableCountry': 'JP', 'returnPolicyCategory': 'https://schema.org/MerchantReturnNotPermitted'},
                  'shippingDetails': {'@type': 'OfferShippingDetails',
                                      'shippingRate': {'@type': 'MonetaryAmount', 'value': '0', 'currency': 'JPY'},
                                      'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'JP'},
@@ -2570,10 +2523,11 @@ for lang in LANGS:
         gallery = ''.join('<img src="{}" alt="{} {}"{}>'.format(esc(u), esc(name), i + 1, ' fetchpriority="high"' if i == 0 else ' loading="lazy"')
                           for i, u in enumerate(imgs))
         points = ''.join(f'<li>{esc(s)}</li>' for s in loc(p, 'summary_points', lang) if not s.startswith('価格'))
-        spec = ''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in loc(p, 'spec', lang) if k not in COND_KEYS)   # 2026-12-19 状態は上の表だけ（仕様欄には出さない）
+        spec = ''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in loc(p, 'spec', lang))
         w = body_width(p)
         facts = f'<span class="soldf">SOLD</span>' if sold else f'<span class="one">{t["stock1"]}</span>'
-        facts += (f'<span>{t["width"].format(w=f"{w:g}")}</span>' if w is not None else '')   # 2026-12-19 状態は上の表の「状態」の1か所だけに（ここの「状態 B」の札は出さない）
+        rk = cond_rank(p, lang)
+        facts += (f'<span>{rk}</span>' if rk else '') + (f'<span>{t["width"].format(w=f"{w:g}")}</span>' if w is not None else '')
         paynote = ''
         if sold:
             buy, bar, bfn = f'<span class="soldout">{t["soldout"]}</span>', '', ''   # 2026-11-20 売れた商品の枝にも bfn（割引の注記）を作る（無いと NameError で組み立てが止まる）
@@ -2581,7 +2535,8 @@ for lang in LANGS:
             if buy_via_cart():   # 2026-11-06 決定A：押した時に 63c番がその時の値段で支払いリンクを作る（JS は CART_JS_BODY の .buyc）
                 sq = '#buy'   # 63番の古いリンク（前の値段のまま）には飛ばさない＝表示と決済の値段を必ずそろえる
                 dk = f' data-sku="{esc(p["sku"])}"'
-                buy = f'<a class="btn kin buyc" href="{sq}"{dk} rel="noopener">{t["buy"]}</a><p class="buymsg" hidden></p>'
+                buy = _ring_sizes.select_html(RING_SIZES, p['sku'], lang) if RING_SIZES else ''   # 2026-12-13 指輪：号数を選ぶ欄（K11603）
+                buy += f'<a class="btn kin buyc" href="{sq}"{dk} rel="noopener">{t["buy"]}</a><p class="buymsg" hidden></p>'
                 bar_btn = f'<a class="btn kin buyc" href="{sq}"{dk} rel="noopener">{t["buy_s"]}</a>'
             else:
                 sq = esc(p['links']['square'])
@@ -2589,9 +2544,8 @@ for lang in LANGS:
                 bar_btn = f'<a class="btn kin" href="{sq}" rel="noopener">{t["buy_s"]}</a>'
             paynote = pay_note(lang)
             buy += cart_add_html(p, lang, name, price, path, imgs[0] if imgs else '')   # 2026-11-04 カートA（受付が動くまで hidden）
-            bar = (f'<div class="bar"><b><span data-yeoff>{money(price, lang)}</span>{ye_price_html(lang, price, ex, bar=True)}</b>{bar_btn}</div>' if ex else
-                   f'<div class="bar"><b>{money(price, lang)}{bf_pill(lang, p["sku"])}</b>{bar_btn}</div>')
-            bfn = bf_note(lang, 'pdpx' if ex else 'pdp', p['sku'], pct=ex[1] if ex else None)   # 2026-11-20 購入ボタンの上に「割引はお支払い画面で反映」（割引が始まっている間だけ表示）
+            bar = f'<div class="bar"><b>{money(price, lang)}{bf_pill(lang, p["sku"])}</b>{bar_btn}</div>'
+            bfn = bf_note(lang, 'pdp', p['sku'])   # 2026-11-20 購入ボタンの上に「割引はお支払い画面で反映」（割引が始まっている間だけ表示）
         else:
             buy, bar, bfn = f'<span class="soldout">{t["prep"]}</span>', '', ''
         hold = '' if (sold or not HOLD_ENABLED) else f'''<button type="button" class="btn ghost" id="holdbtn" aria-expanded="false" aria-controls="holdbox">{t['hold_btn'].format(n=HOLD_DAYS)}</button>
@@ -2609,14 +2563,10 @@ for lang in LANGS:
         if sold or not buyable(p):
             buy_extra = f'<div class="ship">{wrap_ship(t["ship"])}</div>' if not sold else ''
         else:
-            # 2026-12-19 龍さん決定：自社の購入ボタンを大きく、メルカリは小さく。このサイトで買うときの特典（今ある条件だけ）を見出しをつけて書く
             _ah = 'このサイトで買うと' if lang == 'ja' else tr(lang, 'When you buy on this site')
-            _pm = pay_names(lang)
-            _pl = ('お支払い：' if lang == 'ja' else tr(lang, 'Payment: ')) + ('・' if lang == 'ja' else ', ').join(_pm)
-            assure = (f'<p class="assure-h">{esc(_ah)}</p><ul class="assure">' + ''.join(f'<li>{wrap_ship(esc(x))}</li>' for x in t['assure']) + '</ul>'
-                      + f'<p class="paym">{esc(_pl)}</p>')   # 購入ボタンのすぐ下（発送の文言は 11/24〜12/3 に差し替わる）
+            assure = f'<p class="assure-h">{esc(_ah)}</p><ul class="assure">' + ''.join(f'<li>{wrap_ship(esc(x))}</li>' for x in t['assure']) + '</ul>'   # 購入ボタンのすぐ下（発送の文言は 11/24〜12/3 に差し替わる）
             if lang == 'ja' and p['links'].get('mercari'):
-                assure += f'<a class="mercari-s" href="{esc(p["links"]["mercari"])}" rel="noopener">{t["mercari_buy"]}（メルカリShops）</a>'
+                assure += f'<a class="btn ghost mercari-s" href="{esc(p["links"]["mercari"])}" rel="noopener">{t["mercari_buy"]}</a>'
             buy_extra = f'<a class="askig" href="{SHOP["instagram"]}" rel="noopener">{t["ask_ig"]}</a>'
             if lang != 'ja':   # 英語と足した言語：海外発送の見積の案内（送料は国ごとに見積・関税と輸入時の税はお客さま負担）
                 if NO_EXPORT_RE.search(' '.join(str(x) for x in (p.get('title', ''), p.get('product_name', ''), p.get('material', ''), json.dumps(p.get('spec', ''), ensure_ascii=False)))):
@@ -2649,11 +2599,6 @@ for lang in LANGS:
         pdesc = loc(p, 'summary_text', lang)
         if _no_tr:   # 訳が無い商品の英語ページ（と足した言語のページ）は、日本語ページと同じ説明文にしない
             pdesc = f"{_b} {CAT_EN.get(cat_of(p), 'item')} ({p['sku']}), one of a kind, at Kobanzame vintage clothing shop in Kawagoe, Japan. Full description in Japanese."
-        # 2026-12-19 説明の重複：冒頭の1文（lead）が本文にそのまま入っている品は、冒頭を出さない（本文の最初の段落と同じ文が2回並んでいた）
-        _body = tidy_story(loc(p, 'body_html', lang))
-        _lead = loc(p, 'lead', lang)
-        if _lead and re.sub(r'\s', '', _lead) in re.sub(r'<[^>]+>|\s', '', _body):
-            _lead = ''
         page = head(lang, ttl + suf, pdesc, path, og_type='article',
                     image=imgs[0], extra_ld=ld, noindex=(p.get('noindex', False) or rel == 'draft' or (I18N.is_extra(lang) and not has_tr(p, lang))),   # 足した言語で訳がまだ無い商品のページは検索に出さない（中身が英語のため）
                     extra_preconnect=(CART_PRECONNECT if buy_via_cart() else None), xlangs=_xl) + f'''{draft_banner}
@@ -2669,8 +2614,7 @@ for lang in LANGS:
       <h1>{esc(_h1)}</h1>
       <div class="ttl">{esc(_h1sub)}</div>
       <div class="sku">ITEM NO. {esc(p['sku'])}</div>
-      <div class="price"{' data-yeoff' if ex else ''}>{money(price, lang)}<small>{t['tax_ship']}</small>{usd_span(price, lang)}{bf_pill(lang, p["sku"])}</div>
-      {ye_price_html(lang, price, ex) if ex else ''}
+      <div class="price">{money(price, lang)}<small>{t['tax_ship']}</small>{usd_span(price, lang)}{bf_pill(lang, p["sku"])}</div>
       <p class="pnote">{PRICE_NOTE[lang]}</p>
       {USD_NOTE if lang == 'en' else ''}
       <div class="facts">{facts}</div>
@@ -2685,8 +2629,8 @@ for lang in LANGS:
         {buy_extra}
       </div>
       <ul class="points">{points}</ul>
-      <details open><summary>{t['story']}</summary><div class="story">{('<p>' + esc(_lead) + '</p>') if _lead else ''}
-{_body}</div></details>
+      <details open><summary>{t['story']}</summary><div class="story">{('<p>' + esc(loc(p, 'lead', lang)) + '</p>') if loc(p, 'lead', lang) else ''}
+{loc(p, 'body_html', lang)}</div></details>
       <details><summary>{t['specs']}</summary><dl class="spec">{spec}</dl>{('<p class="howto">' + t['howto'] + '</p>') if cat_of(p) in ('outer', 'tops', 'bottoms', 'dress') else ''}</details>
       {opn_html(p, lang)}
       {KX.product_fit_html(p, lang, cat_of(p))}
@@ -2727,9 +2671,9 @@ LAW = [
     ('電話番号', '請求があった場合には遅滞なく開示いたします。'), ('メールアドレス', SHOP['email']),
     ('販売価格', '各商品ページに税込価格で表示しています。' + PRICE_NOTE['ja'] + PRICE_AT_ORDER['ja']),   # 2026-11-06 方針書 v1.2 §1
     ('商品代金以外の必要料金', '送料は販売価格に含まれます（当店負担）。決済手数料はかかりません。'),
-    ('支払方法', '・'.join(pay_names('ja')) + '（Square の決済ページで決済）'), ('支払時期', 'ご注文時に決済が確定します。'),
+    ('支払方法', 'クレジットカード（Square の決済ページで決済）'), ('支払時期', 'ご注文時に決済が確定します。'),
     ('引渡時期', 'ご注文（決済）の確認後、3日以内（' + '定休日' + 'を除く）に発送します。'), ('販売数量', '各商品とも1点限りです。'),
-    ('返品・交換', RET_JA + '一点ものの古着のため、交換はお受けしておりません。'),
+    ('返品・交換', '古着・一点ものの性質上、お客様都合による返品・交換はお受けしておりません。商品説明と著しく異なる場合や当店の発送間違いの場合は、商品到着後4日以内にメールでご連絡ください。返品送料は当店が負担し、返金または交換にて対応いたします。'),
     ('申込みの撤回・解除', '通信販売にはクーリング・オフ制度は適用されません。上記「返品・交換」の条件に従います。'),
     ('品切れの場合', '店頭・他の販路で先に売れた場合は、ご注文をお受けできないことがあります。その際はご連絡のうえ全額返金いたします。'),
     ('古物商許可', f"{SHOP['kobutsu']}（{SHOP['company']}）"),
@@ -2777,11 +2721,11 @@ LAW_EN = [
     ('Email', SHOP['email']),
     ('Sale price', 'Shown on each item page including tax. ' + PRICE_NOTE['en'] + ' ' + PRICE_AT_ORDER['en']),
     ('Fees other than the product price', 'Shipping is included in the sale price (we cover it). There are no payment-processing fees.'),
-    ('Payment method', ', '.join(pay_names('en')) + " (processed on Square's checkout page)."),
+    ('Payment method', "Credit card (processed on Square's checkout page)."),
     ('Payment timing', 'Payment is confirmed at the time of your order.'),
     ('Delivery timing', 'Dispatched within 3 days of payment (excluding closed days).'),
     ('Quantity for sale', 'One piece only for each item.'),
-    ('Returns and exchanges', RET_EN + ' As these are secondhand, one-of-a-kind items, we do not offer exchanges.'),
+    ('Returns and exchanges', "As these are secondhand, one-of-a-kind items, we do not accept returns or exchanges for customer reasons (such as size). If an item differs significantly from its description, or we sent the wrong item, please email us within 4 days of the item's arrival; we will cover the return shipping and respond with a refund or an exchange."),
     ('Withdrawal and cancellation of orders', 'Cooling-off does not apply to mail-order sales. The conditions under "Returns and exchanges" above apply.'),
     ('If an item is out of stock', 'If an item sells first in the shop or through another channel, we may be unable to accept your order. In that case we will contact you and give a full refund.'),
     ('Secondhand dealer licence', 'Saitama Prefectural Public Safety Commission No. 431080060786 (Plug Inc.)'),
@@ -2833,7 +2777,7 @@ write('/en/legal/index.html', head('en', 'Legal notice & privacy | Kobanzame', '
   <h2>Seller</h2><p>Plug Inc. (Kobanzame). Responsible: Ryu Shimazaki. {ADDR['en']}. Email: {SHOP['email']}. Phone number disclosed on request.</p>
   <h2>Prices and payment</h2><p>Prices are shown including tax and domestic shipping. {PRICE_NOTE['en']} {PRICE_AT_ORDER['en']} Payment by credit card through Square's checkout; the order is confirmed at payment.</p>
   <h2>Delivery</h2><p><span class="shipwhen">Dispatched within 3 days of payment (excluding closed days)</span>. Online checkout ships within Japan; contact us before buying for overseas shipping. Overseas delivery can take 1–2 weeks (packing, export paperwork and customs). Import duties and taxes are not included and are paid by the recipient to the carrier on delivery.</p>
-  <h2>Returns</h2><p>{RET_EN}</p>
+  <h2>Returns</h2><p>No returns for change of mind on one-of-a-kind vintage items. If the item differs significantly from the description or we sent the wrong item, email us within 4 days of arrival; we cover return shipping and refund or exchange.</p>
   <h2>Licence</h2><p>Licensed secondhand dealer: Saitama Prefectural Public Safety Commission No. 431080060786.</p>
   <h2>Privacy</h2><p>We collect only what an order or inquiry needs (name, contact, delivery address) and use it only for that purpose. Card details are processed by Square; we never receive or store card numbers. We do not share personal data without consent except as required by law or for delivery.{_PRIV_BOT_EN}</p>
 </main>
@@ -2943,13 +2887,13 @@ hako_page.build(write, head, foot, SHOP['name'], HAKO_CFG)
 
 # ---------- 歳末セールの一覧 /sale/（2026-12-11・tools/sale_page.py）----------
 # 対象＝YE_SKU_RATES の品で売れていない物。割引後の値段は YE_PRICE_TABLE（カート 63c と同じ額）。期間は BF_SALES の歳末セールと同じ。
-# 12/31 23:59 を過ぎると、トップへ移すだけのページになる（ページ内の日付判定＋ビルド）。
+# 1/11 23:59 を過ぎると、トップへ移すだけのページになる（ページ内の日付判定＋ビルド）。2026-12-22 初売りまで延長（前は 12/31）。
 import sale_page
 _ye = BF_SALES[-1]
 SALE_ITEMS = sale_page.collect(avail_live, YE_SKU_RATES, YE_PRICE_TABLE, is_sold, site_price)
 SALE_COUNT = sale_page.build(write, head, foot, SALE_ITEMS, lambda p: card_image(thumb_src(p)), lambda p: disp_name(p, 'ja'),
                              lambda p: brand_disp(p, 'ja'), esc, SHOP['name'], org_node, BASE, TODAY, _ye['from'], _ye['to'],
-                             'オンラインのご注文は、' + YE_SHIP_START + 'から順に発送します。')
+                             '<span class="shipwhen">オンラインのご注文は、決済確認後3日以内（定休日を除く）に発送します。</span>')   # 12/26〜1/6 は site_notice_js が SHIPWIN の文に差し替える
 print('[sale] /sale/ に並べた点数: %d' % SALE_COUNT)
 
 # ---------- 川越で古着屋を探している人向けの案内ページ（AI検索・検索エンジン対策 2026-10-06） ----------
@@ -3584,6 +3528,29 @@ if _ts['made'] or _ts['reused'] or _ts['failed']:
     print(f"[thumb] 一覧カード用WebP {_n}枚（新規{_ts['made']}・再利用{_ts['reused']}・失敗{_ts['failed']}）"
           f" / サムネ合計 {_ts['bytes_out']/1e6:.2f}MB（元の該当写真 {_ts['bytes_src']/1e6:.2f}MB → {_save/1e6:.2f}MB 軽量化）"
           f" / リモート画像はそのまま {_ts['remote']}参照")
+
+# ---------- 公開を取りやめた下書きの古い商品ページを消す（2026-12-23）----------
+# 下書き（release が draft/live）を published:false に戻した品は、上でページを作らない（hidden）。ところが、前の回に作った
+# 日本語・英語・足した言語のページが残り、購入ボタン・カートが出たままになっていた（K11234）。この回に作らなかった
+# その品番のページだけを消す（404 にする）。release が無い昔からの非公開の品（在庫見張りのテスト用など）のページは触らない。写真は消さない。
+def _remove_hidden_draft_pages():
+    gone = []
+    for _p in products:
+        if release(_p) != 'hidden' or _p.get('release') not in ('live', 'draft') or not _p.get('slug'):
+            continue
+        for _lang in LANGS:
+            _dir = os.path.join(ROOT, 'journal') if _lang == 'ja' else os.path.join(ROOT, _lang, 'journal')
+            _f = os.path.normpath(os.path.join(_dir, _p['slug'], 'index.html'))
+            if os.path.isfile(_f) and _f not in _WRITTEN:
+                os.remove(_f)
+                try:
+                    os.rmdir(os.path.dirname(_f))   # 空になったフォルダだけ消す（ほかのファイルがあれば残す）
+                except OSError:
+                    pass
+                gone.append(os.path.relpath(_f, ROOT))
+    if gone:
+        print(f'[hidden] 公開をやめた下書きの古い商品ページ {len(gone)} 枚を消しました: ' + ', '.join(gone))
+_remove_hidden_draft_pages()
 
 # ---------- 作り直されない古い商品ページのメニューの数（2026-11-23 外のレビュー③）----------
 # 商品データに無くなった品番のページ（SOLD 表示で残してあるもの）は、作り直しで書き直されないため、メニューの「すべての商品」「アウター」などの数が

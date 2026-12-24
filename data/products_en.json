@@ -4383,7 +4383,8 @@
   "product_name": "Paul Stuart Duffle Coat (Made in England, Navy)",
   "summary_text": "A long navy duffle coat by Paul Stuart, marked Made In England. It has a hood and metal toggles.",
   "summary_points": [
-   "Navy (plain) duffle coat, hooded, long length (brand: Paul Stuart)"
+   "Navy (plain) duffle coat, hooded, long length (brand: Paul Stuart)",
+   "Size: shoulder 57 / chest 67.5 / length 107 / sleeve 58 cm"
   ],
   "lead": "",
   "body_html": "<p>- Paul Stuart duffle coat<br>- Colour: navy (plain)</p><p>A duffle coat by Paul Stuart.</p><h2>Condition</h2><p>Please check the photos for the condition. If anything concerns you, ask us through the contact form.</p>",
@@ -4399,6 +4400,10 @@
    [
     "Colour",
     "Navy (plain)"
+   ],
+   [
+    "Size",
+    "Shoulder 57 cm, chest 67.5 cm, length 107 cm, sleeve 58 cm"
    ],
    [
     "Made in",

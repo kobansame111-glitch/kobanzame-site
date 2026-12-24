@@ -76,7 +76,7 @@ for f in ('build_site.py', 'site_extras.py'):
     src_text += open(os.path.join(HERE, f), encoding='utf-8').read().replace("\\'", "'")
 # コードの中で組み立てている文（そのままの形ではコードに無い）
 COMPOSED = (
-    'Domestic shipping included. Dispatched from our Kawagoe shop within 3 days of payment (closed Mondays). Returns: please email us within 3 days of the item arriving, and send it back by cash-on-delivery (collect) shipping only; returns sent any other way cannot be accepted. The refund is the item price minus our costs, such as the payment processing fee. If the item differs significantly from the description, or we sent the wrong item, we refund in full with no deductions.',
+    'Domestic shipping included. Dispatched from our Kawagoe shop within 3 days of payment (closed Mondays). As these are one-of-a-kind vintage items, we do not accept returns for change of mind. If the item differs significantly from the description or we sent the wrong item, email us within 4 days of arrival.',
     'Shown on each item page including tax. Online prices may differ from the price tags in the shop. We sell at the price shown on the item page at the time of your order.',
     'Workshops (booking soon) (English)',
     'Workshops (English)',   # 2026-12-12 予約の受付が始まった後のメニューの文字（WS_BOOKING が True のとき）

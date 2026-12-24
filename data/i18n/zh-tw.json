@@ -1,6 +1,7 @@
 {
  "_note": "英語の文 → 台湾の繁体字中国語の訳（機械の訳・ネイティブの確認はまだ）。見出し（左）は tools/build_site.py・tools/site_extras.py の英語の文と1字も変えない。",
  "strings": {
+  "When you buy on this site": "在本網站購買時",
   "<b>New arrivals every Wednesday</b>　Shipping included · Dispatched within 3 days of payment (closed Mondays)": "<b>每週三新品上架</b>　含運費 · 付款後 3 天內出貨（週一公休）",
   "Shop": "商品",
   "Blog": "部落格",
