@@ -1314,6 +1314,9 @@ footer.site a{color:var(--kinari)}
 .facts span.soldf{border-color:var(--sold);color:var(--sold)}
 .noen{font-size:12px;color:var(--usu);border-left:2px solid var(--kin);padding-left:10px;margin-top:12px}
 .buybox{margin-top:20px;display:grid;gap:10px}
+.buybox .btn.kin{min-height:62px;font-size:16px;letter-spacing:.14em}
+.assure-h{margin:6px 0 0;font-size:13px;font-weight:700}
+.buybox .btn.mercari-s{min-height:44px;border:0;text-decoration:underline;font-size:12px;letter-spacing:normal;color:var(--usu)}
 .usd{display:block;font-size:12.5px;color:var(--usu);font-weight:400;margin-top:2px}
 .price .usd{font-size:14px}
 .usdnote{font-size:11.5px;color:var(--usu);margin:2px 0 0}
@@ -2560,9 +2563,10 @@ for lang in LANGS:
         if sold or not buyable(p):
             buy_extra = f'<div class="ship">{wrap_ship(t["ship"])}</div>' if not sold else ''
         else:
-            assure = '<ul class="assure">' + ''.join(f'<li>{wrap_ship(esc(x))}</li>' for x in t['assure']) + '</ul>'   # 購入ボタンのすぐ下（発送の文言は 11/24〜12/3 に差し替わる）
+            _ah = 'このサイトで買うと' if lang == 'ja' else tr(lang, 'When you buy on this site')
+            assure = f'<p class="assure-h">{esc(_ah)}</p><ul class="assure">' + ''.join(f'<li>{wrap_ship(esc(x))}</li>' for x in t['assure']) + '</ul>'   # 購入ボタンのすぐ下（発送の文言は 11/24〜12/3 に差し替わる）
             if lang == 'ja' and p['links'].get('mercari'):
-                assure += f'<a class="btn ghost" href="{esc(p["links"]["mercari"])}" rel="noopener">{t["mercari_buy"]}</a>'
+                assure += f'<a class="btn ghost mercari-s" href="{esc(p["links"]["mercari"])}" rel="noopener">{t["mercari_buy"]}</a>'
             buy_extra = f'<a class="askig" href="{SHOP["instagram"]}" rel="noopener">{t["ask_ig"]}</a>'
             if lang != 'ja':   # 英語と足した言語：海外発送の見積の案内（送料は国ごとに見積・関税と輸入時の税はお客さま負担）
                 if NO_EXPORT_RE.search(' '.join(str(x) for x in (p.get('title', ''), p.get('product_name', ''), p.get('material', ''), json.dumps(p.get('spec', ''), ensure_ascii=False)))):
