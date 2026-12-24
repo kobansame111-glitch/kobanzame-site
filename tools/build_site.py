@@ -253,6 +253,7 @@ BF_STYLE = ('<style>'
   '.bfred{color:#b3261e!important}'   # 上の指定と同じ強さで後ろの display:block が勝ち、割引が無い期間にも空の札が出るのを防ぐ（Codex P3）
   '.bfnote{margin:0 0 12px;padding:10px 12px;border:1px solid #b3261e;border-radius:8px;font-size:13px;line-height:1.7;font-weight:600;color:#b3261e}'
   '.bfnote[hidden]{display:none}'
+  '.yeship-inline:not([hidden]){display:block;margin-top:4px}'
   '.bfcount{font-family:var(--roman,"Libre Caslon Text",serif);font-weight:700;font-size:clamp(20px,5.5vw,34px);letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--kin,#d4af37);margin-top:2px}'
   '.bfcount small{font-size:.5em;font-weight:600;letter-spacing:.12em;opacity:.85;margin-right:.5em;vertical-align:.2em}'
   '.bffw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}'
@@ -279,7 +280,7 @@ def bf_band(lang):
       # 注記の文は期間の種類で切り替える（data-k0＝一律のセール用・data-k1＝品番ごとのセール用）
       'var ns=document.querySelectorAll(".bfnote");function nt(){var t=Date.now(),a=null;for(var u=0;u<P.length;u++){if(t>=P[u].f&&t<P[u].t){a=P[u];break;}}'
         'var YF=' + str(_bf_ms(YE_SHIP_WIN['from'])) + ',YT=' + str(_bf_ms(YE_SHIP_WIN['to'])) + ';'
-        'for(var j=0;j<ns.length;j++){var e=ns[j];if(e.classList.contains("yeship")){e.hidden=!(t>=YF&&t<YT);continue;}var r=e.getAttribute("data-bfr")||"",k=a?a.k:0,sh=!!a&&(!k||r==="c"||+r>0),tx=e.getAttribute(k?"data-k1":"data-k0");'
+        'for(var j=0;j<ns.length;j++){var e=ns[j];if(e.classList.contains("yeship")){e.hidden=!(t>=YF&&t<YT);continue;}var r=e.getAttribute("data-bfr")||"",k=a?a.k:0,sh=!!a&&(!k||r==="c"||+r>0),tx=e.getAttribute(k?"data-k1":"data-k0");if(e.classList.contains("yeexact")&&k!==1)sh=false;'
           'if(sh&&tx!==null)e.textContent=tx.replace("{r}",r);e.hidden=!sh;}}'
       'if(ns.length){nt();setInterval(nt,30000);}'
       'if(!st)return;'
@@ -347,32 +348,54 @@ YE_NOTE = {
   'cart': {'ja': '歳末・初売りセール中は、対象商品が最大15%または30%OFF（品によって異なり、割引のない品もあります）。この合計は割引前です。割引後の金額は、お支払い画面（Square）に表示されます。',
            'en': 'Year-end sale: selected items are up to 15% or 30% off (varies by item; some items are not discounted). This total is before the discount; the discounted amount appears on the checkout screen (Square).'},
 }
-def bf_note(lang, kind, sku=''):
+def ye_exact_price(p):
+    """一覧 /sale/ と同じ表・対象判定を再利用する。値段変更・売切・原価下限で割引なし・草稿・旧決済リンクでは額を出さない。"""
+    if release(p) != 'live' or not buy_via_cart() or not buyable(p) or is_sold(p) or not ye_rate(p.get('sku')):
+        return None
+    import sale_page
+    items = sale_page.collect([p], YE_SKU_RATES, YE_PRICE_TABLE, is_sold, site_price, log=lambda _msg: None)
+    return items[0]['price'] if items else None
+
+def ye_exact_note(p, lang, amount):
+    if amount is None:
+        return ''
+    full = site_price(p)
+    tx = (f'セール価格（割引後）{money(amount, lang)} ／ 割引前表示価格 {money(full, lang)}（税込・送料込み）'
+          if lang == 'ja' else f'Sale price {money(amount, lang)} / price before discount {money(full, lang)} (tax and domestic shipping included)')
+    return f'<p class="bfnote yeexact" data-bfr="{ye_rate(p["sku"])}" data-k1="{esc(tx)}" hidden>{esc(tx)}</p>'
+
+def bf_note(lang, kind, sku='', exact=None):
     """購入ボタンの上・カートの合計の下に出す説明（割引が始まっている間だけ・bf_band の script が #hidden を外す）。
     data-k0＝一律のセール（BF）の文・data-k1＝品番ごとのセール（歳末）の文。data-bfr＝商品の率（カートは "c"）。"""
     if not BF_PERIODS:
         return ''
     bl = I18N.base_lang(lang)
     r = 'c' if kind == 'cart' else (ye_rate(sku) or '')
-    tx = YE_NOTE[kind][bl].replace('{r}', str(r))
-    return '<p class="bfnote"' + (f' data-bfr="{r}"' if r else '') + f' data-k1="{esc(YE_NOTE[kind][bl])}" hidden>' + esc(tx) + '</p>'
+    template = YE_NOTE[kind][bl]
+    if kind == 'pdp' and exact is not None:
+        template = (f'歳末・初売りセール：割引後は {money(exact, lang)}（1/11まで）。お支払い画面（Square）で金額をご確認ください。'
+                    if bl == 'ja' else f'Year-end sale price: {money(exact, lang)} (until Jan 11). Please confirm the amount on the checkout screen (Square).')
+    tx = template.replace('{r}', str(r))
+    return '<p class="bfnote"' + (f' data-bfr="{r}"' if r else '') + f' data-k1="{esc(template)}" hidden>' + esc(tx) + '</p>'
 
 # 2026-12-10 龍さん：年末年始は発送開始を 1/6 に。店は 12/28〜31 休み・年内の最終営業は 12/27（日）＝12/26 以降のご注文は 1/6 から順に発送（前の窓 11/24〜12/3 は終わった）
 SHIPWIN = {'from': '2026-12-26 00:00', 'to': '2027-01-06 00:00',
-           'ja': '12月26日以降のご注文は、1月6日から順に発送します',
-           'en': 'Orders placed on or after Dec 26 will be dispatched from Jan 6, in order.'}
+           'ja': '12月26日〜1月5日のご注文は、1月6日から順に発送します',
+           'en': 'Orders placed Dec 26–Jan 5 will be dispatched from Jan 6, in order.'}
 # 2026-12-10 年末の発送のお休み（龍さん決定）：12/28〜12/31 は発送なし。この間のご注文は年明けから順に発送。商品ページ・カートに出す。
 # 2026-12-23 発送案内の食い違いを直した：商品ページ・カートの年末の案内も SHIPWIN（12/26 0:00〜1/6 0:00・日本時間）と同じ期間・同じ文にした。
 # 12/25 までは通常の発送（決済確認後3日以内・定休日を除く）。12/28〜31 は店頭の休業で、発送の案内とは別。
-YE_SHIP_WIN = {'from': SHIPWIN['from'], 'to': SHIPWIN['to']}   # 出す期間＝SHIPWIN と同じ
+YE_SHIP_WIN = {'from': '2026-12-24 00:00', 'to': SHIPWIN['to']}   # 実際の発送切替はSHIPWINのまま、事前案内だけ12/24から
 def ye_ship_text(lang):
     bl = I18N.base_lang(lang)
     return SHIPWIN['en'] + '.' if bl == 'en' else SHIPWIN['ja'] + '。'
-def ye_ship_note(lang):
-    """商品ページ・カートに出す年末の発送のお休み（期間は YE_SHIP_WIN・日本時間。bf_band の script が #hidden を外す）。"""
+def ye_ship_note(lang, inline=False):
+    """商品・カート・特商法・セール一覧で同じ発送期間を事前に案内。実際の通常発送は12/25まで変更しない。"""
     if not BF_PERIODS:
         return ''
-    return '<p class="bfnote yeship" hidden>' + esc(ye_ship_text(lang)) + '</p>'
+    tag = 'span' if inline else 'p'
+    cls = 'bfnote yeship' + (' yeship-inline' if inline else '')
+    return f'<{tag} class="{cls}" hidden>{esc(ye_ship_text(lang))}</{tag}>'
 
 # ---------- お休みのお知らせ・発送の切り替え（2026-11-11 龍さん・日本時間で自動）----------
 # 店舗休業：11/25〜12/4（再開12/5）。お知らせと帯は 11/18 0:00〜12/5 0:00 に自動表示。
@@ -443,7 +466,7 @@ def wrap_ship(html):
             html = html.replace(ph, '<span class="shipwhen">' + ph + '</span>')
     return html
 SHIPTILE_HEADS = ('3日以内に発送', 'Ships in 3 days')
-SHIPTILE_TXT = {'ja': ('1/6から順に発送', '12/26以降のご注文'), 'en': ('Ships from Jan 6', 'Orders placed from Dec 26')}   # 2026-12-10 SHIPWIN（12/26〜1/6）に合わせた
+SHIPTILE_TXT = {'ja': ('1/6から順に発送', '12/26〜1/5のご注文'), 'en': ('Ships from Jan 6', 'Orders placed Dec 26–Jan 5')}   # 2026-12-10 SHIPWIN（12/26〜1/6）に合わせた
 def hol_band(lang):
     # 2026-11-28 告知の整理：お休み・発送の案内はトップの「お休みのお知らせ」の枠1か所にする（上の帯の2段目・お知らせ欄には出さない）
     return ''
@@ -2529,6 +2552,7 @@ for lang in LANGS:
         rk = cond_rank(p, lang)
         facts += (f'<span>{rk}</span>' if rk else '') + (f'<span>{t["width"].format(w=f"{w:g}")}</span>' if w is not None else '')
         paynote = ''
+        _ye_exact = ye_exact_price(p)
         if sold:
             buy, bar, bfn = f'<span class="soldout">{t["soldout"]}</span>', '', ''   # 2026-11-20 売れた商品の枝にも bfn（割引の注記）を作る（無いと NameError で組み立てが止まる）
         elif buyable(p):
@@ -2545,7 +2569,7 @@ for lang in LANGS:
             paynote = pay_note(lang)
             buy += cart_add_html(p, lang, name, price, path, imgs[0] if imgs else '')   # 2026-11-04 カートA（受付が動くまで hidden）
             bar = f'<div class="bar"><b>{money(price, lang)}{bf_pill(lang, p["sku"])}</b>{bar_btn}</div>'
-            bfn = bf_note(lang, 'pdp', p['sku'])   # 2026-11-20 購入ボタンの上に「割引はお支払い画面で反映」（割引が始まっている間だけ表示）
+            bfn = bf_note(lang, 'pdp', p['sku'], exact=_ye_exact)   # 2026-11-20 購入ボタンの上に「割引はお支払い画面で反映」（割引が始まっている間だけ表示）
         else:
             buy, bar, bfn = f'<span class="soldout">{t["prep"]}</span>', '', ''
         hold = '' if (sold or not HOLD_ENABLED) else f'''<button type="button" class="btn ghost" id="holdbtn" aria-expanded="false" aria-controls="holdbox">{t['hold_btn'].format(n=HOLD_DAYS)}</button>
@@ -2615,13 +2639,14 @@ for lang in LANGS:
       <div class="ttl">{esc(_h1sub)}</div>
       <div class="sku">ITEM NO. {esc(p['sku'])}</div>
       <div class="price">{money(price, lang)}<small>{t['tax_ship']}</small>{usd_span(price, lang)}{bf_pill(lang, p["sku"])}</div>
+      {ye_exact_note(p, lang, _ye_exact)}
       <p class="pnote">{PRICE_NOTE[lang]}</p>
       {USD_NOTE if lang == 'en' else ''}
       <div class="facts">{facts}</div>
       <dl class="pinfo">{''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in info_rows(p, lang))}</dl>
       {noen}
       <div class="buybox">
-        {bfn}{ye_ship_note(lang) if bfn else ''}
+        {bfn}{ye_ship_note(lang) if not sold else ''}
         {paynote}{buy}
         {assure}
         {hold}
@@ -2678,7 +2703,7 @@ LAW = [
     ('品切れの場合', '店頭・他の販路で先に売れた場合は、ご注文をお受けできないことがあります。その際はご連絡のうえ全額返金いたします。'),
     ('古物商許可', f"{SHOP['kobutsu']}（{SHOP['company']}）"),
 ]
-law_html = ''.join(f'<dt>{esc(k)}</dt><dd>{wrap_ship(esc(v)) if k == "引渡時期" else esc(v)}</dd>' for k, v in LAW)
+law_html = ''.join(f'<dt>{esc(k)}</dt><dd>{wrap_ship(esc(v)) + ye_ship_note("ja") if k == "引渡時期" else esc(v)}</dd>' for k, v in LAW)
 
 # 2026-11-07 お客様対応ボット 段1（kobanzame-brain の設計書 §4-1・11/6 龍さん 1A）：ボットが「答えてよい事実」を、サイトの文と同じ値から書き出す。
 # 画面は変えない。ボットはこのファイルと products.json だけを読む（サイトとボットの答えがずれないように）。人の名前・電話番号は入れない。
@@ -2730,7 +2755,7 @@ LAW_EN = [
     ('If an item is out of stock', 'If an item sells first in the shop or through another channel, we may be unable to accept your order. In that case we will contact you and give a full refund.'),
     ('Secondhand dealer licence', 'Saitama Prefectural Public Safety Commission No. 431080060786 (Plug Inc.)'),
 ]
-law_en_html = ''.join(f'<dt>{esc(k)}</dt><dd>{wrap_ship(esc(v)) if k == "Delivery timing" else esc(v)}</dd>' for k, v in LAW_EN)
+law_en_html = ''.join(f'<dt>{esc(k)}</dt><dd>{wrap_ship(esc(v)) + ye_ship_note("en") if k == "Delivery timing" else esc(v)}</dd>' for k, v in LAW_EN)
 write('/en/tokushoho/index.html', head('en', 'Specified Commercial Transactions Act notice | Kobanzame', 'English translation of the legal notice (Specified Commercial Transactions Act) for Kobanzame (Plug Inc.): seller, address, prices, payment, delivery, returns and exchanges, and secondhand dealer licence.', '/en/tokushoho/') + f'''
 <main class="wrap page lawtable"><h1>Specified Commercial Transactions Act notice</h1>
 <p class="lawnote" style="margin-bottom:20px">This is an English translation of our Japanese legal notice (<a href="/tokushoho/">/tokushoho/</a>, established September 30, 2026). If there is any difference, the Japanese version applies.</p>
@@ -2742,7 +2767,8 @@ write('/en/tokushoho/index.html', head('en', 'Specified Commercial Transactions 
 XT.ph['{manager}'] = dict(LAW_EN)['Operations manager']   # 責任者の名前は訳のファイルに書かない（公開リポジトリの決まり）。札にして、訳さずそのまま出す
 for _L in I18N.EXTRA_LANGS:
     _xpre = I18N.prefix(_L)
-    _law_x =''.join(f'<dt>{esc(tr(_L, k))}</dt><dd>{esc(tr(_L, v))}</dd>' for k, v in LAW_EN)
+    _law_ship = '<span class="shipwhen">' + esc(tr(_L, dict(LAW_EN)['Delivery timing'])) + '</span>' + ye_ship_note(_L)
+    _law_x = ''.join(f'<dt>{esc(tr(_L, k))}</dt><dd>{_law_ship if k == "Delivery timing" else esc(tr(_L, v))}</dd>' for k, v in LAW_EN)
     _law_note = tr(_L, 'This is a translation of our Japanese legal notice (<a href="/tokushoho/">/tokushoho/</a>, established September 30, 2026). If there is any difference, the Japanese version applies.')
     write(_xpre + '/tokushoho/index.html', head(_L, tr(_L, 'Specified Commercial Transactions Act notice | Kobanzame'), tr(_L, 'Translation of the legal notice (Specified Commercial Transactions Act) for Kobanzame (Plug Inc.): seller, address, prices, payment, delivery, returns and exchanges, and secondhand dealer licence.'), _xpre + '/tokushoho/') + f'''
 <main class="wrap page lawtable"><h1>{esc(tr(_L, 'Specified Commercial Transactions Act notice'))}</h1>
@@ -2776,7 +2802,7 @@ write('/en/legal/index.html', head('en', 'Legal notice & privacy | Kobanzame', '
   <p>This is an English summary. The official notices are the Japanese pages: <a href="/tokushoho/">特定商取引法に基づく表記</a> and <a href="/privacy/">プライバシーポリシー</a>.</p>
   <h2>Seller</h2><p>Plug Inc. (Kobanzame). Responsible: Ryu Shimazaki. {ADDR['en']}. Email: {SHOP['email']}. Phone number disclosed on request.</p>
   <h2>Prices and payment</h2><p>Prices are shown including tax and domestic shipping. {PRICE_NOTE['en']} {PRICE_AT_ORDER['en']} Payment by credit card through Square's checkout; the order is confirmed at payment.</p>
-  <h2>Delivery</h2><p><span class="shipwhen">Dispatched within 3 days of payment (excluding closed days)</span>. Online checkout ships within Japan; contact us before buying for overseas shipping. Overseas delivery can take 1–2 weeks (packing, export paperwork and customs). Import duties and taxes are not included and are paid by the recipient to the carrier on delivery.</p>
+  <h2>Delivery</h2><p><span class="shipwhen">Dispatched within 3 days of payment (excluding closed days)</span>. Online checkout ships within Japan; contact us before buying for overseas shipping. Overseas delivery can take 1–2 weeks (packing, export paperwork and customs). Import duties and taxes are not included and are paid by the recipient to the carrier on delivery.</p>{ye_ship_note('en')}
   <h2>Returns</h2><p>No returns for change of mind on one-of-a-kind vintage items. If the item differs significantly from the description or we sent the wrong item, email us within 4 days of arrival; we cover return shipping and refund or exchange.</p>
   <h2>Licence</h2><p>Licensed secondhand dealer: Saitama Prefectural Public Safety Commission No. 431080060786.</p>
   <h2>Privacy</h2><p>We collect only what an order or inquiry needs (name, contact, delivery address) and use it only for that purpose. Card details are processed by Square; we never receive or store card numbers. We do not share personal data without consent except as required by law or for delivery.{_PRIV_BOT_EN}</p>
@@ -2893,7 +2919,7 @@ _ye = BF_SALES[-1]
 SALE_ITEMS = sale_page.collect(avail_live, YE_SKU_RATES, YE_PRICE_TABLE, is_sold, site_price)
 SALE_COUNT = sale_page.build(write, head, foot, SALE_ITEMS, lambda p: card_image(thumb_src(p)), lambda p: disp_name(p, 'ja'),
                              lambda p: brand_disp(p, 'ja'), esc, SHOP['name'], org_node, BASE, TODAY, _ye['from'], _ye['to'],
-                             '<span class="shipwhen">オンラインのご注文は、決済確認後3日以内（定休日を除く）に発送します。</span>')   # 12/26〜1/6 は site_notice_js が SHIPWIN の文に差し替える
+                             '<span class="shipwhen">オンラインのご注文は、決済確認後3日以内（定休日を除く）に発送します。</span>' + ye_ship_note('ja', inline=True))   # 12/26〜1/6 は site_notice_js が SHIPWIN の文に差し替える
 print('[sale] /sale/ に並べた点数: %d' % SALE_COUNT)
 
 # ---------- 川越で古着屋を探している人向けの案内ページ（AI検索・検索エンジン対策 2026-10-06） ----------
