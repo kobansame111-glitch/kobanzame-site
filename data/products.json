@@ -16753,7 +16753,7 @@
   "title": "NC FIRE JEANS リメイクデニム 2way ショルダートートバッグ",
   "product_name": "NC FIRE JEANS リメイクデニム 2way ショルダートートバッグ",
   "brand": "NC FIRE JEANS",
-  "category": "パンツ／デニム",
+  "category": "小物／バッグ",
   "material": "",
   "published_date": "2026-12-16",
   "prices": {
@@ -16811,8 +16811,8 @@
    ]
   ],
   "sku_confidence": "確定",
-  "genre": "bottoms",
-  "genre_by": "auto-category-2026-12-16",
+  "genre": "other",
+  "genre_by": "manual-category-correction-2026-12-25",
   "draft_meta": {
    "made_by": "67_draft_maker_v1",
    "version": "v2.2",
@@ -16871,7 +16871,7 @@
   "title": "「BIG JEANS」 2000年代頃 リメイクデニムショルダートートバッグ",
   "product_name": "「BIG JEANS」 2000年代頃 リメイクデニムショルダートートバッグ",
   "brand": "「BIG JEANS」",
-  "category": "パンツ／デニム",
+  "category": "小物／バッグ",
   "material": "",
   "published_date": "2026-12-16",
   "prices": {
@@ -16927,8 +16927,8 @@
    ]
   ],
   "sku_confidence": "確定",
-  "genre": "bottoms",
-  "genre_by": "auto-category-2026-12-16",
+  "genre": "other",
+  "genre_by": "manual-category-correction-2026-12-25",
   "draft_meta": {
    "made_by": "67_draft_maker_v1",
    "version": "v2.2",
