@@ -121,7 +121,25 @@ check('K11175・K11176 の表示の率も30', [_g['ye_rate']('K11175'), _g['ye_r
 _sw = re.search(r"SHIPWIN = \{'from': '([^']+)', 'to': '([^']+)'", _bs)
 _in = lambda t: sp.jst_ms(_sw.group(1)) <= sp.jst_ms(t) < sp.jst_ms(_sw.group(2))
 check('SHIPWIN の期間は 12/26 0:00〜1/6 0:00', [_sw.group(1), _sw.group(2)], ['2026-12-26 00:00', '2027-01-06 00:00'])
-check('年末の案内（商品ページ・カート）も SHIPWIN と同じ期間', 'YE_SHIP_WIN = {\'from\': SHIPWIN[\'from\'], \'to\': SHIPWIN[\'to\']}' in _bs, True)
+check('年末の案内は12/24から事前表示、実発送切替は12/26のまま', "YE_SHIP_WIN = {'from': '2026-12-24 00:00', 'to': SHIPWIN['to']}" in _bs, True)
+# 事前告知との併記は発送文に「12/25までの注文」を付け、実発送切替は SHIPWIN。
+_ship_env = {}
+exec(re.search(r'_SHIP_PHRASES = \[.*?\n\]', _bs, re.S).group(0), _ship_env)
+exec(re.search(r'def wrap_ship\(html\):.*?\n    return html\n', _bs, re.S).group(0), _ship_env)
+_examples = [
+    '決済後3日以内に発送／売り切れ時は全額返金',
+    'Ships within 3 days · full refund if sold',
+    'จัดส่งภายใน 3 วัน · คืนเงินเต็มจำนวนหากสินค้าขายไปแล้ว',
+    '3 天內出貨 · 若已售出則全額退款',
+    'จัดส่งภายใน 3 วันหลังชำระเงิน (หยุดวันจันทร์)',
+    '付款後 3 天內出貨（週一公休）',
+    'จัดส่งจากร้านที่คาวาโกเอะภายใน 3 วันหลังชำระเงิน (หยุดวันจันทร์)',
+    '付款後 3 天內由川越店鋪出貨（週一公休）',
+]
+check('日英タイ繁中の通常発送文だけ .shipwhen にする（返金文は残す）',
+      [x.count('class="shipwhen"') for x in map(_ship_env['wrap_ship'], _examples)], [1] * len(_examples))
+check('事前期間だけ通常文に対象日を付け、終了時は元の表示に戻るJS',
+      all(x in _bs for x in ['t>=c.pf&&t<c.sf?1:0', 'c.pre+x.text', 'x.e.innerHTML=x.html', 'setInterval(ship,30000)']), True)
 check('境界：12/25 23:59・12/26 0:00・1/1・1/5 23:59・1/6 0:00・1/11 12:00 が期間内か',
       [_in(t) for t in ('2026-12-25 23:59', '2026-12-26 00:00', '2027-01-01 12:00', '2027-01-05 23:59', '2027-01-06 00:00', '2027-01-11 12:00')],
       [False, True, True, True, False, False])
