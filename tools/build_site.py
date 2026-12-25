@@ -381,14 +381,15 @@ def bf_note(lang, kind, sku='', exact=None):
 # 2026-12-10 龍さん：年末年始は発送開始を 1/6 に。店は 12/28〜31 休み・年内の最終営業は 12/27（日）＝12/26 以降のご注文は 1/6 から順に発送（前の窓 11/24〜12/3 は終わった）
 SHIPWIN = {'from': '2026-12-26 00:00', 'to': '2027-01-06 00:00',
            'ja': '12月26日〜1月5日のご注文は、1月6日から順に発送します',
-           'en': 'Orders placed Dec 26–Jan 5 will be dispatched from Jan 6, in order.'}
+           'en': 'Orders placed Dec 26–Jan 5 will be dispatched from Jan 6, in order.',
+           'th': 'คำสั่งซื้อระหว่างวันที่ 26 ธ.ค.–5 ม.ค. จะทยอยจัดส่งตามลำดับตั้งแต่วันที่ 6 ม.ค.',
+           'zh-tw': '12月26日至1月5日的訂單，將自1月6日起依序出貨'}
 # 2026-12-10 年末の発送のお休み（龍さん決定）：12/28〜12/31 は発送なし。この間のご注文は年明けから順に発送。商品ページ・カートに出す。
 # 2026-12-23 発送案内の食い違いを直した：商品ページ・カートの年末の案内も SHIPWIN（12/26 0:00〜1/6 0:00・日本時間）と同じ期間・同じ文にした。
 # 12/25 までは通常の発送（決済確認後3日以内・定休日を除く）。12/28〜31 は店頭の休業で、発送の案内とは別。
 YE_SHIP_WIN = {'from': '2026-12-24 00:00', 'to': SHIPWIN['to']}   # 実際の発送切替はSHIPWINのまま、事前案内だけ12/24から
 def ye_ship_text(lang):
-    bl = I18N.base_lang(lang)
-    return SHIPWIN['en'] + '.' if bl == 'en' else SHIPWIN['ja'] + '。'
+    return SHIPWIN[lang] + ('。' if lang in ('ja', 'zh-tw') else '.' if lang == 'en' else '')
 def ye_ship_note(lang, inline=False):
     """商品・カート・特商法・セール一覧で同じ発送期間を事前に案内。実際の通常発送は12/25まで変更しない。"""
     if not BF_PERIODS:
@@ -458,6 +459,11 @@ _SHIP_PHRASES = [
   '決済確認後3日以内（定休日を除く）に川越の店舗から発送します',
   # 2026-12-04：英語の特定商取引法ページ（/en/tokushoho/）の「引渡時期」も休業中に差し替わるように足した
   'Dispatched within 3 days of payment (excluding closed days)',
+  # 足した言語は辞書で訳した後に wrap_ship を通るため、実際に表示する文言も囲む。
+  'จัดส่งภายใน 3 วันหลังชำระเงิน (หยุดวันจันทร์)', 'จัดส่งจากร้านที่คาวาโกเอะภายใน 3 วันหลังชำระเงิน (หยุดวันจันทร์)',
+  'ร้านจัดส่งภายใน 3 วันหลังชำระเงิน (ไม่นับวันหยุดของร้าน)', 'จัดส่งภายใน 3 วัน',
+  '付款後 3 天內出貨（週一公休）', '付款後 3 天內由川越店鋪出貨（週一公休）',
+  '付款後 3 天內出貨（公休日除外）', '3 天內出貨',
 ]
 def wrap_ship(html):
     """発送の時期の文言を .shipwhen で包む（発送期間中だけJSが差し替える）。長い語句から先に処理。"""
@@ -465,8 +471,11 @@ def wrap_ship(html):
         if ph in html and 'shipwhen' not in html.split(ph)[0][-40:]:
             html = html.replace(ph, '<span class="shipwhen">' + ph + '</span>')
     return html
-SHIPTILE_HEADS = ('3日以内に発送', 'Ships in 3 days')
-SHIPTILE_TXT = {'ja': ('1/6から順に発送', '12/26〜1/5のご注文'), 'en': ('Ships from Jan 6', 'Orders placed Dec 26–Jan 5')}   # 2026-12-10 SHIPWIN（12/26〜1/6）に合わせた
+SHIPTILE_HEADS = ('3日以内に発送', 'Ships in 3 days', 'จัดส่งภายใน 3 วัน', '3 天內出貨')
+SHIPTILE_TXT = {'ja': ('1/6から順に発送', '12/26〜1/5のご注文'), 'en': ('Ships from Jan 6', 'Orders placed Dec 26–Jan 5'),
+                'th': ('ทยอยจัดส่งตั้งแต่ 6 ม.ค.', 'คำสั่งซื้อ 26 ธ.ค.–5 ม.ค.'), 'zh-tw': ('1月6日起依序出貨', '12月26日至1月5日的訂單')}
+SHIP_PRE_TXT = {'ja': '12月25日までのご注文：', 'en': 'Orders through Dec 25: ',
+                'th': 'คำสั่งซื้อถึงวันที่ 25 ธ.ค.: ', 'zh-tw': '截至12月25日的訂單：'}
 def hol_band(lang):
     # 2026-11-28 告知の整理：お休み・発送の案内はトップの「お休みのお知らせ」の枠1か所にする（上の帯の2段目・お知らせ欄には出さない）
     return ''
@@ -474,14 +483,33 @@ def hol_band(lang):
 def hol_notice(lang):
     ttl = 'お休みのお知らせ' if lang == 'ja' else 'Shop closure'
     return '<div class="holnotice" id="holnotice" hidden><b>' + ttl + '</b>' + esc(HOLIDAY['full_' + I18N.base_lang(lang)]) + '</div>'
+# 事前案内中は通常発送の対象（12/25まで）を明記し、実発送期間のみ1/6発送へ切り替える。
+# 開いたまま日付をまたいでも更新し、期間終了時は元の文・wbr等を戻す。
+_SHIP_NOTICE_JS = '''(function(c){
+function go(){
+ var n=Date.now();
+ if(n>=c.hf&&n<c.ht){["holband","holnotice"].forEach(function(id){var e=document.getElementById(id);if(e)e.hidden=false;});}
+ var ps=Array.from(document.querySelectorAll(".shipwhen")).map(function(e){return {e:e,html:e.innerHTML,text:e.textContent};});
+ var ts=Array.from(document.querySelectorAll(".shiptile")).map(function(e){var b=e.querySelector("b"),p=e.querySelector("span");return {b:b,p:p,bhtml:b&&b.innerHTML,phtml:p&&p.innerHTML,btext:b&&b.textContent};});
+ var last=0;
+ function ship(){
+  var t=Date.now(),st=t>=c.sf&&t<c.st?2:t>=c.pf&&t<c.sf?1:0;
+  if(st===last)return;
+  ps.forEach(function(x){if(st===0)x.e.innerHTML=x.html;else x.e.textContent=st===2?c.actual:c.pre+x.text;});
+  ts.forEach(function(x){
+   if(x.b){if(st===0)x.b.innerHTML=x.bhtml;else x.b.textContent=st===2?c.tile[0]:c.pre+x.btext;}
+   if(x.p){if(st===2)x.p.textContent=c.tile[1];else if(last===2)x.p.innerHTML=x.phtml;}
+  });
+  last=st;
+ }
+ ship();if(ps.length||ts.length)setInterval(ship,30000);
+}
+if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go);
+})(__SHIP_CONF__);'''
 def site_notice_js(lang):
-    lang = I18N.base_lang(lang)   # 足した言語は、休業・発送の切り替えの文をまだ用意していないので英語の文
-    salt = json.dumps(SHIPWIN[lang], ensure_ascii=False)
-    return (HOL_STYLE + '<script>(function(){function go(){var n=Date.now();'
-            'if(n>=' + str(_HOL_F) + '&&n<' + str(_HOL_T) + '){["holband","holnotice"].forEach(function(id){var e=document.getElementById(id);if(e)e.hidden=false;});}'
-            'if(n>=' + str(_SHIP_F) + '&&n<' + str(_SHIP_T) + '){var ps=document.querySelectorAll(".shipwhen");for(var i=0;i<ps.length;i++){ps[i].textContent=' + salt + ';}'
-            'var ts=document.querySelectorAll(".shiptile");for(var k=0;k<ts.length;k++){var tb=ts[k].querySelector("b"),tp=ts[k].querySelector("span");if(tb)tb.textContent=' + json.dumps(SHIPTILE_TXT[lang][0], ensure_ascii=False) + ';if(tp)tp.textContent=' + json.dumps(SHIPTILE_TXT[lang][1], ensure_ascii=False) + ';}}'
-            '}if(document.readyState!=="loading"){go();}else{document.addEventListener("DOMContentLoaded",go);}})();</script>')
+    cfg = {'hf': _HOL_F, 'ht': _HOL_T, 'pf': _bf_ms(YE_SHIP_WIN['from']), 'sf': _SHIP_F, 'st': _SHIP_T,
+           'actual': SHIPWIN[lang], 'pre': SHIP_PRE_TXT[lang], 'tile': SHIPTILE_TXT[lang]}
+    return HOL_STYLE + '<script>' + _SHIP_NOTICE_JS.replace('__SHIP_CONF__', json.dumps(cfg, ensure_ascii=False)) + '</script>'
 
 # ---------- 文言（日本語／英語） ----------
 T = {
