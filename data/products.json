@@ -16994,7 +16994,9 @@
    "mercari": 96800
   },
   "price_rule": "店頭（Square登録価格）を正。メルカリ＝値札の税込額（2026-10-10決定）。自動下書き 2026-12-18",
-  "links": {},
+  "links": {
+   "mercari": "https://jp.mercari.com/shops/product/2JbPYFS5AGgBEJVQorebah"
+  },
   "images": [
    "/assets/products/k10961/01.jpg",
    "/assets/products/k10961/02.jpg",
