@@ -176,7 +176,7 @@ BF_SALES = [
     # カートの割引（63c の QC_YE_RATES）と同じ表・同じ日付。100円単位の切り上げと原価の下限で率が少し小さくなる品があるので「最大」と書く（景表法・BFと同じ）。
     # 2026-12-22 セールの係（定期タスク・龍さん 12/14 12:05 の任せ＋セールの決まり v2）：初売りは歳末の続き＝同じ品番・同じ率のまま 2027-01-11 23:59 まで延ばした（終わり＝1/12 0:00）。
     {'from': '2026-12-12 00:00', 'to': '2027-01-12 00:00', 'tease_from': '2026-12-11 00:00', 'by_sku': True,
-     'ja': 'YEAR END SALE｜対象商品が最大30%OFF（1/11まで・初売りも続けます）', 'en': 'YEAR END SALE | Up to 30% off selected items (until Jan 11)',
+     'ja': 'YEAR END SALE｜対象品が最大30%OFF（1/11まで・初売りも） セール品を見る →', 'en': 'YEAR END SALE | Up to 30% off selected items (until Jan 11)',
      'hero_ja': 'YEAR END SALE ｜ 対象商品が最大30%OFF（1月11日まで）', 'hero_en': 'YEAR END SALE — up to 30% off selected items (until Jan 11)',
      'pill_ja': '歳末・初売りセール 最大{r}%OFF', 'pill_en': 'Year-end sale: up to {r}% off',
      'tease_ja': 'YEAR END SALE｜12/12（土）から 対象商品が最大30%OFF', 'tease_en': 'YEAR END SALE | From Dec 12: up to 30% off selected items',
@@ -312,7 +312,7 @@ def bf_band(lang):
         'tk();iv=setInterval(tk,1000);}'
     )
     # 2026-12-11 日本語の帯は /sale/（セール品の一覧）へのリンクにする（英語のページには /sale/ が無いので今までどおり）
-    band_el = ('<a class="bfband" id="bfband" role="status" href="/sale/" hidden></a>' if I18N.base_lang(lang) == 'ja'
+    band_el = ('<a class="bfband" id="bfband" aria-live="polite" href="/sale/" hidden></a>' if I18N.base_lang(lang) == 'ja'
                else '<div class="bfband" id="bfband" role="status" hidden></div>')
     return (BF_STYLE + band_el +
             '<script>(function(){function go(){' + js + '}'
