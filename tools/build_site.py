@@ -3339,6 +3339,8 @@ SEISAN = {
   ],
 }
 _s = SEISAN
+_s_mail_body = '委託精算の利用可否を確認したいです。\r\n1. レジ・売上システム（分かる範囲）：\r\n2. 作家さん・持ち主の人数（目安）：\r\n3. 今の精算で困っている作業：\r\n※最初は実データや添付ファイル不要です。'
+_s_mailto = 'mailto:' + AUTO_MAIL + '?subject=' + urllib.parse.quote('委託精算の導入可否について') + '&body=' + urllib.parse.quote(_s_mail_body)
 _s_ld = {'@context': 'https://schema.org', '@graph': [org_node(),
     {'@type': 'FAQPage', '@id': BASE + _s['path'] + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in _s['faq']]},
     {'@type': 'WebPage', '@id': BASE + _s['path'] + '#page', 'url': BASE + _s['path'], 'name': _s['title'], 'inLanguage': 'ja', 'dateModified': TODAY}]}
@@ -3393,6 +3395,7 @@ write(_s['path'] + 'index.html', head('ja', _s['title'], _s['desc'], _s['path'],
     <a class="sp-cta-sub" href="{SUPPORT_LINE}" rel="noopener">{esc(_s['cta_line'])}</a>
     <p class="sp-ctasub">{esc(_s['cta_sub'])}</p>
     <p class="sp-ctafit">{esc(_s['cta_fit'])}</p>
+    <p class="sp-ctafit">LINEを使わない方は <a href="{html.escape(_s_mailto, quote=True)}">メールで利用可否を聞く</a>。最初は実データ・添付不要です。</p>
   </section>
   <section class="sp-sec sp-cando">{_s_cando}</section>
   <section class="sp-sec">
