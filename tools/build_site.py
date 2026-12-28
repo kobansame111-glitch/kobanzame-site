@@ -437,6 +437,18 @@ NEWS_AUTO = [
      'link': '/sale/', 'text': 'YEAR END SALE を初売りまで延長します：対象商品が最大30%OFF（品によって15%または30%）のまま、オンラインストアは1月11日（月・祝）まで。店頭は12月27日（日）まで、年明けは1月1日（金・元日）の初売りから1月11日（月・祝）まで。1月1日（金）から3日（日）までは、店頭は10時開店です。オンラインはクーポン不要で、割引後の金額はお支払い画面に出ます。12月26日〜1月5日のオンラインのご注文は、1月6日から順に発送します。'},
 ]
 NEWS = sorted(NEWS + [n for n in NEWS_AUTO if not n['until'] or n['until'] >= TODAY], key=lambda n: (n['date'], int(n['id'][1:])), reverse=True)
+# 初売りの新着掲載は、既存セール・配送の案内と別にする（店頭とオンラインの開始日は別）。
+NEW_YEAR_NOTICE = {
+    'from': '2026-12-28', 'until': '2027-01-03',
+    'ja': ('初売りのお知らせ', '店頭は1月1日（金）〜3日（日）まで10時開店です。初売り新着商品のオンライン掲載は1月2日（土）午前10時（日本時間）から予定しています。現物の確認と公開条件が整った商品から順次掲載します。'),
+    'en': ('New Year arrivals', 'Our physical shop opens at 10:00 a.m. on January 1–3. New Year arrivals are scheduled to go online from 10:00 a.m. JST on Saturday, January 2, as items are checked and cleared for publication.'),
+}
+def new_year_notice(lang):
+    n = NEW_YEAR_NOTICE
+    if lang not in ('ja', 'en') or not (n['from'] <= TODAY <= n['until']):
+        return ''
+    title, body = n[lang]
+    return f'<div class="holnotice" data-from="{n["from"]}" data-until="{n["until"]}" lang="{lang}"><b>{html.escape(title)}</b>{html.escape(body)}</div>'
 HOL_STYLE = ('<style>'
   '.holband{background:#3b4a73;color:#fff;text-align:center;font-size:13px;letter-spacing:.02em;padding:7px 12px;line-height:1.5}'
   # 2026-11-22 トップの大きな黒い四角の正体＝このお知らせの枠。背景に文字色（--kinari＝ほぼ黒）を使っていて、文字も同じ色のため中身が見えない黒い箱になっていた。背景を薄い色（--susu）に、文字を --kinari にして読めるようにする
@@ -2379,6 +2391,7 @@ for lang in LANGS:
 <main>
   {bf_hero(lang)}
   {hol_notice(lang)}
+  {new_year_notice(lang)}
   {newtop_html(lang)}
   {opn_top_html(lang)}
   <section class="tiles" aria-label="{'カテゴリ' if lang == 'ja' else tr(lang, 'Categories')}">
@@ -3440,6 +3453,7 @@ for lang in ('ja', 'en'):
 <main class="wrap news">
   <div class="crumb"><a href="{P}/">HOME</a><span>／</span><span>NEWS</span></div>
   <div class="sec-head"><h1 id="news-h">News<small>{'お知らせ' if lang == 'ja' else 'Shop news'}</small></h1></div>
+  {new_year_notice(lang)}
   {note}
   {body}
 </main>
