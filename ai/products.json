@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "shop": "古着屋 小判鮫（KOBANZAME）",
  "site": "https://kobanzame-kawagoe.com/",
  "currency": "JPY",
  "note": "小判鮫（古着屋・埼玉県川越市）の公開中の商品の一覧です。商品はすべて一点ものです。\"availability\" が \"sold\" の品（status_label が SOLD）は売れていて買えません。価格は税込・送料込み（国内）の日本円です。",
  "count": 145,
- "in_stock_count": 100,
+ "in_stock_count": 99,
  "items": [
   {
    "sku": "K10961",
@@ -642,32 +642,6 @@
     "https://kobanzame-kawagoe.com/assets/products/k11619/12.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11619/13.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11619/14.jpg"
-   ]
-  },
-  {
-   "sku": "K11620",
-   "name": "1990年代頃 POLO SPORT RALPH LAUREN 長袖ポロシャツ",
-   "brand": "POLO SPORT RALPH LAUREN",
-   "size": "身幅55cm",
-   "price_jpy_tax_incl": 7480,
-   "availability": "in_stock",
-   "status_label": "在庫あり（1点）",
-   "url": "https://kobanzame-kawagoe.com/journal/k11620-polo-sport-ralph-lauren/",
-   "images": [
-    "https://kobanzame-kawagoe.com/assets/products/k11620/v2_front.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11620/14.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11620/02.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11620/03.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11620/04.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11620/05.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11620/06.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11620/07.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11620/08.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11620/09.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11620/10.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11620/11.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11620/12.jpg",
-    "https://kobanzame-kawagoe.com/assets/products/k11620/13.jpg"
    ]
   },
   {
@@ -2506,6 +2480,32 @@
     "https://kobanzame-kawagoe.com/assets/products/k11567/15.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11567/16.jpg",
     "https://kobanzame-kawagoe.com/assets/products/k11567/17.jpg"
+   ]
+  },
+  {
+   "sku": "K11620",
+   "name": "1990年代頃 POLO SPORT RALPH LAUREN 長袖ポロシャツ",
+   "brand": "POLO SPORT RALPH LAUREN",
+   "size": "身幅55cm",
+   "price_jpy_tax_incl": 7480,
+   "availability": "sold",
+   "status_label": "SOLD",
+   "url": "https://kobanzame-kawagoe.com/journal/k11620-polo-sport-ralph-lauren/",
+   "images": [
+    "https://kobanzame-kawagoe.com/assets/products/k11620/v2_front.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11620/14.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11620/02.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11620/03.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11620/04.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11620/05.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11620/06.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11620/07.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11620/08.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11620/09.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11620/10.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11620/11.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11620/12.jpg",
+    "https://kobanzame-kawagoe.com/assets/products/k11620/13.jpg"
    ]
   },
   {
