@@ -2456,7 +2456,7 @@ for lang in LANGS:
         <h1 class="hero-h1">{t['hero_h1']}</h1>
         <p>{t['hero_p']}</p>
         <a class="btn" href="#list">{t['hero_btn']}</a>
-        <p class="hero-guide"><a href="{P}/guide/">{'はじめての方へ：川越で古着屋を探している方へ' if lang == 'ja' else 'First time in Kawagoe? Our shop guide'}</a></p>
+        <p class="hero-guide"><a href="{'/en' if I18N.is_extra(lang) else P}/guide/">{'はじめての方へ：川越で古着屋を探している方へ' if lang == 'ja' else esc(tr(lang, 'Kawagoe vintage guide (English)')) if I18N.is_extra(lang) else 'First time in Kawagoe? Our shop guide'}</a></p>
       </div>
     </div>
   </section>{HERO_SLIDE_JS}
