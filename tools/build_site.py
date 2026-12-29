@@ -2223,7 +2223,15 @@ def opn_html(p, lang):
 def pfaq_html(p, lang):
     own = [((f.get('q_en') or f['q']) if lang != 'ja' else f['q'], (f.get('a_en') or f['a']) if lang != 'ja' else f['a']) for f in PFAQ.get(p['sku'], [])]   # 足した言語は英語の Q&A（訳はまだ無い）
     items = own + COMMON_FAQ[lang]
-    body = ''.join(f'<dt>{esc(q)}</dt><dd>{wrap_ship(esc(a))}</dd>' for q, a in items)
+    def answer(a, i):
+        if i == len(items) - 1 and lang == 'ja':
+            return (f'<a href="mailto:{esc(SHOP["email"])}">メール</a>でのお問い合わせをお待ちしております。'
+                    f'<a href="{esc(SHOP["instagram"])}" rel="noopener">InstagramのDM</a>からもご連絡いただけます。')
+        if i == len(items) - 1 and lang == 'en':
+            return (f'Please contact us by <a href="mailto:{esc(SHOP["email"])}">email</a>. '
+                    f'You can also send us an <a href="{esc(SHOP["instagram"])}" rel="noopener">Instagram DM</a>.')
+        return wrap_ship(esc(a))
+    body = ''.join(f'<dt>{esc(q)}</dt><dd>{answer(a, i)}</dd>' for i, (q, a) in enumerate(items))
     return f'<details{" open" if own else ""}><summary>{"よくある質問" if lang == "ja" else tr(lang, "Questions")}</summary><dl class="pfaq">{body}</dl></details>'
 
 import arrival_notice
