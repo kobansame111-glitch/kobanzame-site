@@ -44,6 +44,18 @@ ROOT = _site_var('ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__fi
 BASE = _site_var('BASE') or 'https://kobanzame-kawagoe.com'
 TODAY = _site_var('TODAY') or os.environ.get('SITE_TODAY') or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d')
 
+# 単独ビルド時も構造化公開日の形式・上限を確認する（表示・公開判定とは別）。
+def known_blog_date(value):
+    site_check = _site_var('known_past_date')
+    if callable(site_check):
+        return site_check(value)
+    if not isinstance(value, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
+        return None
+    try:
+        return value if datetime.date.fromisoformat(value) <= datetime.date.fromisoformat(TODAY) else None
+    except ValueError:
+        return None
+
 BLOG_DIR = os.path.join(ROOT, 'data/blog/posts')
 BLOG_ASSETS = '/assets/blog'   # URL上のパス
 
@@ -404,11 +416,11 @@ def build_post(p):
             {
                 '@type': 'BlogPosting',
                 'headline': title,
-                'datePublished': date,
+                **({'datePublished': date} if known_blog_date(date) else {}),
                 '@id': f'{BASE}/blog/{slug}/#article',
                 'author': {'@type': 'Organization', '@id': f'{BASE}/#store', 'name': _site_var('SHOP', {}).get('name', '古着屋 小判鮫 KOBANZAME')},
                 'publisher': {'@id': f'{BASE}/#store'},
-                'dateModified': date, 'inLanguage': 'ja',
+                **_site_var('verified_modified_fields', lambda *a: {})(f'/blog/{slug}/', 'article', date), 'inLanguage': 'ja',
                 'isPartOf': {'@type': 'Blog', '@id': f'{BASE}/blog/#blog'},
                 **({'about': {'@id': f'{BASE}/journal/{slug}/#product'}} if slug in _products() else {}),
                 'description': desc,
@@ -544,7 +556,7 @@ def build_index(posts, cat=None):
         crumb = '<a href="/">HOME</a><span>／</span><span>ブログ</span>'
     blog_ld = {'@context': 'https://schema.org', '@graph': [try_org_node(), {
         '@type': 'Blog', '@id': f'{BASE}{path}#blog', 'name': '小判鮫ブログ', 'url': f'{BASE}{path}', 'inLanguage': 'ja', 'publisher': {'@id': f'{BASE}/#store'},
-        'blogPost': [{'@type': 'BlogPosting', '@id': f'{BASE}/blog/{p["slug"]}/#article', 'headline': p['title'], 'url': f'{BASE}/blog/{p["slug"]}/', 'datePublished': p['date']} for p in visible]}]}
+        'blogPost': [{'@type': 'BlogPosting', '@id': f'{BASE}/blog/{p["slug"]}/#article', 'headline': p['title'], 'url': f'{BASE}/blog/{p["slug"]}/', **({'datePublished': p['date']} if known_blog_date(p['date']) else {})} for p in visible]}]}
     page_html = try_head('ja', page_title, page_desc, path, extra_ld=blog_ld)
     page_html += f'''<main class="blog-main">
   <div class="crumb">{crumb}</div>
