@@ -2419,7 +2419,8 @@ for lang in LANGS:
     # 2026-11-20 「3日以内に発送」の欄は、11/24〜12/3 だけ「12/3から順に発送」に差し替える（site_notice_js が .shiptile の b・span を書き換える）
     trust = ''.join((f'<div class="shiptile"><b>{h}</b><span>{s.format(gm=SHOP["gmaps"])}</span></div>' if h in SHIPTILE_HEADS
                      else f'<div><b>{h}</b><span>{s.format(gm=SHOP["gmaps"])}</span></div>') for h, s in t['trust'])
-    store_dl = ''.join(f'<dt>{k}</dt><dd>{ADDR[lang] + " ・ <a href=" + chr(34) + SHOP["gmaps"] + chr(34) + " rel=" + chr(34) + "noopener" + chr(34) + ">" + t["gm"] + "</a>" if v is None else v}</dd>' for k, v in t['store_dl'])
+    mail_link = f'<a href="mailto:{esc(SHOP["email"])}">{esc(SHOP["email"])}</a>'
+    store_dl = ''.join(f'<dt>{k}</dt><dd>{ADDR[lang] + " ・ <a href=" + chr(34) + SHOP["gmaps"] + chr(34) + " rel=" + chr(34) + "noopener" + chr(34) + ">" + t["gm"] + "</a>" if v is None else mail_link if v == SHOP["email"] else v}</dd>' for k, v in t['store_dl'])
     hero_alt = '小判鮫の店内（川越・元町の古民家）' if lang == 'ja' else tr(lang, 'Inside Kobanzame, an old wooden house in Kawagoe')
     # お知らせ欄（日本語のトップだけ・お知らせが1件以上あるときだけ出す）
     news_section = '' if (lang != 'ja' or not NEWS) else f'''  <section class="news" id="news" aria-labelledby="news-h">
@@ -3074,7 +3075,8 @@ for lang, g in GUIDE.items():
             {'@type': 'ListItem', 'position': 2, 'name': g['crumb'], 'item': BASE + g['path']}]}]}
     # S-1129-04（Codex の指摘）：ガイドの本文・Q&A も wrap_ship を通す（通さないと、11/24〜12/3 も「3日以内」のままで、発送日の案内が他のページとずれる）
     guide_updates = new_year_notice(lang) + f'<p><a href="{P}/news/">{esc("臨時休業・営業時間・入荷日の最新情報は公式のお知らせで確認" if lang == "ja" else "See official news for holiday hours and changes to opening or arrival dates")}</a></p>\n'
-    secs = ''.join(f'  <h2>{esc(h)}</h2><p>{wrap_ship(esc(b))}</p>\n' + (guide_updates if i == 0 else '') for i, (h, b) in enumerate(g['secs']))
+    guide_contact = f'<p><a href="mailto:{esc(SHOP["email"])}">{esc("商品についてメールで問い合わせる" if lang == "ja" else "Email us about an item or overseas shipping")}</a></p>\n'
+    secs = ''.join(f'  <h2>{esc(h)}</h2><p>{wrap_ship(esc(b))}</p>\n' + (guide_updates if i == 0 else '') + (guide_contact if h == ('遠くて行けないとき' if lang == 'ja' else 'Buying online') else '') for i, (h, b) in enumerate(g['secs']))
     gfaq = ''.join(f'  <details><summary>{esc(q)}</summary><p>{wrap_ship(esc(a))}</p></details>\n' for q, a in g['faq'])
     write(g['path'] + 'index.html', head(lang, g['title'], g['desc'], g['path'], extra_ld=g_ld) + f'''
 <main class="wrap page">
