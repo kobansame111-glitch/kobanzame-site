@@ -2357,8 +2357,19 @@ def list_js(lang):
   document.getElementById('clear').addEventListener('click',function(){myw.value='';if(kw)kw.value='';if(pr)pr.value='';showsold.checked=false;filter=null;apply();});
   apply();
   var td=document.getElementById('today');
-  if(td){var j=new Date(Date.now()+(new Date().getTimezoneOffset()+540)*60000),dw=j.getDay(),ymd=j.getFullYear()+'-'+('0'+(j.getMonth()+1)).slice(-2)+'-'+('0'+j.getDate()).slice(-2),hol='''+json.dumps(HOLIDAY_MONDAYS)+''',open=(ymd>='''+"'"+NEWHOURS_FROM+"'"+'''?[1]:'''+CLOSED_WEEKDAYS_JS+''').indexOf(dw)<0||hol.indexOf(ymd)>=0;
-    td.textContent=open?td.dataset.open:td.dataset.closed; if(!open) td.className='today closed'; td.hidden=false;}
+  if(td){
+    // Date-only opening-day status, based on JST regardless of the visitor's time zone.
+    var j=new Date(Date.now()+324e5),dw=j.getUTCDay(),ymd=j.toISOString().slice(0,10),hol='''+json.dumps(HOLIDAY_MONDAYS)+''';
+    var closedSpecial=ymd>='2026-12-28'&&ymd<='2026-12-31',openSpecial=ymd>='2027-01-01'&&ymd<='2027-01-03';
+    var open=closedSpecial?false:openSpecial?true:((ymd>='''+"'"+NEWHOURS_FROM+"'"+'''?[1]:[1,2]).indexOf(dw)<0||hol.indexOf(ymd)>=0);
+    var hours=td.dataset.hoursLang, todayHours=document.getElementById('today-hours');
+    if(todayHours&&(hours==='ja'||hours==='en')){
+      if(closedSpecial) todayHours.textContent=hours==='ja'?'12/28〜31 臨時休業':'Closed Dec 28–31';
+      else if(openSpecial) todayHours.textContent=ymd==='2027-01-01'?'10:00–20:00':(hours==='ja'?'10:00 開店':'Opens at 10:00');
+    }
+    td.textContent=open?td.dataset.open:(closedSpecial&&hours==='ja'?'本日休業':td.dataset.closed);
+    td.className=open?'today':'today closed'; td.hidden=false;
+  }
 })();
 </script>'''
 
@@ -2435,7 +2446,7 @@ for lang in LANGS:
       <div class="hero-ph">
         <img class="hero-img" src="{esc(HERO_SRC)}"{HERO_SRCSET} alt="{hero_alt}" fetchpriority="high">{HERO_SLIDES_HTML}
         <div class="herobox">
-          <div class="days"><b>{t['days_h']}</b>{t['days']}<span class="today" id="today" hidden data-open="{t['today_open']}" data-closed="{t['today_closed']}"></span></div>
+          <div class="days"><b>{t['days_h']}</b><span id="today-hours">{t['days']}</span><span class="today" id="today" hidden data-open="{t['today_open']}" data-closed="{t['today_closed']}" data-hours-lang="{lang}"></span></div>
           <a class="maplink" href="{SHOP['gmaps']}" rel="noopener">{PIN}{t['map']}</a>
         </div>
       </div>
