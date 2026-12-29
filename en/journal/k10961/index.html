@@ -139,8 +139,8 @@ if(document.readyState!=="loading")go();else document.addEventListener("DOMConte
         
         <div class="kxfav"><button type="button" class="btn ghost" id="favbtn" data-slug="k10961" data-off="♡ Save to favorites" data-on="♥ Saved to favorites" aria-pressed="false">♡ Save to favorites</button><a class="kxsee" id="favsee" href="/en/favorites/" hidden>See favorites →</a><small class="kxmsg" id="favmsg" role="status" hidden>This browser does not allow saving (private browsing, for example).</small></div><button type="button" class="btn ghost" id="visitbtn" aria-expanded="false" aria-controls="visitbox">See this piece in the shop</button>
         <div class="visitbox" id="visitbox" hidden>
-          <p class="vtoday" id="vtoday" data-open="We are open today" data-closed="We are closed today" hidden></p>
-          <p>13:00–20:00, closed Mon<br>1-14-5 Motomachi, Kawagoe, Saitama 350-0062, Japan</p>
+          <p class="vtoday" id="vtoday" data-open="We are open today" data-closed="We are closed today" data-special-closed="We are closed today" data-closed-hours="Closed Dec 28–31" data-open-hours="Opens at 10:00" hidden></p>
+          <p><span id="visit-hours">13:00–20:00, closed Mon</span><br>1-14-5 Motomachi, Kawagoe, Saitama 350-0062, Japan</p>
           <p><a class="maplink" href="https://www.google.com/maps/search/%E5%8F%A4%E7%9D%80%E5%B1%8B+%E5%B0%8F%E5%88%A4%E9%AE%AB+%E5%B7%9D%E8%B6%8A" rel="noopener">Open map</a></p>
           <p class="ship">Every piece is one of a kind, so it may sell before you arrive (we do not hold items). To check before visiting, send the item number (K10961) by Instagram DM.</p>
         </div>
@@ -260,8 +260,19 @@ if(document.readyState!=="loading")go();else document.addEventListener("DOMConte
   var vb=document.getElementById('visitbtn'), vx=document.getElementById('visitbox'), vt=document.getElementById('vtoday');
   if(vb&&vx){
     vb.addEventListener('click',function(){vx.hidden=!vx.hidden; vb.setAttribute('aria-expanded',String(!vx.hidden));});
-    if(vt){var j=new Date(Date.now()+(new Date().getTimezoneOffset()+540)*60000),dw=j.getDay(),ymd=j.getFullYear()+'-'+('0'+(j.getMonth()+1)).slice(-2)+'-'+('0'+j.getDate()).slice(-2),hol=["2026-11-23", "2027-01-11", "2027-03-22", "2027-05-03", "2027-07-19", "2027-09-20", "2027-10-11"],open=(ymd>='2026-11-01'?[1]:[1]).indexOf(dw)<0||hol.indexOf(ymd)>=0;
-      vt.textContent=open?vt.dataset.open:vt.dataset.closed; if(!open) vt.className='vtoday closed'; vt.hidden=false;}
+    if(vt){
+      // Date-only opening-day status, using the same JST holiday precedence as the home page.
+      var j=new Date(Date.now()+324e5),dw=j.getUTCDay(),ymd=j.toISOString().slice(0,10),hol=["2026-11-23", "2027-01-11", "2027-03-22", "2027-05-03", "2027-07-19", "2027-09-20", "2027-10-11"];
+      var closedSpecial=ymd>='2026-12-28'&&ymd<='2026-12-31',openSpecial=ymd>='2027-01-01'&&ymd<='2027-01-03';
+      var open=closedSpecial?false:openSpecial?true:((ymd>='2026-11-01'?[1]:[1,2]).indexOf(dw)<0||hol.indexOf(ymd)>=0);
+      var vh=document.getElementById('visit-hours');
+      if(vh){
+        if(closedSpecial) vh.textContent=vt.dataset.closedHours;
+        else if(openSpecial) vh.textContent=ymd==='2027-01-01'?'10:00–20:00':vt.dataset.openHours;
+      }
+      vt.textContent=open?vt.dataset.open:(closedSpecial?vt.dataset.specialClosed:vt.dataset.closed);
+      vt.className=open?'vtoday':'vtoday closed'; vt.hidden=false;
+    }
   }
   /* C：手持ちの服と比べる */
   function kzSleeve(m){
