@@ -467,10 +467,12 @@ NEW_YEAR_NOTICE = {
     'from': '2026-12-28', 'until': '2027-01-03',
     'ja': ('初売りのお知らせ', '店頭は1月1日（金）〜3日（日）まで10時開店です。初売り新着商品のオンライン掲載は1月2日（土）午前10時（日本時間）から予定しています。現物の確認と公開条件が整った商品から順次掲載します。'),
     'en': ('New Year arrivals', 'Our physical shop opens at 10:00 a.m. on January 1–3. New Year arrivals are scheduled to go online from 10:00 a.m. JST on Saturday, January 2, as items are checked and cleared for publication.'),
+    'th': ('ประกาศสินค้าเข้าใหม่รับปีใหม่', 'หน้าร้านจะเปิดเวลา 10:00 น. ในวันที่ 1–3 มกราคม สินค้าเข้าใหม่รับปีใหม่มีกำหนดเริ่มลงบนเว็บไซต์ตั้งแต่วันเสาร์ที่ 2 มกราคม เวลา 10:00 น. (เวลาญี่ปุ่น) โดยจะทยอยลงเฉพาะรายการที่ตรวจสอบสินค้าจริงแล้วและพร้อมเผยแพร่'),
+    'zh-tw': ('新年新品上架公告', '1月1日至3日，實體店將於上午10時開門。新年新品預計自1月2日（星期六）日本時間上午10時起，待確認實物及符合上架條件後，陸續於網路上架。'),
 }
 def new_year_notice(lang):
     n = NEW_YEAR_NOTICE
-    if lang not in ('ja', 'en') or not (n['from'] <= TODAY <= n['until']):
+    if lang not in ('ja', 'en', 'th', 'zh-tw') or not (n['from'] <= TODAY <= n['until']):
         return ''
     title, body = n[lang]
     return f'<div class="holnotice" data-from="{n["from"]}" data-until="{n["until"]}" lang="{lang}"><b>{html.escape(title)}</b>{html.escape(body)}</div>'
