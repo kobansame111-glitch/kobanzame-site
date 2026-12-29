@@ -3054,7 +3054,8 @@ for lang, g in GUIDE.items():
             {'@type': 'ListItem', 'position': 1, 'name': 'HOME', 'item': BASE + P + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': g['crumb'], 'item': BASE + g['path']}]}]}
     # S-1129-04（Codex の指摘）：ガイドの本文・Q&A も wrap_ship を通す（通さないと、11/24〜12/3 も「3日以内」のままで、発送日の案内が他のページとずれる）
-    secs = ''.join(f'  <h2>{esc(h)}</h2><p>{wrap_ship(esc(b))}</p>\n' for h, b in g['secs'])
+    guide_updates = new_year_notice(lang) + f'<p><a href="{P}/news/">{esc("臨時休業・営業時間・入荷日の最新情報は公式のお知らせで確認" if lang == "ja" else "See official news for holiday hours and changes to opening or arrival dates")}</a></p>\n'
+    secs = ''.join(f'  <h2>{esc(h)}</h2><p>{wrap_ship(esc(b))}</p>\n' + (guide_updates if i == 0 else '') for i, (h, b) in enumerate(g['secs']))
     gfaq = ''.join(f'  <details><summary>{esc(q)}</summary><p>{wrap_ship(esc(a))}</p></details>\n' for q, a in g['faq'])
     write(g['path'] + 'index.html', head(lang, g['title'], g['desc'], g['path'], extra_ld=g_ld) + f'''
 <main class="wrap page">
