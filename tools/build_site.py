@@ -20,6 +20,31 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://kobanzame-kawagoe.com'   # 独自ドメイン取得後はここだけ差し替える
 TODAY = os.environ.get('SITE_TODAY') or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d')
 
+# 2026-12-28 当日の実公開を確認した実質更新5ページのみ。
+# #329 /seisan/・#330 日英TOP/NEWS。build-site runs 52269949344 / 52309280420。
+# ほかのURLの日付は推測しない。buildは台帳を作成・更新しない。
+VERIFIED_PUBLIC_UPDATES = {'page': {'/': '2026-12-28', '/en/': '2026-12-28', '/news/': '2026-12-28', '/en/news/': '2026-12-28', '/seisan/': '2026-12-28'}, 'article': {}}
+
+def known_past_date(value):
+    if not isinstance(value, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
+        return None
+    try:
+        day = datetime.date.fromisoformat(value)
+        return value if day <= datetime.date.fromisoformat(TODAY) else None
+    except ValueError:
+        return None
+
+def verified_modified_fields(path, kind='page', since=None):
+    value = known_past_date(VERIFIED_PUBLIC_UPDATES.get(kind, {}).get(path))
+    if not value or (since is not None and (not known_past_date(since) or value < since)):
+        return {}
+    return {'dateModified': value}
+
+def sitemap_entry(path):
+    value = verified_modified_fields(path).get('dateModified')
+    lastmod = f'<lastmod>{value}</lastmod>' if value else ''
+    return f'  <url><loc>{BASE}{path}</loc>{lastmod}</url>\n'
+
 ADD_TAX = True           # 2026-10-06 龍さん決定B：Square登録価格は税抜 → 表示・請求とも ×1.1 を10円単位に切り上げ（63番の QP.ADD_TAX と必ず同じにする）
 TAX_RATE = 0.10
 CF_BEACON_TOKEN = ''     # Cloudflare Web Analytics のトークン（空なら計測タグを入れない）
@@ -2576,7 +2601,8 @@ for lang in LANGS:
              'additionalProperty': [{'@type': 'PropertyValue', 'name': k, 'value': v} for k, v in p.get('spec', []) if k not in ('発送',)],
              **({'subjectOf': {'@type': 'BlogPosting', 'url': BASE + '/blog/' + p['slug'] + '/'}} if p['slug'] in BLOG_SLUGS else {})},
             {'@type': 'BlogPosting', '@id': BASE + path + '#article', 'headline': loc(p, 'title', lang), 'image': abs_url(p['images'][0]),
-             'datePublished': p.get('published_date', TODAY), 'dateModified': TODAY, 'inLanguage': I18N.html_lang(lang if has_tr(p, lang) else 'en'),
+             **({'datePublished': p['published_date']} if known_past_date(p.get('published_date')) else {}),
+             **verified_modified_fields(path, 'article', p.get('published_date')), 'inLanguage': I18N.html_lang(lang if has_tr(p, lang) else 'en'),
              'author': author, 'publisher': {'@id': BASE + '/#store'}, 'about': {'@id': BASE + path + '#product'}, 'mainEntityOfPage': BASE + path},
             {'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'name': 'HOME', 'item': BASE + P + '/'},
@@ -3023,7 +3049,7 @@ for lang, g in GUIDE.items():
     g_ld = {'@context': 'https://schema.org', '@graph': [
         org_node(), g_faq_ld,
         {'@type': 'WebPage', '@id': BASE + g['path'] + '#page', 'url': BASE + g['path'], 'name': g['title'], 'inLanguage': lang,
-         'about': {'@id': BASE + '/#store'}, 'dateModified': TODAY},
+         'about': {'@id': BASE + '/#store'}, **verified_modified_fields(g['path'])},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'HOME', 'item': BASE + P + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': g['crumb'], 'item': BASE + g['path']}]}]}
@@ -3166,7 +3192,7 @@ _a_ld = {'@context': 'https://schema.org', '@graph': [
     org_node(),
     {'@type': 'FAQPage', '@id': BASE + _a['path'] + '#faq',
      'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in _a['faq']]},
-    {'@type': 'WebPage', '@id': BASE + _a['path'] + '#page', 'url': BASE + _a['path'], 'name': _a['title'], 'inLanguage': 'ja', 'dateModified': TODAY},
+    {'@type': 'WebPage', '@id': BASE + _a['path'] + '#page', 'url': BASE + _a['path'], 'name': _a['title'], 'inLanguage': 'ja', **verified_modified_fields(_a['path'])},
     {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'HOME', 'item': BASE + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': '小判鮫サポート', 'item': BASE + _a['path']}]}]}
@@ -3356,7 +3382,7 @@ _s_mail_body = '委託精算の利用可否を確認したいです。\r\n1. レ
 _s_mailto = 'mailto:' + AUTO_MAIL + '?subject=' + urllib.parse.quote('委託精算の導入可否について') + '&body=' + urllib.parse.quote(_s_mail_body)
 _s_ld = {'@context': 'https://schema.org', '@graph': [org_node(),
     {'@type': 'FAQPage', '@id': BASE + _s['path'] + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in _s['faq']]},
-    {'@type': 'WebPage', '@id': BASE + _s['path'] + '#page', 'url': BASE + _s['path'], 'name': _s['title'], 'inLanguage': 'ja', 'dateModified': TODAY}]}
+    {'@type': 'WebPage', '@id': BASE + _s['path'] + '#page', 'url': BASE + _s['path'], 'name': _s['title'], 'inLanguage': 'ja', **verified_modified_fields(_s['path'])}]}
 _s_cando = ''.join(f'<div class="sp-do"><span class="sp-em">{esc(em)}</span><b>{esc(t)}</b><p>{esc(d)}</p></div>' for em, t, d in _s['cando'])
 _s_price = ''.join(f'<div class="sp-card"><span class="sp-nm">{esc(nm)}</span><span class="sp-pr">{esc(pr)}</span><span class="sp-cond">{esc(cond)}</span><p class="sp-ds">{esc(ds)}</p></div>' for nm, pr, cond, ds in _s['price_cards'])
 _s_flow = ''.join(f'<li><b>{esc(t)}</b><p>{esc(d)}</p></li>' for t, d in _s['flow'])
@@ -3511,7 +3537,7 @@ Sitemap: {BASE}/sitemap.xml
 ''')
 write(f'/{INDEXNOW_KEY}.txt', INDEXNOW_KEY)
 write('/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-      ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in pages) + '</urlset>\n')
+      ''.join(sitemap_entry(u) for u in pages) + '</urlset>\n')
 from build_blog import load_posts as _lp
 blog_llms = '\n'.join(f"- [{b['title']}]({BASE}/blog/{b['slug']}/): {b.get('description', '')}" for b in _lp() if not b.get('_draft'))
 # 2026-12-02 AI 向けの商品一覧（S-1201 ③・tools/ai_feed.py）：許可リストの項目だけ（名前・ブランド・サイズ・税込価格・在庫あり／SOLD・写真・ページ）。SOLD は必ず SOLD と出す
