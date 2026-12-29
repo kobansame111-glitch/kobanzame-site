@@ -51,6 +51,13 @@ TX = {
         'list_link': 'Back to shop', 'gone': 'This item is no longer listed',
     },
 }
+# 年末年始の個別時間だけを表示する文。通常の翻訳・営業時間はそのまま。
+VISIT_SPECIAL = {
+    'ja': ('今日は臨時休業です', '12/28〜31 臨時休業', '10:00 開店'),
+    'en': ('We are closed today', 'Closed Dec 28–31', 'Opens at 10:00'),
+    'th': ('วันนี้ร้านปิด', 'ปิดทำการ 28–31 ธ.ค.', 'เปิดเวลา 10:00 น.'),
+    'zh-tw': ('今日休業', '12/28–31 臨時休業', '10:00 開門'),
+}
 MEASURE_LABEL = {'ja': {'s': '肩幅', 'w': '身幅', 'l': '着丈', 'sl': '袖丈'},
                  'en': {'s': 'Shoulder', 'w': 'Chest', 'l': 'Length', 'sl': 'Sleeve'}}
 
@@ -129,10 +136,11 @@ def product_buy_html(p, lang, sold, hours_line, addr, gmaps):
            f'<small class="kxmsg" id="favmsg" role="status" hidden>{t["fav_nostore"]}</small></div>')
     if sold:
         return fav
+    special_closed, closed_hours, open_hours = (html.escape(v, quote=True) for v in VISIT_SPECIAL.get(lang, VISIT_SPECIAL['en']))
     visit = f'''<button type="button" class="btn ghost" id="visitbtn" aria-expanded="false" aria-controls="visitbox">{t['visit_btn']}</button>
         <div class="visitbox" id="visitbox" hidden>
-          <p class="vtoday" id="vtoday" data-open="{t['visit_open']}" data-closed="{t['visit_closed']}" hidden></p>
-          <p>{html.escape(hours_line)}<br>{html.escape(addr)}</p>
+          <p class="vtoday" id="vtoday" data-open="{t['visit_open']}" data-closed="{t['visit_closed']}" data-special-closed="{special_closed}" data-closed-hours="{closed_hours}" data-open-hours="{open_hours}" hidden></p>
+          <p><span id="visit-hours">{html.escape(hours_line)}</span><br>{html.escape(addr)}</p>
           <p><a class="maplink" href="{html.escape(gmaps)}" rel="noopener">{t['visit_map']}</a></p>
           <p class="ship">{html.escape(t['visit_note'].replace('{sku}', p['sku']))}</p>
         </div>'''
@@ -204,8 +212,19 @@ EXTRAS_JS_TPL = r'''<script>
   var vb=document.getElementById('visitbtn'), vx=document.getElementById('visitbox'), vt=document.getElementById('vtoday');
   if(vb&&vx){
     vb.addEventListener('click',function(){vx.hidden=!vx.hidden; vb.setAttribute('aria-expanded',String(!vx.hidden));});
-    if(vt){var j=new Date(Date.now()+(new Date().getTimezoneOffset()+540)*60000),dw=j.getDay(),ymd=j.getFullYear()+'-'+('0'+(j.getMonth()+1)).slice(-2)+'-'+('0'+j.getDate()).slice(-2),hol=__HOL__,open=(ymd>='__NHF__'?[1]:__CW__).indexOf(dw)<0||hol.indexOf(ymd)>=0;
-      vt.textContent=open?vt.dataset.open:vt.dataset.closed; if(!open) vt.className='vtoday closed'; vt.hidden=false;}
+    if(vt){
+      // Date-only opening-day status, using the same JST holiday precedence as the home page.
+      var j=new Date(Date.now()+324e5),dw=j.getUTCDay(),ymd=j.toISOString().slice(0,10),hol=__HOL__;
+      var closedSpecial=ymd>='2026-12-28'&&ymd<='2026-12-31',openSpecial=ymd>='2027-01-01'&&ymd<='2027-01-03';
+      var open=closedSpecial?false:openSpecial?true:((ymd>='__NHF__'?[1]:[1,2]).indexOf(dw)<0||hol.indexOf(ymd)>=0);
+      var vh=document.getElementById('visit-hours');
+      if(vh){
+        if(closedSpecial) vh.textContent=vt.dataset.closedHours;
+        else if(openSpecial) vh.textContent=ymd==='2027-01-01'?'10:00–20:00':vt.dataset.openHours;
+      }
+      vt.textContent=open?vt.dataset.open:(closedSpecial?vt.dataset.specialClosed:vt.dataset.closed);
+      vt.className=open?'vtoday':'vtoday closed'; vt.hidden=false;
+    }
   }
   /* C：手持ちの服と比べる */
   __SHAPE__
@@ -240,11 +259,12 @@ EXTRAS_JS_TPL = r'''<script>
 
 
 def extras_js(lang, holiday_mondays, newhours_from, closed_weekdays_js):
+    # closed_weekdays_js は既存呼び出しとの互換用。旧曜日判定はJSTの日付で切り替える。
     t = TX[lang]
     return (EXTRAS_JS_TPL.replace('__L__', json.dumps({'fit_empty': t['fit_empty'], 'fit_item': t['fit_item'], 'fit_mine': t['fit_mine'],
                                                        'fit_same': t['fit_same'], 'fit_bigger': t['fit_bigger'], 'fit_smaller': t['fit_smaller'], 'sep': '：' if lang == 'ja' else ': ', 'word': 'この服のほうが{n}cm{w}' if lang == 'ja' else TR(lang, 'this piece is {n}cm {w}')}, ensure_ascii=False))
             .replace('__FK__', FAV_KEY).replace('__MK__', MY_KEY).replace('__MAX__', str(FAV_MAX))
-            .replace('__HOL__', json.dumps(holiday_mondays)).replace('__NHF__', newhours_from).replace('__CW__', closed_weekdays_js)
+            .replace('__HOL__', json.dumps(holiday_mondays)).replace('__NHF__', newhours_from)
             .replace('__SHAPE__', _shape_js()).replace('__LAB__', json.dumps(MEASURE_LABEL[lang], ensure_ascii=False)))
 
 
