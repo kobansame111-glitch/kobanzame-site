@@ -3484,7 +3484,7 @@ write(_s['path'] + 'index.html', head('ja', _s['title'], _s['desc'], _s['path'],
     <div class="faq" id="faq">
 {_s_faq}    </div>
   </section>
-  <p class="sp-contact">LINEが使えないときは：<a href="{_a_mailto}">{esc(AUTO_MAIL)}</a><br>株式会社プラグ 小判鮫サポート ・ <a href="/tokushoho/">会社の情報（特定商取引法に基づく表記）</a></p>
+  <p class="sp-contact">LINEが使えないときは：<a href="{html.escape(_s_mailto, quote=True)}">{esc(AUTO_MAIL)}</a><br>株式会社プラグ 小判鮫サポート ・ <a href="/tokushoho/">会社の情報（特定商取引法に基づく表記）</a></p>
 </main>
 """ + foot('ja'))
 
