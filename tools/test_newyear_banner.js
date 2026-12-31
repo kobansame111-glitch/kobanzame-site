@@ -26,15 +26,15 @@ for(const page of ['index.html','en/index.html','th/index.html','zh-tw/index.htm
  const ja=!/^(en|th|zh-tw)\//.test(page);
  if(ja)assert(/<a class="bfband"[^>]*href="\/sale\/"[^>]*>/.test(html),page+' sale link');
  for(const replay of [false,true]){
-  let now=Date.parse(times[0][0]),callbacks=[],events=[];
+  let now=Date.parse(times[0][0]),callbacks=[],events=[],timerId=0;
   let online={textContent:''}, band={textContent:'',hidden:true}, info={hidden:false,querySelector:()=>online};
-  let ctx={Date:{now:()=>now},document:{readyState:'complete',getElementById:(id)=>id==='bfband'?band:id==='new-year-notice'?info:null,querySelectorAll:()=>[],addEventListener:(n,f)=>events.push(f)},setInterval:(f)=>callbacks.push(f),clearInterval:()=>{},matchMedia:()=>({matches:true})};
+  let ctx={Date:{now:()=>now},document:{readyState:'complete',getElementById:(id)=>id==='bfband'?band:id==='new-year-notice'?info:null,querySelectorAll:()=>[],addEventListener:(n,f)=>events.push(f)},setInterval:()=>{throw Error('unexpected interval')},clearInterval:()=>{},setTimeout:(f,d)=>{assert(d>0&&d<=2147483647);const id=++timerId;callbacks.push({f,at:now+d,id});return id;},clearTimeout:(id)=>{callbacks=callbacks.filter(x=>x.id!==id)},matchMedia:()=>({matches:true})};
   const reload=(t)=>{now=t;callbacks=[];events=[];band.hidden=true;band.textContent='';vm.runInNewContext(sale,ctx);vm.runInNewContext(notice,ctx);};
   if(replay)reload(now);
   let priorOnline='';
   for(const [stamp,label,visible,after] of times){
    now=Date.parse(stamp);
-   if(replay)callbacks.forEach(f=>f()); else reload(now);
+   if(replay){const due=callbacks.filter(x=>x.at<=now);callbacks=callbacks.filter(x=>x.at>now);due.forEach(x=>x.f());assert(callbacks.length<=2,page+' bounded single timers');} else reload(now);
    assert.strictEqual(band.hidden,!label,page+stamp+' band hidden');
    assert.strictEqual(band.textContent.startsWith(label),true,page+stamp+' band text');
    if(label)assert(ja?band.textContent.includes('30%OFF'):band.textContent.includes('30% off'),page+stamp+' sale amount');
@@ -42,6 +42,7 @@ for(const page of ['index.html','en/index.html','th/index.html','zh-tw/index.htm
    assert.strictEqual(info.hidden,!visible,page+stamp+' notice visibility');
    if(!after)priorOnline=online.textContent;
    if(after&&visible)assert.notStrictEqual(online.textContent,priorOnline,page+' revised after planned time');
+   if(stamp.endsWith('T00:00:00+09:00')&&replay)events.forEach(f=>f());
    count++;
   }
  }
