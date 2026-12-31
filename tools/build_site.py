@@ -73,7 +73,8 @@ NEWHOURS = TODAY >= NEWHOURS_FROM
 NOTICE_FROM = '2026-10-14'     # この日以降〜10/31のビルドで「11/1から」のお知らせを出す（龍さんの告知と合わせる）
 NOTICE = (not NEWHOURS) and TODAY >= NOTICE_FROM
 # 祝日の月曜（営業する日）。本日営業/定休バッジと案内文で使う。毎年1月に翌年分を足す（2026-10-30 2027-11-22は祝日ではないので外した。2027年の勤労感謝の日11/23は火曜）
-HOLIDAY_MONDAYS = ['2026-11-23', '2027-01-11', '2027-03-22', '2027-05-03', '2027-07-19', '2027-09-20', '2027-10-11']
+# 2027-01-11 は祝日でも休業。トップと商品ページの営業判定の両方で除外。
+HOLIDAY_MONDAYS = ['2026-11-23', '2027-03-22', '2027-05-03', '2027-07-19', '2027-09-20', '2027-10-11']
 HERO_IMAGE = '/assets/hero-shop.jpg'          # 店内の写真（例 '/assets/hero-shop.jpg'）。空なら掲載中のアウターの写真を使う
 
 SHOP = {
@@ -477,9 +478,22 @@ NEWS_AUTO = [
      'link': '/sale/', 'text': 'YEAR END SALE：12月12日（土）から、対象商品が最大30%OFF（品によって15%または30%）。オンラインストアは12月31日（木）まで、店頭は年内最終営業の12月27日（日）まで。オンラインはクーポン不要で、割引後の金額はお支払い画面に出ます。'},
     # 2026-12-22 初売り＝歳末セールの続き（同じ品番・同じ率）。オンラインは 1/11 まで続けて割引。店は 12/28〜31 休み・1/1 から初売り。
     {'id': 'B5', 'date': '2026-12-22', 'from': '2026-12-22', 'until': '2027-01-11', 'band': False,
-     'link': '/sale/', 'text': 'YEAR END SALE を初売りまで延長します：対象商品が最大30%OFF（品によって15%または30%）のまま、オンラインストアは1月11日（月・祝）まで。店頭は12月27日（日）まで、年明けは1月1日（金・元日）の初売りから1月11日（月・祝）まで。1月1日（金）から3日（日）までは、店頭は10時開店です。オンラインはクーポン不要で、割引後の金額はお支払い画面に出ます。12月26日〜1月5日のオンラインのご注文は、1月6日から順に発送します。'},
+     'link': '/sale/', 'text': 'YEAR END SALE を初売りまで延長します：対象商品が最大30%OFF（品によって15%または30%）です。店頭の初売りは1/10（日）まで。1/11（月・祝）はお休みです。オンラインセールは1/11まで続きます。1月1日（金）から3日（日）までは、店頭は10時開店です。オンラインはクーポン不要で、割引後の金額はお支払い画面に出ます。12月26日〜1月5日のオンラインのご注文は、1月6日から順に発送します。'},
 ]
 NEWS = sorted(NEWS + [n for n in NEWS_AUTO if not n['until'] or n['until'] >= TODAY], key=lambda n: (n['date'], int(n['id'][1:])), reverse=True)
+# 1/1〜3 の開店案内と別に、休業の告知は 1/11 まで表示する（期限は NEWS_JS と共通）。
+JAN11_NOTICE = {
+    'ja': '店頭の初売りは1/10（日）まで。1/11（月・祝）はお休みです。オンラインセールは1/11まで続きます。',
+    'en': 'In-store sale through Jan 10. The shop is closed on Monday, Jan 11. The online sale continues through Jan 11.',
+    'th': 'ลดราคาที่หน้าร้านถึง 10 ม.ค. ร้านปิดวันจันทร์ที่ 11 ม.ค. โปรโมชันออนไลน์ถึง 11 ม.ค.',
+    'zh-tw': '實體店新年特賣至1/10，1/11（週一、國定假日）店休。網路特賣持續至1/11。',
+}
+
+def jan11_notice(lang):
+    if not '2027-01-01' <= TODAY <= '2027-01-11':
+        return ''
+    return f'<div class="holnotice" data-from="2027-01-01" data-until="2027-01-11" lang="{lang}">{html.escape(JAN11_NOTICE[lang])}</div>'
+
 # 初売りの新着掲載は、既存セール・配送の案内と別にする（店頭とオンラインの開始日は別）。
 NEW_YEAR_NOTICE = {
     'from': '2026-12-28', 'until': '2027-01-03',
@@ -2385,11 +2399,13 @@ def list_js(lang):
     var closedSpecial=ymd>='2026-12-28'&&ymd<='2026-12-31',openSpecial=ymd>='2027-01-01'&&ymd<='2027-01-03';
     var open=closedSpecial?false:openSpecial?true:((ymd>='''+"'"+NEWHOURS_FROM+"'"+'''?[1]:[1,2]).indexOf(dw)<0||hol.indexOf(ymd)>=0);
     var hours=td.dataset.hoursLang, todayHours=document.getElementById('today-hours');
-    if(todayHours&&(hours==='ja'||hours==='en')){
+    if(todayHours&&ymd==='2027-01-11'){
+      todayHours.textContent=({'ja':'1/11（月・祝）休業','en':'Closed Jan 11','th':'ปิดทำการ 11 ม.ค.','zh-tw':'1/11 店休'})[hours];
+    }else if(todayHours&&(hours==='ja'||hours==='en')){
       if(closedSpecial) todayHours.textContent=hours==='ja'?'12/28〜31 臨時休業':'Closed Dec 28–31';
       else if(openSpecial) todayHours.textContent=ymd==='2027-01-01'?'10:00–20:00':(hours==='ja'?'10:00 開店':'Opens at 10:00');
     }
-    td.textContent=open?td.dataset.open:(closedSpecial&&hours==='ja'?'本日休業':td.dataset.closed);
+    td.textContent=open?td.dataset.open:((closedSpecial||ymd==='2027-01-11')&&hours==='ja'?'本日休業':td.dataset.closed);
     td.className=open?'today':'today closed'; td.hidden=false;
   }
 })();
@@ -2459,6 +2475,7 @@ for lang in LANGS:
   {bf_hero(lang)}
   {hol_notice(lang)}
   {new_year_notice(lang)}
+  {jan11_notice(lang) if lang != 'ja' else ''}
   {newtop_html(lang)}
   {opn_top_html(lang)}
   <section class="tiles" aria-label="{'カテゴリ' if lang == 'ja' else tr(lang, 'Categories')}">
@@ -3096,7 +3113,7 @@ for lang, g in GUIDE.items():
             {'@type': 'ListItem', 'position': 1, 'name': 'HOME', 'item': BASE + P + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': g['crumb'], 'item': BASE + g['path']}]}]}
     # S-1129-04（Codex の指摘）：ガイドの本文・Q&A も wrap_ship を通す（通さないと、11/24〜12/3 も「3日以内」のままで、発送日の案内が他のページとずれる）
-    guide_updates = new_year_notice(lang) + f'<p><a href="{P}/news/">{esc("臨時休業・営業時間・入荷日の最新情報は公式のお知らせで確認" if lang == "ja" else "See official news for holiday hours and changes to opening or arrival dates")}</a></p>\n'
+    guide_updates = new_year_notice(lang) + jan11_notice(lang) + f'<p><a href="{P}/news/">{esc("臨時休業・営業時間・入荷日の最新情報は公式のお知らせで確認" if lang == "ja" else "See official news for holiday hours and changes to opening or arrival dates")}</a></p>\n'
     guide_contact = f'<p><a href="mailto:{esc(SHOP["email"])}">{esc("商品についてメールで問い合わせる" if lang == "ja" else "Email us about an item or overseas shipping")}</a></p>\n'
     secs = ''.join(f'  <h2>{esc(h)}</h2><p>{wrap_ship(esc(b))}</p>\n' + (guide_updates if i == 0 else '') + (guide_contact if h == ('遠くて行けないとき' if lang == 'ja' else 'Buying online') else '') for i, (h, b) in enumerate(g['secs']))
     gfaq = ''.join(f'  <details><summary>{esc(q)}</summary><p>{wrap_ship(esc(a))}</p></details>\n' for q, a in g['faq'])
@@ -3524,6 +3541,7 @@ for lang in ('ja', 'en'):
   <div class="crumb"><a href="{P}/">HOME</a><span>／</span><span>NEWS</span></div>
   <div class="sec-head"><h1 id="news-h">News<small>{'お知らせ' if lang == 'ja' else 'Shop news'}</small></h1></div>
   {new_year_notice(lang)}
+  {jan11_notice(lang) if lang == 'en' else ''}
   {note}
   {body}
 </main>
