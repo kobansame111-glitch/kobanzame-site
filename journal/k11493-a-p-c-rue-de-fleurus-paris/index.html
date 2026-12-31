@@ -271,7 +271,7 @@ if(document.readyState!=="loading")go();else document.addEventListener("DOMConte
     vb.addEventListener('click',function(){vx.hidden=!vx.hidden; vb.setAttribute('aria-expanded',String(!vx.hidden));});
     if(vt){
       // Date-only opening-day status, using the same JST holiday precedence as the home page.
-      var j=new Date(Date.now()+324e5),dw=j.getUTCDay(),ymd=j.toISOString().slice(0,10),hol=["2026-11-23", "2027-01-11", "2027-03-22", "2027-05-03", "2027-07-19", "2027-09-20", "2027-10-11"];
+      var j=new Date(Date.now()+324e5),dw=j.getUTCDay(),ymd=j.toISOString().slice(0,10),hol=["2026-11-23", "2027-03-22", "2027-05-03", "2027-07-19", "2027-09-20", "2027-10-11"];
       var closedSpecial=ymd>='2026-12-28'&&ymd<='2026-12-31',openSpecial=ymd>='2027-01-01'&&ymd<='2027-01-03';
       var open=closedSpecial?false:openSpecial?true:((ymd>='2026-11-01'?[1]:[1,2]).indexOf(dw)<0||hol.indexOf(ymd)>=0);
       var vh=document.getElementById('visit-hours');
