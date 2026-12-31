@@ -316,12 +316,16 @@ def bf_band(lang):
         'for(var j=0;j<ns.length;j++){var e=ns[j];if(e.classList.contains("yeship")){e.hidden=!(t>=YF&&t<YT);continue;}var r=e.getAttribute("data-bfr")||"",k=a?a.k:0,sh=!!a&&(!k||r==="c"||+r>0),tx=e.getAttribute(k?"data-k1":"data-k0");if(e.classList.contains("yeexact")&&k!==1)sh=false;'
           'if(sh&&tx!==null)e.textContent=tx.replace("{r}",r);e.hidden=!sh;}}'
       'if(ns.length){nt();setInterval(nt,30000);}'
-      'var band=document.getElementById("bfband");'
-      'function syncBand(){if(!band)return;var t=Date.now(),v="",active=false;'
+      'var band=document.getElementById("bfband"),bandTimer;'
+      'function syncBand(){if(!band)return;clearTimeout(bandTimer);var t=Date.now(),v="",active=false,next=Infinity;'
+        'function boundary(x){if(x>t&&x<next)next=x;}'
+        'for(var i=0;i<P.length;i++){var p=P[i];boundary(p.tf);boundary(p.f);boundary(p.t);}'
         'for(var i=0;i<P.length;i++){var p=P[i];if(t>=p.f&&t<p.t){v=p.x;active=true;break;}if(t>=p.tf&&t<p.f){v=p.tx;break;}}'
+        'boundary(NY.f);boundary(NY.g);boundary(NY.t);'
         'if(active&&t>=NY.f&&t<NY.t)v=t<NY.g?NY.greeting:NY.after;'
-        'if(band.textContent!==v)band.textContent=v;band.hidden=!v;}'
-      'syncBand();if(band){setInterval(syncBand,1000);document.addEventListener("visibilitychange",syncBand);}'
+        'if(band.textContent!==v)band.textContent=v;band.hidden=!v;'
+        'if(isFinite(next))bandTimer=setTimeout(syncBand,Math.min(next-t,2147483647));}'
+      'syncBand();if(band){document.addEventListener("visibilitychange",function(){if(!document.hidden)syncBand();});}'
       'if(!st)return;'
       'var hero=document.getElementById("bfhero"),'
         'ht=hero?hero.querySelector("[data-bfhero-text]"):null,cnt=document.getElementById("bfcount"),'
@@ -491,7 +495,7 @@ def new_year_notice(lang):
     title, in_store, online, current = n[lang]
     config = json.dumps({'f': _bf_ms(n['from']+' 00:00'), 't': _bf_ms('2027-01-04 00:00'), 'go': _bf_ms('2027-01-02 10:00'), 'before': online, 'after': current}, ensure_ascii=False)
     return (f'<div class="holnotice" id="new-year-notice" data-from="{n["from"]}" data-until="{n["until"]}" lang="{lang}"><b>{html.escape(title)}</b><span>{html.escape(in_store)}</span><br><span data-online>{html.escape(online)}</span></div>'
-            '<script>(function(c){var e=document.getElementById("new-year-notice"),o=e.querySelector("[data-online]");function update(){var t=Date.now(),v=t<c.go?c.before:c.after;e.hidden=t<c.f||t>=c.t;if(o.textContent!==v)o.textContent=v;}update();setInterval(update,1000);document.addEventListener("visibilitychange",update);})(' + config + ');</script>')
+            '<script>(function(c){var e=document.getElementById("new-year-notice"),o=e.querySelector("[data-online]"),timer;function update(){clearTimeout(timer);var t=Date.now(),v=t<c.go?c.before:c.after,next=t<c.f?c.f:t<c.go?c.go:t<c.t?c.t:Infinity;e.hidden=t<c.f||t>=c.t;if(o.textContent!==v)o.textContent=v;if(isFinite(next))timer=setTimeout(update,Math.min(next-t,2147483647));}update();document.addEventListener("visibilitychange",function(){if(!document.hidden)update();});})(' + config + ');</script>')
 HOL_STYLE = ('<style>'
   '.holband{background:#3b4a73;color:#fff;text-align:center;font-size:13px;letter-spacing:.02em;padding:7px 12px;line-height:1.5}'
   # 2026-11-22 トップの大きな黒い四角の正体＝このお知らせの枠。背景に文字色（--kinari＝ほぼ黒）を使っていて、文字も同じ色のため中身が見えない黒い箱になっていた。背景を薄い色（--susu）に、文字を --kinari にして読めるようにする
