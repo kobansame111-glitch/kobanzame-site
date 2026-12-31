@@ -260,7 +260,7 @@ BF_PERIODS = [{'f': _bf_ms(s['from']), 't': _bf_ms(s['to']), 'tf': _bf_ms(s['tea
                'tease_ja': s['tease_ja'], 'tease_en': s['tease_en'], 'tease_hero_ja': s['tease_hero_ja'], 'tease_hero_en': s['tease_hero_en'],
                'tease_pill_ja': s['tease_pill_ja'], 'tease_pill_en': s['tease_pill_en'], 'k': 1 if s.get('by_sku') else 0} for s in BF_SALES]
 BF_STYLE = ('<style>'
-  '.bfband{background:#b3261e;color:#fff;text-align:center;font-size:13px;letter-spacing:.04em;padding:7px 12px;font-weight:600;line-height:1.4}'
+  '.bfband{background:#b3261e;color:#fff;text-align:center;font-size:13px;letter-spacing:.04em;padding:7px 12px;font-weight:600;line-height:1.4;white-space:pre-line}'
   'a.bfband{display:block;color:#fff;text-decoration:none}a.bfband[hidden]{display:none}'   # 2026-12-11 帯を /sale/ へのリンクに（hidden が効くように）
   '.bfhero{background:#111;color:#fff;text-align:center;padding:30px 16px;border-top:3px solid var(--kin,#d4af37);border-bottom:3px solid var(--kin,#d4af37)}'
   '.bfhero-in{display:flex;flex-direction:column;align-items:center;gap:8px;line-height:1.1}'
@@ -295,7 +295,15 @@ def bf_band(lang):
         return ''
     cl = ('{pre:"オープンまで あと ",d:"日",h:"時間",m:"分",s:"秒"}' if lang == 'ja'
           else '{pre:"Opens in ",d:"d ",h:"h ",m:"m ",s:"s"}')
+    # 元日だけ挨拶、翌日から初売りの名称。既存セールの期間・率・リンクは変更しない。
+    ny_ja = 'HAPPY NEW YEAR\n対象商品 最大30%OFF（1/11まで）'
+    ny_en = 'HAPPY NEW YEAR\nUp to 30% off selected items (until Jan 11)'
+    ny_after_ja = 'NEW YEAR SALE｜対象商品 最大30%OFF（1/11まで）'
+    ny_after_en = 'NEW YEAR SALE | Up to 30% off selected items (until Jan 11)'
+    ny_config = json.dumps({'f': _bf_ms('2027-01-01 00:00'), 'g': _bf_ms('2027-01-02 00:00'), 't': _bf_ms('2027-01-12 00:00'),
+                            'greeting': ny_ja if lang == 'ja' else ny_en, 'after': ny_after_ja if lang == 'ja' else ny_after_en}, ensure_ascii=False)
     js = (
+      'var NY=' + ny_config + ';'
       'var P=' + _bf_data(lang) + ',CL=' + cl + ',n=Date.now(),st=null,per=null;'
       'for(var i=0;i<P.length;i++){var p=P[i];'
         'if(n>=p.f&&n<p.t){st="a";per=p;break;}'
@@ -308,11 +316,17 @@ def bf_band(lang):
         'for(var j=0;j<ns.length;j++){var e=ns[j];if(e.classList.contains("yeship")){e.hidden=!(t>=YF&&t<YT);continue;}var r=e.getAttribute("data-bfr")||"",k=a?a.k:0,sh=!!a&&(!k||r==="c"||+r>0),tx=e.getAttribute(k?"data-k1":"data-k0");if(e.classList.contains("yeexact")&&k!==1)sh=false;'
           'if(sh&&tx!==null)e.textContent=tx.replace("{r}",r);e.hidden=!sh;}}'
       'if(ns.length){nt();setInterval(nt,30000);}'
+      'var band=document.getElementById("bfband");'
+      'function syncBand(){if(!band)return;var t=Date.now(),v="",active=false;'
+        'for(var i=0;i<P.length;i++){var p=P[i];if(t>=p.f&&t<p.t){v=p.x;active=true;break;}if(t>=p.tf&&t<p.f){v=p.tx;break;}}'
+        'if(active&&t>=NY.f&&t<NY.t)v=t<NY.g?NY.greeting:NY.after;'
+        'if(band.textContent!==v)band.textContent=v;band.hidden=!v;}'
+      'syncBand();if(band){setInterval(syncBand,1000);document.addEventListener("visibilitychange",syncBand);}'
       'if(!st)return;'
-      'var band=document.getElementById("bfband"),hero=document.getElementById("bfhero"),'
+      'var hero=document.getElementById("bfhero"),'
         'ht=hero?hero.querySelector("[data-bfhero-text]"):null,cnt=document.getElementById("bfcount"),'
         'ps=document.querySelectorAll(".bfpill");'
-      'function setT(x,h,pl){if(band){band.textContent=x;band.hidden=false;}'
+      'function setT(x,h,pl){syncBand();'
         'if(ht)ht.textContent=h;if(hero)hero.hidden=false;'
         'for(var j=0;j<ps.length;j++){var r=ps[j].getAttribute("data-bfr")||"";if(per.k&&!(+r>0)){ps[j].hidden=true;continue;}var dt=ps[j].getAttribute("data-t");ps[j].textContent=(dt&&st==="a"?dt:pl).replace("{r}",r);ps[j].hidden=false;}}'
       'var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;'
@@ -465,17 +479,19 @@ NEWS = sorted(NEWS + [n for n in NEWS_AUTO if not n['until'] or n['until'] >= TO
 # 初売りの新着掲載は、既存セール・配送の案内と別にする（店頭とオンラインの開始日は別）。
 NEW_YEAR_NOTICE = {
     'from': '2026-12-28', 'until': '2027-01-03',
-    'ja': ('初売りのお知らせ', '店頭は1月1日（金）〜3日（日）まで10時開店です。初売り新着商品のオンライン掲載は1月2日（土）午前10時（日本時間）から予定しています。現物の確認と公開条件が整った商品から順次掲載します。'),
-    'en': ('New Year arrivals', 'Our physical shop opens at 10:00 a.m. on January 1–3. New Year arrivals are scheduled to go online from 10:00 a.m. JST on Saturday, January 2, as items are checked and cleared for publication.'),
-    'th': ('ประกาศสินค้าเข้าใหม่รับปีใหม่', 'หน้าร้านจะเปิดเวลา 10:00 น. ในวันที่ 1–3 มกราคม สินค้าเข้าใหม่รับปีใหม่มีกำหนดเริ่มลงบนเว็บไซต์ตั้งแต่วันเสาร์ที่ 2 มกราคม เวลา 10:00 น. (เวลาญี่ปุ่น) โดยจะทยอยลงเฉพาะรายการที่ตรวจสอบสินค้าจริงแล้วและพร้อมเผยแพร่'),
-    'zh-tw': ('新年新品上架公告', '1月1日至3日，實體店將於上午10時開門。新年新品預計自1月2日（星期六）日本時間上午10時起，待確認實物及符合上架條件後，陸續於網路上架。'),
+    'ja': ('初売りのお知らせ', '店頭　1/1〜3 各日10時開店', 'オンライン　1/2 10時より順次掲載予定', 'オンライン　初売り新着は順次掲載予定'),
+    'en': ('New Year arrivals', 'In-store: Jan 1–3, open at 10 a.m. daily', 'Online listings: planned from Jan 2, 10 a.m. JST', 'Online arrivals: check current listings'),
+    'th': ('ประกาศสินค้าเข้าใหม่รับปีใหม่', 'หน้าร้าน: 1–3 ม.ค. เปิด 10:00 น. ทุกวัน', 'ออนไลน์: มีกำหนดเริ่มลงสินค้า 2 ม.ค. 10:00 น. (เวลาญี่ปุ่น)', 'สินค้าเข้าใหม่ออนไลน์: โปรดตรวจสอบรายการสินค้าปัจจุบัน'),
+    'zh-tw': ('新年新品上架公告', '實體店：1/1–3 每日上午10時開門', '網路上架：預計1/2 日本時間上午10時起', '網路新品：請查看目前上架情況'),
 }
 def new_year_notice(lang):
     n = NEW_YEAR_NOTICE
     if lang not in ('ja', 'en', 'th', 'zh-tw') or not (n['from'] <= TODAY <= n['until']):
         return ''
-    title, body = n[lang]
-    return f'<div class="holnotice" data-from="{n["from"]}" data-until="{n["until"]}" lang="{lang}"><b>{html.escape(title)}</b>{html.escape(body)}</div>'
+    title, in_store, online, current = n[lang]
+    config = json.dumps({'f': _bf_ms(n['from']+' 00:00'), 't': _bf_ms('2027-01-04 00:00'), 'go': _bf_ms('2027-01-02 10:00'), 'before': online, 'after': current}, ensure_ascii=False)
+    return (f'<div class="holnotice" id="new-year-notice" data-from="{n["from"]}" data-until="{n["until"]}" lang="{lang}"><b>{html.escape(title)}</b><span>{html.escape(in_store)}</span><br><span data-online>{html.escape(online)}</span></div>'
+            '<script>(function(c){var e=document.getElementById("new-year-notice"),o=e.querySelector("[data-online]");function update(){var t=Date.now(),v=t<c.go?c.before:c.after;e.hidden=t<c.f||t>=c.t;if(o.textContent!==v)o.textContent=v;}update();setInterval(update,1000);document.addEventListener("visibilitychange",update);})(' + config + ');</script>')
 HOL_STYLE = ('<style>'
   '.holband{background:#3b4a73;color:#fff;text-align:center;font-size:13px;letter-spacing:.02em;padding:7px 12px;line-height:1.5}'
   # 2026-11-22 トップの大きな黒い四角の正体＝このお知らせの枠。背景に文字色（--kinari＝ほぼ黒）を使っていて、文字も同じ色のため中身が見えない黒い箱になっていた。背景を薄い色（--susu）に、文字を --kinari にして読めるようにする
