@@ -1889,7 +1889,7 @@ def drawer_html(lang):
 </script>
 '''
 
-def foot(lang):
+def foot(lang, *, partnerships=False):
     t = T[lang]
     P = pre(lang)
     ja = lang == 'ja'
@@ -1907,6 +1907,16 @@ def foot(lang):
          + [('https://oldpawnnotes.com/', '英語の解説サイト Old Pawn Notes（同じ運営者）' if ja else 'Old Pawn Notes — vintage guides (same owner)')]   # 2026-12-14 龍さん OK：OPN への入り口
     store =[(f'{P}/#store', '場所・営業時間' if ja else X('Address & hours')), (f'{P}/#faq', 'よくある質問' if ja else X('FAQ'))] \
           + ([T_WS_NAV[lang]] if WS_OPEN else []) + [(SHOP['gmaps'], t['gm']), (SHOP['instagram'], 'Instagram')]
+    if partnerships:
+        label, subject, brief = {
+            'ja': ('合同企画・ポップアップのご相談（メール）', '提携のご相談', 'お名前・屋号：\n企画内容（ポップアップ、撮影衣装など）：\nご希望の時期・場所：'),
+            'en': ('Collaborations & pop-ups (email)', 'Partnership inquiry', 'Name / brand:\nProposal (pop-up, styling for a shoot, etc.):\nDates and location:'),
+            'zh-tw': ('合作與快閃活動洽詢（電子郵件）', '合作洽詢', '姓名或品牌：\n合作內容（快閃活動、拍攝服裝等）：\n預計時間與地點：'),
+            'th': ('ติดต่อร่วมงานหรือจัดป๊อปอัปทางอีเมล', 'สอบถามเรื่องการร่วมงาน', 'ชื่อหรือแบรนด์:\nรายละเอียด (เช่น ร้านป๊อปอัป หรือเสื้อผ้าสำหรับถ่ายภาพ):\nวันและสถานที่:'),
+        }[lang]
+        quote = urllib.parse.quote
+        query = 'subject=' + quote('[Kobanzame Web] ' + subject) + '&body=' + quote(brief.replace('\n', '\r\n'))
+        store.append((esc('mailto:' + SHOP['email'] + '?' + query), label))
     cols = col('お買い物' if ja else X('Shop'), shop) + col('読みもの' if ja else X('Read'), read) + col('お店' if ja else X('The shop'), store)
     legal = '　・　'.join(f'<a href="{h}">{l}</a>' for h, l in t['legal'])
     return f'''<footer class="site"><div class="wrap">
@@ -2523,7 +2533,7 @@ for lang in LANGS:
   </div>
 </main>
 {list_js(lang)}
-''' + foot(lang)
+''' + foot(lang, partnerships=True)
     write(P + '/index.html', top)
 
     # ジャーナル（一覧の別入口）
