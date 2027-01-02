@@ -6045,7 +6045,8 @@
     "url": "https://square.link/u/xNQiEsVW",
     "order_id": "5eQQb57R0rCeeADSQ1p6thQBCEJZY",
     "amount": 17380,
-    "created_at": "2026-10-26T11:34:28Z"
+    "created_at": "2026-10-26T11:34:28Z",
+    "closed": "deleted"
    },
    "square": "https://square.link/u/xNQiEsVW",
    "mercari": "https://jp.mercari.com/shops/product/2JYwFd73ffa9vbB2uwg2x4"
