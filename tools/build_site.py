@@ -2486,6 +2486,7 @@ for lang in LANGS:
   {hol_notice(lang)}
   {new_year_notice(lang)}
   {jan11_notice(lang) if lang != 'ja' else ''}
+  {'<div class="wrap" style="padding-block:14px"><a class="btn" href="/firstsale/">初売りの品を見る</a></div>' if lang == 'ja' else ''}
   {newtop_html(lang)}
   {opn_top_html(lang)}
   <section class="tiles" aria-label="{'カテゴリ' if lang == 'ja' else tr(lang, 'Categories')}">
