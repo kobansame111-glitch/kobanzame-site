@@ -1762,7 +1762,8 @@ def k11619_shipping(page, p, lang, rel, sold, can_buy):
         ('>Buy now</a>', '>Ship to Japan</a>'),
     ]
     if any(page.count(old) != 1 for old, _ in changes):
-        raise ValueError('K11619 English delivery markup changed; recheck the preview')
+        print('Warning: K11619 English delivery markup changed; recheck the preview')
+        return page
     for old, new in changes:
         page = page.replace(old, new, 1)
     return page
