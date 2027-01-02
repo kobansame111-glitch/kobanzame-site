@@ -1740,6 +1740,34 @@ def news_items_html(items):
         f'      <li data-until="{n["until"]}"' + (f' data-from="{n["from"]}"' if n.get('from') else '') + f'><time datetime="{n["date"]}">{n["date"].replace("-", ".")}</time><p>{html.escape(n["text"])}' + (f' <a href="{n["link"]}">セール品の一覧を見る</a>' if n.get('link') else '') + '</p></li>'
         for n in items)
 
+def k11619_shipping(page, p, lang, rel, sold, can_buy):
+    """Clarify the existing domestic checkout and overseas quote paths on one live PDP."""
+    if lang != 'en' or p['sku'] != 'K11619' or rel != 'live' or sold or not can_buy:
+        return page
+    # The quote button is only generated for exportable pieces. Move it, never synthesize a mailto.
+    block = re.search(r'<div class="intl"><b>Outside Japan[?]</b><p>([^<]+)</p>(<a class="btn ghost" href="mailto:[^"]+">[^<]+</a>)</div>', page)
+    if not block:
+        return page
+    details, quote = block.groups()
+    if 'Shipping%20quote%3A%20K11619' not in quote:
+        return page
+    changes = [
+        ('Shipping included · ', 'Shipping within Japan included · '),
+        ('<small>tax & shipping incl.</small>', '<small>incl. tax & shipping within Japan</small>'),
+        (block.group(0), ''),
+        ('<p class="ship paynote"', '<div class="intl"><b>Outside Japan?</b>' +
+         quote + '<details><summary>Delivery and import fees</summary><p>' +
+         details + '</p></details></div><p class="ship paynote"'),
+        ('>Buy now (credit card)</a>', '>Buy now · Ship to Japan</a>'),
+        ('>Buy now</a>', '>Ship to Japan</a>'),
+    ]
+    if any(page.count(old) != 1 for old, _ in changes):
+        raise ValueError('K11619 English delivery markup changed; recheck the preview')
+    for old, new in changes:
+        page = page.replace(old, new, 1)
+    return page
+
+
 def head(lang, title, desc, path, og_type='website', image=None, extra_ld=None, noindex=False, extra_preconnect=None, xlangs=None):
     """xlangs（2026-12-05）：足した言語（/th/・/zh-tw/）のうち、このページの訳がある言語。hreflang に入れるのはその言語だけ。None なら全部"""
     t = T[lang]
@@ -2808,6 +2836,8 @@ for lang in LANGS:
 {_gal_js}
 {KX.extras_js(lang, HOLIDAY_MONDAYS, NEWHOURS_FROM, CLOSED_WEEKDAYS_JS)}
 ''' + foot(lang)
+        if lang == 'en' and p['sku'] == 'K11619':
+            page = k11619_shipping(page, p, lang, rel, sold, not sold and buyable(p))
         write(path + 'index.html', page)
 
     # 404（日本語は /404.html、英語は /en/404.html。2026-10-08 英語切り替えのリンク切れを修正）
